@@ -1,0 +1,147 @@
+// app.config.ts - Expo app configuration for Owl Scanner.
+// Reads optional keys from environment variables (see .env.example) and falls back to
+// Google's official AdMob TEST ids so a development build works without any account.
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+// Official Google AdMob sample app ids (safe for development, never earn money).
+const ADMOB_TEST_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
+const ADMOB_TEST_IOS_APP_ID = 'ca-app-pub-3940256099942544~1458002511';
+
+// Google Sign-In on iOS needs a reversed client id URL scheme. Android only needs the
+// web client id at runtime. This fallback keeps prebuild working until the user adds one.
+const GOOGLE_IOS_URL_SCHEME_FALLBACK = 'com.googleusercontent.apps.owlscanner-not-configured';
+
+const NAVY = '#0E1420';
+const AMBER = '#FFB020';
+
+const env = (key: string): string => (process.env[key] ?? '').trim();
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: 'Owl Scanner',
+  slug: 'owl-scanner',
+  scheme: 'owlscanner',
+  version: '1.0.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'dark',
+  backgroundColor: NAVY,
+  primaryColor: AMBER,
+  ios: {
+    bundleIdentifier: 'com.owlscanner.app',
+    supportsTablet: true,
+    infoPlist: {
+      NSCameraUsageDescription:
+        'Owl Scanner uses the camera to scan documents, QR codes and barcodes.',
+      NSPhotoLibraryUsageDescription:
+        'Owl Scanner needs access to your photos to import images as documents.',
+      NSPhotoLibraryAddUsageDescription:
+        'Owl Scanner saves exported scans and images to your photo library.',
+      NSFaceIDUsageDescription: 'Owl Scanner uses Face ID to unlock your locked documents.',
+      ITSAppUsesNonExemptEncryption: false,
+    },
+  },
+  android: {
+    package: 'com.owlscanner.app',
+    adaptiveIcon: {
+      foregroundImage: './assets/adaptive-icon.png',
+      backgroundColor: NAVY,
+    },
+    predictiveBackGestureEnabled: false,
+    permissions: [
+      'android.permission.CAMERA',
+      'android.permission.USE_BIOMETRIC',
+      'android.permission.USE_FINGERPRINT',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.SCHEDULE_EXACT_ALARM',
+      'android.permission.INTERNET',
+    ],
+  },
+  web: {
+    favicon: './assets/favicon.png',
+  },
+  plugins: [
+    'expo-dev-client',
+    'expo-sqlite',
+    'expo-sharing',
+    'expo-localization',
+    'expo-status-bar',
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+        backgroundColor: NAVY,
+        dark: { image: './assets/splash-icon.png', backgroundColor: NAVY },
+      },
+    ],
+    [
+      'expo-build-properties',
+      {
+        android: {
+          minSdkVersion: 24,
+        },
+      },
+    ],
+    [
+      'expo-image-picker',
+      {
+        photosPermission: 'Owl Scanner needs access to your photos to import images as documents.',
+        cameraPermission: 'Owl Scanner uses the camera to scan documents.',
+        microphonePermission: false,
+      },
+    ],
+    [
+      'expo-media-library',
+      {
+        photosPermission: 'Owl Scanner needs access to your photos to import images as documents.',
+        savePhotosPermission: 'Owl Scanner saves exported scans and images to your photo library.',
+        isAccessMediaLocationEnabled: false,
+      },
+    ],
+    [
+      'expo-local-authentication',
+      { faceIDPermission: 'Owl Scanner uses Face ID to unlock your locked documents.' },
+    ],
+    [
+      'expo-notifications',
+      {
+        icon: './assets/notification-icon.png',
+        color: AMBER,
+      },
+    ],
+    [
+      'react-native-document-scanner-plugin',
+      { cameraPermission: 'Owl Scanner uses the camera to scan documents.' },
+    ],
+    'react-native-blob-util',
+    [
+      'react-native-google-mobile-ads',
+      {
+        androidAppId: env('ADMOB_ANDROID_APP_ID') || ADMOB_TEST_ANDROID_APP_ID,
+        iosAppId: env('ADMOB_IOS_APP_ID') || ADMOB_TEST_IOS_APP_ID,
+        userTrackingUsageDescription:
+          'This identifier is used to show you more relevant ads. Owl Scanner Pro removes ads.',
+      },
+    ],
+    [
+      '@react-native-google-signin/google-signin',
+      { iosUrlScheme: env('GOOGLE_IOS_URL_SCHEME') || GOOGLE_IOS_URL_SCHEME_FALLBACK },
+    ],
+  ],
+  extra: {
+    ...config.extra, // keeps extra.eas.projectId written to app.json by `eas init`
+    // Public runtime values. EXPO_PUBLIC_* vars are also inlined by Metro directly.
+    supabaseUrl: env('EXPO_PUBLIC_SUPABASE_URL'),
+    supabaseAnonKey: env('EXPO_PUBLIC_SUPABASE_ANON_KEY'),
+    revenueCatAndroidKey: env('EXPO_PUBLIC_REVENUECAT_ANDROID_KEY'),
+    revenueCatIosKey: env('EXPO_PUBLIC_REVENUECAT_IOS_KEY'),
+    googleWebClientId: env('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'),
+    admobBannerAndroid: env('EXPO_PUBLIC_ADMOB_BANNER_ANDROID'),
+    admobInterstitialAndroid: env('EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID'),
+    solverApiUrl: env('EXPO_PUBLIC_SOLVER_API_URL'),
+    solverApiKey: env('EXPO_PUBLIC_SOLVER_API_KEY'),
+    solverModel: env('EXPO_PUBLIC_SOLVER_MODEL'),
+  },
+});

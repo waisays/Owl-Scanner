@@ -1,0 +1,53 @@
+# Owl Scanner .gitignore
+
+# dependencies
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+
+# generated native folders (created by prebuild / EAS)
+/android
+/ios
+.kotlin/
+*.orig.*
+
+# build output
+build/
+*.apk
+*.aab
+*.ipa
+
+# secrets - never commit
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+credentials.json
+
+# debug logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# typescript
+*.tsbuildinfo
+
+# local Claude settings
+.claude/settings.local.json

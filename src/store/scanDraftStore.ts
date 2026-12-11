@@ -1,0 +1,59 @@
+// scanDraftStore.ts - The pages captured in the current session, before they are saved.
+// The review screen edits this list (reorder, remove, retake); saving turns it into a
+// new document or appends it to `targetDocumentId`. Draft image files live in the temp
+// draft folder and are deleted when pages are removed or the draft is cleared.
+import { create } from 'zustand';
+import { discardDraftFiles } from '../services/storage';
+import type { DraftPage } from '../types/models';
+
+type DraftTarget = { folderId: string | null; documentId: string | null };
+
+type ScanDraftState = DraftTarget & {
+  pages: DraftPage[];
+  /** Starts a fresh draft (drops any old pages) aimed at a folder or document. */
+  begin: (target?: Partial<DraftTarget>) => void;
+  add: (pages: DraftPage[]) => void;
+  replace: (id: string, page: DraftPage) => void;
+  remove: (id: string) => void;
+  /** Moves a page by `delta` places (-1 = earlier, +1 = later). */
+  move: (id: string, delta: number) => void;
+  setFolder: (folderId: string | null) => void;
+  /** Clears the draft. Pass deleteFiles=false after saving (files were already handled). */
+  clear: (deleteFiles?: boolean) => void;
+};
+
+export const useScanDraftStore = create<ScanDraftState>()((set, get) => ({
+  pages: [],
+  folderId: null,
+  documentId: null,
+
+  begin: (target) => {
+    discardDraftFiles(get().pages);
+    set({ pages: [], folderId: target?.folderId ?? null, documentId: target?.documentId ?? null });
+  },
+  add: (pages) => set({ pages: [...get().pages, ...pages] }),
+  replace: (id, page) => {
+    const old = get().pages.find((p) => p.id === id);
+    if (old) discardDraftFiles([old]);
+    set({ pages: get().pages.map((p) => (p.id === id ? page : p)) });
+  },
+  remove: (id) => {
+    const old = get().pages.find((p) => p.id === id);
+    if (old) discardDraftFiles([old]);
+    set({ pages: get().pages.filter((p) => p.id !== id) });
+  },
+  move: (id, delta) => {
+    const pages = [...get().pages];
+    const from = pages.findIndex((p) => p.id === id);
+    const to = from + delta;
+    if (from < 0 || to < 0 || to >= pages.length) return;
+    const [page] = pages.splice(from, 1);
+    pages.splice(to, 0, page);
+    set({ pages });
+  },
+  setFolder: (folderId) => set({ folderId }),
+  clear: (deleteFiles = true) => {
+    if (deleteFiles) discardDraftFiles(get().pages);
+    set({ pages: [], folderId: null, documentId: null });
+  },
+}));

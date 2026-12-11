@@ -19,6 +19,7 @@ export type RootStackParamList = {
   Document: { documentId: string };
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };
+  PageEditor: { pageId: string };
   Settings: undefined;
 };
 

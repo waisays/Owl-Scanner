@@ -1,7 +1,8 @@
 // PageViewerScreen.tsx - Full-screen, swipeable view of a scanned document's pages,
-// starting at the page that was tapped. The header shows "Page x of y".
-// Editing tools (crop, rotate, filters) are added to this screen in phase c.
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+// starting at the page that was tapped. The header shows "Page x of y" and an Edit
+// button that opens the page editor for the visible page. Pages reload on focus, so
+// edits show up right after saving.
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -11,7 +12,9 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { Chip } from '../../components/Chip';
 import { EmptyState } from '../../components/EmptyState';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
@@ -27,33 +30,49 @@ export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'Pa
   const [pages, setPages] = useState<Page[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [index, setIndex] = useState(initialIndex);
+  // The visible page, readable inside the focus callback without re-subscribing.
+  const indexRef = useRef(initialIndex);
+  indexRef.current = index;
 
-  useEffect(() => {
-    let active = true;
-    pagesRepo
-      .listPages(documentId)
-      .then((list) => {
-        if (!active) return;
-        setPages(list);
-        setIndex(Math.min(Math.max(initialIndex, 0), Math.max(list.length - 1, 0)));
-      })
-      .catch((e: unknown) => {
-        logError('pageViewer.load', e);
-        showToast(userMessage(e), 'error');
-      })
-      .finally(() => {
-        if (active) setLoaded(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, [documentId, initialIndex]);
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      pagesRepo
+        .listPages(documentId)
+        .then((list) => {
+          if (!active) return;
+          setPages(list);
+          setIndex(Math.min(Math.max(indexRef.current, 0), Math.max(list.length - 1, 0)));
+        })
+        .catch((e: unknown) => {
+          logError('pageViewer.load', e);
+          showToast(userMessage(e), 'error');
+        })
+        .finally(() => {
+          if (active) setLoaded(true);
+        });
+      return () => {
+        active = false;
+      };
+    }, [documentId]),
+  );
 
+  const currentPage = pages[index];
   useLayoutEffect(() => {
     navigation.setOptions({
       title: pages.length > 0 ? t('review.pageOf', { current: index + 1, total: pages.length }) : '',
+      headerRight: currentPage
+        ? () => (
+            <Chip
+              label={t('editor.title')}
+              icon="edit"
+              color="accent"
+              onPress={() => navigation.navigate('PageEditor', { pageId: currentPage.id })}
+            />
+          )
+        : undefined,
     });
-  }, [navigation, t, index, pages.length]);
+  }, [navigation, t, index, pages.length, currentPage]);
 
   // Every page is exactly one screen wide, which lets the list jump to any index.
   const getItemLayout = useCallback(

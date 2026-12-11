@@ -1,5 +1,5 @@
 // DocumentScreen.tsx - One document. Scans show a grid of their pages (tap = open the
-// page viewer, long-press = move earlier/later or delete); imported PDFs are shown with
+// page viewer, long-press = edit, move earlier/later or delete); imported PDFs are shown with
 // react-native-pdf. The action row adds pages (scans) and opens a menu to rename, move
 // to another folder or delete the document. Data reloads every time the screen gains
 // focus, so pages added through the scan flow appear right away.
@@ -30,7 +30,7 @@ import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
 type DocAction = 'rename' | 'move' | 'delete';
-type PageAction = 'earlier' | 'later' | 'delete';
+type PageAction = 'edit' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
 
@@ -122,6 +122,10 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   };
 
   const onPageAction = (page: Page, action: PageAction) => {
+    if (action === 'edit') {
+      navigation.navigate('PageEditor', { pageId: page.id });
+      return;
+    }
     if (action === 'delete') {
       void change('document.deletePage', () => deletePageAndFile(page), t('document.pageDeleted'));
       return;
@@ -165,6 +169,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
 
   const pageIndex = pageMenu ? pages.findIndex((p) => p.id === pageMenu.id) : -1;
   const pageChoices: Choice<PageAction>[] = [
+    { key: 'edit', label: t('document.editPage'), icon: 'edit' },
     ...(pageIndex > 0 ? [{ key: 'earlier' as const, label: t('document.movePageEarlier'), icon: 'chevron' as const }] : []),
     ...(pageIndex >= 0 && pageIndex < pages.length - 1
       ? [{ key: 'later' as const, label: t('document.movePageLater'), icon: 'chevron' as const }]

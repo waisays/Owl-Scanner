@@ -1,10 +1,11 @@
 // RootStack.tsx - Top-level native stack: the tab shell plus screens that cover the tabs
-// (Scan sheet, scan review, document, folder, page viewer and Settings). Also defines
+// (Scan sheet, scan review, document, folder, page viewer, page editor and Settings). Also defines
 // the navigation theme from src/theme.
 import { DarkTheme, NavigationContainer, type Theme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
+import { PageEditorScreen } from '../screens/document/PageEditorScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
@@ -60,6 +61,11 @@ export function RootStack() {
           name="PageViewer"
           component={PageViewerScreen}
           options={{ title: '', animation: 'fade' }}
+        />
+        <Stack.Screen
+          name="PageEditor"
+          component={PageEditorScreen}
+          options={{ title: t('editor.title') }}
         />
         <Stack.Screen
           name="Settings"

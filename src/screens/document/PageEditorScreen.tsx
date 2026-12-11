@@ -1,0 +1,546 @@
+// PageEditorScreen.tsx - Edits one scanned page. Four tools:
+//   - Crop: drag four corners; tilted pages are straightened (Skia perspective warp)
+//   - Turn & size: rotate 90 degrees left/right, shrink to large/medium/small
+//   - Look: page filters (original, crisp, grey, ink, vivid) with a quick preview
+//   - Markup: pen (notes, signatures), eraser (paints paper white), text, watermark
+// Each applied step writes a new temp image, so Undo can step back through them.
+// Changes of the current tool are applied when switching tools and on Save. Saving
+// stores the result as the page image; the original capture is kept for "Start over".
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Alert, Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { usePreventRemove } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
+import { AppText } from '../../components/AppText';
+import { BusyOverlay } from '../../components/BusyOverlay';
+import { Button } from '../../components/Button';
+import { Chip } from '../../components/Chip';
+import { CropOverlay } from '../../components/editor/CropOverlay';
+import { MarkupOverlay, textSize, type MarkTool } from '../../components/editor/MarkupOverlay';
+import { EmptyState } from '../../components/EmptyState';
+import { PressableScale } from '../../components/PressableScale';
+import { PromptModal } from '../../components/PromptModal';
+import * as pagesRepo from '../../db/pages';
+import type { RootStackScreenProps } from '../../navigation/types';
+import { successFeedback } from '../../services/haptics';
+import {
+  clearEditFiles,
+  drawMarkup,
+  filterImage,
+  filterPreview,
+  hasMarkup,
+  measureImage,
+  resizeImage,
+  rotateImage,
+  savePageEdit,
+  straightenImage,
+} from '../../services/imageEditor';
+import { fitContain, fullQuad, isFullQuad, isValidQuad, PAGE_FILTERS } from '../../services/imageFilters';
+import { useLibraryStore } from '../../store/libraryStore';
+import { showToast } from '../../store/toastStore';
+import type { InkColor, Markup, Point, Quad, Stroke, WorkingImage } from '../../types/editor';
+import type { Page, PageFilter } from '../../types/models';
+import { colors, radii, spacing } from '../../theme';
+import { logError, userMessage } from '../../utils/errors';
+import { createId } from '../../utils/ids';
+
+type Tool = 'crop' | 'rotate' | 'filter' | 'markup';
+
+const TOOLS: { key: Tool; label: 'editor.toolCrop' | 'editor.toolRotate' | 'editor.toolFilter' | 'editor.toolMarkup' }[] = [
+  { key: 'crop', label: 'editor.toolCrop' },
+  { key: 'rotate', label: 'editor.toolRotate' },
+  { key: 'filter', label: 'editor.toolFilter' },
+  { key: 'markup', label: 'editor.toolMarkup' },
+];
+
+const FILTER_LABELS: Record<PageFilter, 'editor.filterOriginal' | 'editor.filterEnhance' | 'editor.filterGrayscale' | 'editor.filterBlackWhite' | 'editor.filterVivid'> = {
+  original: 'editor.filterOriginal',
+  enhance: 'editor.filterEnhance',
+  grayscale: 'editor.filterGrayscale',
+  blackWhite: 'editor.filterBlackWhite',
+  vivid: 'editor.filterVivid',
+};
+
+/** Long-edge sizes offered under "Image size". */
+const SIZES: { edge: number; label: 'editor.sizeLarge' | 'editor.sizeMedium' | 'editor.sizeSmall' }[] = [
+  { edge: 2000, label: 'editor.sizeLarge' },
+  { edge: 1400, label: 'editor.sizeMedium' },
+  { edge: 1000, label: 'editor.sizeSmall' },
+];
+
+const INKS: { key: InkColor; label: 'editor.colorDark' | 'editor.colorBlue' | 'editor.colorRed' }[] = [
+  { key: 'inkDark', label: 'editor.colorDark' },
+  { key: 'inkBlue', label: 'editor.colorBlue' },
+  { key: 'inkRed', label: 'editor.colorRed' },
+];
+
+const EMPTY_MARKUP: Markup = { strokes: [], texts: [], watermark: null };
+
+type PromptState = { kind: 'text'; at: Point } | { kind: 'watermark' } | null;
+
+export function PageEditorScreen({ navigation, route }: RootStackScreenProps<'PageEditor'>) {
+  const { pageId } = route.params;
+  const { t } = useTranslation();
+
+  const [page, setPage] = useState<Page | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [working, setWorking] = useState<WorkingImage | null>(null);
+  const [history, setHistory] = useState<WorkingImage[]>([]);
+  const [appliedFilter, setAppliedFilter] = useState<PageFilter>('original');
+  const [tool, setTool] = useState<Tool>('crop');
+  const [box, setBox] = useState({ width: 0, height: 0 });
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // Pending (not yet applied) changes of each tool.
+  const [quad, setQuad] = useState<Quad>(fullQuad(1, 1));
+  const [filter, setFilter] = useState<PageFilter>('original');
+  const [previewUri, setPreviewUri] = useState<string | null>(null);
+  const previewRequest = useRef(0);
+  const [markup, setMarkup] = useState<Markup>(EMPTY_MARKUP);
+  const [markOrder, setMarkOrder] = useState<('stroke' | 'text')[]>([]);
+  const [markTool, setMarkTool] = useState<MarkTool>('pen');
+  const [ink, setInk] = useState<InkColor>('inkDark');
+  const [prompt, setPrompt] = useState<PromptState>(null);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: t('editor.title') });
+  }, [navigation, t]);
+
+  /** Clears pending changes for a (new) working image. */
+  const resetPending = useCallback((image: WorkingImage) => {
+    setQuad(fullQuad(image.width, image.height));
+    setFilter('original');
+    setPreviewUri(null);
+    previewRequest.current++;
+    setMarkup(EMPTY_MARKUP);
+    setMarkOrder([]);
+  }, []);
+
+  // Load the page and measure its current image.
+  useEffect(() => {
+    let active = true;
+    clearEditFiles(); // leftovers from an editor session that was interrupted
+    (async () => {
+      try {
+        const p = await pagesRepo.getPage(pageId);
+        if (!active) return;
+        setPage(p);
+        if (p) {
+          const image = await measureImage(p.imageUri);
+          if (!active) return;
+          setWorking(image);
+          setAppliedFilter(p.filter);
+          resetPending(image);
+        }
+      } catch (e) {
+        logError('editor.load', e);
+        showToast(userMessage(e), 'error');
+      } finally {
+        if (active) setLoaded(true);
+      }
+    })();
+    return () => {
+      active = false;
+      clearEditFiles();
+    };
+  }, [pageId, resetPending]);
+
+  const pendingCrop = working !== null && !isFullQuad(quad, working.width, working.height);
+  const pendingFilter = filter !== 'original';
+  const pendingMarkup = hasMarkup(markup);
+  const dirty = history.length > 0 || pendingCrop || pendingFilter || pendingMarkup;
+
+  usePreventRemove(dirty && !done, ({ data }) => {
+    Alert.alert(t('editor.discardTitle'), t('editor.discardBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('editor.discard'), style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+    ]);
+  });
+
+  // Leave after a successful save, once the guard above is switched off.
+  useEffect(() => {
+    if (done) navigation.goBack();
+  }, [done, navigation]);
+
+  /** Makes `next` the working image (the old one goes on the undo stack). */
+  const pushWorking = (current: WorkingImage, next: WorkingImage) => {
+    if (next.uri === current.uri) return;
+    setHistory((h) => [...h, current]);
+    setWorking(next);
+    resetPending(next);
+  };
+
+  /** Runs an editing step with the busy overlay and error toast. Returns success. */
+  const runBusy = async (label: string, task: () => Promise<void>): Promise<boolean> => {
+    setBusy(true);
+    try {
+      await task();
+      return true;
+    } catch (e) {
+      logError(label, e);
+      showToast(userMessage(e), 'error');
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  /**
+   * Applies the pending change of the current tool. Returns the resulting image and
+   * page look, or null when it could not be applied (the user stays on the tool).
+   */
+  const commitPending = async (): Promise<{ image: WorkingImage; filter: PageFilter } | null> => {
+    if (!working) return null;
+    if (tool === 'crop' && pendingCrop) {
+      if (!isValidQuad(quad)) {
+        showToast(t('editor.invalidCrop'), 'error');
+        return null;
+      }
+      const image = await straightenImage(working, quad);
+      pushWorking(working, image);
+      return { image, filter: appliedFilter };
+    }
+    if (tool === 'filter' && pendingFilter) {
+      const image = await filterImage(working, filter);
+      pushWorking(working, image);
+      setAppliedFilter(filter);
+      return { image, filter };
+    }
+    if (tool === 'markup' && pendingMarkup) {
+      const image = await drawMarkup(working, markup);
+      pushWorking(working, image);
+      return { image, filter: appliedFilter };
+    }
+    return { image: working, filter: appliedFilter };
+  };
+
+  const switchTool = (next: Tool) => {
+    if (next === tool) return;
+    void runBusy('editor.commit', async () => {
+      if (await commitPending()) setTool(next);
+    });
+  };
+
+  const save = () => {
+    if (!page) return;
+    void runBusy('editor.save', async () => {
+      const result = await commitPending();
+      if (!result) return;
+      // Nothing changed at all: just leave.
+      if (result.image.uri !== page.imageUri) {
+        await savePageEdit(page, result.image, result.filter);
+        successFeedback();
+        showToast(t('editor.saved'), 'success');
+        void useLibraryStore.getState().refresh();
+      }
+      setDone(true);
+    });
+  };
+
+  const undo = () => {
+    if (pendingMarkup && markOrder.length > 0) {
+      const last = markOrder[markOrder.length - 1];
+      setMarkOrder((o) => o.slice(0, -1));
+      setMarkup((m) =>
+        last === 'stroke' ? { ...m, strokes: m.strokes.slice(0, -1) } : { ...m, texts: m.texts.slice(0, -1) },
+      );
+      return;
+    }
+    if (pendingCrop && working) return setQuad(fullQuad(working.width, working.height));
+    if (pendingFilter) return selectFilter('original');
+    const previous = history[history.length - 1];
+    if (!previous) return;
+    setHistory((h) => h.slice(0, -1));
+    setWorking(previous);
+    resetPending(previous);
+  };
+
+  const startOver = () => {
+    if (!page || !working) return;
+    Alert.alert(t('editor.startOverTitle'), t('editor.startOverBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('editor.startOver'),
+        style: 'destructive',
+        onPress: () =>
+          void runBusy('editor.startOver', async () => {
+            const original = await measureImage(page.originalUri);
+            pushWorking(working, original);
+            setAppliedFilter('original');
+          }),
+      },
+    ]);
+  };
+
+  const rotate = (degrees: number) => {
+    if (!working) return;
+    void runBusy('editor.rotate', async () => pushWorking(working, await rotateImage(working, degrees)));
+  };
+
+  const resize = (edge: number) => {
+    if (!working) return;
+    void runBusy('editor.resize', async () => pushWorking(working, await resizeImage(working, edge)));
+  };
+
+  const selectFilter = (next: PageFilter) => {
+    setFilter(next);
+    const request = ++previewRequest.current;
+    if (next === 'original' || !working) {
+      setPreviewUri(null);
+      return;
+    }
+    filterPreview(working, next)
+      .then((uri) => {
+        if (previewRequest.current === request) setPreviewUri(uri); // ignore outdated taps
+      })
+      .catch((e: unknown) => {
+        logError('editor.preview', e);
+        showToast(userMessage(e), 'error');
+      });
+  };
+
+  const addStroke = (stroke: Stroke) => {
+    setMarkup((m) => ({ ...m, strokes: [...m.strokes, stroke] }));
+    setMarkOrder((o) => [...o, 'stroke']);
+  };
+
+  const onPromptConfirm = (value: string) => {
+    const current = prompt;
+    setPrompt(null);
+    if (!current || !working) return;
+    if (current.kind === 'watermark') {
+      setMarkup((m) => ({ ...m, watermark: value }));
+      return;
+    }
+    const mark = { id: createId(), text: value, x: current.at.x, y: current.at.y, size: textSize(working.width), color: ink };
+    setMarkup((m) => ({ ...m, texts: [...m.texts, mark] }));
+    setMarkOrder((o) => [...o, 'text']);
+  };
+
+  const onLayout = (e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    setBox({ width, height });
+  };
+
+  if (loaded && (!page || !working)) {
+    return (
+      <View style={styles.root}>
+        <EmptyState title={t('errors.notFound')} body={t('document.pageHint')} />
+      </View>
+    );
+  }
+
+  const fit = working ? fitContain(working.width, working.height, box.width, box.height) : null;
+  const frame = fit ? { left: fit.x, top: fit.y, width: fit.width, height: fit.height } : null;
+
+  const renderToolPanel = () => {
+    switch (tool) {
+      case 'crop':
+        return (
+          <>
+            <AppText variant="caption" color="textMuted">
+              {t('editor.cropHint')}
+            </AppText>
+            <View style={styles.chips}>
+              <Chip
+                label={t('editor.cropFull')}
+                icon="scanFrame"
+                onPress={() => working && setQuad(fullQuad(working.width, working.height))}
+              />
+              <Chip
+                label={t('editor.apply')}
+                icon="check"
+                color="accent"
+                disabled={!pendingCrop}
+                onPress={() => void runBusy('editor.crop', async () => void (await commitPending()))}
+              />
+            </View>
+          </>
+        );
+      case 'rotate':
+        return (
+          <>
+            <View style={styles.chips}>
+              <Chip label={t('editor.rotateLeft')} onPress={() => rotate(-90)} />
+              <Chip label={t('editor.rotateRight')} onPress={() => rotate(90)} />
+            </View>
+            <AppText variant="caption" color="textMuted">
+              {t('editor.size')} · {working ? `${working.width} × ${working.height}` : ''} · {t('editor.sizeHint')}
+            </AppText>
+            <View style={styles.chips}>
+              {SIZES.map((s) => (
+                <Chip
+                  key={s.edge}
+                  label={`${t(s.label)} (${s.edge})`}
+                  disabled={!working || Math.max(working.width, working.height) <= s.edge}
+                  onPress={() => resize(s.edge)}
+                />
+              ))}
+            </View>
+          </>
+        );
+      case 'filter':
+        return (
+          <View style={styles.chips}>
+            {PAGE_FILTERS.map((f) => (
+              <Chip
+                key={f}
+                label={t(FILTER_LABELS[f])}
+                icon={f === filter ? 'check' : undefined}
+                color={f === filter ? 'accent' : 'text'}
+                onPress={() => selectFilter(f)}
+              />
+            ))}
+          </View>
+        );
+      case 'markup':
+        return (
+          <>
+            <AppText variant="caption" color="textMuted">
+              {markTool === 'text' ? t('editor.textHint') : t('editor.markupHint')}
+            </AppText>
+            <View style={styles.chips}>
+              {(['pen', 'eraser', 'text'] as const).map((m) => (
+                <Chip
+                  key={m}
+                  label={t(m === 'pen' ? 'editor.pen' : m === 'eraser' ? 'editor.eraser' : 'editor.text')}
+                  icon={m === 'pen' ? 'edit' : m === 'eraser' ? 'trash' : 'text'}
+                  color={m === markTool ? 'accent' : 'text'}
+                  onPress={() => setMarkTool(m)}
+                />
+              ))}
+              {INKS.map((i) => (
+                <PressableScale
+                  key={i.key}
+                  accessibilityLabel={t(i.label)}
+                  accessibilityState={{ selected: i.key === ink }}
+                  onPress={() => setInk(i.key)}
+                  style={[styles.inkDot, { backgroundColor: colors[i.key] }, i.key === ink && styles.inkDotActive]}
+                />
+              ))}
+            </View>
+            <View style={styles.chips}>
+              <Chip label={t('editor.watermark')} icon="text" onPress={() => setPrompt({ kind: 'watermark' })} />
+              {markup.watermark ? (
+                <Chip
+                  label={t('editor.removeWatermark')}
+                  color="danger"
+                  onPress={() => setMarkup((m) => ({ ...m, watermark: null }))}
+                />
+              ) : null}
+              <Chip
+                label={t('editor.clearMarks')}
+                disabled={!pendingMarkup}
+                color="danger"
+                onPress={() => {
+                  setMarkup(EMPTY_MARKUP);
+                  setMarkOrder([]);
+                }}
+              />
+            </View>
+          </>
+        );
+    }
+  };
+
+  const canUndo = history.length > 0 || pendingCrop || pendingFilter || pendingMarkup;
+
+  return (
+    <SafeAreaView style={styles.root} edges={['bottom']}>
+      {/* LTR on purpose: overlays position by left/top in image space, also in Urdu. */}
+      <View style={styles.canvas} onLayout={onLayout}>
+        {working && frame ? (
+          <View style={[styles.frame, frame]}>
+            <Image source={{ uri: previewUri ?? working.uri }} style={styles.image} resizeMode="stretch" />
+            {tool === 'crop' && fit ? (
+              <CropOverlay
+                quad={quad}
+                imageWidth={working.width}
+                imageHeight={working.height}
+                scale={fit.scale}
+                onChange={setQuad}
+              />
+            ) : null}
+            {tool === 'markup' && fit ? (
+              <MarkupOverlay
+                markup={markup}
+                imageWidth={working.width}
+                imageHeight={working.height}
+                scale={fit.scale}
+                tool={markTool}
+                ink={ink}
+                onStroke={addStroke}
+                onTap={(at) => setPrompt({ kind: 'text', at })}
+              />
+            ) : null}
+          </View>
+        ) : null}
+      </View>
+
+      <View style={styles.panel}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
+          {TOOLS.map((item) => (
+            <Chip
+              key={item.key}
+              label={t(item.label)}
+              color={item.key === tool ? 'accent' : 'textMuted'}
+              style={item.key === tool ? styles.tabActive : undefined}
+              onPress={() => switchTool(item.key)}
+            />
+          ))}
+        </ScrollView>
+        <View style={styles.toolPanel}>{renderToolPanel()}</View>
+        <View style={styles.actions}>
+          <Chip label={t('editor.undo')} disabled={!canUndo} onPress={undo} />
+          <Chip label={t('editor.startOver')} disabled={!page || page.originalUri === working?.uri} onPress={startOver} />
+          <Button title={t('editor.save')} icon="check" style={styles.save} onPress={save} disabled={!working} />
+        </View>
+      </View>
+
+      <PromptModal
+        visible={prompt !== null}
+        title={prompt?.kind === 'watermark' ? t('editor.watermarkTitle') : t('editor.addText')}
+        label={t('editor.textLabel')}
+        placeholder={prompt?.kind === 'watermark' ? t('editor.watermarkPlaceholder') : undefined}
+        initialValue={prompt?.kind === 'watermark' ? (markup.watermark ?? '') : ''}
+        confirmLabel={t('common.ok')}
+        onConfirm={onPromptConfirm}
+        onCancel={() => setPrompt(null)}
+      />
+      <BusyOverlay visible={busy} message={t('editor.working')} />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  canvas: { flex: 1, margin: spacing.md, direction: 'ltr' },
+  frame: { position: 'absolute' },
+  image: { width: '100%', height: '100%' },
+  panel: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: radii.card,
+    borderTopRightRadius: radii.card,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.md,
+    gap: spacing.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  tabs: { gap: spacing.sm },
+  tabActive: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+  toolPanel: { gap: spacing.sm, minHeight: 72 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  inkDot: {
+    width: 30,
+    height: 30,
+    borderRadius: radii.pill,
+    borderWidth: 2,
+    borderColor: colors.border,
+  },
+  inkDotActive: { borderColor: colors.accent, borderWidth: 3 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  save: { flex: 1, paddingHorizontal: spacing.md },
+});

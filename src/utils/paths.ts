@@ -10,6 +10,24 @@ export const libraryDir = (): Directory => new Directory(Paths.document, ROOT, '
 export const documentDir = (documentId: string): Directory =>
   new Directory(libraryDir(), documentId);
 export const tempDir = (): Directory => new Directory(Paths.cache, 'owl-tmp');
+/** Unsaved captured pages waiting in the scan review screen. */
+export const draftDir = (): Directory => new Directory(tempDir(), 'draft');
+
+/** Native scanners sometimes return bare paths; image and file APIs want file:// URIs. */
+export function toFileUri(pathOrUri: string): string {
+  return /^[a-z]+:\/\//i.test(pathOrUri) ? pathOrUri : `file://${pathOrUri}`;
+}
+
+/** Deletes one file, ignoring files that are already gone. */
+export function deleteFileQuietly(uri: string | null | undefined): void {
+  if (!uri) return;
+  try {
+    const file = new File(uri);
+    if (file.exists) file.delete();
+  } catch {
+    // Nothing useful to do: a leftover file only costs a little space.
+  }
+}
 
 /** Creates a directory (and parents) if it does not exist yet. */
 export function ensureDir(dir: Directory): Directory {

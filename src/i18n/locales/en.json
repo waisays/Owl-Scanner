@@ -68,7 +68,13 @@
     "modeFileHint": "Bring in PDFs and images",
     "modeCode": "Code reader",
     "modeCodeHint": "QR codes and barcodes",
-    "notReady": "This capture mode arrives in the next update."
+    "notReady": "This capture mode arrives in the next update.",
+    "working": "Preparing pages…",
+    "progress": "Preparing page {{done}} of {{total}}",
+    "pdfImported_one": "PDF added to your library",
+    "pdfImported_other": "{{count}} PDFs added to your library",
+    "skippedFiles": "Skipped files that are not images or PDFs: {{names}}",
+    "defaultTitle": "Scan {{date}}"
   },
   "toolbox": {
     "title": "Toolbox",
@@ -135,6 +141,59 @@
     "database": "Could not read or write your library.",
     "storage": "Could not access the device storage.",
     "startup": "Owl Scanner could not start.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "scanner": "The document scanner could not start. Make sure Google Play services are up to date.",
+    "import": "This file could not be imported.",
+    "pdfRead": "This PDF could not be read. It may be damaged.",
+    "notFound": "This item no longer exists."
+  },
+  "review": {
+    "title": "Check your pages",
+    "pageOf": "Page {{current}} of {{total}}",
+    "docTitle": "Document name",
+    "saveTo": "Save to",
+    "noFolder": "Library",
+    "moveEarlier": "Earlier",
+    "moveLater": "Later",
+    "retake": "Retake",
+    "remove": "Remove",
+    "scanMore": "Scan more",
+    "addPhotos": "Add photos",
+    "save": "Save document",
+    "addToDocument": "Add to document",
+    "saved": "Document saved",
+    "pagesAdded": "Pages added",
+    "discardTitle": "Discard these pages?",
+    "discardBody": "The captured pages have not been saved yet.",
+    "discard": "Discard",
+    "empty": "No pages left. Scan or add photos to continue."
+  },
+  "document": {
+    "pages": "Pages",
+    "rename": "Rename document",
+    "name": "Document name",
+    "renamed": "Document renamed",
+    "deleteTitle": "Delete document?",
+    "deleteBody": "\"{{name}}\" and all its pages will be removed from this device.",
+    "deleted": "Document deleted",
+    "move": "Move to folder",
+    "moved": "Document moved",
+    "addPages": "Add pages",
+    "pageHint": "Tap a page to view it, long-press for options.",
+    "pageLabel": "Page {{number}}",
+    "movePageEarlier": "Move earlier",
+    "movePageLater": "Move later",
+    "deletePage": "Delete page",
+    "pageDeleted": "Page deleted",
+    "pdfBadge": "Imported PDF",
+    "pdfLoadError": "This PDF could not be displayed.",
+    "more": "More",
+    "noPages": "This document has no pages yet."
+  },
+  "folder": {
+    "emptyTitle": "This folder is empty",
+    "emptyBody": "Scan straight into this folder with the button below.",
+    "scanHere": "Scan into this folder",
+    "importHere": "Add photos here"
   }
 }

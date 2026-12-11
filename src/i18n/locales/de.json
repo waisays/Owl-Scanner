@@ -68,7 +68,13 @@
     "modeFileHint": "PDFs und Bilder importieren",
     "modeCode": "Code-Leser",
     "modeCodeHint": "QR-Codes und Barcodes",
-    "notReady": "Dieser Aufnahmemodus kommt mit dem nächsten Update."
+    "notReady": "Dieser Aufnahmemodus kommt mit dem nächsten Update.",
+    "working": "Seiten werden vorbereitet…",
+    "progress": "Seite {{done}} von {{total}} wird vorbereitet",
+    "pdfImported_one": "PDF zur Bibliothek hinzugefügt",
+    "pdfImported_other": "{{count}} PDFs zur Bibliothek hinzugefügt",
+    "skippedFiles": "Übersprungen, da kein Bild oder PDF: {{names}}",
+    "defaultTitle": "Scan {{date}}"
   },
   "toolbox": {
     "title": "Werkzeuge",
@@ -135,6 +141,59 @@
     "database": "Deine Bibliothek konnte nicht gelesen oder gespeichert werden.",
     "storage": "Auf den Gerätespeicher konnte nicht zugegriffen werden.",
     "startup": "Owl Scanner konnte nicht starten.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "scanner": "Der Dokumentscanner konnte nicht starten. Prüfe, ob die Google Play-Dienste aktuell sind.",
+    "import": "Diese Datei konnte nicht importiert werden.",
+    "pdfRead": "Dieses PDF konnte nicht gelesen werden. Es ist eventuell beschädigt.",
+    "notFound": "Dieser Eintrag existiert nicht mehr."
+  },
+  "review": {
+    "title": "Seiten prüfen",
+    "pageOf": "Seite {{current}} von {{total}}",
+    "docTitle": "Dokumentname",
+    "saveTo": "Speichern in",
+    "noFolder": "Bibliothek",
+    "moveEarlier": "Früher",
+    "moveLater": "Später",
+    "retake": "Neu aufnehmen",
+    "remove": "Entfernen",
+    "scanMore": "Weiter scannen",
+    "addPhotos": "Fotos hinzufügen",
+    "save": "Dokument speichern",
+    "addToDocument": "Zum Dokument hinzufügen",
+    "saved": "Dokument gespeichert",
+    "pagesAdded": "Seiten hinzugefügt",
+    "discardTitle": "Diese Seiten verwerfen?",
+    "discardBody": "Die aufgenommenen Seiten sind noch nicht gespeichert.",
+    "discard": "Verwerfen",
+    "empty": "Keine Seiten mehr. Scanne oder füge Fotos hinzu, um fortzufahren."
+  },
+  "document": {
+    "pages": "Seiten",
+    "rename": "Dokument umbenennen",
+    "name": "Dokumentname",
+    "renamed": "Dokument umbenannt",
+    "deleteTitle": "Dokument löschen?",
+    "deleteBody": "\"{{name}}\" und alle Seiten werden von diesem Gerät entfernt.",
+    "deleted": "Dokument gelöscht",
+    "move": "In Ordner verschieben",
+    "moved": "Dokument verschoben",
+    "addPages": "Seiten hinzufügen",
+    "pageHint": "Tippe auf eine Seite zum Ansehen, lange drücken für Optionen.",
+    "pageLabel": "Seite {{number}}",
+    "movePageEarlier": "Nach vorne",
+    "movePageLater": "Nach hinten",
+    "deletePage": "Seite löschen",
+    "pageDeleted": "Seite gelöscht",
+    "pdfBadge": "Importiertes PDF",
+    "pdfLoadError": "Dieses PDF konnte nicht angezeigt werden.",
+    "more": "Mehr",
+    "noPages": "Dieses Dokument hat noch keine Seiten."
+  },
+  "folder": {
+    "emptyTitle": "Dieser Ordner ist leer",
+    "emptyBody": "Scanne mit dem Knopf unten direkt in diesen Ordner.",
+    "scanHere": "In diesen Ordner scannen",
+    "importHere": "Fotos hier hinzufügen"
   }
 }

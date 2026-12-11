@@ -2,7 +2,15 @@
 // thrown value into something safe to log and show to the user.
 import i18n from '../i18n';
 
-export type ErrorKey = 'errors.generic' | 'errors.database' | 'errors.storage' | 'errors.startup';
+export type ErrorKey =
+  | 'errors.generic'
+  | 'errors.database'
+  | 'errors.storage'
+  | 'errors.startup'
+  | 'errors.scanner'
+  | 'errors.import'
+  | 'errors.pdfRead'
+  | 'errors.notFound';
 
 export class AppError extends Error {
   readonly key: ErrorKey;

@@ -1,0 +1,14 @@
+// theme/index.ts - Single import point for the design system.
+export { colors } from './colors';
+export type { ColorName } from './colors';
+export { spacing, radii } from './spacing';
+export { typography, fontWeights } from './typography';
+export type { TypographyVariant } from './typography';
+export { shadows } from './shadows';
+
+// Shared animation timings (ms) so motion feels consistent everywhere.
+export const motion = {
+  fast: 150,
+  normal: 250,
+  slow: 400,
+} as const;

@@ -32,15 +32,28 @@ Notes for later phases:
 - Switching between LTR (en/de) and RTL (ur) needs an app restart; the app tells the user.
 - Toolbox tiles and Scan modes show a "Soon" note until their phase delivers them.
 
-## Phase b - Scanning and import
-- [ ] ML Kit document scanner (auto edge detection, multi-page)
-- [ ] Import images from gallery, import PDFs/files
-- [ ] Save scans as documents with pages in SQLite + file system
-- [ ] Scan review screen (reorder, delete, retake)
+## Phase b - Scanning and import - DONE (code complete, NOT yet type-checked or device-tested)
+- [x] ML Kit document scanner (auto edge detection, multi-page) - `src/services/scanner.ts`
+- [x] Import images from gallery, import PDFs/files (PDFs kept as-is, page count via pdf-lib)
+- [x] Save scans as documents with pages in SQLite (schema v2) + file system (`src/services/storage.ts`)
+- [x] Scan review screen: reorder, remove, retake, scan more, add photos, name, target folder,
+      "add to document" mode, discard confirmation (`src/screens/scan/ScanReviewScreen.tsx`)
+- [x] Routes registered for ScanReview, Document, Folder, PageViewer (before this they were
+      typed but missing from RootStack, so saving a scan would have failed to navigate)
+
+Verification status: the PC used for this step has no Node.js, so `npx tsc --noEmit`,
+`npx expo-doctor` and `npx expo install --check` have NOT been run since phase a. Run them
+first on a machine with Node and fix anything they report. The library APIs used were
+checked against the published type definitions (expo-file-system 58.0.17,
+expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-native-pdf 7).
 
 ## Phase c - Library and page editor
-- [ ] Library: folders, search, sort, rename, move, delete, multi-select
-- [ ] Document view: page grid, page viewer
+- [ ] Library: search, sort, multi-select (done: folders create/rename/delete, open a folder,
+      rename/move/delete documents)
+- [x] Document view: page grid (long-press: move earlier/later, delete page), imported PDF
+      view (react-native-pdf), add pages, rename, move to folder, delete
+- [x] Page viewer: swipeable full-screen pages
+- [x] Folder screen: documents in a folder, scan/add photos into it, rename, delete
 - [ ] Editor: crop, rotate, resize (expo-image-manipulator)
 - [ ] Skia filters (original, enhance, grayscale, black/white, colour boost), perspective warp
 - [ ] Eraser, signature, text and watermark overlays

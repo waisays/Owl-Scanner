@@ -13,7 +13,12 @@ export type TabParamList = {
 
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
-  Scan: undefined;
+  /** Optional target: scan straight into a folder or append to a document. */
+  Scan: { folderId?: string | null; documentId?: string | null } | undefined;
+  ScanReview: undefined;
+  Document: { documentId: string };
+  Folder: { folderId: string };
+  PageViewer: { documentId: string; initialIndex: number };
   Settings: undefined;
 };
 

@@ -71,5 +71,15 @@
     "icons": "node scripts/generate-icons.mjs",
     "typecheck": "tsc --noEmit"
   },
-  "private": true
+  "private": true,
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": [
+          "@react-native-ml-kit/text-recognition",
+          "@react-native-ml-kit/translate-text"
+        ]
+      }
+    }
+  }
 }

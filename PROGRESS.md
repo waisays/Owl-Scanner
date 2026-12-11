@@ -54,9 +54,22 @@ expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-nat
       view (react-native-pdf), add pages, rename, move to folder, delete
 - [x] Page viewer: swipeable full-screen pages
 - [x] Folder screen: documents in a folder, scan/add photos into it, rename, delete
-- [ ] Editor: crop, rotate, resize (expo-image-manipulator)
-- [ ] Skia filters (original, enhance, grayscale, black/white, colour boost), perspective warp
-- [ ] Eraser, signature, text and watermark overlays
+- [x] Page editor (`src/screens/document/PageEditorScreen.tsx`, opened from the page
+      long-press menu and the page viewer's Edit button). NOT yet type-checked or device-tested.
+  - [x] Crop with four free corners = perspective straightening (Skia, homography in
+        `src/services/imageFilters.ts`), rotate left/right and resize (expo-image-manipulator)
+  - [x] Skia looks: original, crisp, grey, ink (black/white), vivid, with a quick preview
+  - [x] Markup: pen (notes/signature, 3 inks), eraser (paints paper white), text at a tapped
+        spot, repeated diagonal watermark (`src/components/editor/MarkupOverlay.tsx`)
+  - [x] Undo through every applied step, "Start over" from the original capture (original_uri
+        is never overwritten), discard prompt, thumbnail refresh when page 1 changes
+- [ ] Still open in the editor: automatic edge re-detection in the crop tool, a true
+      pixel eraser (removing ink from the photo itself), pinch-zoom while drawing, moving or
+      resizing placed text, a separate saved-signature library
+
+Phase c verification to do on a machine with Node: `npx tsc --noEmit`, then on a device
+check the perspective crop result, the colour of each look (Skia colour-matrix offsets are
+assumed to be in the 0..1 range), text/watermark font rendering and positions in Urdu (RTL).
 
 ## Phase d - OCR and translation
 - [ ] ML Kit Latin OCR (German, English, ...), copy/share/edit text

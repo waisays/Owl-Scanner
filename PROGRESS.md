@@ -48,8 +48,10 @@ checked against the published type definitions (expo-file-system 58.0.17,
 expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-native-pdf 7).
 
 ## Phase c - Library and page editor
-- [ ] Library: search, sort, multi-select (done: folders create/rename/delete, open a folder,
-      rename/move/delete documents)
+- [x] Library: search (document names + page OCR text, all folders, debounced), sort
+      (last changed, newest, name, most pages; saved in settings, also used in folders),
+      multi-select by long-press in Library, search results and folders (select all, move to
+      folder, delete; Android back leaves selection) - `src/hooks/useDocumentSelection.tsx`
 - [x] Document view: page grid (long-press: move earlier/later, delete page), imported PDF
       view (react-native-pdf), add pages, rename, move to folder, delete
 - [x] Page viewer: swipeable full-screen pages
@@ -67,7 +69,8 @@ expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-nat
       pixel eraser (removing ink from the photo itself), pinch-zoom while drawing, moving or
       resizing placed text, a separate saved-signature library
 
-Phase c verification to do on a machine with Node: `npx tsc --noEmit`, then on a device
+Type check: `npx tsc --noEmit` is clean (0 errors) as of the library search/sort/select step,
+covering all phase b and c code. Still to do on a device
 check the perspective crop result, the colour of each look (Skia colour-matrix offsets are
 assumed to be in the 0..1 range), text/watermark font rendering and positions in Urdu (RTL).
 

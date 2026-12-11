@@ -164,6 +164,15 @@ const ICONS = {
     </>
   ),
   check: <Path d="M5 12.5 L10 17.5 L19 7" />,
+  close: <Path d="M6 6 L18 18 M18 6 L6 18" />,
+  search: (
+    <>
+      <Circle cx={10.5} cy={10.5} r={6} />
+      <Path d="M15 15 L20 20" />
+    </>
+  ),
+  // Three bars of falling length: "order this list".
+  sort: <Path d="M4 6.5 H20 M4 12 H15 M4 17.5 H10" />,
 } as const;
 
 export type IconName = keyof typeof ICONS;

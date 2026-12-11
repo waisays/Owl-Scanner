@@ -1,7 +1,8 @@
 // FolderScreen.tsx - The documents inside one folder. Scans and photos can be captured
 // straight into this folder; the menu renames or deletes the folder (its documents move
-// back to the library root). Reloads whenever the screen gains focus.
-import { useCallback, useLayoutEffect, useState } from 'react';
+// back to the library root). Documents follow the Library's sort choice; long-press starts
+// multi-select (move / delete). Reloads whenever the screen gains focus.
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -17,9 +18,11 @@ import { Screen } from '../../components/Screen';
 import * as documentsRepo from '../../db/documents';
 import * as foldersRepo from '../../db/folders';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
+import { useDocumentSelection } from '../../hooks/useDocumentSelection';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
 import { useLibraryStore } from '../../store/libraryStore';
+import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, Folder } from '../../types/models';
 import { spacing } from '../../theme';
@@ -31,6 +34,7 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
   const { folderId } = route.params;
   const { t } = useTranslation();
   const capture = useCaptureFlow();
+  const sort = useSettingsStore((s) => s.documentSort);
   const [folder, setFolder] = useState<Folder | null>(null);
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -43,7 +47,7 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
     try {
       const [nextFolder, docs] = await Promise.all([
         foldersRepo.getFolder(folderId),
-        documentsRepo.listDocumentsInFolder(folderId),
+        documentsRepo.listDocumentsInFolder(folderId, sort),
       ]);
       setFolder(nextFolder);
       setDocuments(docs);
@@ -54,7 +58,14 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
       setLoading(false);
       setLoaded(true);
     }
-  }, [folderId]);
+  }, [folderId, sort]);
+
+  const visibleIds = useMemo(() => documents.map((d) => d.id), [documents]);
+  const selection = useDocumentSelection({
+    visibleIds,
+    currentFolderId: folderId,
+    onChanged: () => void load(),
+  });
 
   useFocusEffect(
     useCallback(() => {
@@ -125,13 +136,18 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
       {loaded && documents.length === 0 ? (
         <EmptyState title={t('folder.emptyTitle')} body={t('folder.emptyBody')} />
       ) : documents.length > 0 ? (
-        <Animated.View entering={FadeInDown.duration(350)}>
+        <Animated.View entering={FadeInDown.duration(350)} style={styles.list}>
+          {selection.bar}
           <Card>
             {documents.map((doc) => (
               <DocumentRow
                 key={doc.id}
                 document={doc}
-                onPress={() => navigation.navigate('Document', { documentId: doc.id })}
+                selected={selection.selectedState(doc.id)}
+                onPress={() =>
+                  selection.onRowPress(doc.id, () => navigation.navigate('Document', { documentId: doc.id }))
+                }
+                onLongPress={() => selection.onRowLongPress(doc.id)}
               />
             ))}
           </Card>
@@ -159,6 +175,7 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
         onConfirm={(name) => void rename(name)}
         onCancel={() => setRenaming(false)}
       />
+      {selection.sheet}
       <BusyOverlay visible={capture.busyMessage !== null} message={capture.busyMessage ?? ''} />
     </Screen>
   );
@@ -167,4 +184,5 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
+  list: { gap: spacing.lg },
 });

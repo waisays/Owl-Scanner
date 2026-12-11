@@ -55,19 +55,76 @@ export const listRecentDocuments = (limit = 10): Promise<DocumentRecord[]> =>
     return rows.map(toDocument);
   });
 
+/** How document lists are ordered. Stored in settings so the choice survives restarts. */
+export type DocumentSort = 'updated' | 'created' | 'title' | 'pages';
+
+export const DOCUMENT_SORTS: readonly DocumentSort[] = ['updated', 'created', 'title', 'pages'];
+
+// Fixed ORDER BY clauses (never built from user input). `id` breaks ties so the order
+// is stable between reloads.
+const ORDER_BY: Record<DocumentSort, string> = {
+  updated: 'updated_at DESC, id',
+  created: 'created_at DESC, id',
+  title: 'title COLLATE NOCASE ASC, id',
+  pages: 'page_count DESC, updated_at DESC, id',
+};
+
 /** Documents inside one folder, or at the library root when folderId is null. */
-export const listDocumentsInFolder = (folderId: string | null): Promise<DocumentRecord[]> =>
+export const listDocumentsInFolder = (
+  folderId: string | null,
+  sort: DocumentSort = 'updated',
+): Promise<DocumentRecord[]> =>
   guard(async () => {
     const db = await getDb();
+    const order = ORDER_BY[sort];
     const rows =
       folderId === null
         ? await db.getAllAsync<DocumentRow>(
-            'SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id IS NULL ORDER BY updated_at DESC',
+            `SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id IS NULL ORDER BY ${order}`,
           )
         : await db.getAllAsync<DocumentRow>(
-            'SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id = ? ORDER BY updated_at DESC',
+            `SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id = ? ORDER BY ${order}`,
             folderId,
           );
+    return rows.map(toDocument);
+  });
+
+/** Escapes LIKE wildcards so a search for "50%" matches the literal text. */
+const likePattern = (query: string): string =>
+  `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+
+/**
+ * Searches the whole library (every folder) by document title and by recognized page
+ * text (pages.ocr_text, filled by the OCR feature). Case-insensitive for Latin letters.
+ * When folderId is given, the search is limited to that folder.
+ */
+export const searchDocuments = (
+  query: string,
+  sort: DocumentSort = 'updated',
+  folderId?: string,
+): Promise<DocumentRecord[]> =>
+  guard(async () => {
+    const trimmed = query.trim();
+    if (!trimmed) return [];
+    const db = await getDb();
+    const pattern = likePattern(trimmed);
+    const folderClause = folderId ? 'AND d.folder_id = ?' : '';
+    const params: string[] = [pattern, pattern];
+    if (folderId) params.push(folderId);
+    const rows = await db.getAllAsync<DocumentRow>(
+      `SELECT d.* FROM documents d
+       WHERE d.deleted_at IS NULL
+         AND (
+           d.title LIKE ? ESCAPE '\\'
+           OR EXISTS (
+             SELECT 1 FROM pages p
+             WHERE p.document_id = d.id AND p.deleted_at IS NULL AND p.ocr_text LIKE ? ESCAPE '\\'
+           )
+         )
+         ${folderClause}
+       ORDER BY ${ORDER_BY[sort]}`,
+      ...params,
+    );
     return rows.map(toDocument);
   });
 
@@ -108,6 +165,54 @@ export const deleteDocument = (id: string): Promise<void> =>
       );
     });
     deleteDocumentFiles(id);
+  });
+
+/** Moves several documents to one folder (null = library root) in a single transaction. */
+export const moveDocuments = (ids: readonly string[], folderId: string | null): Promise<void> =>
+  guard(async () => {
+    if (ids.length === 0) return;
+    const db = await getDb();
+    const now = nowIso();
+    await db.withTransactionAsync(async () => {
+      for (const id of ids) {
+        await db.runAsync(
+          'UPDATE documents SET folder_id = ?, updated_at = ? WHERE id = ?',
+          folderId,
+          now,
+          id,
+        );
+      }
+    });
+  });
+
+/** Soft-deletes several documents in one transaction, then removes their files. */
+export const deleteDocuments = (ids: readonly string[]): Promise<void> =>
+  guard(async () => {
+    if (ids.length === 0) return;
+    const db = await getDb();
+    const now = nowIso();
+    await db.withTransactionAsync(async () => {
+      for (const id of ids) {
+        await db.runAsync('UPDATE pages SET deleted_at = ? WHERE document_id = ?', now, id);
+        await db.runAsync(
+          'UPDATE documents SET deleted_at = ?, updated_at = ? WHERE id = ?',
+          now,
+          now,
+          id,
+        );
+      }
+    });
+    // Files go only after the rows are committed, so a failed transaction loses nothing.
+    // Every folder is attempted; the first file error is reported afterwards.
+    let fileError: unknown = null;
+    for (const id of ids) {
+      try {
+        deleteDocumentFiles(id);
+      } catch (e) {
+        fileError ??= e;
+      }
+    }
+    if (fileError) throw fileError;
   });
 
 export const getLibraryStats = (): Promise<LibraryStats> =>

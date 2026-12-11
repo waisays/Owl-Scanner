@@ -6,6 +6,7 @@ import * as foldersRepo from '../db/folders';
 import * as documentsRepo from '../db/documents';
 import type { DocumentRecord, FolderWithCount, LibraryStats } from '../types/models';
 import { logError, userMessage } from '../utils/errors';
+import { useSettingsStore } from './settingsStore';
 import { showToast } from './toastStore';
 
 type LibraryState = {
@@ -18,6 +19,9 @@ type LibraryState = {
   createFolder: (name: string) => Promise<boolean>;
   renameFolder: (id: string, name: string) => Promise<boolean>;
   deleteFolder: (id: string) => Promise<boolean>;
+  /** Bulk actions used by multi-select. folderId null = library root. */
+  moveDocuments: (ids: readonly string[], folderId: string | null) => Promise<boolean>;
+  deleteDocuments: (ids: readonly string[]) => Promise<boolean>;
 };
 
 export const useLibraryStore = create<LibraryState>()((set, get) => {
@@ -46,7 +50,7 @@ export const useLibraryStore = create<LibraryState>()((set, get) => {
       try {
         const [folders, rootDocuments, recentDocuments, stats] = await Promise.all([
           foldersRepo.listFolders(),
-          documentsRepo.listDocumentsInFolder(null),
+          documentsRepo.listDocumentsInFolder(null, useSettingsStore.getState().documentSort),
           documentsRepo.listRecentDocuments(8),
           documentsRepo.getLibraryStats(),
         ]);
@@ -63,5 +67,9 @@ export const useLibraryStore = create<LibraryState>()((set, get) => {
     renameFolder: (id, name) =>
       mutate('library.renameFolder', () => foldersRepo.renameFolder(id, name)),
     deleteFolder: (id) => mutate('library.deleteFolder', () => foldersRepo.deleteFolder(id)),
+    moveDocuments: (ids, folderId) =>
+      mutate('library.moveDocuments', () => documentsRepo.moveDocuments(ids, folderId)),
+    deleteDocuments: (ids) =>
+      mutate('library.deleteDocuments', () => documentsRepo.deleteDocuments(ids)),
   };
 });

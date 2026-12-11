@@ -1,5 +1,5 @@
 // LibraryScreen.tsx - Library tab: folders (create, rename, delete) and documents at the
-// library root. Long-press a folder for its actions. All changes go to SQLite.
+// library root. Tap a folder to open it, long-press for its actions. All changes go to SQLite.
 import { useCallback, useState } from 'react';
 import { Alert, StyleSheet } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -106,7 +106,8 @@ export function LibraryScreen({ navigation }: TabScreenProps<'Library'>) {
                 title={folder.name}
                 subtitle={t('common.documents', { count: folder.documentCount })}
                 onLongPress={() => openFolderActions(folder)}
-                onPress={() => openFolderActions(folder)}
+                onPress={() => navigation.navigate('Folder', { folderId: folder.id })}
+                showChevron
               />
             ))}
           </Card>
@@ -118,7 +119,11 @@ export function LibraryScreen({ navigation }: TabScreenProps<'Library'>) {
           <SectionHeader title={t('library.documents')} />
           <Card>
             {rootDocuments.map((doc) => (
-              <DocumentRow key={doc.id} document={doc} />
+              <DocumentRow
+                key={doc.id}
+                document={doc}
+                onPress={() => navigation.navigate('Document', { documentId: doc.id })}
+              />
             ))}
           </Card>
         </Animated.View>

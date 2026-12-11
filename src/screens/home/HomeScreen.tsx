@@ -81,7 +81,11 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           />
           <Card>
             {recentDocuments.map((doc) => (
-              <DocumentRow key={doc.id} document={doc} />
+              <DocumentRow
+                key={doc.id}
+                document={doc}
+                onPress={() => navigation.navigate('Document', { documentId: doc.id })}
+              />
             ))}
           </Card>
         </Animated.View>

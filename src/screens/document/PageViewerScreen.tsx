@@ -1,0 +1,104 @@
+// PageViewerScreen.tsx - Full-screen, swipeable view of a scanned document's pages,
+// starting at the page that was tapped. The header shows "Page x of y".
+// Editing tools (crop, rotate, filters) are added to this screen in phase c.
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import {
+  FlatList,
+  Image,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { EmptyState } from '../../components/EmptyState';
+import * as pagesRepo from '../../db/pages';
+import type { RootStackScreenProps } from '../../navigation/types';
+import { showToast } from '../../store/toastStore';
+import type { Page } from '../../types/models';
+import { colors, spacing } from '../../theme';
+import { logError, userMessage } from '../../utils/errors';
+
+export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'PageViewer'>) {
+  const { documentId, initialIndex } = route.params;
+  const { t } = useTranslation();
+  const { width } = useWindowDimensions();
+  const [pages, setPages] = useState<Page[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [index, setIndex] = useState(initialIndex);
+
+  useEffect(() => {
+    let active = true;
+    pagesRepo
+      .listPages(documentId)
+      .then((list) => {
+        if (!active) return;
+        setPages(list);
+        setIndex(Math.min(Math.max(initialIndex, 0), Math.max(list.length - 1, 0)));
+      })
+      .catch((e: unknown) => {
+        logError('pageViewer.load', e);
+        showToast(userMessage(e), 'error');
+      })
+      .finally(() => {
+        if (active) setLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [documentId, initialIndex]);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: pages.length > 0 ? t('review.pageOf', { current: index + 1, total: pages.length }) : '',
+    });
+  }, [navigation, t, index, pages.length]);
+
+  // Every page is exactly one screen wide, which lets the list jump to any index.
+  const getItemLayout = useCallback(
+    (_: ArrayLike<Page> | null | undefined, i: number) => ({ length: width, offset: width * i, index: i }),
+    [width],
+  );
+
+  const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const next = Math.round(e.nativeEvent.contentOffset.x / width);
+    if (next !== index) setIndex(next);
+  };
+
+  if (loaded && pages.length === 0) {
+    return (
+      <View style={styles.root}>
+        <EmptyState title={t('document.noPages')} body={t('document.pageHint')} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.root}>
+      {pages.length > 0 ? (
+        <FlatList
+          data={pages}
+          keyExtractor={(p) => p.id}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          initialScrollIndex={index}
+          getItemLayout={getItemLayout}
+          onMomentumScrollEnd={onScrollEnd}
+          renderItem={({ item }) => (
+            <View style={[styles.page, { width }]}>
+              <Image source={{ uri: item.imageUri }} style={styles.image} resizeMode="contain" />
+            </View>
+          )}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  page: { flex: 1, padding: spacing.md },
+  image: { flex: 1, width: '100%' },
+});

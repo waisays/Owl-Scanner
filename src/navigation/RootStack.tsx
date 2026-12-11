@@ -1,8 +1,13 @@
 // RootStack.tsx - Top-level native stack: the tab shell plus screens that cover the tabs
-// (the Scan sheet and Settings). Also defines the navigation theme from src/theme.
+// (Scan sheet, scan review, document, folder, page viewer and Settings). Also defines
+// the navigation theme from src/theme.
 import { DarkTheme, NavigationContainer, type Theme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { DocumentScreen } from '../screens/document/DocumentScreen';
+import { PageViewerScreen } from '../screens/document/PageViewerScreen';
+import { FolderScreen } from '../screens/library/FolderScreen';
+import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { colors } from '../theme';
@@ -43,6 +48,18 @@ export function RootStack() {
           name="Scan"
           component={ScanScreen}
           options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }}
+        />
+        <Stack.Screen
+          name="ScanReview"
+          component={ScanReviewScreen}
+          options={{ title: t('review.title') }}
+        />
+        <Stack.Screen name="Document" component={DocumentScreen} options={{ title: '' }} />
+        <Stack.Screen name="Folder" component={FolderScreen} options={{ title: '' }} />
+        <Stack.Screen
+          name="PageViewer"
+          component={PageViewerScreen}
+          options={{ title: '', animation: 'fade' }}
         />
         <Stack.Screen
           name="Settings"

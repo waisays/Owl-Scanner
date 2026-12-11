@@ -38,7 +38,17 @@ export const listFolders = (): Promise<FolderWithCount[]> =>
     return rows.map((r) => ({ ...toFolder(r), documentCount: r.document_count ?? 0 }));
   });
 
-export const createFolder = (name: string, parentId: string | null = null): Promise<Folder> =>
+export const getFolder = (id: string): Promise<Folder | null> =>
+  guard(async () => {
+    const db = await getDb();
+    const row = await db.getFirstAsync<FolderRow>(
+      'SELECT * FROM folders WHERE id = ? AND deleted_at IS NULL',
+      id,
+    );
+    return row ? toFolder(row) : null;
+  });
+
+export const createFolder =(name: string, parentId: string | null = null): Promise<Folder> =>
   guard(async () => {
     const db = await getDb();
     const now = nowIso();

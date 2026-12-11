@@ -1,0 +1,193 @@
+// Icon.tsx - Owl Scanner's own line icon set, drawn with react-native-svg on a 24x24
+// grid (2px rounded strokes). Keeping icons in-house keeps the identity original and
+// avoids an icon-font dependency.
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { colors } from '../theme';
+
+const ICONS = {
+  home: (
+    <>
+      <Path d="M4 11 L12 4 L20 11" />
+      <Path d="M6 9.5 V20 H18 V9.5" />
+      <Path d="M10 20 V14 H14 V20" />
+    </>
+  ),
+  library: (
+    <>
+      <Path d="M3 7 V18 A2 2 0 0 0 5 20 H19 A2 2 0 0 0 21 18 V9 A2 2 0 0 0 19 7 H12 L10 4.5 H5 A2 2 0 0 0 3 6.5 Z" />
+    </>
+  ),
+  toolbox: (
+    <>
+      <Rect x={3} y={8} width={18} height={12} rx={2.5} />
+      <Path d="M9 8 V5.5 A1.5 1.5 0 0 1 10.5 4 H13.5 A1.5 1.5 0 0 1 15 5.5 V8" />
+      <Path d="M3 13 H21" />
+      <Path d="M12 12 V14.5" />
+    </>
+  ),
+  profile: (
+    <>
+      <Circle cx={12} cy={8.5} r={4} />
+      <Path d="M4.5 20 C5.5 15.5 8.5 14 12 14 C15.5 14 18.5 15.5 19.5 20" />
+    </>
+  ),
+  settings: (
+    <>
+      <Circle cx={12} cy={12} r={3} />
+      <Path d="M12 2.5 V5 M12 19 V21.5 M2.5 12 H5 M19 12 H21.5 M5.3 5.3 L7 7 M17 17 L18.7 18.7 M5.3 18.7 L7 17 M17 7 L18.7 5.3" />
+    </>
+  ),
+  scanFrame: (
+    <>
+      <Path d="M4 8 V5.5 A1.5 1.5 0 0 1 5.5 4 H8 M16 4 H18.5 A1.5 1.5 0 0 1 20 5.5 V8 M20 16 V18.5 A1.5 1.5 0 0 1 18.5 20 H16 M8 20 H5.5 A1.5 1.5 0 0 1 4 18.5 V16" />
+      <Path d="M7 12 H17" />
+    </>
+  ),
+  plus: <Path d="M12 5 V19 M5 12 H19" />,
+  chevron: <Path d="M9 5 L16 12 L9 19" />,
+  image: (
+    <>
+      <Rect x={3} y={4.5} width={18} height={15} rx={2.5} />
+      <Circle cx={8.5} cy={9.5} r={1.8} />
+      <Path d="M3.5 17 L9 12 L13 15.5 L16 13 L20.5 17" />
+    </>
+  ),
+  file: (
+    <>
+      <Path d="M6 3 H14 L19 8 V19.5 A1.5 1.5 0 0 1 17.5 21 H6.5 A1.5 1.5 0 0 1 5 19.5 V4.5 A1.5 1.5 0 0 1 6.5 3 Z" />
+      <Path d="M14 3 V8 H19" />
+    </>
+  ),
+  text: <Path d="M5 6 V4.5 H19 V6 M12 4.5 V19.5 M9 19.5 H15" />,
+  translate: (
+    <>
+      <Path d="M3 5.5 H12 M7.5 3.5 V5.5 M5 5.5 C5.8 9 8 11.5 11 13 M10 5.5 C9.3 9 7 12 4 13.5" />
+      <Path d="M12.5 20.5 L16.5 11 L20.5 20.5 M14 17 H19" />
+    </>
+  ),
+  merge: (
+    <>
+      <Rect x={3} y={3} width={8} height={10} rx={1.5} />
+      <Rect x={13} y={11} width={8} height={10} rx={1.5} />
+      <Path d="M11 8 H15 A2 2 0 0 1 17 10 V11" />
+    </>
+  ),
+  split: (
+    <>
+      <Rect x={4} y={3} width={16} height={18} rx={2} />
+      <Path d="M4 12 H20" strokeDasharray="2 2.5" />
+    </>
+  ),
+  lock: (
+    <>
+      <Rect x={4.5} y={10.5} width={15} height={10} rx={2.5} />
+      <Path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5" />
+      <Path d="M12 14.5 V16.5" />
+    </>
+  ),
+  compress: <Path d="M9 3 V9 H3 M15 3 V9 H21 M9 21 V15 H3 M15 21 V15 H21" />,
+  word: (
+    <>
+      <Rect x={3.5} y={3.5} width={17} height={17} rx={3} />
+      <Path d="M7 8.5 L9 15.5 L12 10 L15 15.5 L17 8.5" />
+    </>
+  ),
+  sheet: (
+    <>
+      <Rect x={3.5} y={3.5} width={17} height={17} rx={3} />
+      <Path d="M3.5 9.5 H20.5 M3.5 15 H20.5 M10 9.5 V20.5" />
+    </>
+  ),
+  slides: (
+    <>
+      <Rect x={3} y={4} width={18} height={12} rx={2} />
+      <Path d="M12 16 V20 M8.5 20 H15.5" />
+    </>
+  ),
+  qr: (
+    <>
+      <Rect x={4} y={4} width={6} height={6} rx={1} />
+      <Rect x={14} y={4} width={6} height={6} rx={1} />
+      <Rect x={4} y={14} width={6} height={6} rx={1} />
+      <Path d="M14 14 H16 V16 M20 14 V20 H18 M14 20 H16" />
+    </>
+  ),
+  count: (
+    <>
+      <Circle cx={7} cy={8} r={2.5} />
+      <Circle cx={16.5} cy={7} r={2.5} />
+      <Circle cx={9.5} cy={16.5} r={2.5} />
+      <Path d="M15 15 H21 M18 12 V18" />
+    </>
+  ),
+  sparkle: (
+    <Path d="M12 3 L13.8 9.2 L20 11 L13.8 12.8 L12 19 L10.2 12.8 L4 11 L10.2 9.2 Z" />
+  ),
+  trash: (
+    <>
+      <Path d="M4 6.5 H20 M9 6.5 V4.5 H15 V6.5" />
+      <Path d="M6 6.5 L7 20 H17 L18 6.5" />
+    </>
+  ),
+  edit: (
+    <>
+      <Path d="M4 20 L4.8 16 L15.5 5.3 A2.1 2.1 0 0 1 18.7 8.5 L8 19.2 Z" />
+      <Path d="M13.5 7.5 L16.5 10.5" />
+    </>
+  ),
+  globe: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M3 12 H21 M12 3 C9 6 9 18 12 21 C15 18 15 6 12 3" />
+    </>
+  ),
+  info: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 11 V16.5 M12 7.5 V8" />
+    </>
+  ),
+  star: (
+    <Path d="M12 3.5 L14.6 8.9 L20.5 9.6 L16.1 13.6 L17.3 19.5 L12 16.6 L6.7 19.5 L7.9 13.6 L3.5 9.6 L9.4 8.9 Z" />
+  ),
+  storage: (
+    <>
+      <Rect x={4} y={4} width={16} height={7} rx={2} />
+      <Rect x={4} y={13} width={16} height={7} rx={2} />
+      <Path d="M8 7.5 H8.5 M8 16.5 H8.5" />
+    </>
+  ),
+  vibrate: (
+    <>
+      <Rect x={8} y={3.5} width={8} height={17} rx={2} />
+      <Path d="M4.5 8 V16 M19.5 8 V16" />
+    </>
+  ),
+  check: <Path d="M5 12.5 L10 17.5 L19 7" />,
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+type Props = {
+  name: IconName;
+  size?: number;
+  color?: string;
+  strokeWidth?: number;
+};
+
+export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2 }: Props) {
+  return (
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {ICONS[name]}
+    </Svg>
+  );
+}

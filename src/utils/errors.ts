@@ -10,7 +10,8 @@ export type ErrorKey =
   | 'errors.scanner'
   | 'errors.import'
   | 'errors.pdfRead'
-  | 'errors.notFound';
+  | 'errors.notFound'
+  | 'errors.editor';
 
 export class AppError extends Error {
   readonly key: ErrorKey;

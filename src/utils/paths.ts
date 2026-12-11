@@ -12,6 +12,8 @@ export const documentDir = (documentId: string): Directory =>
 export const tempDir = (): Directory => new Directory(Paths.cache, 'owl-tmp');
 /** Unsaved captured pages waiting in the scan review screen. */
 export const draftDir = (): Directory => new Directory(tempDir(), 'draft');
+/** Intermediate images of the page editor (undo steps). */
+export const editDir = (): Directory => new Directory(tempDir(), 'edit');
 
 /** Native scanners sometimes return bare paths; image and file APIs want file:// URIs. */
 export function toFileUri(pathOrUri: string): string {

@@ -183,3 +183,39 @@ export const setDocumentThumbnail = (documentId: string, thumbnailUri: string | 
     const db = await getDb();
     await db.runAsync('UPDATE documents SET thumbnail_uri = ? WHERE id = ?', thumbnailUri, documentId);
   });
+
+/** Points the page at a new (edited) image. original_uri is never changed. */
+export const updatePageImage = (
+  pageId: string,
+  imageUri: string,
+  width: number,
+  height: number,
+  filter: PageFilter,
+): Promise<void> =>
+  guard(async () => {
+    const db = await getDb();
+    const now = nowIso();
+    await db.withTransactionAsync(async () => {
+      const row = await db.getFirstAsync<{ document_id: string }>(
+        'SELECT document_id FROM pages WHERE id = ?',
+        pageId,
+      );
+      await db.runAsync(
+        'UPDATE pages SET image_uri = ?, width = ?, height = ?, filter = ?, rotation = 0, updated_at = ? WHERE id = ?',
+        imageUri,
+        width,
+        height,
+        filter,
+        now,
+        pageId,
+      );
+      if (row) await db.runAsync('UPDATE documents SET updated_at = ? WHERE id = ?', now, row.document_id);
+    });
+  });
+
+export const getPage = (pageId: string): Promise<Page | null> =>
+  guard(async () => {
+    const db = await getDb();
+    const row = await db.getFirstAsync<PageRow>('SELECT * FROM pages WHERE id = ? AND deleted_at IS NULL', pageId);
+    return row ? toPage(row) : null;
+  });

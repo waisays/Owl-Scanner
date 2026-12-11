@@ -41,6 +41,13 @@ export const colors = {
   owlPupil: '#0E1420',
   owlBeak: '#FF8A3D',
   white: '#FFFFFF',
+
+  // Page markup inks (drawn onto paper, so they are chosen for white backgrounds).
+  inkDark: '#1B1F2A',
+  inkBlue: '#1D4ED8',
+  inkRed: '#C62828',
+  inkPaper: '#FFFFFF', // the eraser paints with paper white
+  inkWatermark: '#7C8494',
 } as const;
 
 export type ColorName = keyof typeof colors;

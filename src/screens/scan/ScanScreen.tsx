@@ -1,35 +1,60 @@
-// ScanScreen.tsx - Opened by the owl-eye button. Lists the capture modes. The capture
-// flows themselves are built in phase b (scanner, gallery and file import) and phase f
-// (code reader); until then each mode explains that it arrives with the next update.
+// ScanScreen.tsx - Opened by the owl-eye button (or "scan into this folder/document").
+// Smart document = ML Kit scanner, From gallery = photo picker, From files = images and
+// PDFs. The code reader is delivered in phase f and says so when tapped.
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import type { IconName } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
-import type { IconName } from '../../components/Icon';
+import { useCaptureFlow, type CaptureTarget } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { showToast } from '../../store/toastStore';
 import { spacing } from '../../theme';
 
+type ModeKey = 'document' | 'gallery' | 'files' | 'code';
+
 type Mode = {
+  key: ModeKey;
   title: 'scan.modeDocument' | 'scan.modeImport' | 'scan.modeFile' | 'scan.modeCode';
   hint: 'scan.modeDocumentHint' | 'scan.modeImportHint' | 'scan.modeFileHint' | 'scan.modeCodeHint';
   icon: IconName;
+  soon?: boolean;
 };
 
 const MODES: Mode[] = [
-  { title: 'scan.modeDocument', hint: 'scan.modeDocumentHint', icon: 'scanFrame' },
-  { title: 'scan.modeImport', hint: 'scan.modeImportHint', icon: 'image' },
-  { title: 'scan.modeFile', hint: 'scan.modeFileHint', icon: 'file' },
-  { title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr' },
+  { key: 'document', title: 'scan.modeDocument', hint: 'scan.modeDocumentHint', icon: 'scanFrame' },
+  { key: 'gallery', title: 'scan.modeImport', hint: 'scan.modeImportHint', icon: 'image' },
+  { key: 'files', title: 'scan.modeFile', hint: 'scan.modeFileHint', icon: 'file' },
+  { key: 'code', title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr', soon: true },
 ];
 
-export function ScanScreen({ navigation }: RootStackScreenProps<'Scan'>) {
+export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) {
   const { t } = useTranslation();
+  const { busyMessage, scan, gallery, files } = useCaptureFlow();
+  const target: CaptureTarget = {
+    folderId: route.params?.folderId ?? null,
+    documentId: route.params?.documentId ?? null,
+  };
+
+  const onMode = (mode: ModeKey) => {
+    switch (mode) {
+      case 'document':
+        return void scan(target);
+      case 'gallery':
+        return void gallery(target);
+      case 'files':
+        return void files(target);
+      case 'code':
+        return showToast(t('scan.notReady'));
+    }
+  };
+
   return (
     <Screen edges={['top', 'bottom']}>
       <Animated.View entering={FadeInDown.duration(350)} style={styles.hero}>
@@ -43,17 +68,19 @@ export function ScanScreen({ navigation }: RootStackScreenProps<'Scan'>) {
         <Card glow>
           {MODES.map((mode) => (
             <ListItem
-              key={mode.title}
+              key={mode.key}
               icon={mode.icon}
+              iconColor={mode.soon ? 'textFaint' : 'accent'}
               title={t(mode.title)}
-              subtitle={t(mode.hint)}
+              subtitle={mode.soon ? `${t(mode.hint)} · ${t('common.soon')}` : t(mode.hint)}
               showChevron
-              onPress={() => showToast(t('scan.notReady'))}
+              onPress={() => onMode(mode.key)}
             />
           ))}
         </Card>
       </Animated.View>
       <Button title={t('common.close')} variant="ghost" onPress={() => navigation.goBack()} />
+      <BusyOverlay visible={busyMessage !== null} message={busyMessage ?? ''} />
     </Screen>
   );
 }

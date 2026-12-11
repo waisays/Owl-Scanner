@@ -19,6 +19,21 @@ export function formatShortDate(iso: string): string {
   }
 }
 
+/** Localized date and time such as "11 Dec 2026, 14:30" (used in default titles). */
+export function formatDateTime(date: Date = new Date()): string {
+  try {
+    return date.toLocaleString(i18n.language, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return date.toISOString().slice(0, 16).replace('T', ' ');
+  }
+}
+
 export type DayPart = 'morning' | 'afternoon' | 'evening' | 'night';
 
 /** Which part of the day it is, used for the friendly home greeting. */

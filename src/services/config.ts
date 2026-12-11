@@ -1,0 +1,37 @@
+// config.ts - Typed access to optional runtime keys from app.config.ts `extra`
+// (filled from .env / EAS env). Every key may be empty; features check `isConfigured`
+// helpers and show a clear message instead of failing.
+import Constants from 'expo-constants';
+
+type Extra = {
+  supabaseUrl?: string;
+  supabaseAnonKey?: string;
+  revenueCatAndroidKey?: string;
+  revenueCatIosKey?: string;
+  googleWebClientId?: string;
+  admobBannerAndroid?: string;
+  admobInterstitialAndroid?: string;
+  solverApiUrl?: string;
+  solverApiKey?: string;
+  solverModel?: string;
+};
+
+const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
+
+const read = (value: string | undefined): string => (value ?? '').trim();
+
+export const appConfig = {
+  supabaseUrl: read(extra.supabaseUrl),
+  supabaseAnonKey: read(extra.supabaseAnonKey),
+  revenueCatAndroidKey: read(extra.revenueCatAndroidKey),
+  revenueCatIosKey: read(extra.revenueCatIosKey),
+  googleWebClientId: read(extra.googleWebClientId),
+  admobBannerAndroid: read(extra.admobBannerAndroid),
+  admobInterstitialAndroid: read(extra.admobInterstitialAndroid),
+  solverApiUrl: read(extra.solverApiUrl),
+  solverApiKey: read(extra.solverApiKey),
+  solverModel: read(extra.solverModel),
+} as const;
+
+export const isSupabaseConfigured = (): boolean =>
+  appConfig.supabaseUrl.length > 0 && appConfig.supabaseAnonKey.length > 0;

@@ -1,6 +1,6 @@
 // PageViewerScreen.tsx - Full-screen, swipeable view of a scanned document's pages,
-// starting at the page that was tapped. The header shows "Page x of y" and an Edit
-// button that opens the page editor for the visible page. Pages reload on focus, so
+// starting at the page that was tapped. The header shows "Page x of y", a Text button
+// (read the visible page's text) and an Edit button that opens the page editor. Pages reload on focus, so
 // edits show up right after saving.
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
@@ -63,16 +63,23 @@ export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'Pa
       title: pages.length > 0 ? t('review.pageOf', { current: index + 1, total: pages.length }) : '',
       headerRight: currentPage
         ? () => (
-            <Chip
-              label={t('editor.title')}
-              icon="edit"
-              color="accent"
-              onPress={() => navigation.navigate('PageEditor', { pageId: currentPage.id })}
-            />
+            <View style={styles.headerActions}>
+              <Chip
+                label={t('document.readText')}
+                icon="text"
+                onPress={() => navigation.navigate('ReadText', { documentId, pageId: currentPage.id })}
+              />
+              <Chip
+                label={t('editor.title')}
+                icon="edit"
+                color="accent"
+                onPress={() => navigation.navigate('PageEditor', { pageId: currentPage.id })}
+              />
+            </View>
           )
         : undefined,
     });
-  }, [navigation, t, index, pages.length, currentPage]);
+  }, [navigation, t, index, pages.length, currentPage, documentId]);
 
   // Every page is exactly one screen wide, which lets the list jump to any index.
   const getItemLayout = useCallback(
@@ -120,4 +127,5 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   page: { flex: 1, padding: spacing.md },
   image: { flex: 1, width: '100%' },
+  headerActions: { flexDirection: 'row', gap: spacing.sm },
 });

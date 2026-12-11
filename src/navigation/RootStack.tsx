@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
 import { PageEditorScreen } from '../screens/document/PageEditorScreen';
+import { ReadTextScreen } from '../screens/document/ReadTextScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
@@ -67,6 +68,7 @@ export function RootStack() {
           component={PageEditorScreen}
           options={{ title: t('editor.title') }}
         />
+        <Stack.Screen name="ReadText" component={ReadTextScreen} options={{ title: t('ocr.title') }} />
         <Stack.Screen
           name="Settings"
           component={SettingsScreen}

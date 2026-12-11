@@ -184,7 +184,10 @@ export const setDocumentThumbnail = (documentId: string, thumbnailUri: string | 
     await db.runAsync('UPDATE documents SET thumbnail_uri = ? WHERE id = ?', thumbnailUri, documentId);
   });
 
-/** Points the page at a new (edited) image. original_uri is never changed. */
+/**
+ * Points the page at a new (edited) image. original_uri is never changed. Recognized
+ * text is cleared because it may no longer match the picture (crop, rotate, erase).
+ */
 export const updatePageImage = (
   pageId: string,
   imageUri: string,
@@ -201,7 +204,7 @@ export const updatePageImage = (
         pageId,
       );
       await db.runAsync(
-        'UPDATE pages SET image_uri = ?, width = ?, height = ?, filter = ?, rotation = 0, updated_at = ? WHERE id = ?',
+        'UPDATE pages SET image_uri = ?, width = ?, height = ?, filter = ?, rotation = 0, ocr_text = NULL, updated_at = ? WHERE id = ?',
         imageUri,
         width,
         height,
@@ -218,4 +221,19 @@ export const getPage = (pageId: string): Promise<Page | null> =>
     const db = await getDb();
     const row = await db.getFirstAsync<PageRow>('SELECT * FROM pages WHERE id = ? AND deleted_at IS NULL', pageId);
     return row ? toPage(row) : null;
+  });
+
+/**
+ * Stores the recognized (or user-corrected) text of a page. '' means "read, but no text
+ * found"; NULL (never written here) means "not read yet".
+ */
+export const setPageText = (pageId: string, text: string): Promise<void> =>
+  guard(async () => {
+    const db = await getDb();
+    await db.runAsync(
+      'UPDATE pages SET ocr_text = ?, updated_at = ? WHERE id = ?',
+      text,
+      nowIso(),
+      pageId,
+    );
   });

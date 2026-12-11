@@ -75,10 +75,14 @@ check the perspective crop result, the colour of each look (Skia colour-matrix o
 assumed to be in the 0..1 range), text/watermark font rendering and positions in Urdu (RTL).
 
 ## Phase d - OCR and translation
-- [ ] ML Kit Latin OCR (German, English, ...), copy/share/edit text
+- [x] ML Kit Latin OCR (German, English, ...), copy/share/edit text - `src/services/ocr.ts`,
+      `src/screens/document/ReadTextScreen.tsx` (one page: editable + save; whole document:
+      all pages with headings). Opened from the page viewer header, the page long-press menu
+      and the document "More" menu. Unread pages are read on open; editing a page image
+      clears its stored text. Uses expo-clipboard (new native module: needs a new dev build).
 - [ ] Urdu/Arabic OCR via tesseract.js in hidden WebView, traineddata on demand
 - [ ] On-device translation with ML Kit translate-text
-- [ ] Searchable document text stored in SQLite
+- [x] Searchable document text stored in SQLite (pages.ocr_text, matched by Library search)
 
 ## Phase e - PDF and office export
 - [ ] Export to PDF (pdf-lib), page size/quality options

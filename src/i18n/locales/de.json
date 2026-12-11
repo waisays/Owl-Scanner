@@ -173,7 +173,8 @@
     "import": "Diese Datei konnte nicht importiert werden.",
     "pdfRead": "Dieses PDF konnte nicht gelesen werden. Es ist eventuell beschädigt.",
     "notFound": "Dieser Eintrag existiert nicht mehr.",
-    "editor": "Diese Bearbeitung konnte nicht angewendet werden. Bitte versuche es erneut."
+    "editor": "Diese Bearbeitung konnte nicht angewendet werden. Bitte versuche es erneut.",
+    "ocr": "Der Text dieser Seite konnte nicht gelesen werden. Bitte versuch es erneut."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -217,7 +218,8 @@
     "pdfLoadError": "Dieses PDF konnte nicht angezeigt werden.",
     "more": "Mehr",
     "noPages": "Dieses Dokument hat noch keine Seiten.",
-    "editPage": "Seite bearbeiten"
+    "editPage": "Seite bearbeiten",
+    "readText": "Text lesen"
   },
   "folder": {
     "emptyTitle": "Dieser Ordner ist leer",
@@ -272,5 +274,25 @@
     "discardTitle": "Änderungen verwerfen?",
     "discardBody": "Deine Änderungen an dieser Seite sind noch nicht gespeichert.",
     "discard": "Verwerfen"
+  },
+  "ocr": {
+    "title": "Seitentext",
+    "documentTitle": "Dokumenttext",
+    "reading": "Lese Seite {{current}} von {{total}}...",
+    "readAgain": "Neu lesen",
+    "copy": "Kopieren",
+    "copied": "Text kopiert",
+    "share": "Teilen",
+    "saved": "Text gespeichert",
+    "emptyTitle": "Kein Text gefunden",
+    "emptyBody": "Die Eule hat hier keinen lesbaren Text gefunden. Versuch einen schärferen, gut beleuchteten Scan.",
+    "editHint": "Korrigiere Fehler und speichere. Der Text wird bei der Suche in der Bibliothek verwendet.",
+    "scriptNote": "Liest Text in lateinischer Schrift, z. B. Deutsch und Englisch.",
+    "replaceTitle": "Änderungen ersetzen?",
+    "replaceBody": "Beim erneuten Lesen wird dein bearbeiteter Text ersetzt.",
+    "replace": "Ersetzen",
+    "pdfNotSupported": "Textlesen funktioniert mit gescannten Seiten. Importierte PDFs werden noch nicht unterstützt.",
+    "unsavedTitle": "Textänderungen verwerfen?",
+    "unsavedBody": "Deine Änderungen an diesem Text sind nicht gespeichert."
   }
 }

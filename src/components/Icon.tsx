@@ -165,6 +165,14 @@ const ICONS = {
   ),
   check: <Path d="M5 12.5 L10 17.5 L19 7" />,
   close: <Path d="M6 6 L18 18 M18 6 L6 18" />,
+  copy: (
+    <>
+      <Rect x={8.5} y={8.5} width={11} height={12} rx={2} />
+      <Path d="M15.5 8.5 V5.5 A2 2 0 0 0 13.5 3.5 H6.5 A2 2 0 0 0 4.5 5.5 V14.5 A2 2 0 0 0 6.5 16.5 H8.5" />
+    </>
+  ),
+  // Open tray with an arrow leaving it: "send this somewhere".
+  share: <Path d="M12 3.5 V14.5 M7.5 8 L12 3.5 L16.5 8 M5 12.5 V18.5 A2 2 0 0 0 7 20.5 H17 A2 2 0 0 0 19 18.5 V12.5" />,
   search: (
     <>
       <Circle cx={10.5} cy={10.5} r={6} />

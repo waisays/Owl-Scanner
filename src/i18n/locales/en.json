@@ -173,7 +173,8 @@
     "import": "This file could not be imported.",
     "pdfRead": "This PDF could not be read. It may be damaged.",
     "notFound": "This item no longer exists.",
-    "editor": "This edit could not be applied. Please try again."
+    "editor": "This edit could not be applied. Please try again.",
+    "ocr": "The text on this page could not be read. Please try again."
   },
   "review": {
     "title": "Check your pages",
@@ -217,7 +218,8 @@
     "pdfLoadError": "This PDF could not be displayed.",
     "more": "More",
     "noPages": "This document has no pages yet.",
-    "editPage": "Edit page"
+    "editPage": "Edit page",
+    "readText": "Read text"
   },
   "folder": {
     "emptyTitle": "This folder is empty",
@@ -272,5 +274,25 @@
     "discardTitle": "Discard edits?",
     "discardBody": "Your changes to this page have not been saved.",
     "discard": "Discard"
+  },
+  "ocr": {
+    "title": "Page text",
+    "documentTitle": "Document text",
+    "reading": "Reading page {{current}} of {{total}}...",
+    "readAgain": "Read again",
+    "copy": "Copy",
+    "copied": "Text copied",
+    "share": "Share",
+    "saved": "Text saved",
+    "emptyTitle": "No text found",
+    "emptyBody": "The owl could not find readable text here. Try a sharper, well-lit scan.",
+    "editHint": "Fix any mistakes, then save. The text is used when you search the Library.",
+    "scriptNote": "Reads Latin-script text such as English and German.",
+    "replaceTitle": "Replace your changes?",
+    "replaceBody": "Reading the page again replaces the text you edited.",
+    "replace": "Replace",
+    "pdfNotSupported": "Text reading works on scanned pages. Imported PDFs are not supported yet.",
+    "unsavedTitle": "Discard text changes?",
+    "unsavedBody": "Your edits to this text have not been saved."
   }
 }

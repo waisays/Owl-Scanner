@@ -29,8 +29,8 @@ import { colors, radii, spacing } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
-type DocAction = 'rename' | 'move' | 'delete';
-type PageAction = 'edit' | 'earlier' | 'later' | 'delete';
+type DocAction = 'text' | 'rename' | 'move' | 'delete';
+type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
 
@@ -116,7 +116,8 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
 
   const onDocAction = (action: DocAction) => {
     if (!doc) return;
-    if (action === 'rename') setRenaming(true);
+    if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
+    else if (action === 'rename') setRenaming(true);
     else if (action === 'move') setMoveSheet(true);
     else confirmDelete(doc);
   };
@@ -124,6 +125,10 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const onPageAction = (page: Page, action: PageAction) => {
     if (action === 'edit') {
       navigation.navigate('PageEditor', { pageId: page.id });
+      return;
+    }
+    if (action === 'text') {
+      navigation.navigate('ReadText', { documentId, pageId: page.id });
       return;
     }
     if (action === 'delete') {
@@ -151,6 +156,8 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const isPdf = doc.kind === 'pdf';
 
   const docChoices: Choice<DocAction>[] = [
+    // Text reading needs page images, so imported PDFs do not get it (yet).
+    ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },
     { key: 'move', label: t('document.move'), icon: 'library' },
     { key: 'delete', label: t('common.delete'), icon: 'trash', destructive: true },
@@ -170,6 +177,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const pageIndex = pageMenu ? pages.findIndex((p) => p.id === pageMenu.id) : -1;
   const pageChoices: Choice<PageAction>[] = [
     { key: 'edit', label: t('document.editPage'), icon: 'edit' },
+    { key: 'text', label: t('document.readText'), icon: 'text' },
     ...(pageIndex > 0 ? [{ key: 'earlier' as const, label: t('document.movePageEarlier'), icon: 'chevron' as const }] : []),
     ...(pageIndex >= 0 && pageIndex < pages.length - 1
       ? [{ key: 'later' as const, label: t('document.movePageLater'), icon: 'chevron' as const }]

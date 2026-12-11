@@ -20,6 +20,8 @@ export type RootStackParamList = {
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };
   PageEditor: { pageId: string };
+  /** Recognized text of one page (pageId) or of every page of the document. */
+  ReadText: { documentId: string; pageId?: string };
   Settings: undefined;
 };
 

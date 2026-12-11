@@ -1,0 +1,10 @@
+// i18next.d.ts - Gives t('...') keys autocompletion and compile-time checking against en.json.
+import 'i18next';
+import type en from './locales/en.json';
+
+declare module 'i18next' {
+  interface CustomTypeOptions {
+    defaultNS: 'translation';
+    resources: { translation: typeof en };
+  }
+}

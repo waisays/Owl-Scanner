@@ -1,0 +1,128 @@
+// OwlTabBar.tsx - Custom floating tab bar: Home, Library, [owl-eye Scan], Toolbox, Profile.
+// The center button is not a tab; it opens the Scan screen in the root stack.
+// Row layout mirrors automatically in RTL.
+import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
+import { AppText } from '../components/AppText';
+import { Icon, type IconName } from '../components/Icon';
+import { OwlEyeScanButton } from '../components/OwlEyeScanButton';
+import { PressableScale } from '../components/PressableScale';
+import { colors, radii, shadows, spacing } from '../theme';
+import type { TabParamList } from './types';
+
+const TAB_ICONS: Record<keyof TabParamList, IconName> = {
+  Home: 'home',
+  Library: 'library',
+  Toolbox: 'toolbox',
+  Profile: 'profile',
+};
+
+const TAB_LABELS = {
+  Home: 'tabs.home',
+  Library: 'tabs.library',
+  Toolbox: 'tabs.toolbox',
+  Profile: 'tabs.profile',
+} as const;
+
+const isTabName = (name: string): name is keyof TabParamList => name in TAB_ICONS;
+
+function TabButton({
+  name,
+  focused,
+  onPress,
+}: {
+  name: keyof TabParamList;
+  focused: boolean;
+  onPress: () => void;
+}) {
+  const { t } = useTranslation();
+  const dotStyle = useAnimatedStyle(() => ({
+    opacity: withSpring(focused ? 1 : 0),
+    transform: [{ scale: withSpring(focused ? 1 : 0.3) }],
+  }));
+  const color = focused ? colors.accent : colors.textFaint;
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityState={{ selected: focused }}
+      style={styles.tab}
+      pressedScale={0.9}
+    >
+      <Icon name={TAB_ICONS[name]} size={24} color={color} />
+      <AppText variant="label" style={{ color }} numberOfLines={1}>
+        {t(TAB_LABELS[name])}
+      </AppText>
+      <Animated.View style={[styles.dot, dotStyle]} />
+    </PressableScale>
+  );
+}
+
+export function OwlTabBar({ state, navigation, insets }: BottomTabBarProps) {
+  const { t } = useTranslation();
+
+  const renderTab = (index: number) => {
+    const route = state.routes[index];
+    if (!route || !isTabName(route.name)) return null;
+    const focused = state.index === index;
+    const onPress = () => {
+      const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+      if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+    };
+    return <TabButton key={route.key} name={route.name} focused={focused} onPress={onPress} />;
+  };
+
+  return (
+    <View
+      pointerEvents="box-none"
+      style={[styles.container, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}
+    >
+      <View style={styles.bar}>
+        {renderTab(0)}
+        {renderTab(1)}
+        <View style={styles.centerSlot} />
+        {renderTab(2)}
+        {renderTab(3)}
+      </View>
+      {/* The owl eye floats above the bar, centered. */}
+      <View pointerEvents="box-none" style={[styles.center, { bottom: Math.max(insets.bottom, spacing.md) + 22 }]}>
+        <OwlEyeScanButton
+          accessibilityLabel={t('tabs.scan')}
+          onPress={() => navigation.getParent()?.navigate('Scan')}
+        />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    position: 'absolute',
+    start: 0,
+    end: 0,
+    bottom: 0,
+    paddingHorizontal: spacing.lg,
+  },
+  bar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surface,
+    borderRadius: radii.xl,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.xs,
+    ...shadows.soft,
+  },
+  tab: { flex: 1, alignItems: 'center', gap: spacing.xxs, paddingVertical: spacing.xs },
+  centerSlot: { width: 76 },
+  center: { position: 'absolute', start: 0, end: 0, alignItems: 'center' },
+  dot: {
+    width: 5,
+    height: 5,
+    borderRadius: radii.pill,
+    backgroundColor: colors.accent,
+  },
+});

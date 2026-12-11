@@ -51,4 +51,10 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX IF NOT EXISTS idx_documents_updated ON documents(updated_at);
   CREATE INDEX IF NOT EXISTS idx_pages_document ON pages(document_id, position);
   `,
+
+  // v2: imported PDFs are kept as the original file; `kind` tells scans and PDFs apart.
+  `
+  ALTER TABLE documents ADD COLUMN kind TEXT NOT NULL DEFAULT 'scan';
+  ALTER TABLE documents ADD COLUMN source_uri TEXT;
+  `,
 ];

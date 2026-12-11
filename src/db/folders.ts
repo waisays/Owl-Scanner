@@ -1,9 +1,9 @@
 // folders.ts - Repository for folders. All queries skip soft-deleted rows.
 import type { Folder, FolderWithCount } from '../types/models';
-import { AppError } from '../utils/errors';
 import { nowIso } from '../utils/dates';
 import { createId } from '../utils/ids';
 import { getDb } from './database';
+import { guard } from './guard';
 
 type FolderRow = {
   id: string;
@@ -23,15 +23,6 @@ const toFolder = (r: FolderRow): Folder => ({
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
-
-/** Wraps a repository call so callers always receive an AppError on failure. */
-async function guard<T>(task: () => Promise<T>): Promise<T> {
-  try {
-    return await task();
-  } catch (e) {
-    throw e instanceof AppError ? e : new AppError('errors.database', e);
-  }
-}
 
 export const listFolders = (): Promise<FolderWithCount[]> =>
   guard(async () => {

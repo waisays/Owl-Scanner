@@ -15,8 +15,14 @@ export type FolderWithCount = Folder & { documentCount: number };
 
 export type PageFilter = 'original' | 'enhance' | 'grayscale' | 'blackWhite' | 'vivid';
 
+/** 'scan' = pages are images we own; 'pdf' = an imported PDF file kept as-is. */
+export type DocumentKind = 'scan' | 'pdf';
+
 export type DocumentRecord = {
   id: string;
+  kind: DocumentKind;
+  /** For 'pdf' documents: the copied PDF file inside the document folder. */
+  sourceUri: string | null;
   folderId: string | null;
   title: string;
   pageCount: number;
@@ -46,4 +52,12 @@ export type LibraryStats = {
   documents: number;
   pages: number;
   folders: number;
+};
+
+/** A page that is captured but not saved yet (lives in the scan draft). */
+export type DraftPage = {
+  id: string;
+  uri: string;
+  width: number;
+  height: number;
 };

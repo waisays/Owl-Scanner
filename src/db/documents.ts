@@ -1,13 +1,15 @@
 // documents.ts - Repository for documents and library statistics.
 // Pages are written by the scan flow (phase b); here we read and manage documents.
 import type { DocumentRecord, LibraryStats } from '../types/models';
-import { AppError } from '../utils/errors';
 import { nowIso } from '../utils/dates';
 import { deleteDocumentFiles } from '../utils/paths';
 import { getDb } from './database';
+import { guard } from './guard';
 
-type DocumentRow = {
+export type DocumentRow = {
   id: string;
+  kind: string;
+  source_uri: string | null;
   folder_id: string | null;
   title: string;
   page_count: number;
@@ -18,8 +20,10 @@ type DocumentRow = {
   updated_at: string;
 };
 
-const toDocument = (r: DocumentRow): DocumentRecord => ({
+export const toDocument = (r: DocumentRow): DocumentRecord => ({
   id: r.id,
+  kind: r.kind === 'pdf' ? 'pdf' : 'scan',
+  sourceUri: r.source_uri,
   folderId: r.folder_id,
   title: r.title,
   pageCount: r.page_count,
@@ -30,13 +34,15 @@ const toDocument = (r: DocumentRow): DocumentRecord => ({
   updatedAt: r.updated_at,
 });
 
-async function guard<T>(task: () => Promise<T>): Promise<T> {
-  try {
-    return await task();
-  } catch (e) {
-    throw e instanceof AppError ? e : new AppError('errors.database', e);
-  }
-}
+export const getDocument = (id: string): Promise<DocumentRecord | null> =>
+  guard(async () => {
+    const db = await getDb();
+    const row = await db.getFirstAsync<DocumentRow>(
+      'SELECT * FROM documents WHERE id = ? AND deleted_at IS NULL',
+      id,
+    );
+    return row ? toDocument(row) : null;
+  });
 
 /** Most recently changed documents across the whole library. */
 export const listRecentDocuments = (limit = 10): Promise<DocumentRecord[]> =>

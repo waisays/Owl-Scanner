@@ -19,6 +19,7 @@ import { successFeedback } from '../../services/haptics';
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import type { FolderWithCount } from '../../types/models';
+import { spacing } from '../../theme';
 
 type PromptState = { mode: 'create' } | { mode: 'rename'; folder: FolderWithCount } | null;
 
@@ -144,5 +145,5 @@ export function LibraryScreen({ navigation }: TabScreenProps<'Library'>) {
 }
 
 const styles = StyleSheet.create({
-  footer: { marginTop: 4 },
+  footer: { marginTop: spacing.xs },
 });

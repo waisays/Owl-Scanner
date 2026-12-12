@@ -16,7 +16,7 @@ Minimum PocketBase version: **0.23.0**. That release introduced the `fields` arr
   write `entitlements`, `users.plan` or `users.plan_until`.
 - The **20 tasks per day** limit is counted on the server by the `pb_hooks/usage.pb.js`
   hook (see "Daily limit" below). The number 20 is defined in `src/config/plans.ts`
-  (`FREE_DAILY_TASKS`) and copied into the hook and `fallback_rules.json`. A jest test
+  (`FREE_DAILY_TASKS`) and copied into `pb_hooks/owl_lib.js` and `fallback_rules.json`. A jest test
   (`__tests__/backendLimit.test.ts`) fails if those copies drift apart.
 - Deleting a user deletes their documents, usage and entitlements (`cascadeDelete`).
   The in-app "Delete account" flow relies on this.

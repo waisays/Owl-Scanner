@@ -320,7 +320,7 @@ export async function run(env = process.env, log = console.log) {
   }
   if (!google) todo.push('Google sign-in: set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET and run this script again (backend/SETUP.md, step 6).');
   if (mode === 'hook' && !hook) {
-    todo.push('Daily limit hook: upload backend/pb_hooks/usage.pb.js to the server\'s pb_hooks folder and restart PocketBase.');
+    todo.push('Daily limit hook: upload backend/pb_hooks/usage.pb.js and owl_lib.js to the server\'s pb_hooks folder and restart PocketBase.');
     todo.push('   If your host cannot run hooks: run again with PB_USAGE_MODE=rules (weaker fallback, see backend/schema.md).');
   }
   if (mode === 'rules') todo.push('Fallback mode is active: the daily limit relies on collection rules (weaker than the hook).');

@@ -16,6 +16,7 @@ import { getLocales } from 'expo-localization';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import ur from './locales/ur.json';
+import fr from './locales/fr.json';
 import es from './locales/es.json';
 import { ENDONYMS, matchLocales, RTL_CODES, type LanguageCode } from './languages';
 

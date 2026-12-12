@@ -252,6 +252,9 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A2 es (Spanish) added and registered; checker `scripts/check-locales.js` passes.
+  Locales are written in section chunks and merged (plural many filled for es/fr/pt).
+  Next: fr.
 - A1 done: `src/i18n/languages.ts` (11 codes, endonyms, matchLocales), Automatic setting
   follows phone changes on resume, instant switch incl. RTL via root Yoga `direction`.
   Next: A2 translation files, one language per commit (es first).

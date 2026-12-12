@@ -16,12 +16,14 @@ import { getLocales } from 'expo-localization';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import ur from './locales/ur.json';
+import es from './locales/es.json';
 import { ENDONYMS, matchLocales, RTL_CODES, type LanguageCode } from './languages';
 
 export const resources = {
   en: { translation: en },
   de: { translation: de },
   ur: { translation: ur },
+  es: { translation: es },
 } as const;
 
 export type Language = keyof typeof resources & LanguageCode;

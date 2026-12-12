@@ -1,0 +1,110 @@
+[
+  {
+    "name": "users",
+    "type": "auth",
+    "listRule": "id = @request.auth.id",
+    "viewRule": "id = @request.auth.id",
+    "createRule": "",
+    "updateRule": "id = @request.auth.id && @request.body.plan:isset = false && @request.body.plan_until:isset = false && @request.body.verified:isset = false",
+    "deleteRule": "id = @request.auth.id",
+    "fields": [
+      { "name": "name", "type": "text", "required": false, "max": 100 },
+      {
+        "name": "language",
+        "type": "select",
+        "required": false,
+        "maxSelect": 1,
+        "values": ["en", "de", "ur", "es", "fr", "pt", "ru", "zh", "hi", "ar", "id"]
+      },
+      { "name": "plan", "type": "select", "required": false, "maxSelect": 1, "values": ["free", "pro"] },
+      { "name": "plan_until", "type": "date", "required": false }
+    ]
+  },
+  {
+    "name": "documents",
+    "type": "base",
+    "listRule": "owner = @request.auth.id",
+    "viewRule": "owner = @request.auth.id",
+    "createRule": "@request.auth.id != \"\" && @request.body.owner = @request.auth.id",
+    "updateRule": "owner = @request.auth.id && (@request.body.owner:isset = false || @request.body.owner = @request.auth.id)",
+    "deleteRule": "owner = @request.auth.id",
+    "fields": [
+      {
+        "name": "owner",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "cascadeDelete": true
+      },
+      { "name": "title", "type": "text", "required": true, "max": 200 },
+      { "name": "kind", "type": "select", "required": true, "maxSelect": 1, "values": ["scan", "pdf"] },
+      { "name": "pages", "type": "number", "required": false, "min": 0, "onlyInt": true },
+      { "name": "ocr_text", "type": "text", "required": false, "max": 500000 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ],
+    "indexes": ["CREATE INDEX idx_documents_owner ON documents (owner)"]
+  },
+  {
+    "name": "usage_daily",
+    "type": "base",
+    "listRule": "user = @request.auth.id",
+    "viewRule": "user = @request.auth.id",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      {
+        "name": "user",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "cascadeDelete": true
+      },
+      { "name": "date", "type": "text", "required": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "max": 10 },
+      { "name": "count", "type": "number", "required": false, "min": 0, "onlyInt": true },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ],
+    "indexes": ["CREATE UNIQUE INDEX idx_usage_daily_user_date ON usage_daily (user, date)"]
+  },
+  {
+    "name": "entitlements",
+    "type": "base",
+    "listRule": "user = @request.auth.id",
+    "viewRule": "user = @request.auth.id",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      {
+        "name": "user",
+        "type": "relation",
+        "required": true,
+        "collectionId": "_pb_users_auth_",
+        "maxSelect": 1,
+        "cascadeDelete": true
+      },
+      { "name": "product", "type": "text", "required": true, "max": 100 },
+      {
+        "name": "status",
+        "type": "select",
+        "required": true,
+        "maxSelect": 1,
+        "values": ["active", "grace", "canceled", "expired"]
+      },
+      { "name": "expires", "type": "date", "required": false },
+      {
+        "name": "source",
+        "type": "select",
+        "required": true,
+        "maxSelect": 1,
+        "values": ["play", "appstore", "manual", "promo"]
+      },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ],
+    "indexes": ["CREATE INDEX idx_entitlements_user ON entitlements (user)"]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "usage_daily": {
+    "createRule": "@request.auth.id != \"\" && @request.body.user = @request.auth.id && @request.body.count = 1",
+    "updateRule": "user = @request.auth.id && @request.body.user:isset = false && @request.body.date:isset = false && @request.body.count > count && (@request.body.count <= 20 || (@request.auth.plan = \"pro\" && @request.auth.plan_until > @now))"
+  }
+}

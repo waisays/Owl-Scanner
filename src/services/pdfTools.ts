@@ -2,11 +2,13 @@
 // Everything runs in JavaScript on the phone: free, offline, and also in Expo Go.
 //   mergeDocuments   join several documents (scans and imported PDFs) into one PDF
 //   protectDocument  lock a document's PDF with a password (AES-256)
+//   extractPages     copy chosen pages ("1-3, 5") into a new PDF (split / extract)
+//   addPageNumbers   stamp "n / N" at the bottom of every page
 //   shrinkDocument   smaller PDF: scans are re-encoded at a lower resolution/quality,
 //                    imported PDFs are re-saved with compressed object streams
 // Results are written to <cache>/owl-tmp/export/; callers share them or import them.
 import { File } from 'expo-file-system';
-import { PDFDocument } from '@cantoo/pdf-lib';
+import { PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
 import * as pagesRepo from '../db/pages';
 import type { DocumentRecord } from '../types/models';
 import { AppError } from '../utils/errors';
@@ -107,6 +109,86 @@ export async function shrinkDocument(doc: DocumentRecord, level: ShrinkLevel, on
     const before = fileSize(await buildPdfFromPages(doc.title, pages));
     const small = await buildPdfFromPages(`${doc.title} (small)`, pages, { ...SHRINK[level], onProgress });
     return { uri: small, before, after: fileSize(small) };
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+/**
+ * Parses a page selection like "1-3, 5, 8-" into zero-based page indices (in the typed
+ * order, duplicates removed). Returns null when the text is not valid for `pageCount`.
+ * "8-" means "page 8 to the end"; "-3" means "pages 1 to 3".
+ */
+export function parsePageRanges(input: string, pageCount: number): number[] | null {
+  const parts = input
+    .replace(/\s*[-–]\s*/g, '-') // "3 - 4" -> "3-4" before splitting on spaces
+    .split(/[,;\s]+/)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  if (parts.length === 0 || pageCount < 1) return null;
+  const out: number[] = [];
+  for (const part of parts) {
+    const m = /^(\d*)-(\d*)$/.exec(part);
+    let from: number;
+    let to: number;
+    if (m) {
+      if (!m[1] && !m[2]) return null;
+      from = m[1] ? Number(m[1]) : 1;
+      to = m[2] ? Number(m[2]) : pageCount;
+    } else if (/^\d+$/.test(part)) {
+      from = to = Number(part);
+    } else {
+      return null;
+    }
+    if (from < 1 || to > pageCount || from > to) return null;
+    for (let p = from; p <= to; p++) if (!out.includes(p - 1)) out.push(p - 1);
+  }
+  return out;
+}
+
+/** A new PDF with only the given pages (zero-based, in that order). Returns its file URI. */
+export async function extractPages(doc: DocumentRecord, indices: number[], title: string, onProgress?: Progress): Promise<string> {
+  if (indices.length === 0) throw new AppError('errors.pdfExport');
+  try {
+    const source = await loadEditable(await pdfForDocument(doc, { onProgress }));
+    const out = await PDFDocument.create();
+    out.setTitle(title);
+    out.setCreator('Owl Scanner');
+    out.setProducer('Owl Scanner');
+    (await out.copyPages(source, indices)).forEach((p) => out.addPage(p));
+    return writeExport(title, await out.save());
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+/** A copy of the document's PDF with "n / N" centred at the bottom of every page. */
+export async function addPageNumbers(doc: DocumentRecord, onProgress?: Progress): Promise<string> {
+  try {
+    const pdf = await loadEditable(await pdfForDocument(doc, { onProgress }));
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const pages = pdf.getPages();
+    pages.forEach((page, i) => {
+      const { width } = page.getSize();
+      const label = `${i + 1} / ${pages.length}`;
+      // Scale with the page so numbers look the same on small and large sheets.
+      const size = Math.max(8, Math.min(14, width / 50));
+      const textWidth = font.widthOfTextAtSize(label, size);
+      const pad = size * 0.5;
+      const x = (width - textWidth) / 2;
+      const y = size * 1.6;
+      // A white label behind the number keeps it readable on dark scans.
+      page.drawRectangle({
+        x: x - pad,
+        y: y - pad * 0.8,
+        width: textWidth + pad * 2,
+        height: size + pad * 1.4,
+        color: rgb(1, 1, 1),
+        opacity: 0.85,
+      });
+      page.drawText(label, { x, y, size, font, color: rgb(0.1, 0.12, 0.16) });
+    });
+    return writeExport(doc.title, await pdf.save(), ' (numbered)');
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }

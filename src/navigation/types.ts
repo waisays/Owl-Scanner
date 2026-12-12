@@ -34,7 +34,7 @@ export type RootStackParamList = {
   PdfTool: { tool: PdfToolKind };
 };
 
-export type PdfToolKind = 'merge' | 'protect' | 'compress';
+export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<
   RootStackParamList,

@@ -18,9 +18,10 @@ own EAS build (native modules).
 | Join PDFs | Working | Expo Go + full app | `services/pdfTools.ts` (`mergeDocuments`) | Result is a new PDF document in the library |
 | Password lock | Working | Expo Go + full app | `services/pdfTools.ts` (`protectDocument`) | AES-256, shared copy only |
 | Shrink size | Working | Expo Go + full app | `services/pdfTools.ts` (`shrinkDocument`) | Scans re-encoded; imported PDFs only re-saved (small gains) |
-| Split PDF | Not yet | | | Phase 3 |
+| Split / extract pages | Working | Expo Go + full app | `services/pdfTools.ts` (`extractPages`, `parsePageRanges`) | Pages like "1-3, 5, 8-"; result is a new PDF document |
+| Page numbers | Working | Expo Go + full app | `services/pdfTools.ts` (`addPageNumbers`) | "n / N" at the bottom centre; share or keep |
 | Extract / reorder / rotate / delete PDF pages | Partly | | `screens/document/DocumentScreen.tsx` | Scans: reorder and delete pages work; imported PDFs: not yet |
-| Sign, page numbers, redact, annotate PDF | Not yet | | | Phase 3 |
+| Sign, redact, annotate PDF | Not yet | | | Phase 3 (scans: pen/text markup already works in the page editor) |
 | PDF to images / long image | Not yet | | | Phase 3 |
 | To Word / Excel / slides | Not yet | | | Phase 3 (docx, SheetJS, pptxgenjs are installed) |
 | QR / barcode reader | Not yet | | | Phase 3 (vision-camera code scanner) |

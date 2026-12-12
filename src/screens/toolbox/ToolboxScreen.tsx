@@ -38,7 +38,7 @@ type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
 type ToolKey =
   | 'scan' | 'photos' | 'files'
   | 'sharePdf' | 'word' | 'excel' | 'slides'
-  | 'editPages' | 'merge' | 'split' | 'protect' | 'compress'
+  | 'editPages' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
   | 'readText' | 'translate' | 'codes' | 'count' | 'solver';
 
 type Tool = { id: ToolId; key: ToolKey; icon: IconName };
@@ -75,7 +75,8 @@ const SECTIONS: Section[] = [
     tools: [
       { id: 'editPages', key: 'editPages', icon: 'edit' },
       { id: 'merge', key: 'merge', icon: 'merge' },
-      { id: 'soon', key: 'split', icon: 'split' },
+      { id: 'split', key: 'split', icon: 'split' },
+      { id: 'numbers', key: 'numbers', icon: 'list' },
       { id: 'protect', key: 'protect', icon: 'lock' },
       { id: 'compress', key: 'compress', icon: 'compress' },
     ],
@@ -146,7 +147,13 @@ export function ToolboxScreen() {
     if (tool.id === 'scan') return void capture.scan();
     if (tool.id === 'photos') return void capture.gallery();
     if (tool.id === 'files') return void capture.files();
-    if (tool.id === 'merge' || tool.id === 'protect' || tool.id === 'compress') {
+    if (
+      tool.id === 'merge' ||
+      tool.id === 'split' ||
+      tool.id === 'protect' ||
+      tool.id === 'numbers' ||
+      tool.id === 'compress'
+    ) {
       return navigation.navigate('PdfTool', { tool: tool.id });
     }
     if (isDocTool(tool.id)) {

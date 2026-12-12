@@ -1,6 +1,8 @@
 // PdfToolScreen.tsx - One screen for the document-level PDF tools (src/services/pdfTools):
 //   merge     choose two or more documents in order -> a new PDF document in the library
 //   protect   choose one document, enter a password twice -> locked PDF to share
+//   split     choose one document and pages ("1-3, 5") -> a new PDF document with them
+//   numbers   choose one document -> copy with "n / N" page numbers, share or keep
 //   compress  choose one document and a level -> smaller PDF, sizes compared, share or keep
 // Everything runs on the phone; nothing is uploaded.
 import { useCallback, useLayoutEffect, useState } from 'react';
@@ -14,14 +16,24 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Chip } from '../../components/Chip';
 import { EmptyState } from '../../components/EmptyState';
+import type { IconName } from '../../components/Icon';
 import { PromptModal } from '../../components/PromptModal';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
 import { DocumentCard } from '../../components/ui/DocumentCard';
 import * as documentsRepo from '../../db/documents';
-import type { RootStackScreenProps } from '../../navigation/types';
+import type { PdfToolKind, RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
-import { mergeDocuments, protectDocument, shrinkDocument, type ShrinkLevel, type ShrinkResult } from '../../services/pdfTools';
+import {
+  addPageNumbers,
+  extractPages,
+  fileSize,
+  mergeDocuments,
+  parsePageRanges,
+  protectDocument,
+  shrinkDocument,
+  type ShrinkLevel,
+} from '../../services/pdfTools';
 import { MIME, shareFile } from '../../services/share';
 import { importPdf } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
@@ -33,6 +45,17 @@ import { logError, userMessage } from '../../utils/errors';
 import { formatBytes } from '../../utils/paths';
 
 const MIN_PASSWORD = 4;
+
+/** A finished file waiting to be shared or kept in the library. */
+type Result = { uri: string; title: string; headline: string; caption: string };
+
+const TOOL_ICON: Record<PdfToolKind, IconName> = {
+  merge: 'merge',
+  split: 'split',
+  protect: 'lock',
+  numbers: 'list',
+  compress: 'compress',
+};
 
 export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTool'>) {
   const styles = useStyles();
@@ -46,7 +69,8 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
   const [level, setLevel] = useState<ShrinkLevel>('balanced');
-  const [shrunk, setShrunk] = useState<(ShrinkResult & { title: string }) | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const [ranges, setRanges] = useState('');
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: t(`pdfTool.${tool}.title`) });
@@ -75,7 +99,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const chosen = selected.map((id) => docs?.find((d) => d.id === id)).filter((d): d is DocumentRecord => !!d);
 
   const toggle = (id: string) => {
-    setShrunk(null);
+    setResult(null);
     setSelected((cur) => {
       if (cur.includes(id)) return cur.filter((x) => x !== id);
       return multi ? [...cur, id] : [id];
@@ -127,17 +151,53 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const doShrink = () =>
     run('pdfTool.compress', async () => {
       const doc = chosen[0];
-      const result = await shrinkDocument(doc, level, progress);
+      const r = await shrinkDocument(doc, level, progress);
       successFeedback();
-      setShrunk({ ...result, title: doc.title });
+      setResult({
+        uri: r.uri,
+        title: `${doc.title} (${t('pdfTool.compress.smallSuffix')})`,
+        headline: `${formatBytes(r.before)} → ${formatBytes(r.after)}`,
+        caption:
+          r.after < r.before
+            ? t('pdfTool.compress.saved', { percent: Math.round((1 - r.after / Math.max(r.before, 1)) * 100) })
+            : t('pdfTool.compress.noGain'),
+      });
     });
 
-  const keepShrunk = () =>
-    run('pdfTool.keep', async () => {
-      if (!shrunk) return;
-      const id = await importPdf(shrunk.uri, `${shrunk.title} (${t('pdfTool.compress.smallSuffix')})`, null);
+  const pickedIndices = chosen.length === 1 ? parsePageRanges(ranges, chosen[0].pageCount) : null;
+
+  const doSplit = () =>
+    run('pdfTool.split', async () => {
+      const doc = chosen[0];
+      if (!pickedIndices) return;
+      const title = `${doc.title} (${t('pdfTool.split.pagesSuffix', { pages: ranges.trim() })})`;
+      const uri = await extractPages(doc, pickedIndices, title, progress);
+      const id = await importPdf(uri, title, doc.folderId);
+      successFeedback();
+      showToast(t('pdfTool.split.done'), 'success');
       void useLibraryStore.getState().refresh();
-      showToast(t('pdfTool.compress.kept'), 'success');
+      navigation.replace('Document', { documentId: id });
+    });
+
+  const doNumbers = () =>
+    run('pdfTool.numbers', async () => {
+      const doc = chosen[0];
+      const uri = await addPageNumbers(doc, progress);
+      successFeedback();
+      setResult({
+        uri,
+        title: `${doc.title} (${t('pdfTool.numbers.suffix')})`,
+        headline: t('common.pages', { count: doc.pageCount }),
+        caption: `${t('pdfTool.numbers.ready')} · ${formatBytes(fileSize(uri))}`,
+      });
+    });
+
+  const keepResult = () =>
+    run('pdfTool.keep', async () => {
+      if (!result) return;
+      const id = await importPdf(result.uri, result.title, null);
+      void useLibraryStore.getState().refresh();
+      showToast(t('pdfTool.kept'), 'success');
       navigation.replace('Document', { documentId: id });
     });
 
@@ -155,7 +215,13 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   }
 
   const canRun =
-    tool === 'merge' ? chosen.length >= 2 : tool === 'protect' ? chosen.length === 1 && passwordOk : chosen.length === 1;
+    tool === 'merge'
+      ? chosen.length >= 2
+      : tool === 'protect'
+        ? chosen.length === 1 && passwordOk
+        : tool === 'split'
+          ? pickedIndices !== null
+          : chosen.length === 1;
 
   return (
     <Screen edges={['bottom']}>
@@ -205,6 +271,28 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         </Card>
       ) : null}
 
+      {tool === 'split' && chosen.length === 1 ? (
+        <Card style={styles.form}>
+          <TextInput
+            value={ranges}
+            onChangeText={setRanges}
+            placeholder={t('pdfTool.split.placeholder')}
+            placeholderTextColor={colors.textFaint}
+            keyboardType="numbers-and-punctuation"
+            autoCorrect={false}
+            style={[styles.input, ranges.trim().length > 0 && !pickedIndices ? styles.inputError : null]}
+            accessibilityLabel={t('pdfTool.split.label')}
+          />
+          <AppText variant="caption" color={ranges.trim().length > 0 && !pickedIndices ? 'danger' : 'textFaint'}>
+            {ranges.trim().length > 0 && !pickedIndices
+              ? t('pdfTool.split.invalid', { count: chosen[0].pageCount })
+              : pickedIndices
+                ? t('pdfTool.split.willTake', { count: pickedIndices.length })
+                : t('pdfTool.split.hint', { count: chosen[0].pageCount })}
+          </AppText>
+        </Card>
+      ) : null}
+
       {tool === 'compress' && chosen.length === 1 ? (
         <View style={styles.chips}>
           {(['balanced', 'smallest'] as const).map((l) => (
@@ -215,45 +303,43 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
               color={l === level ? 'accent' : 'text'}
               onPress={() => {
                 setLevel(l);
-                setShrunk(null);
+                setResult(null);
               }}
             />
           ))}
         </View>
       ) : null}
 
-      {shrunk ? (
+      {result ? (
         <Animated.View entering={FadeInDown.duration(300)}>
           <Card glow style={styles.result}>
-            <AppText variant="heading">
-              {formatBytes(shrunk.before)} → {formatBytes(shrunk.after)}
-            </AppText>
+            <AppText variant="heading">{result.headline}</AppText>
             <AppText variant="caption" color="textMuted">
-              {shrunk.after < shrunk.before
-                ? t('pdfTool.compress.saved', {
-                    percent: Math.round((1 - shrunk.after / Math.max(shrunk.before, 1)) * 100),
-                  })
-                : t('pdfTool.compress.noGain')}
+              {result.caption}
             </AppText>
             <View style={styles.row}>
               <Button
                 title={t('ocr.share')}
                 icon="share"
                 style={styles.flex}
-                onPress={() => void shareFile(shrunk.uri, MIME.pdf, shrunk.title).catch((e: unknown) => showToast(userMessage(e), 'error'))}
+                onPress={() =>
+                  void shareFile(result.uri, MIME.pdf, result.title).catch((e: unknown) => showToast(userMessage(e), 'error'))
+                }
               />
-              <Button title={t('pdfTool.compress.keep')} variant="secondary" style={styles.flex} onPress={() => void keepShrunk()} />
+              <Button title={t('pdfTool.keep')} variant="secondary" style={styles.flex} onPress={() => void keepResult()} />
             </View>
           </Card>
         </Animated.View>
       ) : (
         <Button
           title={t(`pdfTool.${tool}.action`)}
-          icon={tool === 'merge' ? 'merge' : tool === 'protect' ? 'lock' : 'compress'}
+          icon={TOOL_ICON[tool]}
           disabled={!canRun}
           onPress={() => {
             if (tool === 'merge') setNaming(true);
             else if (tool === 'protect') void doProtect();
+            else if (tool === 'split') void doSplit();
+            else if (tool === 'numbers') void doNumbers();
             else void doShrink();
           }}
         />

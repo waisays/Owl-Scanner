@@ -5,7 +5,7 @@
 // (web preview: step 4 runs in the background so a browser storage problem cannot block)
 // If any step fails, a friendly error screen with "Try again" is shown instead.
 import { Fragment, useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, AppState, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -18,7 +18,7 @@ import { TesseractHost } from './components/TesseractHost';
 import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
 import { deleteDocuments, listExpiredTrash } from './db/documents';
-import i18n, { detectDeviceLanguage, initI18n } from './i18n';
+import i18n, { changeLanguage, detectDeviceLanguage, initI18n, isRtlLanguage, resolveLanguage } from './i18n';
 import { RootStack } from './navigation/RootStack';
 import { OnboardingScreen } from './screens/onboarding/OnboardingScreen';
 import { useSettingsStore, waitForSettingsHydration } from './store/settingsStore';
@@ -36,7 +36,7 @@ type BootState = 'loading' | 'ready' | 'error';
 async function boot(): Promise<void> {
   await waitForSettingsHydration();
   const saved = useSettingsStore.getState().language;
-  await initI18n(saved ?? detectDeviceLanguage());
+  await initI18n(resolveLanguage(saved));
   ensureBaseDirs();
   if (isWeb) {
     // Browser preview: show the app even if browser storage is unavailable; screens
@@ -80,8 +80,28 @@ export default function App() {
     void start();
   }, [start]);
 
+  // Automatic language: when the app comes back, follow a changed phone language.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next !== 'active' || !i18n.isInitialized) return;
+      if (useSettingsStore.getState().language !== null) return;
+      changeLanguage(detectDeviceLanguage()).catch((e: unknown) => logError('i18n.follow', e));
+    });
+    return () => sub.remove();
+  }, []);
+
+  // Layout direction follows the active language at once (see i18n/index.ts). Listening to
+  // i18next directly works before init too (useTranslation would warn there).
+  const [language, setLanguage] = useState(i18n.language ?? 'en');
+  useEffect(() => {
+    const onChange = (lng: string) => setLanguage(lng);
+    i18n.on('languageChanged', onChange);
+    return () => i18n.off('languageChanged', onChange);
+  }, []);
+  const direction = isRtlLanguage(language) ? 'rtl' : 'ltr';
+
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <GestureHandlerRootView style={[styles.root, { direction }]}>
       <SafeAreaProvider>
         <StatusBar style={themeName === 'dark' ? 'light' : 'dark'} />
         {state === 'ready' ? (

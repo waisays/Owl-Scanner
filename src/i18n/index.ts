@@ -1,7 +1,13 @@
-// i18n/index.ts - i18next setup for English, German and Urdu.
-// The initial language is the saved choice, else the best match of the device locales.
-// Urdu is right-to-left: React Native can only flip the layout direction at startup,
-// so changing between LTR and RTL languages asks the user to restart the app.
+// i18n/index.ts - i18next setup. Languages are registered in RESOURCES as their JSON files
+// are added (the plan has 11: see languages.ts). The language is either the user's manual
+// choice or "Automatic": the best match of the phone's ordered locale list, re-checked when
+// the app returns to the foreground so a changed phone language is followed.
+//
+// Right-to-left (Arabic, Urdu): React Native fixes its NATIVE layout direction at start-up,
+// which would need a restart. To switch instantly, the app root sets the Yoga `direction`
+// style from the active language (see useLayoutDirection in App.tsx), which mirrors every
+// layout at once. The native flag (I18nManager.forceRTL) is updated too, so system parts
+// such as the navigation back gesture match after the next start.
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { I18nManager } from 'react-native';
@@ -10,39 +16,7 @@ import { getLocales } from 'expo-localization';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import ur from './locales/ur.json';
-
-export const SUPPORTED_LANGUAGES = ['en', 'de', 'ur'] as const;
-export type Language = (typeof SUPPORTED_LANGUAGES)[number];
-
-const RTL_LANGUAGES: readonly Language[] = ['ur'];
-
-export const isLanguage = (value: unknown): value is Language =>
-  typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
-
-export const isRtlLanguage = (lang: Language): boolean => RTL_LANGUAGES.includes(lang);
-
-/** Picks the first device locale we support, falling back to English. */
-export function detectDeviceLanguage(): Language {
-  try {
-    for (const locale of getLocales()) {
-      if (isLanguage(locale.languageCode)) return locale.languageCode;
-    }
-  } catch {
-    // getLocales can fail on exotic setups; English is a safe default.
-  }
-  return 'en';
-}
-
-/**
- * Applies the layout direction for a language. Returns true when the native direction
- * differs from what is needed, meaning a restart is required for it to take effect.
- */
-export function applyDirection(lang: Language): boolean {
-  const rtl = isRtlLanguage(lang);
-  I18nManager.allowRTL(rtl);
-  I18nManager.forceRTL(rtl);
-  return I18nManager.isRTL !== rtl;
-}
+import { ENDONYMS, matchLocales, RTL_CODES, type LanguageCode } from './languages';
 
 export const resources = {
   en: { translation: en },
@@ -50,11 +24,51 @@ export const resources = {
   ur: { translation: ur },
 } as const;
 
+export type Language = keyof typeof resources & LanguageCode;
+
+/** Languages the user can pick (those with a translation file). */
+export const SUPPORTED_LANGUAGES = Object.keys(resources) as Language[];
+
+export const isLanguage = (value: unknown): value is Language =>
+  typeof value === 'string' && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+
+export const isRtlLanguage = (lang: string): boolean => (RTL_CODES as readonly string[]).includes(lang);
+
+/** The language's own name, e.g. "Deutsch". */
+export const languageName = (lang: Language): string => ENDONYMS[lang];
+
+/** Best supported match of the phone's ordered locale list, English as fallback. */
+export function detectDeviceLanguage(): Language {
+  try {
+    return matchLocales(getLocales(), SUPPORTED_LANGUAGES, 'en');
+  } catch {
+    // getLocales can fail on exotic setups; English is a safe default.
+    return 'en';
+  }
+}
+
+/** The language the app should show for a saved setting (null = Automatic). */
+export const resolveLanguage = (saved: Language | null): Language => saved ?? detectDeviceLanguage();
+
+/** Current UI language (falls back to English before init). */
+export const currentLanguage = (): Language => (isLanguage(i18n.language) ? i18n.language : 'en');
+
+/** Remembers the native direction for the next start (see the header comment). */
+function persistNativeDirection(lang: Language): void {
+  const rtl = isRtlLanguage(lang);
+  try {
+    I18nManager.allowRTL(rtl);
+    I18nManager.forceRTL(rtl);
+  } catch {
+    // Not available on every platform (web); the root `direction` style still applies.
+  }
+}
+
 let initialized = false;
 
 /** Initializes i18next once with the given language. Safe to call repeatedly. */
 export async function initI18n(lang: Language): Promise<void> {
-  applyDirection(lang);
+  persistNativeDirection(lang);
   if (initialized) {
     await i18n.changeLanguage(lang);
     return;
@@ -70,10 +84,11 @@ export async function initI18n(lang: Language): Promise<void> {
   });
 }
 
-/** Switches language at runtime. Returns true if a restart is needed for RTL/LTR. */
-export async function changeLanguage(lang: Language): Promise<boolean> {
+/** Switches the language at runtime; the UI (and its direction) updates instantly. */
+export async function changeLanguage(lang: Language): Promise<void> {
+  if (i18n.language === lang) return;
   await i18n.changeLanguage(lang);
-  return applyDirection(lang);
+  persistNativeDirection(lang);
 }
 
 export default i18n;

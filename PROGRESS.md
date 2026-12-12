@@ -205,7 +205,7 @@ Unfinished phase 3 items above stay open for later. Replaces the guest-mode deci
 the old language list. Status lines: newest group at the top of "Update 2 log".
 
 ## Phase A - Languages (11, automatic)
-- [ ] A1 Device language detection over the ordered locale list with region mapping
+- [x] A1 Device language detection over the ordered locale list with region mapping
       (pt-BR/pt-PT -> pt, zh-CN/zh-Hans -> zh, es-MX -> es, fr-CA -> fr), English fallback;
       Settings: Automatic (follows device changes) or manual; instant switch
 - [ ] A2 Languages en, de, ur + es, fr, pt, ru, zh (Simplified), hi, ar, id: one JSON each,
@@ -252,6 +252,9 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A1 done: `src/i18n/languages.ts` (11 codes, endonyms, matchLocales), Automatic setting
+  follows phone changes on resume, instant switch incl. RTL via root Yoga `direction`.
+  Next: A2 translation files, one language per commit (es first).
 - Plan recorded. Next: A1 language detection + Automatic setting.
 
 ## Machine-made translations to review

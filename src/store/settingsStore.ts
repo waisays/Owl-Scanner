@@ -11,7 +11,9 @@ export type ThemeMode = 'light' | 'dark' | 'system';
 export type LibraryView = 'grid' | 'list';
 
 type SettingsState = {
+  /** null = Automatic: follow the phone's language (also when it changes later). */
   language: Language | null;
+
   hapticsEnabled: boolean;
   /** Order of document lists in the Library and folders. */
   documentSort: DocumentSort;
@@ -26,7 +28,7 @@ type SettingsState = {
   onboardingDone: boolean;
   /** Ask for fingerprint / screen lock when the app opens or returns after a while. */
   appLock: boolean;
-  setLanguage: (language: Language) => void;
+  setLanguage: (language: Language | null) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
   setThemeMode: (mode: ThemeMode) => void;

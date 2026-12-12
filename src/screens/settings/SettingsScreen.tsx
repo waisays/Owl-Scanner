@@ -1,6 +1,6 @@
-// SettingsScreen.tsx - Appearance (light / dark / follow the phone), language (en / de /
-// ur), haptic feedback and clearing temporary files. Theme changes redraw the app at once. Language changes apply instantly; switching between LTR and RTL asks for an
-// app restart because React Native fixes the layout direction at startup.
+// SettingsScreen.tsx - Appearance (light / dark / follow the phone), language (Automatic =
+// follow the phone, or a fixed language), app lock, haptic feedback and clearing temporary
+// files. Theme and language changes (including right-to-left) apply instantly.
 import { Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
@@ -8,7 +8,14 @@ import { Icon, type IconName } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
-import { changeLanguage, SUPPORTED_LANGUAGES, type Language } from '../../i18n';
+import {
+  changeLanguage,
+  detectDeviceLanguage,
+  languageName,
+  resolveLanguage,
+  SUPPORTED_LANGUAGES,
+  type Language,
+} from '../../i18n';
 import { authenticate, canAuthenticate } from '../../services/biometrics';
 import { successFeedback } from '../../services/haptics';
 import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
@@ -46,13 +53,16 @@ export function SettingsScreen() {
   };
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
 
-  const selectLanguage = async (lang: Language) => {
-    if (lang === i18n.language) return;
+  const savedLanguage = useSettingsStore((s) => s.language);
+
+  /** lang null = Automatic (follow the phone). The UI switches instantly. */
+  const selectLanguage = async (lang: Language | null) => {
+    if (lang === savedLanguage) return;
     try {
       setLanguage(lang);
-      const needsRestart = await changeLanguage(lang);
+      await changeLanguage(resolveLanguage(lang));
       successFeedback();
-      showToast(needsRestart ? t('settings.restartForDirection') : t('settings.languageChanged'), 'success');
+      showToast(t('settings.languageChanged'), 'success');
     } catch (e) {
       logError('settings.language', e);
       showToast(userMessage(e), 'error');
@@ -91,16 +101,22 @@ export function SettingsScreen() {
 
       <SectionHeader title={t('settings.language')} />
       <Card>
+        <ListItem
+          icon="device"
+          iconColor={savedLanguage === null ? 'accent' : 'textFaint'}
+          title={t('settings.languageAuto')}
+          subtitle={t('settings.languageAutoHint', { language: languageName(detectDeviceLanguage()) })}
+          onPress={() => void selectLanguage(null)}
+          trailing={savedLanguage === null ? <Icon name="check" size={20} color={colors.accent} /> : <View />}
+        />
         {SUPPORTED_LANGUAGES.map((lang) => (
           <ListItem
             key={lang}
             icon="globe"
-            iconColor={lang === i18n.language ? 'accent' : 'textFaint'}
-            title={t(`languages.${lang}`)}
+            iconColor={lang === savedLanguage ? 'accent' : 'textFaint'}
+            title={languageName(lang)}
             onPress={() => void selectLanguage(lang)}
-            trailing={
-              lang === i18n.language ? <Icon name="check" size={20} color={colors.accent} /> : <View />
-            }
+            trailing={lang === savedLanguage ? <Icon name="check" size={20} color={colors.accent} /> : <View />}
           />
         ))}
       </Card>

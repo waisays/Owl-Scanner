@@ -1,7 +1,9 @@
 // ListItem.tsx - A row with a round icon badge, title, optional subtitle and trailing
 // element. Uses row layout so it mirrors automatically in RTL (Urdu).
 import type { ReactNode } from 'react';
-import { I18nManager, View } from 'react-native';
+import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { isRtlLanguage } from '../i18n';
 import { colors, radii, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -29,6 +31,8 @@ export function ListItem({
   onLongPress,
 }: Props) {
   const styles = useStyles();
+  // Subscribes to language changes, so the chevron flips the moment Arabic/Urdu is chosen.
+  const { i18n } = useTranslation();
   const content = (
     <>
       <View style={styles.badge}>
@@ -48,7 +52,7 @@ export function ListItem({
       {trailing}
       {showChevron ? (
         // The chevron points "forward", so it flips in RTL.
-        <View style={I18nManager.isRTL ? styles.flip : undefined}>
+        <View style={isRtlLanguage(i18n.language) ? styles.flip : undefined}>
           <Icon name="chevron" size={18} color={colors.textFaint} />
         </View>
       ) : null}

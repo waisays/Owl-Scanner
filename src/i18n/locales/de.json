@@ -244,7 +244,6 @@
     "haptics": "Haptisches Feedback",
     "hapticsHint": "Leichte Vibration beim Tippen",
     "languageChanged": "Sprache geändert",
-    "restartForDirection": "Starte die App neu, um die Leserichtung zu wechseln.",
     "data": "Daten",
     "clearCache": "Temporäre Dateien löschen",
     "cacheCleared": "Temporäre Dateien gelöscht",
@@ -253,12 +252,9 @@
       "light": "Hell",
       "dark": "Dunkel (Nachteule)",
       "system": "Wie am Handy"
-    }
-  },
-  "languages": {
-    "en": "English",
-    "de": "Deutsch",
-    "ur": "اردو"
+    },
+    "languageAuto": "Automatisch",
+    "languageAutoHint": "Folgt deinem Handy: {{language}}"
   },
   "permissions": {
     "cameraTitle": "Kamerazugriff",

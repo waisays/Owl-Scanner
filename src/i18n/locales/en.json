@@ -244,7 +244,6 @@
     "haptics": "Haptic feedback",
     "hapticsHint": "Small vibrations on taps",
     "languageChanged": "Language changed",
-    "restartForDirection": "Restart the app to switch the layout direction.",
     "data": "Data",
     "clearCache": "Clear temporary files",
     "cacheCleared": "Temporary files cleared",
@@ -253,12 +252,9 @@
       "light": "Light",
       "dark": "Dark (night owl)",
       "system": "Same as phone"
-    }
-  },
-  "languages": {
-    "en": "English",
-    "de": "Deutsch",
-    "ur": "اردو"
+    },
+    "languageAuto": "Automatic",
+    "languageAutoHint": "Follows your phone: {{language}}"
   },
   "permissions": {
     "cameraTitle": "Camera access",

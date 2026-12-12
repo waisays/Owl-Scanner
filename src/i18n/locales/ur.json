@@ -244,7 +244,6 @@
     "haptics": "ہیپٹک فیڈبیک",
     "hapticsHint": "ٹیپ پر ہلکی تھرتھراہٹ",
     "languageChanged": "زبان بدل گئی",
-    "restartForDirection": "تحریر کی سمت بدلنے کے لیے ایپ دوبارہ شروع کریں۔",
     "data": "ڈیٹا",
     "clearCache": "عارضی فائلیں صاف کریں",
     "cacheCleared": "عارضی فائلیں صاف ہو گئیں",
@@ -253,12 +252,9 @@
       "light": "روشن",
       "dark": "گہرا (رات کا اُلو)",
       "system": "فون کے مطابق"
-    }
-  },
-  "languages": {
-    "en": "English",
-    "de": "Deutsch",
-    "ur": "اردو"
+    },
+    "languageAuto": "خودکار",
+    "languageAutoHint": "آپ کے فون کے مطابق: {{language}}"
   },
   "permissions": {
     "cameraTitle": "کیمرے تک رسائی",

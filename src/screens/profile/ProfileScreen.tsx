@@ -16,7 +16,7 @@ import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
 import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
 import { useThemeName } from '../../hooks/useThemeName';
-import { isLanguage } from '../../i18n';
+import { currentLanguage, languageName } from '../../i18n';
 import type { TabScreenProps } from '../../navigation/types';
 import { tapFeedback } from '../../services/haptics';
 import { useLibraryStore } from '../../store/libraryStore';
@@ -34,7 +34,7 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   const isDark = useThemeName() === 'dark';
   const [storage, setStorage] = useState<string>('…');
   const version = Constants.expoConfig?.version ?? '1.0.0';
-  const languageCode = isLanguage(i18n.language) ? i18n.language : 'en';
+  const savedLanguage = useSettingsStore((s) => s.language);
   const price = formatProPrice(i18n.language);
 
   useFocusEffect(
@@ -136,7 +136,7 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
             icon="globe"
             iconColor="secondary"
             title={t('profile.language')}
-            subtitle={t(`languages.${languageCode}`)}
+            subtitle={savedLanguage === null ? `${t('settings.languageAuto')} · ${languageName(currentLanguage())}` : languageName(savedLanguage)}
             showChevron
             onPress={() => navigation.navigate('Settings')}
           />

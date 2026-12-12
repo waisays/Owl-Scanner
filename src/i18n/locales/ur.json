@@ -322,7 +322,8 @@
     "sharePdfA4": "پی ڈی ایف کے طور پر شیئر کریں (A4 صفحات)",
     "shareOriginalPdf": "پی ڈی ایف شیئر کریں",
     "buildingPdf": "پی ڈی ایف بن رہی ہے... {{done}} / {{total}}",
-    "openExternally": "کسی اور ایپ میں کھولیں"
+    "openExternally": "کسی اور ایپ میں کھولیں",
+    "pdfShort": "پی ڈی ایف"
   },
   "folder": {
     "emptyTitle": "یہ فولڈر خالی ہے",

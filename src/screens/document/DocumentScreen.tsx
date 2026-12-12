@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
 import { BusyOverlay } from '../../components/BusyOverlay';
-import { Button } from '../../components/Button';
+import { Icon, type IconName } from '../../components/Icon';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
 import { PdfViewer } from '../../native/pdf';
@@ -21,14 +21,14 @@ import { Screen } from '../../components/Screen';
 import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
-import { successFeedback } from '../../services/haptics';
+import { successFeedback, tapFeedback } from '../../services/haptics';
 import { buildPdfFromPages, type PdfPageSize } from '../../services/pdf';
 import { MIME, shareFile } from '../../services/share';
 import { deletePageAndFile, reorderDocumentPages } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, Page } from '../../types/models';
-import { colors, radii, spacing, makeStyles } from '../../theme';
+import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
@@ -224,23 +224,64 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     { key: 'delete', label: t('document.deletePage'), icon: 'trash', destructive: true },
   ];
 
+  const toggleFavorite = async () => {
+    const next = !doc.isFavorite;
+    tapFeedback();
+    if (await useLibraryStore.getState().setFavorite(doc.id, next)) {
+      setDoc({ ...doc, isFavorite: next });
+    }
+  };
+
+  // Round quick actions under the title; everything else lives in the "More" sheet.
+  const quickActions: QuickActionProps[] = [
+    ...(!isPdf
+      ? [
+          {
+            icon: 'plus' as const,
+            label: t('document.addPages'),
+            onPress: () => navigation.navigate('Scan', { documentId: doc.id, folderId: doc.folderId }),
+          },
+        ]
+      : []),
+    ...(isPdf || pages.length > 0
+      ? [{ icon: 'share' as const, label: t('document.pdfShort'), onPress: () => void sharePdf(doc, 'fit') }]
+      : []),
+    ...(!isPdf && pages.length > 0
+      ? [
+          {
+            icon: 'text' as const,
+            label: t('document.readText'),
+            onPress: () => navigation.navigate('ReadText', { documentId: doc.id }),
+          },
+        ]
+      : []),
+    {
+      icon: 'heart' as const,
+      label: doc.isFavorite ? t('ui.unfavorite') : t('ui.favorite'),
+      active: doc.isFavorite,
+      onPress: () => void toggleFavorite(),
+    },
+    { icon: 'grid' as const, label: t('document.more'), onPress: () => setMenu(true) },
+  ];
+
   const header = (
     <View style={styles.header}>
-      <AppText variant="caption" color={isPdf ? 'secondary' : 'textMuted'}>
-        {isPdf ? `${t('document.pdfBadge')} · ` : ''}
-        {t('common.pages', { count: doc.pageCount })} · {t('library.updated', { date: formatShortDate(doc.updatedAt) })}
-      </AppText>
-      <View style={styles.headerRow}>
-        {!isPdf ? (
-          <Button
-            title={t('document.addPages')}
-            icon="plus"
-            variant="secondary"
-            style={styles.flex}
-            onPress={() => navigation.navigate('Scan', { documentId: doc.id, folderId: doc.folderId })}
-          />
+      <View style={styles.metaRow}>
+        {isPdf ? (
+          <View style={styles.pdfChip}>
+            <AppText variant="label" color="secondaryText">
+              {t('document.pdfBadge')}
+            </AppText>
+          </View>
         ) : null}
-        <Button title={t('document.more')} variant="ghost" onPress={() => setMenu(true)} />
+        <AppText variant="caption" color="textMuted" style={styles.flex}>
+          {t('common.pages', { count: doc.pageCount })} · {t('library.updated', { date: formatShortDate(doc.updatedAt) })}
+        </AppText>
+      </View>
+      <View style={styles.quickRow}>
+        {quickActions.map((a) => (
+          <QuickAction key={a.label} {...a} />
+        ))}
       </View>
     </View>
   );
@@ -288,10 +329,12 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
                   style={styles.thumbBox}
                 >
                   <Image source={{ uri: page.imageUri }} style={styles.thumb} resizeMode="cover" />
+                  <View style={styles.pageBadge}>
+                    <AppText variant="label" color="onAccent">
+                      {index + 1}
+                    </AppText>
+                  </View>
                 </PressableScale>
-                <AppText variant="caption" color="textMuted" align="center">
-                  {t('document.pageLabel', { number: index + 1 })}
-                </AppText>
               </Animated.View>
             ))}
           </View>
@@ -338,15 +381,74 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   );
 }
 
+type QuickActionProps = { icon: IconName; label: string; onPress: () => void; active?: boolean };
+
+/** Round icon button with a small label below (document quick actions). */
+function QuickAction({ icon, label, onPress, active }: QuickActionProps) {
+  const styles = useStyles();
+  return (
+    <PressableScale
+      onPress={onPress}
+      style={styles.quick}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={active === undefined ? undefined : { selected: active }}
+      pressedScale={0.92}
+    >
+      <View style={[styles.quickIcon, active && styles.quickIconActive]}>
+        <Icon
+          name={icon}
+          size={22}
+          color={active ? colors.onAccent : colors.accentText}
+          fill={active ? colors.onAccent : 'none'}
+        />
+      </View>
+      <AppText variant="label" color="textMuted" align="center" numberOfLines={1}>
+        {label}
+      </AppText>
+    </PressableScale>
+  );
+}
+
 const useStyles = makeStyles(() => ({
-  header: { gap: spacing.sm },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  header: { gap: spacing.md },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  pdfChip: {
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xxs,
+    borderRadius: radii.pill,
+    backgroundColor: colors.secondarySoft,
+  },
+  quickRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  quick: { flex: 1, alignItems: 'center', gap: spacing.xs },
+  quickIcon: {
+    width: 52,
+    height: 52,
+    borderRadius: radii.pill,
+    backgroundColor: colors.accentSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  quickIconActive: { backgroundColor: colors.accent, ...shadows.glow },
+  pageBadge: {
+    position: 'absolute',
+    top: spacing.sm,
+    start: spacing.sm,
+    minWidth: 26,
+    height: 26,
+    paddingHorizontal: spacing.xs,
+    borderRadius: radii.pill,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   flex: { flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   cell: { width: '47%', gap: spacing.xs },
   thumbBox: {
     aspectRatio: 0.72,
-    borderRadius: radii.md,
+    borderRadius: radii.lg,
+    ...shadows.card,
     overflow: 'hidden',
     backgroundColor: colors.surfaceRaised,
     borderWidth: StyleSheet.hairlineWidth,

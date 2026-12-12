@@ -135,7 +135,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Profile: identity card with library stats, Owl Pro card, night-owl switch, links
 - [x] Scan screen: glowing hero card for smart scan, mode cards (gallery, files; code,
       ID card, book marked Soon), destination chip when scanning into a folder/document
-- [ ] Document view
+- [x] Document view: round quick actions (add pages, PDF, read text, favourite, more),
+      PDF chip, page thumbnails with number badges and soft shadows
 - [ ] Page editor toolbars
 - [x] Paywall (`src/screens/paywall/PaywallScreen.tsx`) + `src/config/plans.ts` (single
       source for plan names, 4.99 EUR price, 20 tasks/day). Subscribe button explains that

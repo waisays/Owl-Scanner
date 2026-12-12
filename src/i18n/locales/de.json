@@ -322,7 +322,8 @@
     "sharePdfA4": "Als PDF teilen (A4-Seiten)",
     "shareOriginalPdf": "PDF teilen",
     "buildingPdf": "PDF wird erstellt... {{done}} / {{total}}",
-    "openExternally": "In anderer App öffnen"
+    "openExternally": "In anderer App öffnen",
+    "pdfShort": "PDF"
   },
   "folder": {
     "emptyTitle": "Dieser Ordner ist leer",

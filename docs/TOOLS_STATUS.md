@@ -23,7 +23,7 @@ own EAS build (native modules).
 | Extract / reorder / rotate / delete PDF pages | Partly | | `screens/document/DocumentScreen.tsx` | Scans: reorder and delete pages work; imported PDFs: not yet |
 | Sign, redact, annotate PDF | Not yet | | | Phase 3 (scans: pen/text markup already works in the page editor) |
 | PDF to images / long image | Not yet | | | Phase 3 |
-| To Word / Excel / slides | Not yet | | | Phase 3 (docx, SheetJS, pptxgenjs are installed) |
+| To Word / Excel / slides | Working (best effort) | Expo Go + full app (text needs OCR: ML Kit or Tesseract) | `services/office.ts` | Word: text per page; Excel: lines to rows, 2+ spaces split cells; slides: page images. Scans only |
 | QR / barcode reader | Not yet | | | Phase 3 (vision-camera code scanner) |
 | Count Cam | Not yet | | | Phase 3 |
 | Owl Solver (AI) | Not yet | | | Phase 3; optional env endpoint, no paid key in the app |

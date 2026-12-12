@@ -277,7 +277,9 @@
     "pdfExport": "The PDF could not be created. Please try again.",
     "share": "The file could not be shared.",
     "shareUnavailable": "Sharing is not available on this device.",
-    "pdfLocked": "This PDF is password protected, so it cannot be changed."
+    "pdfLocked": "This PDF is password protected, so it cannot be changed.",
+    "officeExport": "The Office file could not be created. Please try again.",
+    "officeNeedsScan": "Office export works with scanned documents. Imported PDFs are not supported."
   },
   "review": {
     "title": "Check your pages",
@@ -564,5 +566,9 @@
       "suffix": "numbered",
       "ready": "Numbered copy ready"
     }
+  },
+  "office": {
+    "reading": "Reading page {{done}} of {{total}}",
+    "building": "Building file {{done}} / {{total}}"
   }
 }

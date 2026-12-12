@@ -19,6 +19,8 @@ import { SearchPill } from '../../components/ui/SearchPill';
 import { ToolCard, type ToolTint } from '../../components/ui/ToolCard';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import type { PdfToolKind } from '../../navigation/types';
+import { successFeedback } from '../../services/haptics';
+import { exportOffice, OFFICE_MIME, type OfficeFormat } from '../../services/office';
 import { pdfForDocument } from '../../services/pdf';
 import { MIME, shareFile } from '../../services/share';
 import { showToast } from '../../store/toastStore';
@@ -27,7 +29,7 @@ import { makeStyles, spacing } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 /** Tools that need a document chosen first. */
-type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate';
+type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | OfficeFormat;
 /** Tools that run straight away. */
 type DirectTool = 'scan' | 'photos' | 'files';
 /** Tools with their own screen (PdfToolScreen). */
@@ -64,9 +66,9 @@ const SECTIONS: Section[] = [
     tint: 'teal',
     tools: [
       { id: 'sharePdf', key: 'sharePdf', icon: 'share' },
-      { id: 'soon', key: 'word', icon: 'word' },
-      { id: 'soon', key: 'excel', icon: 'sheet' },
-      { id: 'soon', key: 'slides', icon: 'slides' },
+      { id: 'word', key: 'word', icon: 'word' },
+      { id: 'excel', key: 'excel', icon: 'sheet' },
+      { id: 'slides', key: 'slides', icon: 'slides' },
     ],
   },
   {
@@ -94,8 +96,9 @@ const SECTIONS: Section[] = [
   },
 ];
 
-const isDocTool = (id: ToolId): id is DocTool =>
-  id === 'sharePdf' || id === 'editPages' || id === 'readText' || id === 'translate';
+const DOC_TOOLS: readonly ToolId[] = ['sharePdf', 'editPages', 'readText', 'translate', 'word', 'excel', 'slides'];
+const isDocTool = (id: ToolId): id is DocTool => DOC_TOOLS.includes(id);
+const isOffice = (id: DocTool): id is OfficeFormat => id === 'word' || id === 'excel' || id === 'slides';
 
 export function ToolboxScreen() {
   const styles = useStyles();
@@ -136,8 +139,31 @@ export function ToolboxScreen() {
     }
   };
 
+  /** Builds a Word / Excel / PowerPoint file on the phone and opens the share sheet. */
+  const shareOffice = async (doc: DocumentRecord, format: OfficeFormat) => {
+    try {
+      setExporting(t('pdfTool.working'));
+      const uri = await exportOffice(doc, format, (step, done, total) =>
+        setExporting(
+          step === 'reading'
+            ? t('office.reading', { done: done + 1, total })
+            : t('office.building', { done: done + 1, total }),
+        ),
+      );
+      setExporting(null);
+      successFeedback();
+      await shareFile(uri, OFFICE_MIME[format], doc.title);
+    } catch (e) {
+      logError('toolbox.office', e);
+      showToast(userMessage(e), 'error');
+    } finally {
+      setExporting(null);
+    }
+  };
+
   const runDocTool = (tool: DocTool, doc: DocumentRecord) => {
-    if (tool === 'sharePdf') void sharePdf(doc);
+    if (isOffice(tool)) void shareOffice(doc, tool);
+    else if (tool === 'sharePdf') void sharePdf(doc);
     else if (tool === 'editPages') navigation.navigate('Document', { documentId: doc.id });
     else navigation.navigate('ReadText', { documentId: doc.id });
   };

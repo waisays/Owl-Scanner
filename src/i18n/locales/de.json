@@ -277,7 +277,9 @@
     "pdfExport": "Die PDF konnte nicht erstellt werden. Bitte versuche es erneut.",
     "share": "Die Datei konnte nicht geteilt werden.",
     "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
-    "pdfLocked": "Diese PDF ist passwortgeschützt und kann nicht verändert werden."
+    "pdfLocked": "Diese PDF ist passwortgeschützt und kann nicht verändert werden.",
+    "officeExport": "Die Office-Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "officeNeedsScan": "Der Office-Export funktioniert mit gescannten Dokumenten. Importierte PDFs werden nicht unterstützt."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -564,5 +566,9 @@
       "suffix": "nummeriert",
       "ready": "Nummerierte Kopie fertig"
     }
+  },
+  "office": {
+    "reading": "Lese Seite {{done}} von {{total}}",
+    "building": "Erstelle Datei {{done}} / {{total}}"
   }
 }

@@ -157,6 +157,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] PDF tools group 1: Join PDFs, Password lock (AES-256), Shrink size -
       `src/services/pdfTools.ts`, `src/screens/tools/PdfToolScreen.tsx`, opened from Toolbox
 - [x] PDF tools group 2: Split / extract pages ("1-3, 5, 8-"), Page numbers
+- [x] Office export (best effort, on-device): Word (OCR text), Excel (lines to rows/cells),
+      PowerPoint (page images) - `src/services/office.ts`, Toolbox Convert cards
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

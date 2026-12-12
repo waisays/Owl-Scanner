@@ -16,6 +16,8 @@ export type ErrorKey =
   | 'errors.translate'
   | 'errors.pdfExport'
   | 'errors.pdfLocked'
+  | 'errors.officeExport'
+  | 'errors.officeNeedsScan'
   | 'errors.share'
   | 'errors.shareUnavailable'
   | 'errors.fullAppOnly';

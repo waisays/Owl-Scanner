@@ -483,5 +483,23 @@
         "body": "Helps keep Owl Scanner free of paid cloud services"
       }
     }
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Let's scan",
+    "step": "{{current}} of {{total}}",
+    "scan": {
+      "title": "Paper in, PDF out",
+      "body": "Point the camera at any page. The owl finds the edges, straightens it and keeps it sharp."
+    },
+    "read": {
+      "title": "The owl reads for you",
+      "body": "Copy the text from a page, search it later and translate it, right on your phone."
+    },
+    "private": {
+      "title": "Yours, and offline",
+      "body": "Scans stay on this device. No account needed, and the tools work without internet."
+    }
   }
 }

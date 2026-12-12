@@ -22,12 +22,15 @@ type SettingsState = {
   /** Last used translation pair, so the next translation starts there. */
   translateFrom: TranslateLanguageCode;
   translateTo: TranslateLanguageCode;
+  /** true once the welcome slides were finished or skipped. */
+  onboardingDone: boolean;
   setLanguage: (language: Language) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setLibraryView: (view: LibraryView) => void;
   setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
+  finishOnboarding: () => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -40,12 +43,14 @@ export const useSettingsStore = create<SettingsState>()(
       libraryView: 'grid',
       translateFrom: 'de',
       translateTo: 'en',
+      onboardingDone: false,
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
       setThemeMode: (themeMode) => set({ themeMode }),
       setLibraryView: (libraryView) => set({ libraryView }),
       setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
+      finishOnboarding: () => set({ onboardingDone: true }),
     }),
     {
       name: 'owl-settings',
@@ -60,6 +65,7 @@ export const useSettingsStore = create<SettingsState>()(
         libraryView: s.libraryView,
         translateFrom: s.translateFrom,
         translateTo: s.translateTo,
+        onboardingDone: s.onboardingDone,
       }),
     },
   ),

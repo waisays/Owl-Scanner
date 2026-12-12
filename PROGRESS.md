@@ -143,7 +143,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       source for plan names, 4.99 EUR price, 20 tasks/day). Subscribe button explains that
       subscriptions open with the store release until phase 6 billing is connected
 - [x] Settings: Appearance section (light / dark / same as phone), new sun, moon, device icons
-- [ ] Onboarding (3 skippable screens)
+- [x] Onboarding: 3 skippable welcome slides on first start (`src/screens/onboarding`),
+      persisted settings.onboardingDone
 - [ ] Empty states, bottom sheets, skeletons, haptics pass
 - [ ] Accessibility labels and font scaling pass
 

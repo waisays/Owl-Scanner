@@ -483,5 +483,23 @@
         "body": "Hilft, Owl Scanner frei von bezahlten Cloud-Diensten zu halten"
       }
     }
+  },
+  "onboarding": {
+    "skip": "Überspringen",
+    "next": "Weiter",
+    "start": "Los scannen",
+    "step": "{{current}} von {{total}}",
+    "scan": {
+      "title": "Papier rein, PDF raus",
+      "body": "Halte die Kamera auf eine Seite. Die Eule findet die Kanten, begradigt sie und hält sie scharf."
+    },
+    "read": {
+      "title": "Die Eule liest für dich",
+      "body": "Text einer Seite kopieren, später durchsuchen und übersetzen, direkt auf deinem Handy."
+    },
+    "private": {
+      "title": "Deins, und offline",
+      "body": "Scans bleiben auf diesem Gerät. Kein Konto nötig, und die Werkzeuge funktionieren ohne Internet."
+    }
   }
 }

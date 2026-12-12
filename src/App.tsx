@@ -17,6 +17,7 @@ import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
 import i18n, { detectDeviceLanguage, initI18n } from './i18n';
 import { RootStack } from './navigation/RootStack';
+import { OnboardingScreen } from './screens/onboarding/OnboardingScreen';
 import { useSettingsStore, waitForSettingsHydration } from './store/settingsStore';
 import { colors, spacing, makeStyles, applyTheme, getThemeName } from './theme';
 import { useThemeName } from './hooks/useThemeName';
@@ -50,6 +51,7 @@ export default function App() {
   if (getThemeName() !== themeName) applyTheme(themeName);
   const styles = useStyles();
   const [state, setState] = useState<BootState>('loading');
+  const onboardingDone = useSettingsStore((s) => s.onboardingDone);
 
   const start = useCallback(async () => {
     setState('loading');
@@ -74,7 +76,7 @@ export default function App() {
         <StatusBar style={themeName === 'dark' ? 'light' : 'dark'} />
         {state === 'ready' ? (
           <Fragment key={themeName}>
-            <RootStack />
+            {onboardingDone ? <RootStack /> : <OnboardingScreen />}
             <ToastHost />
             <TesseractHost />
           </Fragment>

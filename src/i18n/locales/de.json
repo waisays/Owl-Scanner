@@ -189,7 +189,10 @@
     "editor": "Diese Bearbeitung konnte nicht angewendet werden. Bitte versuche es erneut.",
     "ocr": "Der Text dieser Seite konnte nicht gelesen werden. Bitte versuch es erneut.",
     "translate": "Die Übersetzung ist fehlgeschlagen. Prüfe für den ersten Download deine Internetverbindung und versuch es erneut.",
-    "fullAppOnly": "Dafür brauchst du die volle Owl Scanner App."
+    "fullAppOnly": "Dafür brauchst du die volle Owl Scanner App.",
+    "pdfExport": "Die PDF konnte nicht erstellt werden. Bitte versuche es erneut.",
+    "share": "Die Datei konnte nicht geteilt werden.",
+    "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -234,7 +237,12 @@
     "more": "Mehr",
     "noPages": "Dieses Dokument hat noch keine Seiten.",
     "editPage": "Seite bearbeiten",
-    "readText": "Text lesen"
+    "readText": "Text lesen",
+    "sharePdf": "Als PDF teilen",
+    "sharePdfA4": "Als PDF teilen (A4-Seiten)",
+    "shareOriginalPdf": "PDF teilen",
+    "buildingPdf": "PDF wird erstellt... {{done}} / {{total}}",
+    "openExternally": "In anderer App öffnen"
   },
   "folder": {
     "emptyTitle": "Dieser Ordner ist leer",
@@ -343,7 +351,8 @@
       "ru": "Russisch",
       "uk": "Ukrainisch",
       "zh": "Chinesisch"
-    }
+    },
+    "shareToApp": "Text an eine Übersetzer-App senden"
   },
   "fullApp": {
     "title": "Dafür brauchst du die volle Owl Scanner App",

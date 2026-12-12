@@ -114,7 +114,23 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
 
   return (
     <Screen edges={['bottom']}>
-      {!translateReady ? <FullAppCard feature={t('translate.title')} /> : null}
+      {!translateReady ? (
+        <>
+          <FullAppCard feature={t('translate.title')} compact />
+          {/* Fallback: hand the text to any translator app installed on the phone. */}
+          <Button
+            title={t('translate.shareToApp')}
+            icon="share"
+            variant="secondary"
+            onPress={() =>
+              void Share.share({ message: text }).catch((e: unknown) => {
+                logError('translate.shareOriginal', e);
+                showToast(userMessage(e), 'error');
+              })
+            }
+          />
+        </>
+      ) : null}
       <View style={styles.pair}>
         <View style={styles.side}>
           <AppText variant="label" color="textMuted">

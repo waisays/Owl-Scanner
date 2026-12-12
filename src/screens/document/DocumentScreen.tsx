@@ -1,7 +1,7 @@
 // DocumentScreen.tsx - One document. Scans show a grid of their pages (tap = open the
 // page viewer, long-press = edit, move earlier/later or delete); imported PDFs are shown with
 // PdfViewer (react-native-pdf on phones, the browser viewer on web). The action row adds
-// pages (scans) and opens a menu to rename, move to another folder or delete the document. Data reloads every time the screen gains
+// pages (scans) and opens a menu to share as PDF, rename, move to another folder or delete the document. Data reloads every time the screen gains
 // focus, so pages added through the scan flow appear right away.
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, View } from 'react-native';
@@ -9,6 +9,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
@@ -21,6 +22,8 @@ import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
+import { buildPdfFromPages, type PdfPageSize } from '../../services/pdf';
+import { MIME, shareFile } from '../../services/share';
 import { deletePageAndFile, reorderDocumentPages } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
@@ -29,7 +32,7 @@ import { colors, radii, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
-type DocAction = 'text' | 'rename' | 'move' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'text' | 'rename' | 'move' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
@@ -48,6 +51,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const [renaming, setRenaming] = useState(false);
   const [pageMenu, setPageMenu] = useState<Page | null>(null);
   const [pdfFailed, setPdfFailed] = useState(false);
+  const [busyMessage, setBusyMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -115,8 +119,34 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     ]);
   };
 
+  /** Builds a PDF of all pages (imported PDFs are shared as they are) and opens the share sheet. */
+  const sharePdf = async (current: DocumentRecord, pageSize: PdfPageSize) => {
+    try {
+      let uri = current.sourceUri;
+      if (current.kind === 'scan') {
+        setBusyMessage(t('document.buildingPdf', { done: 0, total: pages.length }));
+        uri = await buildPdfFromPages(current.title, pages, {
+          pageSize,
+          onProgress: (done, total) => setBusyMessage(t('document.buildingPdf', { done, total })),
+        });
+      }
+      setBusyMessage(null);
+      if (!uri) throw new Error('document has no file');
+      await shareFile(uri, MIME.pdf, current.title);
+    } catch (e) {
+      logError('document.sharePdf', e);
+      showToast(userMessage(e), 'error');
+    } finally {
+      setBusyMessage(null);
+    }
+  };
+
   const onDocAction = (action: DocAction) => {
     if (!doc) return;
+    if (action === 'pdf' || action === 'pdfA4') {
+      void sharePdf(doc, action === 'pdfA4' ? 'a4' : 'fit');
+      return;
+    }
     if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
     else if (action === 'rename') setRenaming(true);
     else if (action === 'move') setMoveSheet(true);
@@ -157,6 +187,14 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const isPdf = doc.kind === 'pdf';
 
   const docChoices: Choice<DocAction>[] = [
+    ...(isPdf
+      ? [{ key: 'pdf' as const, label: t('document.shareOriginalPdf'), icon: 'share' as const }]
+      : pages.length > 0
+        ? [
+            { key: 'pdf' as const, label: t('document.sharePdf'), icon: 'share' as const },
+            { key: 'pdfA4' as const, label: t('document.sharePdfA4'), icon: 'file' as const },
+          ]
+        : []),
     // Text reading needs page images, so imported PDFs do not get it (yet).
     ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },
@@ -295,6 +333,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
         }}
         onCancel={() => setRenaming(false)}
       />
+      <BusyOverlay visible={busyMessage !== null} message={busyMessage ?? ''} />
     </Screen>
   );
 }

@@ -189,7 +189,10 @@
     "editor": "This edit could not be applied. Please try again.",
     "ocr": "The text on this page could not be read. Please try again.",
     "translate": "The translation failed. Check your internet connection for the first download and try again.",
-    "fullAppOnly": "This needs the full Owl Scanner app."
+    "fullAppOnly": "This needs the full Owl Scanner app.",
+    "pdfExport": "The PDF could not be created. Please try again.",
+    "share": "The file could not be shared.",
+    "shareUnavailable": "Sharing is not available on this device."
   },
   "review": {
     "title": "Check your pages",
@@ -234,7 +237,12 @@
     "more": "More",
     "noPages": "This document has no pages yet.",
     "editPage": "Edit page",
-    "readText": "Read text"
+    "readText": "Read text",
+    "sharePdf": "Share as PDF",
+    "sharePdfA4": "Share as PDF (A4 pages)",
+    "shareOriginalPdf": "Share PDF",
+    "buildingPdf": "Creating PDF... {{done}} / {{total}}",
+    "openExternally": "Open in another app"
   },
   "folder": {
     "emptyTitle": "This folder is empty",
@@ -343,7 +351,8 @@
       "ru": "Russian",
       "uk": "Ukrainian",
       "zh": "Chinese"
-    }
+    },
+    "shareToApp": "Send the text to a translator app"
   },
   "fullApp": {
     "title": "This needs the full Owl Scanner app",

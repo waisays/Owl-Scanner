@@ -88,7 +88,8 @@ assumed to be in the 0..1 range), text/watermark font rendering and positions in
       all pages with headings). Opened from the page viewer header, the page long-press menu
       and the document "More" menu. Unread pages are read on open; editing a page image
       clears its stored text. Uses expo-clipboard (new native module: needs a new dev build).
-- [ ] Urdu/Arabic OCR via tesseract.js in hidden WebView, traineddata on demand
+- [x] Urdu/Arabic OCR via tesseract.js in hidden WebView, traineddata on demand -
+      `src/services/tesseract.ts`, `src/components/TesseractHost.tsx` (commit a8fdf87)
 - [x] On-device translation with ML Kit translate-text - `src/services/translate.ts`,
       `src/screens/document/TranslateScreen.tsx` (16 languages incl. en/de/ur/ar, swap,
       last pair remembered, paragraph-by-paragraph so line breaks survive, copy/share).
@@ -113,13 +114,19 @@ https://owl.pdfsimpler.com (NOT created yet; EXPO_PUBLIC_API_URL; app fully work
 Payments: Google Play Billing behind src/services/billing/ (+ StripeProvider stub for a
 future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switch.
 
-## Phase 1 - Expo Go stability
-- [ ] Every src/native wrapper checks native registration (TurboModuleRegistry.get /
+## Phase 1 - Expo Go stability - DONE (code; verify in Expo Go on a phone)
+- [x] Every src/native wrapper checks native registration (TurboModuleRegistry.get /
       NativeModules / UIManager / expo optional module) BEFORE require; never loaded in
-      Expo Go or web; nothing throws during render (fixes Scan screen crash in Expo Go)
-- [ ] Core flow in Expo Go: capture with expo-camera, gallery, crop, filters, save,
+      Expo Go or web; nothing throws during render (fixes Scan screen crash in Expo Go) - 18f671e
+- [x] Core flow in Expo Go: capture with expo-camera, gallery, crop, filters, save,
       PDF export, OCR fallback via tesseract.js in a WebView
-- [ ] "Needs the full app" card only where truly impossible, always with the fallback
+      - camera: `src/screens/scan/CameraCaptureScreen.tsx` (used when ML Kit scanner is
+        missing), retake via system camera; OCR: ML Kit for Latin, Tesseract otherwise (a8fdf87)
+      - PDF export: `src/services/pdf.ts` (pdf-lib, fit or A4 pages) + `src/services/share.ts`,
+        Document "More" menu: Share as PDF / Share as PDF (A4) / Share PDF (imported)
+- [x] "Needs the full app" card only where truly impossible, always with the fallback
+      (PDF viewer: open in another app; Translate: send text to a translator app; Scan:
+      camera fallback; OCR: Tesseract; page editor card only in the web preview)
 
 ## Phase 2 - Full design on every screen
 - [ ] Toolbox (tool cards: Convert, Edit, AI, Import), Profile, Scan, document view,

@@ -14,6 +14,9 @@ export type ErrorKey =
   | 'errors.editor'
   | 'errors.ocr'
   | 'errors.translate'
+  | 'errors.pdfExport'
+  | 'errors.share'
+  | 'errors.shareUnavailable'
   | 'errors.fullAppOnly';
 
 export class AppError extends Error {

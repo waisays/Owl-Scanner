@@ -24,6 +24,8 @@ type SettingsState = {
   translateTo: TranslateLanguageCode;
   /** true once the welcome slides were finished or skipped. */
   onboardingDone: boolean;
+  /** Ask for fingerprint / screen lock when the app opens or returns after a while. */
+  appLock: boolean;
   setLanguage: (language: Language) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
@@ -31,6 +33,7 @@ type SettingsState = {
   setLibraryView: (view: LibraryView) => void;
   setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
   finishOnboarding: () => void;
+  setAppLock: (enabled: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -44,6 +47,7 @@ export const useSettingsStore = create<SettingsState>()(
       translateFrom: 'de',
       translateTo: 'en',
       onboardingDone: false,
+      appLock: false,
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
@@ -51,6 +55,7 @@ export const useSettingsStore = create<SettingsState>()(
       setLibraryView: (libraryView) => set({ libraryView }),
       setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
       finishOnboarding: () => set({ onboardingDone: true }),
+      setAppLock: (appLock) => set({ appLock }),
     }),
     {
       name: 'owl-settings',
@@ -66,6 +71,7 @@ export const useSettingsStore = create<SettingsState>()(
         translateFrom: s.translateFrom,
         translateTo: s.translateTo,
         onboardingDone: s.onboardingDone,
+        appLock: s.appLock,
       }),
     },
   ),

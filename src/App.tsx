@@ -10,6 +10,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppLockGate } from './components/AppLockGate';
 import { AppText } from './components/AppText';
 import { Button } from './components/Button';
 import { OwlLogo } from './components/OwlLogo';
@@ -85,7 +86,9 @@ export default function App() {
         <StatusBar style={themeName === 'dark' ? 'light' : 'dark'} />
         {state === 'ready' ? (
           <Fragment key={themeName}>
-            {onboardingDone ? <RootStack /> : <OnboardingScreen />}
+            <AppLockGate>
+              {onboardingDone ? <RootStack /> : <OnboardingScreen />}
+            </AppLockGate>
             <ToastHost />
             <TesseractHost />
           </Fragment>

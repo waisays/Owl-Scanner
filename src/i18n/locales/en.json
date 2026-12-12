@@ -639,5 +639,18 @@
     "daysLeft_other": "{{count}} days left",
     "oldest_one": "The next document leaves the trash in {{count}} day.",
     "oldest_other": "The next document leaves the trash in {{count}} days."
+  },
+  "lock": {
+    "section": "Privacy",
+    "setting": "Lock the app",
+    "settingHint": "Fingerprint, face or screen lock when Owl Scanner opens",
+    "reason": "Unlock Owl Scanner",
+    "confirmReason": "Confirm it is you",
+    "title": "Owl Scanner is locked",
+    "body": "Your documents stay private until you unlock.",
+    "unlock": "Unlock",
+    "noScreenLock": "Set up a screen lock or fingerprint in your phone settings first.",
+    "enabled": "App lock is on",
+    "disabled": "App lock is off"
   }
 }

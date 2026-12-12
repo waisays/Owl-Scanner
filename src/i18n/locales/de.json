@@ -639,5 +639,18 @@
     "daysLeft_other": "noch {{count}} Tage",
     "oldest_one": "Das nächste Dokument verlässt den Papierkorb in {{count}} Tag.",
     "oldest_other": "Das nächste Dokument verlässt den Papierkorb in {{count}} Tagen."
+  },
+  "lock": {
+    "section": "Privatsphäre",
+    "setting": "App sperren",
+    "settingHint": "Fingerabdruck, Gesicht oder Displaysperre beim Öffnen",
+    "reason": "Owl Scanner entsperren",
+    "confirmReason": "Bestätige, dass du es bist",
+    "title": "Owl Scanner ist gesperrt",
+    "body": "Deine Dokumente bleiben privat, bis du entsperrst.",
+    "unlock": "Entsperren",
+    "noScreenLock": "Richte zuerst eine Displaysperre oder einen Fingerabdruck in den Handy-Einstellungen ein.",
+    "enabled": "App-Sperre ist an",
+    "disabled": "App-Sperre ist aus"
   }
 }

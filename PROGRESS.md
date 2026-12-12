@@ -165,6 +165,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       - `src/services/imageExport.ts`; imported PDFs not supported (no renderer)
 - [x] Trash: SQLite v3 (`documents.trashed_at`), delete = move to trash, Trash screen
       (Profile > Trash) with restore / delete for good / empty, auto-purge after 30 days
+- [x] App lock (Settings > Privacy): fingerprint / face / screen lock at start and after
+      30 s in the background - `src/services/biometrics.ts`, `src/components/AppLockGate.tsx`
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

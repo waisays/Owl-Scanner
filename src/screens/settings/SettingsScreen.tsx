@@ -9,6 +9,7 @@ import { ListItem } from '../../components/ListItem';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
 import { changeLanguage, SUPPORTED_LANGUAGES, type Language } from '../../i18n';
+import { authenticate, canAuthenticate } from '../../services/biometrics';
 import { successFeedback } from '../../services/haptics';
 import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
@@ -28,6 +29,21 @@ export function SettingsScreen() {
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);
   const themeMode = useSettingsStore((s) => s.themeMode);
+  const appLock = useSettingsStore((s) => s.appLock);
+  const setAppLock = useSettingsStore((s) => s.setAppLock);
+
+  /** Turning the lock on (or off) needs a successful check, so nobody locks you out. */
+  const toggleAppLock = async (next: boolean) => {
+    if (!(await canAuthenticate())) {
+      showToast(t('lock.noScreenLock'), 'error');
+      return;
+    }
+    if (await authenticate(t('lock.confirmReason'))) {
+      setAppLock(next);
+      successFeedback();
+      showToast(next ? t('lock.enabled') : t('lock.disabled'), 'success');
+    }
+  };
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
 
   const selectLanguage = async (lang: Language) => {
@@ -102,6 +118,25 @@ export function SettingsScreen() {
               onValueChange={setHapticsEnabled}
               trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
               thumbColor={hapticsEnabled ? colors.accent : colors.textMuted}
+            />
+          }
+        />
+      </Card>
+
+      <SectionHeader title={t('lock.section')} />
+      <Card>
+        <ListItem
+          icon="lock"
+          iconColor="accent"
+          title={t('lock.setting')}
+          subtitle={t('lock.settingHint')}
+          trailing={
+            <Switch
+              value={appLock}
+              onValueChange={(v) => void toggleAppLock(v)}
+              trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
+              thumbColor={appLock ? colors.accent : colors.textMuted}
+              accessibilityLabel={t('lock.setting')}
             />
           }
         />

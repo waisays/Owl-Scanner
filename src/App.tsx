@@ -12,6 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppText } from './components/AppText';
 import { Button } from './components/Button';
 import { OwlLogo } from './components/OwlLogo';
+import { TesseractHost } from './components/TesseractHost';
 import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
 import i18n, { detectDeviceLanguage, initI18n } from './i18n';
@@ -75,6 +76,7 @@ export default function App() {
           <Fragment key={themeName}>
             <RootStack />
             <ToastHost />
+            <TesseractHost />
           </Fragment>
         ) : state === 'loading' ? (
           <View style={styles.center}>

@@ -113,7 +113,8 @@
     "pdfImported_one": "PDF zur Bibliothek hinzugefügt",
     "pdfImported_other": "{{count}} PDFs zur Bibliothek hinzugefügt",
     "skippedFiles": "Übersprungen, da kein Bild oder PDF: {{names}}",
-    "defaultTitle": "Scan {{date}}"
+    "defaultTitle": "Scan {{date}}",
+    "cameraFallbackHint": "Kamerafotos; Kanten später mit Zuschneiden begradigen"
   },
   "toolbox": {
     "title": "Werkzeuge",
@@ -308,7 +309,8 @@
     "pdfNotSupported": "Textlesen funktioniert mit gescannten Seiten. Importierte PDFs werden noch nicht unterstützt.",
     "unsavedTitle": "Textänderungen verwerfen?",
     "unsavedBody": "Deine Änderungen an diesem Text sind nicht gespeichert.",
-    "translate": "Übersetzen"
+    "translate": "Übersetzen",
+    "tesseractNote": "Das Lesen läuft auf deinem Handy mit der Open-Source-Engine Tesseract. Beim ersten Mal werden ihre Sprachdaten einmalig geladen (Internet nötig)."
   },
   "translate": {
     "title": "Übersetzen",
@@ -357,5 +359,11 @@
     "favorite": "Zu Favoriten hinzufügen",
     "unfavorite": "Aus Favoriten entfernen",
     "loading": "Wird geladen"
+  },
+  "camera": {
+    "hint": "Halte die Seite im Rahmen. Ein Foto pro Seite.",
+    "shutter": "Foto aufnehmen",
+    "done_one": "Fertig ({{count}})",
+    "done_other": "Fertig ({{count}})"
   }
 }

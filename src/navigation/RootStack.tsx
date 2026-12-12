@@ -17,6 +17,7 @@ import { TranslateScreen } from '../screens/document/TranslateScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
+import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { colors, getThemeName } from '../theme';
@@ -76,6 +77,11 @@ export function RootStack() {
           name="ScanReview"
           component={ScanReviewScreen}
           options={{ title: t('review.title') }}
+        />
+        <Stack.Screen
+          name="CameraCapture"
+          component={CameraCaptureScreen}
+          options={{ headerShown: false, animation: 'slide_from_bottom' }}
         />
         <Stack.Screen name="Document" component={DocumentScreen} options={{ title: '' }} />
         <Stack.Screen name="Folder" component={FolderScreen} options={{ title: '' }} />

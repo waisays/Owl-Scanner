@@ -85,6 +85,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     [
+      'expo-camera',
+      {
+        cameraPermission: 'Owl Scanner uses the camera to scan documents.',
+        microphonePermission: false,
+        recordAudioAndroid: false,
+      },
+    ],
+    [
       'expo-image-picker',
       {
         photosPermission: 'Owl Scanner needs access to your photos to import images as documents.',

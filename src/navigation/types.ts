@@ -17,6 +17,8 @@ export type RootStackParamList = {
   /** Optional target: scan straight into a folder or append to a document. */
   Scan: { folderId?: string | null; documentId?: string | null } | undefined;
   ScanReview: undefined;
+  /** expo-camera multi-shot capture (fallback when the ML Kit scanner is missing). */
+  CameraCapture: { folderId?: string | null; documentId?: string | null } | undefined;
   Document: { documentId: string };
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };

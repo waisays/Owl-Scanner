@@ -113,7 +113,8 @@
     "pdfImported_one": "PDF added to your library",
     "pdfImported_other": "{{count}} PDFs added to your library",
     "skippedFiles": "Skipped files that are not images or PDFs: {{names}}",
-    "defaultTitle": "Scan {{date}}"
+    "defaultTitle": "Scan {{date}}",
+    "cameraFallbackHint": "Camera photos; straighten edges later with Crop"
   },
   "toolbox": {
     "title": "Toolbox",
@@ -308,7 +309,8 @@
     "pdfNotSupported": "Text reading works on scanned pages. Imported PDFs are not supported yet.",
     "unsavedTitle": "Discard text changes?",
     "unsavedBody": "Your edits to this text have not been saved.",
-    "translate": "Translate"
+    "translate": "Translate",
+    "tesseractNote": "Reading runs on your phone with the open-source Tesseract engine. The first time, its language data is downloaded once (internet needed)."
   },
   "translate": {
     "title": "Translate",
@@ -357,5 +359,11 @@
     "favorite": "Add to favourites",
     "unfavorite": "Remove from favourites",
     "loading": "Loading"
+  },
+  "camera": {
+    "hint": "Hold the page inside the frame. Take one photo per page.",
+    "shutter": "Take photo",
+    "done_one": "Done ({{count}})",
+    "done_other": "Done ({{count}})"
   }
 }

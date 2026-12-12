@@ -10,10 +10,12 @@
 import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
-import { getDocumentScanner } from '../native/scanner';
+import { getDocumentScanner, isScannerAvailable } from '../native/scanner';
 import { AppError, logError } from '../utils/errors';
 import { ensureCameraPermission } from '../utils/permissions';
 import { toFileUri } from '../utils/paths';
+
+export { isScannerAvailable };
 
 const MAX_GALLERY_PICK = 50;
 
@@ -37,6 +39,22 @@ export async function scanWithCamera(maxPages?: number): Promise<string[] | null
     return maxPages ? images.slice(0, maxPages) : images;
   } catch (e) {
     logError('scanWithCamera', e);
+    throw new AppError('errors.scanner', e);
+  }
+}
+
+/**
+ * One photo with the system camera app (expo-image-picker). Works everywhere, including
+ * Expo Go; used for "retake" when the ML Kit scanner is not available.
+ */
+export async function takeOnePhoto(): Promise<string | null> {
+  if (!(await ensureCameraPermission())) return null;
+  try {
+    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.92, exif: false });
+    if (result.canceled || result.assets.length === 0) return null;
+    return result.assets[0].uri;
+  } catch (e) {
+    logError('takeOnePhoto', e);
     throw new AppError('errors.scanner', e);
   }
 }

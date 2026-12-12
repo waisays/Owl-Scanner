@@ -23,7 +23,7 @@ import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
-import { isOcrAvailable, recognizeText } from '../../services/ocr';
+import { defaultOcrLanguages, isOcrAvailable, ocrEngineFor, recognizeText } from '../../services/ocr';
 import { showToast } from '../../store/toastStore';
 import type { Page } from '../../types/models';
 import { colors, radii, spacing, typography, makeStyles } from '../../theme';
@@ -267,7 +267,7 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
         : null}
 
       <AppText variant="caption" color="textFaint" align="center">
-        {t('ocr.scriptNote')}
+        {ocrEngineFor(defaultOcrLanguages()) === 'tesseract' ? t('ocr.tesseractNote') : t('ocr.scriptNote')}
       </AppText>
 
       <BusyOverlay

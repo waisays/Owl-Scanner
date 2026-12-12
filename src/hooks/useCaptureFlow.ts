@@ -6,7 +6,14 @@
 import { useCallback, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { pickFiles, pickImagesFromGallery, scanWithCamera, titleFromFileName } from '../services/scanner';
+import {
+  isScannerAvailable,
+  pickFiles,
+  pickImagesFromGallery,
+  scanWithCamera,
+  takeOnePhoto,
+  titleFromFileName,
+} from '../services/scanner';
 import { importPdf, normalizeImages } from '../services/storage';
 import { successFeedback } from '../services/haptics';
 import { useLibraryStore } from '../store/libraryStore';
@@ -57,10 +64,18 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
   const scan = useCallback(
     (target: CaptureTarget = {}) =>
       run('capture.scan', async () => {
+        // Without the ML Kit scanner (Expo Go, no Play services) use our own camera screen.
+        if (!isScannerAvailable()) {
+          navigation.navigate('CameraCapture', {
+            folderId: target.folderId ?? null,
+            documentId: target.documentId ?? null,
+          });
+          return;
+        }
         const uris = await scanWithCamera();
         if (uris) await addToDraft(uris, target);
       }),
-    [addToDraft, run],
+    [addToDraft, navigation, run],
   );
 
   const gallery = useCallback(
@@ -105,7 +120,7 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
       // A holder object, because TypeScript does not track assignments made in closures.
       const box: { page: DraftPage | null } = { page: null };
       await run('capture.retake', async () => {
-        const uris = await scanWithCamera(1);
+        const uris = isScannerAvailable() ? await scanWithCamera(1) : await takeOnePhoto().then((u) => (u ? [u] : null));
         if (!uris) return;
         setBusyMessage(t('scan.working'));
         const [page] = await normalizeImages(uris.slice(0, 1));

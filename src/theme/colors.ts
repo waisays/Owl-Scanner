@@ -49,6 +49,9 @@ const darkPalette = {
   shadow: '#000000',
   skeleton: '#1E2A40',
   transparent: 'transparent',
+  // Camera viewfinder: always dark, whatever the app theme.
+  cameraBackground: '#000000',
+  cameraScrim: 'rgba(0, 0, 0, 0.55)',
 
   // Owl logo parts (kept here so the logo also follows the theme).
   owlBody: '#3B2F5C',

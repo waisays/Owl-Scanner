@@ -11,7 +11,8 @@ import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
-import { DocumentRow } from '../../components/DocumentRow';
+import { DocumentCard } from '../../components/ui/DocumentCard';
+import { Grid } from '../../components/ui/Grid';
 import { EmptyState } from '../../components/EmptyState';
 import { PromptModal } from '../../components/PromptModal';
 import { Screen } from '../../components/Screen';
@@ -36,6 +37,7 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
   const { t } = useTranslation();
   const capture = useCaptureFlow();
   const sort = useSettingsStore((s) => s.documentSort);
+  const view = useSettingsStore((s) => s.libraryView);
   const [folder, setFolder] = useState<Folder | null>(null);
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -77,6 +79,13 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
   useLayoutEffect(() => {
     navigation.setOptions({ title: folder?.name ?? '' });
   }, [navigation, folder?.name]);
+
+  const openDocument = (doc: DocumentRecord) =>
+    selection.onRowPress(doc.id, () => navigation.navigate('Document', { documentId: doc.id }));
+
+  const toggleFavorite = async (doc: DocumentRecord) => {
+    if (await useLibraryStore.getState().setFavorite(doc.id, !doc.isFavorite)) await load();
+  };
 
   const rename = async (name: string) => {
     setRenaming(false);
@@ -139,19 +148,34 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
       ) : documents.length > 0 ? (
         <Animated.View entering={FadeInDown.duration(350)} style={styles.list}>
           {selection.bar}
-          <Card>
-            {documents.map((doc) => (
-              <DocumentRow
-                key={doc.id}
-                document={doc}
-                selected={selection.selectedState(doc.id)}
-                onPress={() =>
-                  selection.onRowPress(doc.id, () => navigation.navigate('Document', { documentId: doc.id }))
-                }
-                onLongPress={() => selection.onRowLongPress(doc.id)}
-              />
-            ))}
-          </Card>
+          {view === 'grid' ? (
+            <Grid>
+              {documents.map((doc) => (
+                <DocumentCard
+                  key={doc.id}
+                  document={doc}
+                  selected={selection.selectedState(doc.id)}
+                  onPress={() => openDocument(doc)}
+                  onLongPress={() => selection.onRowLongPress(doc.id)}
+                  onToggleFavorite={() => void toggleFavorite(doc)}
+                />
+              ))}
+            </Grid>
+          ) : (
+            <Card>
+              {documents.map((doc) => (
+                <DocumentCard
+                  key={doc.id}
+                  variant="list"
+                  document={doc}
+                  selected={selection.selectedState(doc.id)}
+                  onPress={() => openDocument(doc)}
+                  onLongPress={() => selection.onRowLongPress(doc.id)}
+                  onToggleFavorite={() => void toggleFavorite(doc)}
+                />
+              ))}
+            </Card>
+          )}
         </Animated.View>
       ) : null}
 

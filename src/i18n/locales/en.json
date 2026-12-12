@@ -85,7 +85,16 @@
     "movedMany_one": "{{count}} document moved",
     "movedMany_other": "{{count}} documents moved",
     "deletedMany_one": "{{count}} document deleted",
-    "deletedMany_other": "{{count}} documents deleted"
+    "deletedMany_other": "{{count}} documents deleted",
+    "catAll": "All",
+    "catScans": "Documents",
+    "catPdfs": "PDFs",
+    "catFavorites": "Favourites",
+    "viewGrid": "Show as grid",
+    "viewList": "Show as list",
+    "emptyCategoryTitle": "Nothing in here yet",
+    "emptyCategoryBody": "Documents in this category will show up here.",
+    "folderActions": "Folder options"
   },
   "scan": {
     "title": "Capture",

@@ -85,7 +85,16 @@
     "movedMany_one": "{{count}} دستاویز منتقل ہو گئی",
     "movedMany_other": "{{count}} دستاویزات منتقل ہو گئیں",
     "deletedMany_one": "{{count}} دستاویز حذف ہو گئی",
-    "deletedMany_other": "{{count}} دستاویزات حذف ہو گئیں"
+    "deletedMany_other": "{{count}} دستاویزات حذف ہو گئیں",
+    "catAll": "سب",
+    "catScans": "دستاویزات",
+    "catPdfs": "PDF",
+    "catFavorites": "پسندیدہ",
+    "viewGrid": "گرڈ میں دکھائیں",
+    "viewList": "فہرست میں دکھائیں",
+    "emptyCategoryTitle": "یہاں ابھی کچھ نہیں",
+    "emptyCategoryBody": "اس زمرے کی دستاویزات یہاں نظر آئیں گی۔",
+    "folderActions": "فولڈر کے اختیارات"
   },
   "scan": {
     "title": "محفوظ کریں",

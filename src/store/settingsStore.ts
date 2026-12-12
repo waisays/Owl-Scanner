@@ -8,6 +8,7 @@ import type { Language } from '../i18n';
 import type { TranslateLanguageCode } from '../services/translate';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
+export type LibraryView = 'grid' | 'list';
 
 type SettingsState = {
   language: Language | null;
@@ -16,6 +17,8 @@ type SettingsState = {
   documentSort: DocumentSort;
   /** Light is the default; 'system' follows the phone's dark mode setting. */
   themeMode: ThemeMode;
+  /** Document lists as image grid or compact list. */
+  libraryView: LibraryView;
   /** Last used translation pair, so the next translation starts there. */
   translateFrom: TranslateLanguageCode;
   translateTo: TranslateLanguageCode;
@@ -23,6 +26,7 @@ type SettingsState = {
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
   setThemeMode: (mode: ThemeMode) => void;
+  setLibraryView: (view: LibraryView) => void;
   setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
 };
 
@@ -33,12 +37,14 @@ export const useSettingsStore = create<SettingsState>()(
       hapticsEnabled: true,
       documentSort: 'updated',
       themeMode: 'light',
+      libraryView: 'grid',
       translateFrom: 'de',
       translateTo: 'en',
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
       setThemeMode: (themeMode) => set({ themeMode }),
+      setLibraryView: (libraryView) => set({ libraryView }),
       setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
     }),
     {
@@ -51,6 +57,7 @@ export const useSettingsStore = create<SettingsState>()(
         hapticsEnabled: s.hapticsEnabled,
         documentSort: s.documentSort,
         themeMode: s.themeMode,
+        libraryView: s.libraryView,
         translateFrom: s.translateFrom,
         translateTo: s.translateTo,
       }),

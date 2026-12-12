@@ -89,6 +89,16 @@ export const listDocumentsInFolder = (
     return rows.map(toDocument);
   });
 
+/** Every document in every folder (used by the Library category filters). */
+export const listAllDocuments = (sort: DocumentSort = 'updated'): Promise<DocumentRecord[]> =>
+  guard(async () => {
+    const db = await getDb();
+    const rows = await db.getAllAsync<DocumentRow>(
+      `SELECT * FROM documents WHERE deleted_at IS NULL ORDER BY ${ORDER_BY[sort]}`,
+    );
+    return rows.map(toDocument);
+  });
+
 /** Escapes LIKE wildcards so a search for "50%" matches the literal text. */
 const likePattern = (query: string): string =>
   `%${query.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;

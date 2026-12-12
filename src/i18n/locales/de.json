@@ -85,7 +85,16 @@
     "movedMany_one": "{{count}} Dokument verschoben",
     "movedMany_other": "{{count}} Dokumente verschoben",
     "deletedMany_one": "{{count}} Dokument gelöscht",
-    "deletedMany_other": "{{count}} Dokumente gelöscht"
+    "deletedMany_other": "{{count}} Dokumente gelöscht",
+    "catAll": "Alle",
+    "catScans": "Dokumente",
+    "catPdfs": "PDFs",
+    "catFavorites": "Favoriten",
+    "viewGrid": "Als Raster zeigen",
+    "viewList": "Als Liste zeigen",
+    "emptyCategoryTitle": "Hier ist noch nichts",
+    "emptyCategoryBody": "Dokumente dieser Kategorie erscheinen hier.",
+    "folderActions": "Ordneroptionen"
   },
   "scan": {
     "title": "Aufnehmen",

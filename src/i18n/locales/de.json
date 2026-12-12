@@ -114,7 +114,14 @@
     "pdfImported_other": "{{count}} PDFs zur Bibliothek hinzugefügt",
     "skippedFiles": "Übersprungen, da kein Bild oder PDF: {{names}}",
     "defaultTitle": "Scan {{date}}",
-    "cameraFallbackHint": "Kamerafotos; Kanten später mit Zuschneiden begradigen"
+    "cameraFallbackHint": "Kamerafotos; Kanten später mit Zuschneiden begradigen",
+    "start": "Scan starten",
+    "modeIdCard": "Ausweis",
+    "modeIdCardHint": "Beide Seiten auf einer Seite",
+    "modeBook": "Buch",
+    "modeBookHint": "Zwei Buchseiten getrennt",
+    "addingTo": "Seiten zu „{{name}}“ hinzufügen",
+    "savingIn": "Speichern im Ordner „{{name}}“"
   },
   "toolbox": {
     "title": "Werkzeuge",

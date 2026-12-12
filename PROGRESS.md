@@ -133,7 +133,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       working tools wired (scan, photos, files, share as PDF, edit pages, read text,
       translate via document picker sheet); later tools show a Soon pill
 - [x] Profile: identity card with library stats, Owl Pro card, night-owl switch, links
-- [ ] Scan screen
+- [x] Scan screen: glowing hero card for smart scan, mode cards (gallery, files; code,
+      ID card, book marked Soon), destination chip when scanning into a folder/document
 - [ ] Document view
 - [ ] Page editor toolbars
 - [x] Paywall (`src/screens/paywall/PaywallScreen.tsx`) + `src/config/plans.ts` (single

@@ -114,7 +114,14 @@
     "pdfImported_other": "{{count}} PDFs added to your library",
     "skippedFiles": "Skipped files that are not images or PDFs: {{names}}",
     "defaultTitle": "Scan {{date}}",
-    "cameraFallbackHint": "Camera photos; straighten edges later with Crop"
+    "cameraFallbackHint": "Camera photos; straighten edges later with Crop",
+    "start": "Start scanning",
+    "modeIdCard": "ID card",
+    "modeIdCardHint": "Both sides on one page",
+    "modeBook": "Book",
+    "modeBookHint": "Two facing pages split apart",
+    "addingTo": "Adding pages to \"{{name}}\"",
+    "savingIn": "Saving in folder \"{{name}}\""
   },
   "toolbox": {
     "title": "Toolbox",

@@ -114,7 +114,14 @@
     "pdfImported_other": "{{count}} پی ڈی ایف لائبریری میں شامل ہو گئیں",
     "skippedFiles": "یہ فائلیں تصویر یا پی ڈی ایف نہیں، چھوڑ دی گئیں: {{names}}",
     "defaultTitle": "اسکین {{date}}",
-    "cameraFallbackHint": "کیمرے کی تصاویر؛ کنارے بعد میں کراپ سے سیدھے کریں"
+    "cameraFallbackHint": "کیمرے کی تصاویر؛ کنارے بعد میں کراپ سے سیدھے کریں",
+    "start": "اسکین شروع کریں",
+    "modeIdCard": "شناختی کارڈ",
+    "modeIdCardHint": "دونوں رخ ایک صفحے پر",
+    "modeBook": "کتاب",
+    "modeBookHint": "آمنے سامنے کے دو صفحات الگ",
+    "addingTo": "\"{{name}}\" میں صفحات شامل ہو رہے ہیں",
+    "savingIn": "فولڈر \"{{name}}\" میں محفوظ"
   },
   "toolbox": {
     "title": "اوزار",

@@ -207,8 +207,18 @@
       "numbers": {
         "title": "Seitenzahlen",
         "desc": "Jede Seite einer PDF nummerieren"
+      },
+      "images": {
+        "title": "Als Bilder speichern",
+        "desc": "Jede Seite in deine Fotos"
+      },
+      "longImage": {
+        "title": "Langes Bild",
+        "desc": "Alle Seiten in einem hohen Bild"
       }
-    }
+    },
+    "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
+    "imagesSaved_other": "{{count}} Bilder in deinen Fotos gespeichert"
   },
   "profile": {
     "title": "Profil",
@@ -280,7 +290,8 @@
     "pdfLocked": "Diese PDF ist passwortgeschützt und kann nicht verändert werden.",
     "officeExport": "Die Office-Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
     "officeNeedsScan": "Der Office-Export funktioniert mit gescannten Dokumenten. Importierte PDFs werden nicht unterstützt.",
-    "codeRead": "Das Bild konnte nicht nach Codes durchsucht werden."
+    "codeRead": "Das Bild konnte nicht nach Codes durchsucht werden.",
+    "imageExport": "Die Bilder konnten nicht erstellt oder gespeichert werden."
   },
   "review": {
     "title": "Seiten prüfen",

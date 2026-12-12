@@ -20,6 +20,7 @@ import { ToolCard, type ToolTint } from '../../components/ui/ToolCard';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import type { PdfToolKind } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
+import { buildLongImage, savePagesToGallery } from '../../services/imageExport';
 import { exportOffice, OFFICE_MIME, type OfficeFormat } from '../../services/office';
 import { pdfForDocument } from '../../services/pdf';
 import { MIME, shareFile } from '../../services/share';
@@ -29,7 +30,7 @@ import { makeStyles, spacing } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 /** Tools that need a document chosen first. */
-type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | OfficeFormat;
+type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | OfficeFormat;
 /** Tools that run straight away. */
 type DirectTool = 'scan' | 'photos' | 'files' | 'codes';
 /** Tools with their own screen (PdfToolScreen). */
@@ -39,7 +40,7 @@ type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
 /** i18n base of each tool: toolbox.tool.<key>.title / .desc */
 type ToolKey =
   | 'scan' | 'photos' | 'files'
-  | 'sharePdf' | 'word' | 'excel' | 'slides'
+  | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides'
   | 'editPages' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
   | 'readText' | 'translate' | 'codes' | 'count' | 'solver';
 
@@ -66,6 +67,8 @@ const SECTIONS: Section[] = [
     tint: 'teal',
     tools: [
       { id: 'sharePdf', key: 'sharePdf', icon: 'share' },
+      { id: 'images', key: 'images', icon: 'image' },
+      { id: 'longImage', key: 'longImage', icon: 'list' },
       { id: 'word', key: 'word', icon: 'word' },
       { id: 'excel', key: 'excel', icon: 'sheet' },
       { id: 'slides', key: 'slides', icon: 'slides' },
@@ -96,7 +99,9 @@ const SECTIONS: Section[] = [
   },
 ];
 
-const DOC_TOOLS: readonly ToolId[] = ['sharePdf', 'editPages', 'readText', 'translate', 'word', 'excel', 'slides'];
+const DOC_TOOLS: readonly ToolId[] = [
+  'sharePdf', 'editPages', 'readText', 'translate', 'images', 'longImage', 'word', 'excel', 'slides',
+];
 const isDocTool = (id: ToolId): id is DocTool => DOC_TOOLS.includes(id);
 const isOffice = (id: DocTool): id is OfficeFormat => id === 'word' || id === 'excel' || id === 'slides';
 
@@ -161,8 +166,34 @@ export function ToolboxScreen() {
     }
   };
 
+  /** Pages to the photo library, or one long picture to share. */
+  const exportImages = async (doc: DocumentRecord, long: boolean) => {
+    const progress = (done: number, total: number) => setExporting(t('pdfTool.progress', { done, total }));
+    try {
+      setExporting(t('pdfTool.working'));
+      if (long) {
+        const uri = await buildLongImage(doc, progress);
+        setExporting(null);
+        successFeedback();
+        await shareFile(uri, MIME.jpeg, doc.title);
+      } else {
+        const saved = await savePagesToGallery(doc, progress);
+        if (saved !== null) {
+          successFeedback();
+          showToast(t('toolbox.imagesSaved', { count: saved }), 'success');
+        }
+      }
+    } catch (e) {
+      logError('toolbox.images', e);
+      showToast(userMessage(e), 'error');
+    } finally {
+      setExporting(null);
+    }
+  };
+
   const runDocTool = (tool: DocTool, doc: DocumentRecord) => {
     if (isOffice(tool)) void shareOffice(doc, tool);
+    else if (tool === 'images' || tool === 'longImage') void exportImages(doc, tool === 'longImage');
     else if (tool === 'sharePdf') void sharePdf(doc);
     else if (tool === 'editPages') navigation.navigate('Document', { documentId: doc.id });
     else navigation.navigate('ReadText', { documentId: doc.id });

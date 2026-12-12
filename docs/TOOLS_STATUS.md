@@ -22,7 +22,7 @@ own EAS build (native modules).
 | Page numbers | Working | Expo Go + full app | `services/pdfTools.ts` (`addPageNumbers`) | "n / N" at the bottom centre; share or keep |
 | Extract / reorder / rotate / delete PDF pages | Partly | | `screens/document/DocumentScreen.tsx` | Scans: reorder and delete pages work; imported PDFs: not yet |
 | Sign, redact, annotate PDF | Not yet | | | Phase 3 (scans: pen/text markup already works in the page editor) |
-| PDF to images / long image | Not yet | | | Phase 3 |
+| Save as pictures / long image | Working | Expo Go + full app | `services/imageExport.ts` | Scans only (imported PDFs would need a PDF renderer); pictures go to the photo library, long image is shared |
 | To Word / Excel / slides | Working (best effort) | Expo Go + full app (text needs OCR: ML Kit or Tesseract) | `services/office.ts` | Word: text per page; Excel: lines to rows, 2+ spaces split cells; slides: page images. Scans only |
 | QR / barcode reader | Working | Expo Go + full app (expo-camera) | `services/codes.ts`, `screens/tools/CodeScannerScreen.tsx` | Live or from a photo; links, Wi-Fi, e-mail, phone, SMS, map, contact, product numbers; on-device history (50) |
 | Count Cam | Not yet | | | Phase 3 |

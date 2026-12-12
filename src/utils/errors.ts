@@ -19,6 +19,7 @@ export type ErrorKey =
   | 'errors.officeExport'
   | 'errors.officeNeedsScan'
   | 'errors.codeRead'
+  | 'errors.imageExport'
   | 'errors.share'
   | 'errors.shareUnavailable'
   | 'errors.fullAppOnly';

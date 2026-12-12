@@ -161,6 +161,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       PowerPoint (page images) - `src/services/office.ts`, Toolbox Convert cards
 - [x] QR / barcode reader (expo-camera, also in Expo Go): live and from photo, smart
       actions per code type, torch, history - `src/screens/tools/CodeScannerScreen.tsx`
+- [x] Pages as pictures: save every page to the photo library, long stitched image (Skia)
+      - `src/services/imageExport.ts`; imported PDFs not supported (no renderer)
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

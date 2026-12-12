@@ -207,8 +207,18 @@
       "numbers": {
         "title": "Page numbers",
         "desc": "Number every page of a PDF"
+      },
+      "images": {
+        "title": "Save as pictures",
+        "desc": "Every page into your photo library"
+      },
+      "longImage": {
+        "title": "Long image",
+        "desc": "All pages in one tall picture"
       }
-    }
+    },
+    "imagesSaved_one": "{{count}} picture saved to your photos",
+    "imagesSaved_other": "{{count}} pictures saved to your photos"
   },
   "profile": {
     "title": "Profile",
@@ -280,7 +290,8 @@
     "pdfLocked": "This PDF is password protected, so it cannot be changed.",
     "officeExport": "The Office file could not be created. Please try again.",
     "officeNeedsScan": "Office export works with scanned documents. Imported PDFs are not supported.",
-    "codeRead": "The picture could not be checked for codes."
+    "codeRead": "The picture could not be checked for codes.",
+    "imageExport": "The pictures could not be created or saved."
   },
   "review": {
     "title": "Check your pages",

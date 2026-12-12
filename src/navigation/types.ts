@@ -22,6 +22,8 @@ export type RootStackParamList = {
   PageEditor: { pageId: string };
   /** Recognized text of one page (pageId) or of every page of the document. */
   ReadText: { documentId: string; pageId?: string };
+  /** On-device translation of already recognized text. */
+  Translate: { text: string };
   Settings: undefined;
 };
 

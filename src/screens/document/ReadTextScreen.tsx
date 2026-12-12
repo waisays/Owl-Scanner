@@ -3,7 +3,8 @@
 // with progress), and the result is stored in SQLite so the Library search finds it.
 //   - one page (pageId given): the text is editable; Save stores the corrections
 //   - whole document: all pages are shown together, read-only, with page headings
-// Copy puts the text on the clipboard, Share opens the system share sheet.
+// Copy puts the text on the clipboard, Share opens the system share sheet, Translate
+// opens the on-device translator with the current text.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Share, StyleSheet, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
@@ -202,6 +203,12 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
       <View style={styles.actions}>
         <Chip label={t('ocr.copy')} icon="copy" disabled={!hasText || busy} onPress={() => void copy()} />
         <Chip label={t('ocr.share')} icon="share" disabled={!hasText || busy} onPress={() => void share()} />
+        <Chip
+          label={t('ocr.translate')}
+          icon="translate"
+          disabled={!hasText || busy}
+          onPress={() => navigation.navigate('Translate', { text: fullText })}
+        />
         <Chip label={t('ocr.readAgain')} icon="text" disabled={busy} onPress={() => void readAgain()} />
       </View>
 

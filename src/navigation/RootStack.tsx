@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
 import { PageEditorScreen } from '../screens/document/PageEditorScreen';
 import { ReadTextScreen } from '../screens/document/ReadTextScreen';
+import { TranslateScreen } from '../screens/document/TranslateScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
@@ -69,6 +70,7 @@ export function RootStack() {
           options={{ title: t('editor.title') }}
         />
         <Stack.Screen name="ReadText" component={ReadTextScreen} options={{ title: t('ocr.title') }} />
+        <Stack.Screen name="Translate" component={TranslateScreen} options={{ title: t('translate.title') }} />
         <Stack.Screen
           name="Settings"
           component={SettingsScreen}

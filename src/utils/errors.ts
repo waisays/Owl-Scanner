@@ -12,7 +12,8 @@ export type ErrorKey =
   | 'errors.pdfRead'
   | 'errors.notFound'
   | 'errors.editor'
-  | 'errors.ocr';
+  | 'errors.ocr'
+  | 'errors.translate';
 
 export class AppError extends Error {
   readonly key: ErrorKey;

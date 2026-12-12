@@ -174,7 +174,8 @@
     "pdfRead": "This PDF could not be read. It may be damaged.",
     "notFound": "This item no longer exists.",
     "editor": "This edit could not be applied. Please try again.",
-    "ocr": "The text on this page could not be read. Please try again."
+    "ocr": "The text on this page could not be read. Please try again.",
+    "translate": "The translation failed. Check your internet connection for the first download and try again."
   },
   "review": {
     "title": "Check your pages",
@@ -293,6 +294,40 @@
     "replace": "Replace",
     "pdfNotSupported": "Text reading works on scanned pages. Imported PDFs are not supported yet.",
     "unsavedTitle": "Discard text changes?",
-    "unsavedBody": "Your edits to this text have not been saved."
+    "unsavedBody": "Your edits to this text have not been saved.",
+    "translate": "Translate"
+  },
+  "translate": {
+    "title": "Translate",
+    "from": "From",
+    "to": "To",
+    "swap": "Swap languages",
+    "pickFrom": "Translate from",
+    "pickTo": "Translate to",
+    "start": "Translate",
+    "working": "Translating {{done}} of {{total}}...",
+    "firstUseNote": "Runs on your phone. The first time you use a language, its pack (about 30 MB) is downloaded once.",
+    "original": "Original",
+    "result": "Translation",
+    "emptyText": "There is no text to translate yet.",
+    "sameLanguage": "Pick two different languages.",
+    "lang": {
+      "en": "English",
+      "de": "German",
+      "ur": "Urdu",
+      "ar": "Arabic",
+      "fa": "Persian",
+      "hi": "Hindi",
+      "tr": "Turkish",
+      "fr": "French",
+      "es": "Spanish",
+      "it": "Italian",
+      "pt": "Portuguese",
+      "nl": "Dutch",
+      "pl": "Polish",
+      "ru": "Russian",
+      "uk": "Ukrainian",
+      "zh": "Chinese"
+    }
   }
 }

@@ -81,7 +81,10 @@ assumed to be in the 0..1 range), text/watermark font rendering and positions in
       and the document "More" menu. Unread pages are read on open; editing a page image
       clears its stored text. Uses expo-clipboard (new native module: needs a new dev build).
 - [ ] Urdu/Arabic OCR via tesseract.js in hidden WebView, traineddata on demand
-- [ ] On-device translation with ML Kit translate-text
+- [x] On-device translation with ML Kit translate-text - `src/services/translate.ts`,
+      `src/screens/document/TranslateScreen.tsx` (16 languages incl. en/de/ur/ar, swap,
+      last pair remembered, paragraph-by-paragraph so line breaks survive, copy/share).
+      Opened from the text screen's Translate button. Language packs download on first use.
 - [x] Searchable document text stored in SQLite (pages.ocr_text, matched by Library search)
 
 ## Phase e - PDF and office export

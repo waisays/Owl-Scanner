@@ -5,15 +5,20 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { DocumentSort } from '../db/documents';
 import type { Language } from '../i18n';
+import type { TranslateLanguageCode } from '../services/translate';
 
 type SettingsState = {
   language: Language | null;
   hapticsEnabled: boolean;
   /** Order of document lists in the Library and folders. */
   documentSort: DocumentSort;
+  /** Last used translation pair, so the next translation starts there. */
+  translateFrom: TranslateLanguageCode;
+  translateTo: TranslateLanguageCode;
   setLanguage: (language: Language) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
+  setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -22,9 +27,12 @@ export const useSettingsStore = create<SettingsState>()(
       language: null,
       hapticsEnabled: true,
       documentSort: 'updated',
+      translateFrom: 'de',
+      translateTo: 'en',
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
+      setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
     }),
     {
       name: 'owl-settings',
@@ -35,6 +43,8 @@ export const useSettingsStore = create<SettingsState>()(
         language: s.language,
         hapticsEnabled: s.hapticsEnabled,
         documentSort: s.documentSort,
+        translateFrom: s.translateFrom,
+        translateTo: s.translateTo,
       }),
     },
   ),

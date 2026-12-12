@@ -174,7 +174,8 @@
     "pdfRead": "Dieses PDF konnte nicht gelesen werden. Es ist eventuell beschädigt.",
     "notFound": "Dieser Eintrag existiert nicht mehr.",
     "editor": "Diese Bearbeitung konnte nicht angewendet werden. Bitte versuche es erneut.",
-    "ocr": "Der Text dieser Seite konnte nicht gelesen werden. Bitte versuch es erneut."
+    "ocr": "Der Text dieser Seite konnte nicht gelesen werden. Bitte versuch es erneut.",
+    "translate": "Die Übersetzung ist fehlgeschlagen. Prüfe für den ersten Download deine Internetverbindung und versuch es erneut."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -293,6 +294,40 @@
     "replace": "Ersetzen",
     "pdfNotSupported": "Textlesen funktioniert mit gescannten Seiten. Importierte PDFs werden noch nicht unterstützt.",
     "unsavedTitle": "Textänderungen verwerfen?",
-    "unsavedBody": "Deine Änderungen an diesem Text sind nicht gespeichert."
+    "unsavedBody": "Deine Änderungen an diesem Text sind nicht gespeichert.",
+    "translate": "Übersetzen"
+  },
+  "translate": {
+    "title": "Übersetzen",
+    "from": "Von",
+    "to": "Nach",
+    "swap": "Sprachen tauschen",
+    "pickFrom": "Übersetzen aus",
+    "pickTo": "Übersetzen nach",
+    "start": "Übersetzen",
+    "working": "Übersetze {{done}} von {{total}}...",
+    "firstUseNote": "Läuft auf deinem Handy. Beim ersten Mal wird das Sprachpaket (ca. 30 MB) einmalig geladen.",
+    "original": "Original",
+    "result": "Übersetzung",
+    "emptyText": "Es gibt noch keinen Text zum Übersetzen.",
+    "sameLanguage": "Wähle zwei verschiedene Sprachen.",
+    "lang": {
+      "en": "Englisch",
+      "de": "Deutsch",
+      "ur": "Urdu",
+      "ar": "Arabisch",
+      "fa": "Persisch",
+      "hi": "Hindi",
+      "tr": "Türkisch",
+      "fr": "Französisch",
+      "es": "Spanisch",
+      "it": "Italienisch",
+      "pt": "Portugiesisch",
+      "nl": "Niederländisch",
+      "pl": "Polnisch",
+      "ru": "Russisch",
+      "uk": "Ukrainisch",
+      "zh": "Chinesisch"
+    }
   }
 }

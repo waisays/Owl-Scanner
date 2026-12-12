@@ -252,6 +252,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A2 ru (Russian, plural one/few/many/other) added and registered; checker passes. Next: zh.
 - A2 pt (Portuguese, Brazilian wording) added and registered; checker passes. Next: ru.
 - A2 fr (French) added and registered; checker passes. Next: pt.
 - A2 es (Spanish) added and registered; checker `scripts/check-locales.js` passes.

@@ -208,8 +208,13 @@
     "about": "About Owl Scanner",
     "version": "Version {{version}}",
     "storage": "Storage used",
-    "pro": "Owl Pro",
-    "proHint": "No ads, more tools. Coming soon."
+    "proHint": "Unlimited tasks and no ads for {{price}} a month",
+    "seePro": "See Owl Pro",
+    "darkMode": "Night owl mode",
+    "statDocuments": "Documents",
+    "statPages": "Pages",
+    "statFolders": "Folders",
+    "freePlan": "Free plan · {{count}} tasks a day"
   },
   "settings": {
     "title": "Settings",
@@ -442,5 +447,33 @@
     "shutter": "Take photo",
     "done_one": "Done ({{count}})",
     "done_other": "Done ({{count}})"
+  },
+  "paywall": {
+    "subtitle": "The same owl, without limits.",
+    "monthly": "Monthly",
+    "pricePerMonth": "{{price}} / month",
+    "cancelAnytime": "Cancel anytime in your store subscriptions.",
+    "subscribe": "Get Owl Pro for {{price}}",
+    "stayFree": "Stay on the free plan",
+    "freeNote": "Free plan: every tool, {{count}} tasks a day, with ads.",
+    "storeNotConnected": "Subscriptions open with the store release of Owl Scanner.",
+    "benefit": {
+      "unlimited": {
+        "title": "Unlimited tasks",
+        "body": "No daily limit (free: {{count}} a day)"
+      },
+      "noAds": {
+        "title": "No ads",
+        "body": "A calm app, nothing in between"
+      },
+      "allTools": {
+        "title": "Every tool, every day",
+        "body": "Scan, convert, read and translate as much as you like"
+      },
+      "support": {
+        "title": "Support the owl",
+        "body": "Helps keep Owl Scanner free of paid cloud services"
+      }
+    }
   }
 }

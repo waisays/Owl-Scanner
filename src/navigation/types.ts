@@ -28,6 +28,8 @@ export type RootStackParamList = {
   /** On-device translation of already recognized text. */
   Translate: { text: string };
   Settings: undefined;
+  /** Owl Pro offer (price and limits from src/config/plans.ts). */
+  Paywall: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<

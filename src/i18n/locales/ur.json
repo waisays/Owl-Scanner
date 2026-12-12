@@ -208,8 +208,13 @@
     "about": "Owl Scanner کے بارے میں",
     "version": "ورژن {{version}}",
     "storage": "استعمال شدہ جگہ",
-    "pro": "Owl Pro",
-    "proHint": "اشتہارات کے بغیر، مزید اوزار۔ جلد آ رہا ہے۔"
+    "proHint": "لامحدود کام اور کوئی اشتہار نہیں، {{price}} ماہانہ",
+    "seePro": "Owl Pro دیکھیں",
+    "darkMode": "رات کے اُلو کا موڈ",
+    "statDocuments": "دستاویزات",
+    "statPages": "صفحات",
+    "statFolders": "فولڈر",
+    "freePlan": "مفت پلان · روزانہ {{count}} کام"
   },
   "settings": {
     "title": "ترتیبات",
@@ -442,5 +447,33 @@
     "shutter": "تصویر لیں",
     "done_one": "ہو گیا ({{count}})",
     "done_other": "ہو گیا ({{count}})"
+  },
+  "paywall": {
+    "subtitle": "وہی اُلو، بغیر کسی حد کے۔",
+    "monthly": "ماہانہ",
+    "pricePerMonth": "{{price}} / ماہ",
+    "cancelAnytime": "اسٹور کی سبسکرپشنز میں کسی بھی وقت منسوخ کریں۔",
+    "subscribe": "{{price}} میں Owl Pro لیں",
+    "stayFree": "مفت پلان پر رہیں",
+    "freeNote": "مفت پلان: تمام اوزار، روزانہ {{count}} کام، اشتہارات کے ساتھ۔",
+    "storeNotConnected": "سبسکرپشنز Owl Scanner کے اسٹور ورژن کے ساتھ شروع ہوں گی۔",
+    "benefit": {
+      "unlimited": {
+        "title": "لامحدود کام",
+        "body": "کوئی روزانہ حد نہیں (مفت: روزانہ {{count}})"
+      },
+      "noAds": {
+        "title": "کوئی اشتہار نہیں",
+        "body": "پرسکون ایپ، درمیان میں کچھ نہیں"
+      },
+      "allTools": {
+        "title": "ہر اوزار، ہر دن",
+        "body": "جتنا چاہیں اسکین، تبدیل، پڑھیں اور ترجمہ کریں"
+      },
+      "support": {
+        "title": "اُلو کی مدد کریں",
+        "body": "Owl Scanner کو بامعاوضہ کلاؤڈ سروسز سے آزاد رکھنے میں مدد"
+      }
+    }
   }
 }

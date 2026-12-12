@@ -132,11 +132,13 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Toolbox: ToolCard grid in Import / Convert / Edit / Smart sections, tool search,
       working tools wired (scan, photos, files, share as PDF, edit pages, read text,
       translate via document picker sheet); later tools show a Soon pill
-- [ ] Profile
+- [x] Profile: identity card with library stats, Owl Pro card, night-owl switch, links
 - [ ] Scan screen
 - [ ] Document view
 - [ ] Page editor toolbars
-- [ ] Paywall
+- [x] Paywall (`src/screens/paywall/PaywallScreen.tsx`) + `src/config/plans.ts` (single
+      source for plan names, 4.99 EUR price, 20 tasks/day). Subscribe button explains that
+      subscriptions open with the store release until phase 6 billing is connected
 - [x] Settings: Appearance section (light / dark / same as phone), new sun, moon, device icons
 - [ ] Onboarding (3 skippable screens)
 - [ ] Empty states, bottom sheets, skeletons, haptics pass

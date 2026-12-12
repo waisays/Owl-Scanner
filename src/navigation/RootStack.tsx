@@ -19,6 +19,7 @@ import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
+import { PaywallScreen } from '../screens/paywall/PaywallScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { colors, getThemeName } from '../theme';
 import { BottomTabs } from './BottomTabs';
@@ -101,6 +102,11 @@ export function RootStack() {
           name="Settings"
           component={SettingsScreen}
           options={{ title: t('settings.title') }}
+        />
+        <Stack.Screen
+          name="Paywall"
+          component={PaywallScreen}
+          options={{ title: '', presentation: 'modal', animation: 'slide_from_bottom' }}
         />
       </Stack.Navigator>
     </NavigationContainer>

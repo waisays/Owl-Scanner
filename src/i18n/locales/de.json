@@ -208,8 +208,13 @@
     "about": "Über Owl Scanner",
     "version": "Version {{version}}",
     "storage": "Belegter Speicher",
-    "pro": "Owl Pro",
-    "proHint": "Keine Werbung, mehr Werkzeuge. Bald verfügbar."
+    "proHint": "Unbegrenzte Aufgaben und keine Werbung für {{price}} im Monat",
+    "seePro": "Owl Pro ansehen",
+    "darkMode": "Nachteulen-Modus",
+    "statDocuments": "Dokumente",
+    "statPages": "Seiten",
+    "statFolders": "Ordner",
+    "freePlan": "Kostenloser Plan · {{count}} Aufgaben pro Tag"
   },
   "settings": {
     "title": "Einstellungen",
@@ -442,5 +447,33 @@
     "shutter": "Foto aufnehmen",
     "done_one": "Fertig ({{count}})",
     "done_other": "Fertig ({{count}})"
+  },
+  "paywall": {
+    "subtitle": "Dieselbe Eule, ohne Grenzen.",
+    "monthly": "Monatlich",
+    "pricePerMonth": "{{price}} / Monat",
+    "cancelAnytime": "Jederzeit in deinen Store-Abos kündbar.",
+    "subscribe": "Owl Pro für {{price}} holen",
+    "stayFree": "Beim kostenlosen Plan bleiben",
+    "freeNote": "Kostenloser Plan: alle Werkzeuge, {{count}} Aufgaben pro Tag, mit Werbung.",
+    "storeNotConnected": "Abos starten mit der Store-Version von Owl Scanner.",
+    "benefit": {
+      "unlimited": {
+        "title": "Unbegrenzte Aufgaben",
+        "body": "Kein Tageslimit (kostenlos: {{count}} pro Tag)"
+      },
+      "noAds": {
+        "title": "Keine Werbung",
+        "body": "Eine ruhige App, nichts dazwischen"
+      },
+      "allTools": {
+        "title": "Alle Werkzeuge, jeden Tag",
+        "body": "Scannen, umwandeln, lesen und übersetzen, so viel du willst"
+      },
+      "support": {
+        "title": "Unterstütze die Eule",
+        "body": "Hilft, Owl Scanner frei von bezahlten Cloud-Diensten zu halten"
+      }
+    }
   }
 }

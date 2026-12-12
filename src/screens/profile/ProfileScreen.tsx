@@ -1,31 +1,49 @@
-// ProfileScreen.tsx - Profile tab: local guest identity, Owl Pro teaser, links to
-// settings, storage usage of the library folder and app version.
+// ProfileScreen.tsx - Profile tab: the local guest identity with library stats, the
+// Owl Pro card (price and limit from src/config/plans.ts, opens the paywall), a quick
+// night-owl (dark mode) switch, settings and language links, storage use and version.
 import { useCallback, useState } from 'react';
-import { View } from 'react-native';
+import { Switch, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
+import { Icon } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
+import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
+import { useThemeName } from '../../hooks/useThemeName';
 import { isLanguage } from '../../i18n';
 import type { TabScreenProps } from '../../navigation/types';
-import { spacing, makeStyles } from '../../theme';
+import { tapFeedback } from '../../services/haptics';
+import { useLibraryStore } from '../../store/libraryStore';
+import { useSettingsStore } from '../../store/settingsStore';
+import { colors, makeStyles, radii, spacing } from '../../theme';
 import { logError } from '../../utils/errors';
+import { isWeb } from '../../utils/runtime';
 import { directorySize, formatBytes, libraryDir } from '../../utils/paths';
 
 export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
+  const stats = useLibraryStore((s) => s.stats);
+  const setThemeMode = useSettingsStore((s) => s.setThemeMode);
+  const isDark = useThemeName() === 'dark';
   const [storage, setStorage] = useState<string>('…');
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const languageCode = isLanguage(i18n.language) ? i18n.language : 'en';
+  const price = formatProPrice(i18n.language);
 
   useFocusEffect(
     useCallback(() => {
+      void useLibraryStore.getState().refresh();
+      if (isWeb) {
+        setStorage('–'); // the browser preview keeps no files
+        return;
+      }
       try {
         setStorage(formatBytes(directorySize(libraryDir())));
       } catch (e) {
@@ -35,28 +53,79 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
     }, []),
   );
 
+  const statItems = [
+    { label: t('profile.statDocuments'), value: stats.documents },
+    { label: t('profile.statPages'), value: stats.pages },
+    { label: t('profile.statFolders'), value: stats.folders },
+  ];
+
   return (
     <Screen title={t('profile.title')}>
       <Animated.View entering={FadeInDown.duration(350)}>
-        <Card style={styles.identity}>
-          <OwlLogo size={64} withBadge />
-          <View style={styles.identityText}>
-            <AppText variant="heading">{t('profile.guest')}</AppText>
-            <AppText variant="caption" color="textMuted">
-              {t('profile.guestHint')}
-            </AppText>
+        <Card>
+          <View style={styles.identity}>
+            <OwlLogo size={64} withBadge />
+            <View style={styles.flex}>
+              <AppText variant="heading">{t('profile.guest')}</AppText>
+              <AppText variant="caption" color="textMuted">
+                {t('profile.freePlan', { count: FREE_DAILY_TASKS })}
+              </AppText>
+            </View>
           </View>
+          <View style={styles.stats}>
+            {statItems.map((item) => (
+              <View key={item.label} style={styles.stat} accessible accessibilityLabel={`${item.value} ${item.label}`}>
+                <AppText variant="heading" color="accent">
+                  {item.value}
+                </AppText>
+                <AppText variant="label" color="textMuted">
+                  {item.label}
+                </AppText>
+              </View>
+            ))}
+          </View>
+          <AppText variant="caption" color="textFaint">
+            {t('profile.guestHint')}
+          </AppText>
         </Card>
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(60).duration(350)}>
         <Card glow>
-          <ListItem icon="star" title={t('profile.pro')} subtitle={t('profile.proHint')} />
+          <View style={styles.proRow}>
+            <View style={styles.proIcon}>
+              <Icon name="star" size={24} color={colors.onAccent} fill={colors.onAccent} />
+            </View>
+            <View style={styles.flex}>
+              <AppText variant="subheading">{PRO_PLAN_NAME}</AppText>
+              <AppText variant="caption" color="textMuted">
+                {t('profile.proHint', { price })}
+              </AppText>
+            </View>
+          </View>
+          <Button title={t('profile.seePro')} icon="star" onPress={() => navigation.navigate('Paywall')} />
         </Card>
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(120).duration(350)}>
         <Card>
+          <ListItem
+            icon="moon"
+            iconColor="accent"
+            title={t('profile.darkMode')}
+            trailing={
+              <Switch
+                value={isDark}
+                onValueChange={(dark) => {
+                  tapFeedback();
+                  setThemeMode(dark ? 'dark' : 'light');
+                }}
+                trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
+                thumbColor={isDark ? colors.accent : colors.textMuted}
+                accessibilityLabel={t('profile.darkMode')}
+              />
+            }
+          />
           <ListItem
             icon="settings"
             title={t('profile.settings')}
@@ -86,5 +155,22 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
 
 const useStyles = makeStyles(() => ({
   identity: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  identityText: { flex: 1, gap: spacing.xs },
+  flex: { flex: 1, gap: spacing.xxs },
+  stats: {
+    flexDirection: 'row',
+    marginVertical: spacing.lg,
+    paddingVertical: spacing.md,
+    borderRadius: radii.lg,
+    backgroundColor: colors.surfaceRaised,
+  },
+  stat: { flex: 1, alignItems: 'center', gap: spacing.xxs },
+  proRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md },
+  proIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: radii.lg,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 }));

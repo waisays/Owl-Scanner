@@ -145,7 +145,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Settings: Appearance section (light / dark / same as phone), new sun, moon, device icons
 - [x] Onboarding: 3 skippable welcome slides on first start (`src/screens/onboarding`),
       persisted settings.onboardingDone
-- [ ] Empty states, bottom sheets, skeletons, haptics pass
+- [x] Empty states (amber halo, configurable action icon), bottom sheets (selection
+      haptic, labelled backdrop, divider before destructive rows), skeletons (document,
+      folder), haptics (selection tick, error buzz on every error toast)
 - [ ] Accessibility labels and font scaling pass
 
 ## Phase 3 - Activate every tool (free, on-device first) + docs/TOOLS_STATUS.md

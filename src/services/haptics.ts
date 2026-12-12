@@ -15,6 +15,18 @@ export function strongFeedback(): void {
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
 }
 
+/** Very light tick for picking an option in a list or sheet. */
+export function selectionFeedback(): void {
+  if (!enabled()) return;
+  Haptics.selectionAsync().catch(() => undefined);
+}
+
+/** Short warning buzz that accompanies error messages. */
+export function errorFeedback(): void {
+  if (!enabled()) return;
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
+}
+
 export function successFeedback(): void {
   if (!enabled()) return;
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);

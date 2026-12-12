@@ -13,6 +13,7 @@ import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
 import { DocumentCard } from '../../components/ui/DocumentCard';
 import { Grid } from '../../components/ui/Grid';
+import { DocumentCardSkeleton } from '../../components/ui/Skeleton';
 import { EmptyState } from '../../components/EmptyState';
 import { PromptModal } from '../../components/PromptModal';
 import { Screen } from '../../components/Screen';
@@ -143,7 +144,13 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
         onPress={() => void capture.gallery({ folderId })}
       />
 
-      {loaded && documents.length === 0 ? (
+      {!loaded ? (
+        <Grid>
+          {[0, 1, 2, 3].map((i) => (
+            <DocumentCardSkeleton key={i} />
+          ))}
+        </Grid>
+      ) : documents.length === 0 ? (
         <EmptyState title={t('folder.emptyTitle')} body={t('folder.emptyBody')} />
       ) : documents.length > 0 ? (
         <Animated.View entering={FadeInDown.duration(350)} style={styles.list}>

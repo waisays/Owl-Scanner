@@ -9,6 +9,7 @@ import { AppText } from './AppText';
 import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
 import { ListItem } from './ListItem';
+import { selectionFeedback } from '../services/haptics';
 
 export type Choice<K extends string> = {
   key: K;
@@ -35,16 +36,23 @@ export function ChoiceSheet<K extends string>({ visible, title, choices, onSelec
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.root}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" />
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+        />
         <View style={[styles.sheet, { paddingBottom: spacing.lg + insets.bottom }]}>
           <View style={styles.handle} />
           <AppText variant="heading" numberOfLines={2}>
             {title}
           </AppText>
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
-            {choices.map((choice) => (
+            {choices.map((choice, i) => (
+              <View key={choice.key}>
+                {/* A thin line separates destructive actions from the rest. */}
+                {choice.destructive && i > 0 && !choices[i - 1].destructive ? <View style={styles.divider} /> : null}
               <ListItem
-                key={choice.key}
                 icon={choice.icon}
                 iconColor={choice.destructive ? 'danger' : 'accent'}
                 title={choice.label}
@@ -53,10 +61,12 @@ export function ChoiceSheet<K extends string>({ visible, title, choices, onSelec
                   choice.selected ? <Icon name="check" size={20} color={colors.secondary} /> : undefined
                 }
                 onPress={() => {
+                  selectionFeedback();
                   onClose();
                   onSelect(choice.key);
                 }}
               />
+              </View>
             ))}
           </ScrollView>
           <Button title={t('common.cancel')} variant="ghost" onPress={onClose} />
@@ -88,4 +98,5 @@ const useStyles = makeStyles(() => ({
   },
   list: { flexGrow: 0 },
   listContent: { gap: spacing.xxs },
+  divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: spacing.sm },
 }));

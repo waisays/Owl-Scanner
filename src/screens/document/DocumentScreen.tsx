@@ -18,6 +18,8 @@ import { EmptyState } from '../../components/EmptyState';
 import { PressableScale } from '../../components/PressableScale';
 import { PromptModal } from '../../components/PromptModal';
 import { Screen } from '../../components/Screen';
+import { Grid } from '../../components/ui/Grid';
+import { Skeleton } from '../../components/ui/Skeleton';
 import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
@@ -182,7 +184,20 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       </Screen>
     );
   }
-  if (!doc) return <Screen edges={['bottom']}>{null}</Screen>;
+  if (!doc) {
+    // First load: placeholder blocks in the shape of the quick actions and page grid.
+    return (
+      <Screen edges={['bottom']}>
+        <Skeleton width="55%" height={14} />
+        <Skeleton height={72} radius={radii.card} />
+        <Grid gap={spacing.md}>
+          {[0, 1, 2, 3].map((i) => (
+            <Skeleton key={i} aspectRatio={0.72} radius={radii.lg} />
+          ))}
+        </Grid>
+      </Screen>
+    );
+  }
 
   const isPdf = doc.kind === 'pdf';
 

@@ -22,6 +22,7 @@ import { useLibraryStore } from '../../store/libraryStore';
 import type { DocumentRecord } from '../../types/models';
 import { colors, makeStyles, radii, shadows, spacing, type ColorName } from '../../theme';
 import { dayPart } from '../../utils/dates';
+import { formatNumber } from '../../utils/format';
 
 const GREETING = {
   morning: 'home.greetingMorning',
@@ -33,7 +34,7 @@ const GREETING = {
 // Width of one card on a shelf: about two and a half cards fit on a phone screen.
 const SHELF_CARD_WIDTH = 150;
 
-type Stat = { label: string; value: number; icon: IconName; tint: ColorName; tintSoft: ColorName };
+type Stat = { label: string; value: string; icon: IconName; tint: ColorName; tintSoft: ColorName };
 
 export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
   const styles = useStyles();
@@ -48,9 +49,9 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
   );
 
   const statItems: Stat[] = [
-    { label: t('home.statDocuments'), value: stats.documents, icon: 'file', tint: 'accent', tintSoft: 'accentSoft' },
-    { label: t('home.statPages'), value: stats.pages, icon: 'scanFrame', tint: 'secondary', tintSoft: 'secondarySoft' },
-    { label: t('home.statFolders'), value: stats.folders, icon: 'library', tint: 'info', tintSoft: 'infoSoft' },
+    { label: t('home.statDocuments'), value: formatNumber(stats.documents), icon: 'file', tint: 'accent', tintSoft: 'accentSoft' },
+    { label: t('home.statPages'), value: formatNumber(stats.pages), icon: 'scanFrame', tint: 'secondary', tintSoft: 'secondarySoft' },
+    { label: t('home.statFolders'), value: formatNumber(stats.folders), icon: 'library', tint: 'info', tintSoft: 'infoSoft' },
   ];
 
   const openDocument = (doc: DocumentRecord) => navigation.navigate('Document', { documentId: doc.id });

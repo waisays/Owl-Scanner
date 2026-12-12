@@ -1,7 +1,9 @@
 // Icon.tsx - Owl Scanner's own line icon set, drawn with react-native-svg on a 24x24
 // grid (2px rounded strokes). Keeping icons in-house keeps the identity original and
 // avoids an icon-font dependency.
+import { useTranslation } from 'react-i18next';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import { isRtlLanguage } from '../i18n';
 import { colors } from '../theme';
 
 const ICONS = {
@@ -241,11 +243,25 @@ type Props = {
   strokeWidth?: number;
   /** Fill color for closed shapes (e.g. a filled heart). Default: outline only. */
   fill?: string;
+  /** Point the other way (e.g. a "previous" chevron). Combines with the RTL mirroring. */
+  reverse?: boolean;
 };
 
-export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2, fill = 'none' }: Props) {
+/**
+ * Icons that point "forward" or "back". In Arabic and Urdu they are mirrored so a
+ * chevron still points towards the next step (to the left). Symmetric icons and icons
+ * with a fixed physical meaning (rotate left/right) are never mirrored.
+ */
+const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron', 'undo']);
+const MIRROR = { transform: [{ scaleX: -1 }] };
+
+export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2, fill = 'none', reverse = false }: Props) {
+  // Subscribing to i18n makes directional icons flip the moment the language changes.
+  const { i18n } = useTranslation();
+  const mirrored = (DIRECTIONAL.has(name) && isRtlLanguage(i18n.language)) !== reverse;
   return (
     <Svg
+      style={mirrored ? MIRROR : undefined}
       width={size}
       height={size}
       viewBox="0 0 24 24"

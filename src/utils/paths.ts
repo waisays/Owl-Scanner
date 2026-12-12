@@ -82,14 +82,5 @@ export function directorySize(dir: Directory): number {
   return total;
 }
 
-/** Human readable size like "3.4 MB". */
-export function formatBytes(bytes: number): string {
-  const units = ['B', 'KB', 'MB', 'GB'];
-  let value = bytes;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
-}
+/** Re-exported so older imports keep working; the locale-aware version lives in format.ts. */
+export { formatBytes } from './format';

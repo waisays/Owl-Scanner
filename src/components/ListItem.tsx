@@ -3,7 +3,6 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { isRtlLanguage } from '../i18n';
 import { colors, radii, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
@@ -31,8 +30,6 @@ export function ListItem({
   onLongPress,
 }: Props) {
   const styles = useStyles();
-  // Subscribes to language changes, so the chevron flips the moment Arabic/Urdu is chosen.
-  const { i18n } = useTranslation();
   const content = (
     <>
       <View style={styles.badge}>
@@ -51,10 +48,8 @@ export function ListItem({
       </View>
       {trailing}
       {showChevron ? (
-        // The chevron points "forward", so it flips in RTL.
-        <View style={isRtlLanguage(i18n.language) ? styles.flip : undefined}>
-          <Icon name="chevron" size={18} color={colors.textFaint} />
-        </View>
+        // The chevron points "forward"; Icon mirrors it in RTL languages.
+        <Icon name="chevron" size={18} color={colors.textFaint} />
       ) : null}
     </>
   );
@@ -97,5 +92,4 @@ const useStyles = makeStyles(() => ({
     justifyContent: 'center',
   },
   text: { flex: 1, gap: spacing.xxs },
-  flip: { transform: [{ scaleX: -1 }] },
 }));

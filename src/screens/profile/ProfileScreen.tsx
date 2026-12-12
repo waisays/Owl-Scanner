@@ -24,7 +24,8 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { colors, makeStyles, radii, spacing } from '../../theme';
 import { logError } from '../../utils/errors';
 import { isWeb } from '../../utils/runtime';
-import { directorySize, formatBytes, libraryDir } from '../../utils/paths';
+import { formatBytes, formatNumber } from '../../utils/format';
+import { directorySize, libraryDir } from '../../utils/paths';
 
 export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   const styles = useStyles();
@@ -54,9 +55,9 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   );
 
   const statItems = [
-    { label: t('profile.statDocuments'), value: stats.documents },
-    { label: t('profile.statPages'), value: stats.pages },
-    { label: t('profile.statFolders'), value: stats.folders },
+    { label: t('profile.statDocuments'), value: formatNumber(stats.documents) },
+    { label: t('profile.statPages'), value: formatNumber(stats.pages) },
+    { label: t('profile.statFolders'), value: formatNumber(stats.folders) },
   ];
 
   return (

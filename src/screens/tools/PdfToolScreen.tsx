@@ -42,7 +42,7 @@ import type { DocumentRecord } from '../../types/models';
 import { colors, makeStyles, radii, spacing, typography } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
-import { formatBytes } from '../../utils/paths';
+import { formatBytes, formatPercentValue } from '../../utils/format';
 
 const MIN_PASSWORD = 4;
 
@@ -159,7 +159,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         headline: `${formatBytes(r.before)} → ${formatBytes(r.after)}`,
         caption:
           r.after < r.before
-            ? t('pdfTool.compress.saved', { percent: Math.round((1 - r.after / Math.max(r.before, 1)) * 100) })
+            ? t('pdfTool.compress.saved', { percent: formatPercentValue(1 - r.after / Math.max(r.before, 1)) })
             : t('pdfTool.compress.noGain'),
       });
     });

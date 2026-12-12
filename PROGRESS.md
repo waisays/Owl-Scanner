@@ -252,6 +252,9 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A3 part 1: src/utils/format.ts (Intl numbers, byte sizes, percent in the active language);
+  stats/sizes use it; chevron + undo icons mirror automatically in ar/ur (Icon `reverse` prop).
+  Paused A3 for the backend setup script task (Phase C); A3 rest follows after.
 - A2 id (Indonesian) added; all 11 languages registered and pass the checker.
   Next: A3 RTL/fonts/Intl formatting, A4 supportedLocales + OCR/translate defaults, A5 jest.
 - A2 ar (Arabic, 6 plural forms, RTL) added and registered; checker passes. Next: id.

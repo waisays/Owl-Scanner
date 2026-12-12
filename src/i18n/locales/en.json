@@ -119,23 +119,85 @@
   "toolbox": {
     "title": "Toolbox",
     "subtitle": "Everything the owl can do with your pages.",
-    "sectionText": "Text",
-    "sectionPdf": "PDF",
     "sectionConvert": "Convert",
-    "sectionSmart": "Smart cameras",
-    "toolReadText": "Read text",
-    "toolTranslate": "Translate",
-    "toolMerge": "Join PDFs",
-    "toolSplit": "Split PDF",
-    "toolProtect": "Password lock",
-    "toolCompress": "Shrink size",
-    "toolWord": "To Word",
-    "toolExcel": "To Excel",
-    "toolSlides": "To slides",
-    "toolCodes": "Codes",
-    "toolCount": "Count Cam",
-    "toolSolver": "Owl Solver",
-    "notReady": "This tool arrives in an upcoming update."
+    "sectionSmart": "Smart tools",
+    "notReady": "This tool arrives in an upcoming update.",
+    "sectionImport": "Import",
+    "sectionEdit": "Edit",
+    "search": "Search tools",
+    "noMatch": "No tool matches your search.",
+    "noDocuments": "Scan or import a document first.",
+    "translateHint": "Pick a document: the owl reads it, then tap Translate.",
+    "tool": {
+      "scan": {
+        "title": "Scan document",
+        "desc": "Camera with edge finding, many pages"
+      },
+      "photos": {
+        "title": "From photos",
+        "desc": "Turn gallery pictures into a document"
+      },
+      "files": {
+        "title": "Import files",
+        "desc": "Bring in PDFs and images"
+      },
+      "sharePdf": {
+        "title": "Share as PDF",
+        "desc": "Make a PDF of a document and send it"
+      },
+      "word": {
+        "title": "To Word",
+        "desc": "Editable text as a .docx file"
+      },
+      "excel": {
+        "title": "To Excel",
+        "desc": "Tables into a spreadsheet"
+      },
+      "slides": {
+        "title": "To slides",
+        "desc": "Pages as a presentation"
+      },
+      "editPages": {
+        "title": "Edit pages",
+        "desc": "Crop, straighten, looks and markup"
+      },
+      "merge": {
+        "title": "Join PDFs",
+        "desc": "Combine several documents into one"
+      },
+      "split": {
+        "title": "Split PDF",
+        "desc": "Take pages out into a new file"
+      },
+      "protect": {
+        "title": "Password lock",
+        "desc": "Protect a PDF with a password"
+      },
+      "compress": {
+        "title": "Shrink size",
+        "desc": "Smaller files for mail and upload"
+      },
+      "readText": {
+        "title": "Read text",
+        "desc": "Turn a page into copyable text"
+      },
+      "translate": {
+        "title": "Translate",
+        "desc": "Read a page, then translate it"
+      },
+      "codes": {
+        "title": "Codes",
+        "desc": "Read QR codes and barcodes"
+      },
+      "count": {
+        "title": "Count Cam",
+        "desc": "Count similar objects in a photo"
+      },
+      "solver": {
+        "title": "Owl Solver",
+        "desc": "Step-by-step help with a task"
+      }
+    }
   },
   "profile": {
     "title": "Profile",

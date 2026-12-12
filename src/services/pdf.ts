@@ -5,7 +5,8 @@
 //   pageSize 'a4':  A4 sheets (portrait or landscape per image), image centred with a margin
 import { File, Directory } from 'expo-file-system';
 import { PDFDocument } from '@cantoo/pdf-lib';
-import type { Page } from '../types/models';
+import * as pagesRepo from '../db/pages';
+import type { DocumentRecord, Page } from '../types/models';
 import { AppError } from '../utils/errors';
 import { ensureDir, tempDir } from '../utils/paths';
 
@@ -84,4 +85,19 @@ export async function buildPdfFromPages(
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }
+}
+
+/**
+ * A shareable PDF for any document: imported PDFs are returned as they are, scans are
+ * built from their current pages.
+ */
+export async function pdfForDocument(
+  doc: DocumentRecord,
+  options: BuildPdfOptions = {},
+): Promise<string> {
+  if (doc.kind === 'pdf') {
+    if (!doc.sourceUri) throw new AppError('errors.notFound');
+    return doc.sourceUri;
+  }
+  return buildPdfFromPages(doc.title, await pagesRepo.listPages(doc.id), options);
 }

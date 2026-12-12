@@ -119,23 +119,85 @@
   "toolbox": {
     "title": "Werkzeuge",
     "subtitle": "Alles, was die Eule mit deinen Seiten kann.",
-    "sectionText": "Text",
-    "sectionPdf": "PDF",
     "sectionConvert": "Umwandeln",
-    "sectionSmart": "Smarte Kameras",
-    "toolReadText": "Text lesen",
-    "toolTranslate": "Übersetzen",
-    "toolMerge": "PDFs verbinden",
-    "toolSplit": "PDF teilen",
-    "toolProtect": "Passwortschutz",
-    "toolCompress": "Verkleinern",
-    "toolWord": "Zu Word",
-    "toolExcel": "Zu Excel",
-    "toolSlides": "Zu Folien",
-    "toolCodes": "Codes",
-    "toolCount": "Zähl-Kamera",
-    "toolSolver": "Eulen-Löser",
-    "notReady": "Dieses Werkzeug kommt mit einem der nächsten Updates."
+    "sectionSmart": "Smarte Werkzeuge",
+    "notReady": "Dieses Werkzeug kommt mit einem der nächsten Updates.",
+    "sectionImport": "Importieren",
+    "sectionEdit": "Bearbeiten",
+    "search": "Werkzeuge suchen",
+    "noMatch": "Kein Werkzeug passt zu deiner Suche.",
+    "noDocuments": "Scanne oder importiere zuerst ein Dokument.",
+    "translateHint": "Wähle ein Dokument: Die Eule liest es, dann tippe auf Übersetzen.",
+    "tool": {
+      "scan": {
+        "title": "Dokument scannen",
+        "desc": "Kamera mit Kantenerkennung, viele Seiten"
+      },
+      "photos": {
+        "title": "Aus Fotos",
+        "desc": "Galeriebilder zu einem Dokument machen"
+      },
+      "files": {
+        "title": "Dateien importieren",
+        "desc": "PDFs und Bilder hinzufügen"
+      },
+      "sharePdf": {
+        "title": "Als PDF teilen",
+        "desc": "PDF aus einem Dokument erstellen und senden"
+      },
+      "word": {
+        "title": "Zu Word",
+        "desc": "Bearbeitbarer Text als .docx-Datei"
+      },
+      "excel": {
+        "title": "Zu Excel",
+        "desc": "Tabellen in eine Tabellenkalkulation"
+      },
+      "slides": {
+        "title": "Zu Folien",
+        "desc": "Seiten als Präsentation"
+      },
+      "editPages": {
+        "title": "Seiten bearbeiten",
+        "desc": "Zuschneiden, begradigen, Looks und Markierungen"
+      },
+      "merge": {
+        "title": "PDFs verbinden",
+        "desc": "Mehrere Dokumente zu einem zusammenfügen"
+      },
+      "split": {
+        "title": "PDF teilen",
+        "desc": "Seiten in eine neue Datei herauslösen"
+      },
+      "protect": {
+        "title": "Passwortschutz",
+        "desc": "Eine PDF mit Passwort schützen"
+      },
+      "compress": {
+        "title": "Verkleinern",
+        "desc": "Kleinere Dateien für Mail und Upload"
+      },
+      "readText": {
+        "title": "Text lesen",
+        "desc": "Eine Seite in kopierbaren Text verwandeln"
+      },
+      "translate": {
+        "title": "Übersetzen",
+        "desc": "Seite lesen und dann übersetzen"
+      },
+      "codes": {
+        "title": "Codes",
+        "desc": "QR-Codes und Barcodes lesen"
+      },
+      "count": {
+        "title": "Zählkamera",
+        "desc": "Gleiche Objekte auf einem Foto zählen"
+      },
+      "solver": {
+        "title": "Owl Solver",
+        "desc": "Schritt-für-Schritt-Hilfe bei einer Aufgabe"
+      }
+    }
   },
   "profile": {
     "title": "Profil",

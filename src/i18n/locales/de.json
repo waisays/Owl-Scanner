@@ -175,7 +175,8 @@
     "notFound": "Dieser Eintrag existiert nicht mehr.",
     "editor": "Diese Bearbeitung konnte nicht angewendet werden. Bitte versuche es erneut.",
     "ocr": "Der Text dieser Seite konnte nicht gelesen werden. Bitte versuch es erneut.",
-    "translate": "Die Übersetzung ist fehlgeschlagen. Prüfe für den ersten Download deine Internetverbindung und versuch es erneut."
+    "translate": "Die Übersetzung ist fehlgeschlagen. Prüfe für den ersten Download deine Internetverbindung und versuch es erneut.",
+    "fullAppOnly": "Dafür brauchst du die volle Owl Scanner App."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -329,5 +330,11 @@
       "uk": "Ukrainisch",
       "zh": "Chinesisch"
     }
+  },
+  "fullApp": {
+    "title": "Dafür brauchst du die volle Owl Scanner App",
+    "titleFeature": "{{feature}} braucht die volle Owl Scanner App",
+    "bodyExpoGo": "Du nutzt eine Vorschau in Expo Go, in der dieser Teil der Eule fehlt. Installiere die Owl Scanner App, um ihn zu nutzen.",
+    "bodyWeb": "Das funktioniert nur in der Owl Scanner Handy-App. Die Browser-Vorschau zeigt das Design."
   }
 }

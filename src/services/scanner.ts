@@ -5,14 +5,12 @@
 //   - pickImagesFromGallery: system photo picker (no storage permission needed)
 //   - pickFiles: system file picker for images and PDFs
 // Each returns null when the user cancels. Results are raw URIs; storage.normalizeImage
-// turns them into draft pages.
+// turns them into draft pages. The ML Kit scanner is loaded through src/native/scanner
+// and is missing in Expo Go / web; scanWithCamera then throws errors.fullAppOnly.
 import { Platform } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
-import DocumentScanner, {
-  ResponseType,
-  ScanDocumentResponseStatus,
-} from 'react-native-document-scanner-plugin';
+import { getDocumentScanner } from '../native/scanner';
 import { AppError, logError } from '../utils/errors';
 import { ensureCameraPermission } from '../utils/permissions';
 import { toFileUri } from '../utils/paths';
@@ -20,11 +18,14 @@ import { toFileUri } from '../utils/paths';
 const MAX_GALLERY_PICK = 50;
 
 export async function scanWithCamera(maxPages?: number): Promise<string[] | null> {
+  const scanner = getDocumentScanner();
+  if (!scanner) throw new AppError('errors.fullAppOnly');
+  const { ResponseType, ScanDocumentResponseStatus } = scanner;
   // Android's ML Kit scanner runs inside Google Play services and needs no camera
   // permission from us. iOS VisionKit uses our camera permission.
   if (Platform.OS === 'ios' && !(await ensureCameraPermission())) return null;
   try {
-    const result = await DocumentScanner.scanDocument({
+    const result = await scanner.default.scanDocument({
       croppedImageQuality: 95,
       responseType: ResponseType.ImageFilePath,
       ...(maxPages ? { maxNumDocuments: maxPages } : {}),

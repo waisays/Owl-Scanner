@@ -6,9 +6,13 @@
 // Each applied step writes a new temp image, so Undo can step back through them.
 // Changes of the current tool are applied when switching tools and on Save. Saving
 // stores the result as the page image; the original capture is kept for "Start over".
+// The web preview shows a "needs the full app" card: Skia's browser build is not shipped.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { usePreventRemove } from '@react-navigation/native';
+import { FullAppCard } from '../../components/FullAppCard';
+import { Screen } from '../../components/Screen';
+import { isWeb } from '../../utils/runtime';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '../../components/AppText';
@@ -78,7 +82,18 @@ const EMPTY_MARKUP: Markup = { strokes: [], texts: [], watermark: null };
 
 type PromptState = { kind: 'text'; at: Point } | { kind: 'watermark' } | null;
 
-export function PageEditorScreen({ navigation, route }: RootStackScreenProps<'PageEditor'>) {
+export function PageEditorScreen(props: RootStackScreenProps<'PageEditor'>) {
+  if (isWeb) {
+    return (
+      <Screen edges={['bottom']}>
+        <FullAppCard />
+      </Screen>
+    );
+  }
+  return <PageEditorContent {...props} />;
+}
+
+function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEditor'>) {
   const { pageId } = route.params;
   const { t } = useTranslation();
 

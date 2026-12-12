@@ -3,6 +3,7 @@
 //   <cache>/owl-tmp/                     scratch files (safe to clear at any time)
 import { Directory, File, Paths } from 'expo-file-system';
 import { AppError } from './errors';
+import { isWeb } from './runtime';
 
 const ROOT = 'owl';
 
@@ -43,6 +44,8 @@ export function ensureDir(dir: Directory): Directory {
 
 /** Makes sure the base folders exist. Called once at startup. */
 export function ensureBaseDirs(): void {
+  // expo-file-system has no web implementation; the browser preview keeps no files.
+  if (isWeb) return;
   ensureDir(libraryDir());
   ensureDir(tempDir());
 }

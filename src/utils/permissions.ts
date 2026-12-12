@@ -6,8 +6,8 @@
 import { Alert, Linking } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
-import * as Notifications from 'expo-notifications';
 import i18n from '../i18n';
+import { getNotifications } from '../native/notifications';
 import { logError } from './errors';
 
 type PermissionState = { granted: boolean; canAskAgain: boolean };
@@ -86,10 +86,14 @@ export const ensureMediaPermission = (): Promise<boolean> =>
     rationale: i18n.t('permissions.mediaRationale'),
   });
 
-export const ensureNotificationPermission = (): Promise<boolean> =>
-  ensurePermission({
-    get: Notifications.getPermissionsAsync,
+/** false without asking when notifications are unavailable (Expo Go, web preview). */
+export const ensureNotificationPermission = async (): Promise<boolean> => {
+  const Notifications = getNotifications();
+  if (!Notifications) return false;
+  return ensurePermission({
+    get: () => Notifications.getPermissionsAsync(),
     request: () => Notifications.requestPermissionsAsync(),
     title: i18n.t('permissions.notificationsTitle'),
     rationale: i18n.t('permissions.notificationsRationale'),
   });
+};

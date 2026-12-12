@@ -17,12 +17,13 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Chip } from '../../components/Chip';
 import { EmptyState } from '../../components/EmptyState';
+import { FullAppCard } from '../../components/FullAppCard';
 import { Screen } from '../../components/Screen';
 import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
-import { recognizeText } from '../../services/ocr';
+import { isOcrAvailable, recognizeText } from '../../services/ocr';
 import { showToast } from '../../store/toastStore';
 import type { Page } from '../../types/models';
 import { colors, radii, spacing, typography } from '../../theme';
@@ -97,7 +98,8 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
         setNumbers(chosen.map((p) => all.indexOf(p) + 1));
         setPages(chosen);
         setStatus('ready');
-        const read = await readPages(chosen, true);
+        // Without the OCR module (Expo Go / web) stored text is shown but nothing is read.
+        const read = isOcrAvailable() ? await readPages(chosen, true) : chosen;
         if (!mounted.current) return;
         setPages(read);
         if (singlePage) setDraft(read[0].ocrText ?? '');
@@ -194,12 +196,15 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
     );
   }
 
+  const ocrReady = isOcrAvailable();
   const busy = progress !== null;
   const hasText = fullText.length > 0 || (singlePage && draft.length > 0);
-  const nothingFound = status === 'ready' && !busy && !hasText && pages.every((p) => p.ocrText !== null);
+  const nothingFound =
+    ocrReady && status === 'ready' && !busy && !hasText && pages.every((p) => p.ocrText !== null);
 
   return (
     <Screen edges={['bottom']}>
+      {!ocrReady ? <FullAppCard feature={t('document.readText')} /> : null}
       <View style={styles.actions}>
         <Chip label={t('ocr.copy')} icon="copy" disabled={!hasText || busy} onPress={() => void copy()} />
         <Chip label={t('ocr.share')} icon="share" disabled={!hasText || busy} onPress={() => void share()} />
@@ -209,7 +214,7 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
           disabled={!hasText || busy}
           onPress={() => navigation.navigate('Translate', { text: fullText })}
         />
-        <Chip label={t('ocr.readAgain')} icon="text" disabled={busy} onPress={() => void readAgain()} />
+        <Chip label={t('ocr.readAgain')} icon="text" disabled={busy || !ocrReady} onPress={() => void readAgain()} />
       </View>
 
       {nothingFound && !singlePage ? (

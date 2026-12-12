@@ -1,6 +1,7 @@
 // App.tsx - Application root. Boot sequence while the splash screen stays visible:
 //   1. load persisted settings   2. start i18n (saved or device language)
 //   3. create storage folders    4. open + migrate the SQLite database
+// (web preview: step 4 runs in the background so a browser storage problem cannot block)
 // If any step fails, a friendly error screen with "Try again" is shown instead.
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
@@ -19,6 +20,7 @@ import { useSettingsStore, waitForSettingsHydration } from './store/settingsStor
 import { colors, spacing } from './theme';
 import { logError } from './utils/errors';
 import { ensureBaseDirs } from './utils/paths';
+import { isWeb } from './utils/runtime';
 
 // Keep the native splash up until boot finishes. Ignore errors (e.g. already hidden).
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -30,7 +32,13 @@ async function boot(): Promise<void> {
   const saved = useSettingsStore.getState().language;
   await initI18n(saved ?? detectDeviceLanguage());
   ensureBaseDirs();
-  await getDb();
+  if (isWeb) {
+    // Browser preview: show the app even if browser storage is unavailable; screens
+    // then report "could not read your library" instead of the whole app failing.
+    getDb().catch((e: unknown) => logError('boot.webDb', e));
+  } else {
+    await getDb();
+  }
 }
 
 export default function App() {

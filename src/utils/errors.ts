@@ -13,7 +13,8 @@ export type ErrorKey =
   | 'errors.notFound'
   | 'errors.editor'
   | 'errors.ocr'
-  | 'errors.translate';
+  | 'errors.translate'
+  | 'errors.fullAppOnly';
 
 export class AppError extends Error {
   readonly key: ErrorKey;

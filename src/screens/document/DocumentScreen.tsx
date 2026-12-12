@@ -1,18 +1,18 @@
 // DocumentScreen.tsx - One document. Scans show a grid of their pages (tap = open the
 // page viewer, long-press = edit, move earlier/later or delete); imported PDFs are shown with
-// react-native-pdf. The action row adds pages (scans) and opens a menu to rename, move
-// to another folder or delete the document. Data reloads every time the screen gains
+// PdfViewer (react-native-pdf on phones, the browser viewer on web). The action row adds
+// pages (scans) and opens a menu to rename, move to another folder or delete the document. Data reloads every time the screen gains
 // focus, so pages added through the scan flow appear right away.
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
-import Pdf from 'react-native-pdf';
 import { AppText } from '../../components/AppText';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
+import { PdfViewer } from '../../native/pdf';
 import { EmptyState } from '../../components/EmptyState';
 import { PressableScale } from '../../components/PressableScale';
 import { PromptModal } from '../../components/PromptModal';
@@ -213,8 +213,8 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       {isPdf ? (
         doc.sourceUri && !pdfFailed ? (
           <View style={styles.pdfBox}>
-            <Pdf
-              source={{ uri: doc.sourceUri, cache: false }}
+            <PdfViewer
+              uri={doc.sourceUri}
               style={styles.pdf}
               onError={(e) => {
                 logError('document.pdf', e);

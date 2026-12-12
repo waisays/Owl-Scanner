@@ -175,7 +175,8 @@
     "notFound": "This item no longer exists.",
     "editor": "This edit could not be applied. Please try again.",
     "ocr": "The text on this page could not be read. Please try again.",
-    "translate": "The translation failed. Check your internet connection for the first download and try again."
+    "translate": "The translation failed. Check your internet connection for the first download and try again.",
+    "fullAppOnly": "This needs the full Owl Scanner app."
   },
   "review": {
     "title": "Check your pages",
@@ -329,5 +330,11 @@
       "uk": "Ukrainian",
       "zh": "Chinese"
     }
+  },
+  "fullApp": {
+    "title": "This needs the full Owl Scanner app",
+    "titleFeature": "{{feature}} needs the full Owl Scanner app",
+    "bodyExpoGo": "You are using a preview in Expo Go, which does not include this part of the owl. Install the Owl Scanner app build to use it.",
+    "bodyWeb": "This works only in the Owl Scanner phone app. The browser preview shows the design."
   }
 }

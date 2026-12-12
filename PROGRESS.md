@@ -74,6 +74,14 @@ covering all phase b and c code. Still to do on a device
 check the perspective crop result, the colour of each look (Skia colour-matrix offsets are
 assumed to be in the 0..1 range), text/watermark font rendering and positions in Urdu (RTL).
 
+## Preview runtimes - DONE
+- [x] Web preview (`npx expo start --web`): metro.config.js (wasm assets, COOP/COEP),
+      PdfViewer web variant (iframe), SQLite opens in the background with a timeout,
+      no file folders on web, page editor shows a "full app" card
+- [x] Expo Go (`npx expo start --go`): native-only packages (document scanner, ML Kit OCR
+      and translate, react-native-pdf, vision-camera, ads, purchases, notifications) load
+      lazily via `src/native/*`; missing features show `FullAppCard` (en/de/ur)
+
 ## Phase d - OCR and translation
 - [x] ML Kit Latin OCR (German, English, ...), copy/share/edit text - `src/services/ocr.ts`,
       `src/screens/document/ReadTextScreen.tsx` (one page: editable + save; whole document:

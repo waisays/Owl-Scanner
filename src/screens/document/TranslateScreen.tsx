@@ -13,11 +13,13 @@ import { Card } from '../../components/Card';
 import { Chip } from '../../components/Chip';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
 import { EmptyState } from '../../components/EmptyState';
+import { FullAppCard } from '../../components/FullAppCard';
 import { Screen } from '../../components/Screen';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
 import {
   isRtlLanguage,
+  isTranslateAvailable,
   TRANSLATE_LANGUAGES,
   translateText,
   type TranslateLanguageCode,
@@ -107,8 +109,11 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
     );
   }
 
+  const translateReady = isTranslateAvailable();
+
   return (
     <Screen edges={['bottom']}>
+      {!translateReady ? <FullAppCard feature={t('translate.title')} /> : null}
       <View style={styles.pair}>
         <View style={styles.side}>
           <AppText variant="label" color="textMuted">
@@ -133,7 +138,13 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
         </View>
       </View>
 
-      <Button title={t('translate.start')} icon="translate" onPress={() => void run()} loading={progress !== null} />
+      <Button
+        title={t('translate.start')}
+        icon="translate"
+        onPress={() => void run()}
+        loading={progress !== null}
+        disabled={!translateReady}
+      />
       <AppText variant="caption" color="textFaint">
         {t('translate.firstUseNote')}
       </AppText>

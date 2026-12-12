@@ -1,8 +1,12 @@
 // translate.ts - Free, on-device translation with Google ML Kit. Each language pack
 // (about 30 MB) is downloaded once on first use and then works offline.
 // Text is translated paragraph by paragraph so line breaks and blank lines survive.
-import TranslateText, { TranslateLanguage } from '@react-native-ml-kit/translate-text';
+// The package is loaded on demand by src/native/translate (missing in Expo Go and web).
+import type { TranslateLanguage } from '@react-native-ml-kit/translate-text';
+import { getTranslateText, isTranslateAvailable } from '../native/translate';
 import { AppError } from '../utils/errors';
+
+export { isTranslateAvailable };
 
 /** Languages offered in the pickers (a focused subset of what ML Kit supports). */
 export const TRANSLATE_LANGUAGES = [
@@ -26,26 +30,6 @@ export const TRANSLATE_LANGUAGES = [
 
 export type TranslateLanguageCode = (typeof TRANSLATE_LANGUAGES)[number];
 
-// Maps our codes onto the library's enum (values are the same ISO codes).
-const ML_KIT_CODE: Record<TranslateLanguageCode, TranslateLanguage> = {
-  en: TranslateLanguage.ENGLISH,
-  de: TranslateLanguage.GERMAN,
-  ur: TranslateLanguage.URDU,
-  ar: TranslateLanguage.ARABIC,
-  fa: TranslateLanguage.PERSIAN,
-  hi: TranslateLanguage.HINDI,
-  tr: TranslateLanguage.TURKISH,
-  fr: TranslateLanguage.FRENCH,
-  es: TranslateLanguage.SPANISH,
-  it: TranslateLanguage.ITALIAN,
-  pt: TranslateLanguage.PORTUGUESE,
-  nl: TranslateLanguage.DUTCH,
-  pl: TranslateLanguage.POLISH,
-  ru: TranslateLanguage.RUSSIAN,
-  uk: TranslateLanguage.UKRAINIAN,
-  zh: TranslateLanguage.CHINESE,
-};
-
 export const isTranslateLanguage = (code: string): code is TranslateLanguageCode =>
   (TRANSLATE_LANGUAGES as readonly string[]).includes(code);
 
@@ -64,6 +48,8 @@ export async function translateText(
   onProgress?: (done: number, total: number) => void,
 ): Promise<string> {
   if (from === to) return text;
+  const mlKit = getTranslateText();
+  if (!mlKit) throw new AppError('errors.fullAppOnly');
   const paragraphs = text.split(/\n{2,}/);
   const out: string[] = [];
   try {
@@ -72,12 +58,13 @@ export async function translateText(
       if (paragraph.trim().length === 0) {
         out.push(paragraph);
       } else {
+        // Our codes are the same ISO codes as the library's TranslateLanguage enum values.
         // The native module resolves with the translated string; its TS result type is
         // declared as an empty interface, hence the String() conversion.
-        const result: unknown = await TranslateText.translate({
+        const result: unknown = await mlKit.default.translate({
           text: paragraph,
-          sourceLanguage: ML_KIT_CODE[from],
-          targetLanguage: ML_KIT_CODE[to],
+          sourceLanguage: from as TranslateLanguage,
+          targetLanguage: to as TranslateLanguage,
           downloadModelIfNeeded: true,
         });
         out.push(typeof result === 'string' ? result : String(result ?? ''));

@@ -37,7 +37,27 @@ eas build -p android --profile production    # Play Store AAB
 ```
 
 After installing the development APK, run `npx expo start --dev-client` and scan the QR
-code with the installed Owl Scanner dev app. Expo Go is NOT supported (native modules).
+code with the installed Owl Scanner dev app.
+
+## Quick design preview (no build needed)
+
+**Expo Go on the phone** (install "Expo Go" from the Play Store; it must support SDK 58):
+
+```powershell
+npx expo start --go            # same Wi-Fi as the phone: scan the QR code with Expo Go
+npx expo start --go --tunnel   # phone on another network / library Wi-Fi blocks it
+```
+
+`expo-dev-client` is installed, so plain `npx expo start` targets the dev build; `--go`
+(or pressing `s` in the terminal) switches to Expo Go. Everything opens; the document
+scanner, text reading, translation and the PDF viewer show a "needs the full Owl
+Scanner app" card there, because their native code is not part of Expo Go.
+
+**Browser:** `npx expo start --web` (or `npx expo export --platform web` and serve
+`dist/` with COOP/COEP headers). The page editor and native features show the same card.
+
+Native-only packages are loaded only through `src/native/*` (lazy `require` with a
+fallback); never import them at the top of a screen or service.
 
 ## Environment
 

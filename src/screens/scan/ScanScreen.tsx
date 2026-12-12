@@ -9,11 +9,13 @@ import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import type { IconName } from '../../components/Icon';
+import { FullAppCard } from '../../components/FullAppCard';
 import { ListItem } from '../../components/ListItem';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
 import { useCaptureFlow, type CaptureTarget } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { isScannerAvailable } from '../../native/scanner';
 import { showToast } from '../../store/toastStore';
 import { spacing } from '../../theme';
 
@@ -42,9 +44,13 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
     documentId: route.params?.documentId ?? null,
   };
 
+  // false in Expo Go and the web preview: the ML Kit scanner is native-only.
+  const scannerReady = isScannerAvailable();
+
   const onMode = (mode: ModeKey) => {
     switch (mode) {
       case 'document':
+        if (!scannerReady) return showToast(t('errors.fullAppOnly'));
         return void scan(target);
       case 'gallery':
         return void gallery(target);
@@ -64,13 +70,14 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
           <AppText color="textMuted">{t('scan.subtitle')}</AppText>
         </View>
       </Animated.View>
+      {!scannerReady ? <FullAppCard feature={t('scan.modeDocument')} compact /> : null}
       <Animated.View entering={FadeInDown.delay(80).duration(350)}>
         <Card glow>
           {MODES.map((mode) => (
             <ListItem
               key={mode.key}
               icon={mode.icon}
-              iconColor={mode.soon ? 'textFaint' : 'accent'}
+              iconColor={mode.soon || (mode.key === 'document' && !scannerReady) ? 'textFaint' : 'accent'}
               title={t(mode.title)}
               subtitle={mode.soon ? `${t(mode.hint)} · ${t('common.soon')}` : t(mode.hint)}
               showChevron

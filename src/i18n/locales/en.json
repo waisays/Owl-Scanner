@@ -221,7 +221,13 @@
     "restartForDirection": "Restart the app to switch the layout direction.",
     "data": "Data",
     "clearCache": "Clear temporary files",
-    "cacheCleared": "Temporary files cleared"
+    "cacheCleared": "Temporary files cleared",
+    "appearance": "Appearance",
+    "theme": {
+      "light": "Light",
+      "dark": "Dark (night owl)",
+      "system": "Same as phone"
+    }
   },
   "languages": {
     "en": "English",

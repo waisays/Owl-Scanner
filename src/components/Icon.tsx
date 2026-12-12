@@ -199,6 +199,20 @@ const ICONS = {
   list: <Path d="M8 6.5 H20 M8 12 H20 M8 17.5 H20 M4 6.5 H4.01 M4 12 H4.01 M4 17.5 H4.01" />,
   // Three bars of falling length: "order this list".
   sort: <Path d="M4 6.5 H20 M4 12 H15 M4 17.5 H10" />,
+  sun: (
+    <>
+      <Circle cx={12} cy={12} r={4} />
+      <Path d="M12 2.5 V4.5 M12 19.5 V21.5 M2.5 12 H4.5 M19.5 12 H21.5 M5.3 5.3 L6.7 6.7 M17.3 17.3 L18.7 18.7 M5.3 18.7 L6.7 17.3 M17.3 6.7 L18.7 5.3" />
+    </>
+  ),
+  moon: <Path d="M20 14.5 A8 8 0 1 1 9.5 4 A6.5 6.5 0 0 0 20 14.5 Z" />,
+  // A phone outline: "follow the phone's setting".
+  device: (
+    <>
+      <Rect x={6.5} y={2.5} width={11} height={19} rx={2.5} />
+      <Path d="M10.5 18.5 H13.5" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof ICONS;

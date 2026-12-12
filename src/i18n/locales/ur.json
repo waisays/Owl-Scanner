@@ -221,7 +221,13 @@
     "restartForDirection": "تحریر کی سمت بدلنے کے لیے ایپ دوبارہ شروع کریں۔",
     "data": "ڈیٹا",
     "clearCache": "عارضی فائلیں صاف کریں",
-    "cacheCleared": "عارضی فائلیں صاف ہو گئیں"
+    "cacheCleared": "عارضی فائلیں صاف ہو گئیں",
+    "appearance": "ظاہری شکل",
+    "theme": {
+      "light": "روشن",
+      "dark": "گہرا (رات کا اُلو)",
+      "system": "فون کے مطابق"
+    }
   },
   "languages": {
     "en": "English",

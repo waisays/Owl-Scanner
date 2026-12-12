@@ -221,7 +221,13 @@
     "restartForDirection": "Starte die App neu, um die Leserichtung zu wechseln.",
     "data": "Daten",
     "clearCache": "Temporäre Dateien löschen",
-    "cacheCleared": "Temporäre Dateien gelöscht"
+    "cacheCleared": "Temporäre Dateien gelöscht",
+    "appearance": "Darstellung",
+    "theme": {
+      "light": "Hell",
+      "dark": "Dunkel (Nachteule)",
+      "system": "Wie am Handy"
+    }
   },
   "languages": {
     "en": "English",

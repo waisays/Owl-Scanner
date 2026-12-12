@@ -1,26 +1,34 @@
-// SettingsScreen.tsx - Language (en / de / ur), haptic feedback and clearing temporary
-// files. Language changes apply instantly; switching between LTR and RTL asks for an
+// SettingsScreen.tsx - Appearance (light / dark / follow the phone), language (en / de /
+// ur), haptic feedback and clearing temporary files. Theme changes redraw the app at once. Language changes apply instantly; switching between LTR and RTL asks for an
 // app restart because React Native fixes the layout direction at startup.
 import { Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
-import { Icon } from '../../components/Icon';
+import { Icon, type IconName } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
 import { changeLanguage, SUPPORTED_LANGUAGES, type Language } from '../../i18n';
 import { successFeedback } from '../../services/haptics';
-import { useSettingsStore } from '../../store/settingsStore';
+import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import { colors } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 import { clearTempDir } from '../../utils/paths';
+
+const THEME_MODES: { mode: ThemeMode; icon: IconName }[] = [
+  { mode: 'light', icon: 'sun' },
+  { mode: 'dark', icon: 'moon' },
+  { mode: 'system', icon: 'device' },
+];
 
 export function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);
+  const themeMode = useSettingsStore((s) => s.themeMode);
+  const setThemeMode = useSettingsStore((s) => s.setThemeMode);
 
   const selectLanguage = async (lang: Language) => {
     if (lang === i18n.language) return;
@@ -47,6 +55,24 @@ export function SettingsScreen() {
 
   return (
     <Screen edges={['bottom']}>
+      <SectionHeader title={t('settings.appearance')} />
+      <Card>
+        {THEME_MODES.map(({ mode, icon }) => (
+          <ListItem
+            key={mode}
+            icon={icon}
+            iconColor={mode === themeMode ? 'accent' : 'textFaint'}
+            title={t(`settings.theme.${mode}`)}
+            onPress={() => {
+              if (mode === themeMode) return;
+              successFeedback();
+              setThemeMode(mode);
+            }}
+            trailing={mode === themeMode ? <Icon name="check" size={20} color={colors.accent} /> : <View />}
+          />
+        ))}
+      </Card>
+
       <SectionHeader title={t('settings.language')} />
       <Card>
         {SUPPORTED_LANGUAGES.map((lang) => (

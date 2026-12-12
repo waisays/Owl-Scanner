@@ -137,7 +137,7 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [ ] Document view
 - [ ] Page editor toolbars
 - [ ] Paywall
-- [ ] Settings (dark switch)
+- [x] Settings: Appearance section (light / dark / same as phone), new sun, moon, device icons
 - [ ] Onboarding (3 skippable screens)
 - [ ] Empty states, bottom sheets, skeletons, haptics pass
 - [ ] Accessibility labels and font scaling pass

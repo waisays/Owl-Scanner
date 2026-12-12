@@ -137,7 +137,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       ID card, book marked Soon), destination chip when scanning into a folder/document
 - [x] Document view: round quick actions (add pages, PDF, read text, favourite, more),
       PDF chip, page thumbnails with number badges and soft shadows
-- [ ] Page editor toolbars
+- [x] Page editor toolbars: icon tab bar (crop, rotate, looks, markup) with amber active
+      pill, round undo / start-over buttons, new crop, rotate, undo, pen icons
 - [x] Paywall (`src/screens/paywall/PaywallScreen.tsx`) + `src/config/plans.ts` (single
       source for plan names, 4.99 EUR price, 20 tasks/day). Subscribe button explains that
       subscriptions open with the store release until phase 6 billing is connected

@@ -8,7 +8,7 @@
 // stores the result as the page image; the original capture is kept for "Start over".
 // The web preview shows a "needs the full app" card: Skia's browser build is not shipped.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Alert, Image, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { usePreventRemove } from '@react-navigation/native';
 import { FullAppCard } from '../../components/FullAppCard';
 import { Screen } from '../../components/Screen';
@@ -22,6 +22,7 @@ import { Chip } from '../../components/Chip';
 import { CropOverlay } from '../../components/editor/CropOverlay';
 import { MarkupOverlay, textSize, type MarkTool } from '../../components/editor/MarkupOverlay';
 import { EmptyState } from '../../components/EmptyState';
+import { Icon, type IconName } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
 import { PromptModal } from '../../components/PromptModal';
 import * as pagesRepo from '../../db/pages';
@@ -44,17 +45,21 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import type { InkColor, Markup, Point, Quad, Stroke, WorkingImage } from '../../types/editor';
 import type { Page, PageFilter } from '../../types/models';
-import { colors, radii, spacing, makeStyles } from '../../theme';
+import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 import { createId } from '../../utils/ids';
 
 type Tool = 'crop' | 'rotate' | 'filter' | 'markup';
 
-const TOOLS: { key: Tool; label: 'editor.toolCrop' | 'editor.toolRotate' | 'editor.toolFilter' | 'editor.toolMarkup' }[] = [
-  { key: 'crop', label: 'editor.toolCrop' },
-  { key: 'rotate', label: 'editor.toolRotate' },
-  { key: 'filter', label: 'editor.toolFilter' },
-  { key: 'markup', label: 'editor.toolMarkup' },
+const TOOLS: {
+  key: Tool;
+  icon: IconName;
+  label: 'editor.toolCrop' | 'editor.toolRotate' | 'editor.toolFilter' | 'editor.toolMarkup';
+}[] = [
+  { key: 'crop', icon: 'crop', label: 'editor.toolCrop' },
+  { key: 'rotate', icon: 'rotate', label: 'editor.toolRotate' },
+  { key: 'filter', icon: 'filter', label: 'editor.toolFilter' },
+  { key: 'markup', icon: 'pen', label: 'editor.toolMarkup' },
 ];
 
 const FILTER_LABELS: Record<PageFilter, 'editor.filterOriginal' | 'editor.filterEnhance' | 'editor.filterGrayscale' | 'editor.filterBlackWhite' | 'editor.filterVivid'> = {
@@ -361,7 +366,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
             <View style={styles.chips}>
               <Chip
                 label={t('editor.cropFull')}
-                icon="scanFrame"
+                icon="crop"
                 onPress={() => working && setQuad(fullQuad(working.width, working.height))}
               />
               <Chip
@@ -378,8 +383,8 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
         return (
           <>
             <View style={styles.chips}>
-              <Chip label={t('editor.rotateLeft')} onPress={() => rotate(-90)} />
-              <Chip label={t('editor.rotateRight')} onPress={() => rotate(90)} />
+              <Chip label={t('editor.rotateLeft')} icon="undo" onPress={() => rotate(-90)} />
+              <Chip label={t('editor.rotateRight')} icon="rotate" onPress={() => rotate(90)} />
             </View>
             <AppText variant="caption" color="textMuted">
               {t('editor.size')} · {working ? `${working.width} × ${working.height}` : ''} · {t('editor.sizeHint')}
@@ -421,7 +426,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
                 <Chip
                   key={m}
                   label={t(m === 'pen' ? 'editor.pen' : m === 'eraser' ? 'editor.eraser' : 'editor.text')}
-                  icon={m === 'pen' ? 'edit' : m === 'eraser' ? 'trash' : 'text'}
+                  icon={m === 'pen' ? 'pen' : m === 'eraser' ? 'trash' : 'text'}
                   color={m === markTool ? 'accent' : 'text'}
                   onPress={() => setMarkTool(m)}
                 />
@@ -495,21 +500,51 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
       </View>
 
       <View style={styles.panel}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs}>
-          {TOOLS.map((item) => (
-            <Chip
-              key={item.key}
-              label={t(item.label)}
-              color={item.key === tool ? 'accent' : 'textMuted'}
-              style={item.key === tool ? styles.tabActive : undefined}
-              onPress={() => switchTool(item.key)}
-            />
-          ))}
-        </ScrollView>
+        {/* Tool tabs: icon + label, the active one sits on an amber pill. */}
+        <View style={styles.tabs} accessibilityRole="tablist">
+          {TOOLS.map((item) => {
+            const active = item.key === tool;
+            return (
+              <PressableScale
+                key={item.key}
+                onPress={() => switchTool(item.key)}
+                style={styles.tab}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={t(item.label)}
+                pressedScale={0.94}
+              >
+                <View style={[styles.tabIcon, active && styles.tabIconActive]}>
+                  <Icon name={item.icon} size={22} color={active ? colors.onAccent : colors.textMuted} />
+                </View>
+                <AppText variant="label" color={active ? 'accentText' : 'textMuted'} numberOfLines={1}>
+                  {t(item.label)}
+                </AppText>
+              </PressableScale>
+            );
+          })}
+        </View>
         <View style={styles.toolPanel}>{renderToolPanel()}</View>
         <View style={styles.actions}>
-          <Chip label={t('editor.undo')} disabled={!canUndo} onPress={undo} />
-          <Chip label={t('editor.startOver')} disabled={!page || page.originalUri === working?.uri} onPress={startOver} />
+          <PressableScale
+            onPress={undo}
+            disabled={!canUndo}
+            style={[styles.roundAction, !canUndo && styles.disabled]}
+            accessibilityRole="button"
+            accessibilityLabel={t('editor.undo')}
+            accessibilityState={{ disabled: !canUndo }}
+          >
+            <Icon name="undo" size={22} color={colors.text} />
+          </PressableScale>
+          <PressableScale
+            onPress={startOver}
+            disabled={!page || page.originalUri === working?.uri}
+            style={[styles.roundAction, (!page || page.originalUri === working?.uri) && styles.disabled]}
+            accessibilityRole="button"
+            accessibilityLabel={t('editor.startOver')}
+          >
+            <Icon name="rotate" size={22} color={colors.text} />
+          </PressableScale>
           <Button title={t('editor.save')} icon="check" style={styles.save} onPress={save} disabled={!working} />
         </View>
       </View>
@@ -545,8 +580,25 @@ const useStyles = makeStyles(() => ({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },
-  tabs: { gap: spacing.sm },
-  tabActive: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+  tabs: { flexDirection: 'row', gap: spacing.xs },
+  tab: { flex: 1, alignItems: 'center', gap: spacing.xxs },
+  tabIcon: {
+    width: 56,
+    height: 36,
+    borderRadius: radii.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tabIconActive: { backgroundColor: colors.accent, ...shadows.glow },
+  roundAction: {
+    width: 48,
+    height: 48,
+    borderRadius: radii.pill,
+    backgroundColor: colors.surfaceRaised,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabled: { opacity: 0.4 },
   toolPanel: { gap: spacing.sm, minHeight: 72 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   inkDot: {

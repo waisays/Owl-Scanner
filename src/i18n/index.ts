@@ -16,6 +16,7 @@ import { getLocales } from 'expo-localization';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import ur from './locales/ur.json';
+import zh from './locales/zh.json';
 import ru from './locales/ru.json';
 import pt from './locales/pt.json';
 import fr from './locales/fr.json';

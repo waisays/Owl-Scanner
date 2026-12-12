@@ -1,0 +1,653 @@
+{
+  "common": {
+    "appName": "Owl Scanner",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "rename": "重命名",
+    "create": "创建",
+    "ok": "确定",
+    "close": "关闭",
+    "back": "返回",
+    "soon": "即将推出",
+    "openSettings": "打开设置",
+    "notNow": "以后再说",
+    "pages_other": "{{count}} 页",
+    "documents_other": "{{count}} 个文档",
+    "done": "完成"
+  },
+  "tabs": {
+    "home": "首页",
+    "library": "文档库",
+    "scan": "扫描",
+    "toolbox": "工具箱",
+    "profile": "我的"
+  },
+  "home": {
+    "greetingMorning": "早上好",
+    "greetingAfternoon": "下午好",
+    "greetingEvening": "晚上好",
+    "greetingNight": "你好，夜猫子",
+    "headline": "今天要扫描什么？",
+    "statDocuments": "文档",
+    "statPages": "页面",
+    "statFolders": "文件夹",
+    "recent": "最近的文档",
+    "seeAll": "查看全部",
+    "emptyTitle": "你的巢还是空的",
+    "emptyBody": "点按下方的猫头鹰之眼，扫描你的第一份文档。",
+    "scanCta": "开始扫描",
+    "recentScans": "最近扫描",
+    "favorites": "收藏",
+    "collections": "你的文件夹"
+  },
+  "library": {
+    "title": "文档库",
+    "folders": "文件夹",
+    "documents": "文档",
+    "newFolder": "新建文件夹",
+    "folderName": "文件夹名称",
+    "folderNamePlaceholder": "例如：账单",
+    "renameFolder": "重命名文件夹",
+    "deleteFolderTitle": "删除文件夹？",
+    "deleteFolderBody": "将删除“{{name}}”。其中的文档会移回文档库根目录。",
+    "folderCreated": "文件夹已创建",
+    "folderRenamed": "文件夹已重命名",
+    "folderDeleted": "文件夹已删除",
+    "nameRequired": "请输入名称",
+    "emptyTitle": "这里还没有内容",
+    "emptyBody": "创建文件夹来整理扫描件，或扫描一份文档开始使用。",
+    "updated": "更新于 {{date}}",
+    "searchPlaceholder": "搜索名称和页面文字",
+    "clearSearch": "清除搜索",
+    "results": "结果",
+    "noResultsTitle": "没有匹配项",
+    "noResultsBody": "没有与“{{query}}”匹配的内容。试试更短的词。",
+    "sort": "排序",
+    "sortTitle": "文档排序",
+    "sortUpdated": "最近修改",
+    "sortCreated": "最新创建",
+    "sortTitleAsc": "名称（A 到 Z）",
+    "sortPages": "页数最多",
+    "select": "选择",
+    "selectHint": "长按文档即可一次选择多个。",
+    "selected_other": "已选择 {{count}} 个",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "moveSelected": "移动",
+    "moveSelectedTitle": "移动到文件夹",
+    "deleteSelectedTitle_other": "将 {{count}} 个文档移到回收站？",
+    "deleteSelectedBody": "你可以在 {{days}} 天内从回收站恢复它们。",
+    "movedMany_other": "已移动 {{count}} 个文档",
+    "deletedMany_other": "已将 {{count}} 个文档移到回收站",
+    "catAll": "全部",
+    "catScans": "文档",
+    "catPdfs": "PDF",
+    "catFavorites": "收藏",
+    "viewGrid": "网格视图",
+    "viewList": "列表视图",
+    "emptyCategoryTitle": "这里还没有内容",
+    "emptyCategoryBody": "此类别的文档会显示在这里。",
+    "folderActions": "文件夹选项"
+  },
+  "scan": {
+    "title": "拍摄",
+    "subtitle": "选择猫头鹰查看纸张的方式。",
+    "modeDocument": "智能文档",
+    "modeDocumentHint": "识别边缘并拉直页面",
+    "modeImport": "从相册",
+    "modeImportHint": "把已有照片变成文档",
+    "modeFile": "从文件",
+    "modeFileHint": "导入 PDF 和图片",
+    "modeCode": "扫码器",
+    "modeCodeHint": "二维码和条形码",
+    "notReady": "此拍摄模式将在下次更新中推出。",
+    "working": "正在准备页面…",
+    "progress": "正在准备第 {{done}} 页，共 {{total}} 页",
+    "pdfImported_other": "已将 {{count}} 个 PDF 添加到文档库",
+    "skippedFiles": "已跳过非图片或 PDF 的文件：{{names}}",
+    "defaultTitle": "扫描 {{date}}",
+    "cameraFallbackHint": "相机照片；之后可用“裁剪”拉直边缘",
+    "start": "开始扫描",
+    "modeIdCard": "证件",
+    "modeIdCardHint": "正反两面合在一页",
+    "modeBook": "书本",
+    "modeBookHint": "把跨页拆成两页",
+    "addingTo": "正在向“{{name}}”添加页面",
+    "savingIn": "正在保存到“{{name}}”文件夹"
+  },
+  "toolbox": {
+    "title": "工具箱",
+    "subtitle": "猫头鹰能为你的页面做的一切。",
+    "sectionConvert": "转换",
+    "sectionSmart": "智能工具",
+    "notReady": "此工具将在后续更新中推出。",
+    "sectionImport": "导入",
+    "sectionEdit": "编辑",
+    "search": "搜索工具",
+    "noMatch": "没有与搜索匹配的工具。",
+    "noDocuments": "请先扫描或导入一份文档。",
+    "translateHint": "选择一份文档：猫头鹰读取后，点按“翻译”。",
+    "tool": {
+      "scan": {
+        "title": "扫描文档",
+        "desc": "带边缘识别的相机，支持多页"
+      },
+      "photos": {
+        "title": "从照片",
+        "desc": "把相册图片变成文档"
+      },
+      "files": {
+        "title": "导入文件",
+        "desc": "导入 PDF 和图片"
+      },
+      "sharePdf": {
+        "title": "以 PDF 分享",
+        "desc": "把文档生成 PDF 并发送"
+      },
+      "word": {
+        "title": "转为 Word",
+        "desc": "可编辑文字，保存为 .docx 文件"
+      },
+      "excel": {
+        "title": "转为 Excel",
+        "desc": "表格转为电子表格"
+      },
+      "slides": {
+        "title": "转为幻灯片",
+        "desc": "页面变成演示文稿"
+      },
+      "editPages": {
+        "title": "编辑页面",
+        "desc": "裁剪、拉直、样式和标注"
+      },
+      "merge": {
+        "title": "合并 PDF",
+        "desc": "把多份文档合成一份"
+      },
+      "split": {
+        "title": "拆分 PDF",
+        "desc": "把部分页面提取到新文件"
+      },
+      "protect": {
+        "title": "密码锁",
+        "desc": "用密码保护 PDF"
+      },
+      "compress": {
+        "title": "缩小体积",
+        "desc": "更小的文件，便于邮件和上传"
+      },
+      "readText": {
+        "title": "识别文字",
+        "desc": "把页面变成可复制的文字"
+      },
+      "translate": {
+        "title": "翻译",
+        "desc": "识别页面后进行翻译"
+      },
+      "codes": {
+        "title": "扫码",
+        "desc": "读取二维码和条形码"
+      },
+      "count": {
+        "title": "计数相机",
+        "desc": "数出照片中相似的物品"
+      },
+      "solver": {
+        "title": "Owl Solver",
+        "desc": "逐步帮你完成题目"
+      },
+      "numbers": {
+        "title": "页码",
+        "desc": "为 PDF 每页添加页码"
+      },
+      "images": {
+        "title": "存为图片",
+        "desc": "每页保存到相册"
+      },
+      "longImage": {
+        "title": "长图",
+        "desc": "所有页面拼成一张长图"
+      }
+    },
+    "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
+  },
+  "profile": {
+    "title": "我的",
+    "guest": "访客猫头鹰",
+    "guestHint": "所有内容都保存在这台设备上。云备份稍后推出。",
+    "settings": "设置",
+    "language": "语言",
+    "about": "关于 Owl Scanner",
+    "version": "版本 {{version}}",
+    "storage": "已用存储",
+    "proHint": "每月 {{price}}，任务无限且无广告",
+    "seePro": "了解 Owl Pro",
+    "darkMode": "夜猫子模式",
+    "statDocuments": "文档",
+    "statPages": "页面",
+    "statFolders": "文件夹",
+    "freePlan": "免费版 · 每天 {{count}} 个任务"
+  },
+  "settings": {
+    "title": "设置",
+    "general": "通用",
+    "language": "语言",
+    "haptics": "触感反馈",
+    "hapticsHint": "点按时轻微振动",
+    "languageChanged": "语言已更改",
+    "data": "数据",
+    "clearCache": "清除临时文件",
+    "cacheCleared": "临时文件已清除",
+    "appearance": "外观",
+    "theme": {
+      "light": "浅色",
+      "dark": "深色（夜猫子）",
+      "system": "跟随手机"
+    },
+    "languageAuto": "自动",
+    "languageAutoHint": "跟随手机：{{language}}"
+  },
+  "permissions": {
+    "cameraTitle": "相机权限",
+    "cameraRationale": "Owl Scanner 需要使用相机来扫描文档和读取条码。",
+    "mediaTitle": "照片权限",
+    "mediaRationale": "Owl Scanner 需要访问照片来导入图片和保存导出内容。",
+    "notificationsTitle": "通知",
+    "notificationsRationale": "Owl Scanner 可以提醒你回顾想再看的文档。",
+    "deniedTitle": "需要权限",
+    "deniedBody": "访问已被拒绝。你可以在系统设置中允许。"
+  },
+  "errors": {
+    "generic": "出了点问题，请重试。",
+    "database": "无法读取或写入你的文档库。",
+    "storage": "无法访问设备存储。",
+    "startup": "Owl Scanner 无法启动。",
+    "retry": "重试",
+    "scanner": "文档扫描器无法启动。请确认 Google Play 服务已更新。",
+    "import": "无法导入此文件。",
+    "pdfRead": "无法读取此 PDF，文件可能已损坏。",
+    "notFound": "此项目已不存在。",
+    "editor": "无法应用此编辑，请重试。",
+    "ocr": "无法识别此页面的文字，请重试。",
+    "translate": "翻译失败。首次下载需要联网，请检查网络后重试。",
+    "fullAppOnly": "此功能需要完整版 Owl Scanner 应用。",
+    "pdfExport": "无法生成 PDF，请重试。",
+    "share": "无法分享文件。",
+    "shareUnavailable": "此设备不支持分享。",
+    "pdfLocked": "此 PDF 受密码保护，无法修改。",
+    "officeExport": "无法生成 Office 文件，请重试。",
+    "officeNeedsScan": "Office 导出仅支持扫描的文档，不支持导入的 PDF。",
+    "codeRead": "无法在图片中查找条码。",
+    "imageExport": "无法生成或保存图片。"
+  },
+  "review": {
+    "title": "检查页面",
+    "pageOf": "第 {{current}} 页，共 {{total}} 页",
+    "docTitle": "文档名称",
+    "saveTo": "保存到",
+    "noFolder": "文档库",
+    "moveEarlier": "前移",
+    "moveLater": "后移",
+    "retake": "重拍",
+    "remove": "移除",
+    "scanMore": "继续扫描",
+    "addPhotos": "添加照片",
+    "save": "保存文档",
+    "addToDocument": "添加到文档",
+    "saved": "文档已保存",
+    "pagesAdded": "页面已添加",
+    "discardTitle": "放弃这些页面？",
+    "discardBody": "拍摄的页面尚未保存。",
+    "discard": "放弃",
+    "empty": "没有剩余页面。扫描或添加照片以继续。"
+  },
+  "document": {
+    "pages": "页面",
+    "rename": "重命名文档",
+    "name": "文档名称",
+    "renamed": "文档已重命名",
+    "deleteTitle": "移到回收站？",
+    "deleteBody": "“{{name}}”将移到回收站，{{days}} 天内可以恢复。",
+    "deleted": "已移到回收站",
+    "move": "移动到文件夹",
+    "moved": "文档已移动",
+    "addPages": "添加页面",
+    "pageHint": "点按页面查看，长按查看选项。",
+    "pageLabel": "第 {{number}} 页",
+    "movePageEarlier": "前移",
+    "movePageLater": "后移",
+    "deletePage": "删除页面",
+    "pageDeleted": "页面已删除",
+    "pdfBadge": "导入的 PDF",
+    "pdfLoadError": "无法显示此 PDF。",
+    "more": "更多",
+    "noPages": "此文档还没有页面。",
+    "editPage": "编辑页面",
+    "readText": "识别文字",
+    "sharePdf": "以 PDF 分享",
+    "sharePdfA4": "以 PDF 分享（A4 页面）",
+    "shareOriginalPdf": "分享 PDF",
+    "buildingPdf": "正在生成 PDF... {{done}} / {{total}}",
+    "openExternally": "用其他应用打开",
+    "pdfShort": "PDF"
+  },
+  "folder": {
+    "emptyTitle": "此文件夹是空的",
+    "emptyBody": "用下方按钮直接扫描到此文件夹。",
+    "scanHere": "扫描到此文件夹",
+    "importHere": "在此添加照片"
+  },
+  "editor": {
+    "title": "编辑页面",
+    "toolCrop": "裁剪",
+    "toolRotate": "旋转和尺寸",
+    "toolFilter": "样式",
+    "toolMarkup": "标注",
+    "cropHint": "把四个角拖到页面边缘。倾斜的页面会被拉直。",
+    "cropFull": "整张图片",
+    "apply": "应用",
+    "invalidCrop": "四个角交叉了。请把它们移回页面边缘。",
+    "rotateLeft": "向左旋转",
+    "rotateRight": "向右旋转",
+    "size": "图片尺寸",
+    "sizeHint": "页面越小，文件越轻。",
+    "sizeLarge": "大",
+    "sizeMedium": "中",
+    "sizeSmall": "小",
+    "filterOriginal": "原图",
+    "filterEnhance": "清晰",
+    "filterGrayscale": "灰度",
+    "filterBlackWhite": "墨迹",
+    "filterVivid": "鲜艳",
+    "pen": "画笔",
+    "eraser": "橡皮擦",
+    "text": "文字",
+    "watermark": "水印",
+    "colorDark": "深色墨水",
+    "colorBlue": "蓝色墨水",
+    "colorRed": "红色墨水",
+    "markupHint": "用手指绘画或签名。橡皮擦会涂成纸张白色。",
+    "textHint": "点按页面上文字开始的位置。",
+    "addText": "添加文字",
+    "textLabel": "文字",
+    "watermarkTitle": "水印文字",
+    "watermarkPlaceholder": "例如：副本",
+    "removeWatermark": "移除水印",
+    "clearMarks": "清除标注",
+    "undo": "撤销",
+    "startOver": "重新开始",
+    "startOverTitle": "重新开始？",
+    "startOverBody": "所有编辑都将被此页面的原始拍摄替换。",
+    "save": "保存页面",
+    "saved": "页面已保存",
+    "working": "正在应用…",
+    "discardTitle": "放弃编辑？",
+    "discardBody": "此页面的更改尚未保存。",
+    "discard": "放弃"
+  },
+  "ocr": {
+    "title": "页面文字",
+    "documentTitle": "文档文字",
+    "reading": "正在识别第 {{current}} 页，共 {{total}} 页...",
+    "readAgain": "重新识别",
+    "copy": "复制",
+    "copied": "文字已复制",
+    "share": "分享",
+    "saved": "文字已保存",
+    "emptyTitle": "未找到文字",
+    "emptyBody": "猫头鹰在这里没有找到可读的文字。请尝试光线充足、更清晰的扫描。",
+    "editHint": "修正错误后保存。这些文字会用于文档库搜索。",
+    "scriptNote": "可识别拉丁字母文字，例如英语和德语。",
+    "replaceTitle": "替换你的修改？",
+    "replaceBody": "重新识别页面会替换你编辑过的文字。",
+    "replace": "替换",
+    "pdfNotSupported": "文字识别适用于扫描的页面，暂不支持导入的 PDF。",
+    "unsavedTitle": "放弃文字修改？",
+    "unsavedBody": "你对这段文字的编辑尚未保存。",
+    "translate": "翻译",
+    "tesseractNote": "识别在你的手机上由开源引擎 Tesseract 完成。首次使用时会下载一次语言数据（需要联网）。"
+  },
+  "translate": {
+    "title": "翻译",
+    "from": "从",
+    "to": "到",
+    "swap": "交换语言",
+    "pickFrom": "源语言",
+    "pickTo": "目标语言",
+    "start": "翻译",
+    "working": "正在翻译 {{done}} / {{total}}...",
+    "firstUseNote": "在你的手机上运行。首次使用某种语言时，会下载一次它的语言包（约 30 MB）。",
+    "original": "原文",
+    "result": "译文",
+    "emptyText": "还没有可翻译的文字。",
+    "sameLanguage": "请选择两种不同的语言。",
+    "lang": {
+      "en": "英语",
+      "de": "德语",
+      "ur": "乌尔都语",
+      "ar": "阿拉伯语",
+      "fa": "波斯语",
+      "hi": "印地语",
+      "tr": "土耳其语",
+      "fr": "法语",
+      "es": "西班牙语",
+      "it": "意大利语",
+      "pt": "葡萄牙语",
+      "nl": "荷兰语",
+      "pl": "波兰语",
+      "ru": "俄语",
+      "uk": "乌克兰语",
+      "zh": "中文"
+    },
+    "shareToApp": "把文字发送到翻译应用"
+  },
+  "fullApp": {
+    "title": "此功能需要完整版 Owl Scanner 应用",
+    "titleFeature": "“{{feature}}”需要完整版 Owl Scanner 应用",
+    "bodyExpoGo": "你正在使用 Expo Go 预览版，其中不包含猫头鹰的这部分功能。请安装 Owl Scanner 应用后使用。",
+    "bodyWeb": "此功能仅在 Owl Scanner 手机应用中可用。浏览器预览仅展示设计。"
+  },
+  "ui": {
+    "searchPlaceholder": "搜索文档、文字、文件夹",
+    "filter": "排序和筛选",
+    "typeScan": "扫描件",
+    "typePdf": "PDF",
+    "favorite": "加入收藏",
+    "unfavorite": "取消收藏",
+    "loading": "加载中"
+  },
+  "camera": {
+    "hint": "让页面保持在框内。每页拍一张。",
+    "shutter": "拍照",
+    "done_other": "完成（{{count}}）"
+  },
+  "paywall": {
+    "subtitle": "同一只猫头鹰，没有限制。",
+    "monthly": "按月",
+    "pricePerMonth": "{{price}} / 月",
+    "cancelAnytime": "可随时在应用商店的订阅中取消。",
+    "subscribe": "以 {{price}} 开通 Owl Pro",
+    "stayFree": "继续使用免费版",
+    "freeNote": "免费版：所有工具，每天 {{count}} 个任务，含广告。",
+    "storeNotConnected": "订阅功能将在应用商店版 Owl Scanner 中开放。",
+    "benefit": {
+      "unlimited": {
+        "title": "无限任务",
+        "body": "没有每日上限（免费版：每天 {{count}} 个）"
+      },
+      "noAds": {
+        "title": "无广告",
+        "body": "安静的应用，你和页面之间没有干扰"
+      },
+      "allTools": {
+        "title": "每天畅用所有工具",
+        "body": "随心扫描、转换、识别和翻译"
+      },
+      "support": {
+        "title": "支持猫头鹰",
+        "body": "帮助 Owl Scanner 不依赖付费云服务"
+      }
+    }
+  },
+  "onboarding": {
+    "skip": "跳过",
+    "next": "下一步",
+    "start": "开始扫描",
+    "step": "{{current}} / {{total}}",
+    "scan": {
+      "title": "纸张进，PDF 出",
+      "body": "把相机对准任意页面。猫头鹰会找到边缘、拉直页面并保持清晰。"
+    },
+    "read": {
+      "title": "猫头鹰帮你读",
+      "body": "复制页面上的文字，之后随时搜索并翻译，全部在手机上完成。"
+    },
+    "private": {
+      "title": "属于你，离线可用",
+      "body": "扫描件保存在这台设备上，工具无需联网即可使用。免费账户可保护你的套餐。"
+    }
+  },
+  "pdfTool": {
+    "working": "处理中…",
+    "progress": "正在准备 {{done}} / {{total}}",
+    "pickMany": "选择文档（按顺序）",
+    "pickOne": "选择一份文档",
+    "merge": {
+      "title": "合并 PDF",
+      "intro": "按想要的顺序点按文档。扫描件和导入的 PDF 可以混合使用。",
+      "action": "合并",
+      "order": "顺序",
+      "nameTitle": "合并后 PDF 的名称",
+      "defaultName": "合并 {{date}}",
+      "done": "合并的 PDF 已添加到文档库",
+      "needTwo": "至少需要两份文档才能合并。"
+    },
+    "protect": {
+      "title": "密码锁",
+      "intro": "生成一份只能用你的密码打开的副本。文档库中的副本保持未加密。",
+      "action": "加密并分享",
+      "password": "密码",
+      "repeat": "再次输入密码",
+      "tooShort": "至少使用 {{count}} 个字符。",
+      "mismatch": "两次输入的密码不一致。",
+      "note": "请记下密码：密码无法找回。"
+    },
+    "compress": {
+      "title": "缩小体积",
+      "intro": "生成更小的 PDF，便于邮件和上传。页面依然清晰可读。",
+      "action": "缩小",
+      "balanced": "均衡",
+      "smallest": "最小",
+      "saved": "缩小了 {{percent}}%",
+      "noGain": "此文件已经是最小体积。",
+      "smallSuffix": "精简版"
+    },
+    "kept": "副本已添加到文档库",
+    "keep": "保存到文档库",
+    "split": {
+      "title": "拆分 PDF",
+      "intro": "把文档中的部分页面提取为新的 PDF。原文档不变。",
+      "action": "生成新 PDF",
+      "label": "要提取的页面",
+      "placeholder": "例如：1-3, 5",
+      "hint": "此文档共 {{count}} 页。输入页码，如 1-3, 5 或 8-。",
+      "invalid": "请使用 1 到 {{count}} 之间的页码，如 1-3, 5。",
+      "willTake_other": "将复制 {{count}} 页。",
+      "pagesSuffix": "第 {{pages}} 页",
+      "done": "新 PDF 已添加到文档库"
+    },
+    "numbers": {
+      "title": "页码",
+      "intro": "在每页底部添加“2 / 7”这样的页码。",
+      "action": "添加页码",
+      "suffix": "带页码",
+      "ready": "带页码的副本已就绪"
+    }
+  },
+  "office": {
+    "reading": "正在识别第 {{done}} 页，共 {{total}} 页",
+    "building": "正在生成文件 {{done}} / {{total}}"
+  },
+  "codes": {
+    "hint": "对准二维码或条形码",
+    "torch": "手电筒",
+    "fromPhoto": "从照片",
+    "history": "最近的码",
+    "historyEmpty": "还没有扫描过任何码。",
+    "clearHistory": "清除记录",
+    "noneInPhoto": "此图片中未找到码。",
+    "moreInPhoto": "找到 {{count}} 个码，显示第一个。",
+    "cannotOpen": "这台手机上没有应用能打开它。",
+    "wifiPassword": "密码",
+    "wifiOpen": "无（开放网络）",
+    "copyPassword": "复制密码",
+    "passwordCopied": "密码已复制",
+    "copied": "已复制",
+    "again": "扫描另一个码",
+    "kind": {
+      "url": "链接",
+      "wifi": "Wi-Fi",
+      "email": "电子邮件",
+      "phone": "电话号码",
+      "sms": "短信",
+      "geo": "位置",
+      "contact": "联系人",
+      "product": "商品编号",
+      "text": "文字"
+    },
+    "open": {
+      "url": "打开链接",
+      "email": "写邮件",
+      "phone": "拨打",
+      "sms": "发送短信",
+      "geo": "在地图中查看",
+      "product": "在网上搜索"
+    }
+  },
+  "trash": {
+    "title": "回收站",
+    "intro": "删除的文档会在这里保留 {{days}} 天，然后被永久清除。点按文档即可恢复。",
+    "emptyTitle": "回收站是空的",
+    "emptyBody": "删除的文档会在这里保留 {{days}} 天后再清除。",
+    "restore": "恢复",
+    "restored": "“{{name}}”已回到文档库",
+    "deleteForever": "永久删除",
+    "deleted_other": "已永久删除 {{count}} 个文档",
+    "deleteOneTitle": "永久删除？",
+    "deleteOneBody": "“{{name}}”及其页面将从这台设备上清除，无法撤销。",
+    "emptyAll": "清空回收站",
+    "emptyAllTitle": "清空回收站？",
+    "emptyAllBody_other": "{{count}} 个文档将从这台设备上清除，无法撤销。",
+    "daysLeft_other": "剩余 {{count}} 天",
+    "oldest_other": "下一个文档将在 {{count}} 天后离开回收站。"
+  },
+  "lock": {
+    "section": "隐私",
+    "setting": "应用锁",
+    "settingHint": "打开 Owl Scanner 时使用指纹、面容或屏幕锁",
+    "reason": "解锁 Owl Scanner",
+    "confirmReason": "请确认是你本人",
+    "title": "Owl Scanner 已锁定",
+    "body": "在你解锁之前，你的文档保持私密。",
+    "unlock": "解锁",
+    "noScreenLock": "请先在手机设置中设置屏幕锁或指纹。",
+    "enabled": "应用锁已开启",
+    "disabled": "应用锁已关闭"
+  },
+  "vault": {
+    "title": "保险箱",
+    "profileHint": "用指纹保护的私密文档",
+    "reason": "打开保险箱",
+    "lockedTitle": "保险箱已锁定",
+    "lockedBody": "使用指纹、面容或屏幕锁解锁，查看你的私密文档。",
+    "intro": "这些文档不会出现在文档库、搜索和工具中。",
+    "emptyTitle": "保险箱里还没有内容",
+    "emptyBody": "打开一份文档，点按“更多”，然后选择“移入保险箱”。",
+    "add": "移入保险箱",
+    "addHint": "用指纹把它从文档库中隐藏",
+    "remove": "移出保险箱",
+    "added": "已移入保险箱",
+    "removed": "已回到文档库"
+  }
+}

@@ -30,3 +30,4 @@ own EAS build (native modules).
 | ID card / book / receipt / whiteboard modes | Not yet | | | Phase 3 |
 | Trash | Working | Expo Go + full app | `db/documents.ts` (`trashDocuments`, `restoreDocuments`), `screens/library/TrashScreen.tsx` | Deleting moves to trash (files kept); restore or delete for good; auto-removed after 30 days at app start |
 | App lock | Working | Expo Go + full app | `services/biometrics.ts`, `components/AppLockGate.tsx` | Settings > Privacy; needs a phone screen lock |
+| Vault | Working | Expo Go + full app | `db/documents.ts` (`setLocked`), `screens/library/VaultScreen.tsx` | Hidden from lists/search; opens after biometric or screen-lock check |

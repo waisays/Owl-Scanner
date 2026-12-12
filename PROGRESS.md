@@ -167,6 +167,10 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       (Profile > Trash) with restore / delete for good / empty, auto-purge after 30 days
 - [x] App lock (Settings > Privacy): fingerprint / face / screen lock at start and after
       30 s in the background - `src/services/biometrics.ts`, `src/components/AppLockGate.tsx`
+- [x] Vault: documents.is_locked hides a document from library, search, stats and tool
+      pickers; Vault screen (Profile > Vault) opens after a fingerprint / screen-lock check;
+      Document More menu: Move to / Remove from Vault. Note: trashed Vault documents are
+      listed by title in the Trash.
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

@@ -652,5 +652,20 @@
     "noScreenLock": "Richte zuerst eine Displaysperre oder einen Fingerabdruck in den Handy-Einstellungen ein.",
     "enabled": "App-Sperre ist an",
     "disabled": "App-Sperre ist aus"
+  },
+  "vault": {
+    "title": "Tresor",
+    "profileHint": "Private Dokumente hinter deinem Fingerabdruck",
+    "reason": "Tresor öffnen",
+    "lockedTitle": "Der Tresor ist gesperrt",
+    "lockedBody": "Entsperre mit Fingerabdruck, Gesicht oder Displaysperre, um deine privaten Dokumente zu sehen.",
+    "intro": "Diese Dokumente sind in Bibliothek, Suche und Werkzeugen ausgeblendet.",
+    "emptyTitle": "Noch nichts im Tresor",
+    "emptyBody": "Öffne ein Dokument, tippe auf Mehr und wähle „In den Tresor“.",
+    "add": "In den Tresor",
+    "addHint": "Aus der Bibliothek ausblenden, geschützt per Fingerabdruck",
+    "remove": "Aus dem Tresor nehmen",
+    "added": "In den Tresor verschoben",
+    "removed": "Wieder in deiner Bibliothek"
   }
 }

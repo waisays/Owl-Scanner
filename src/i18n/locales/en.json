@@ -652,5 +652,20 @@
     "noScreenLock": "Set up a screen lock or fingerprint in your phone settings first.",
     "enabled": "App lock is on",
     "disabled": "App lock is off"
+  },
+  "vault": {
+    "title": "Vault",
+    "profileHint": "Private documents behind your fingerprint",
+    "reason": "Open the Vault",
+    "lockedTitle": "The Vault is locked",
+    "lockedBody": "Unlock with your fingerprint, face or screen lock to see your private documents.",
+    "intro": "These documents are hidden from the library, search and tools.",
+    "emptyTitle": "Nothing in the Vault yet",
+    "emptyBody": "Open a document, tap More and choose \"Move to Vault\".",
+    "add": "Move to Vault",
+    "addHint": "Hide it from the library behind your fingerprint",
+    "remove": "Remove from Vault",
+    "added": "Moved to the Vault",
+    "removed": "Back in your library"
   }
 }

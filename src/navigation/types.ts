@@ -36,6 +36,8 @@ export type RootStackParamList = {
   CodeScanner: undefined;
   /** Trashed documents: restore or delete for good. */
   Trash: undefined;
+  /** Private documents behind a fingerprint / screen-lock check. */
+  Vault: undefined;
 };
 
 export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';

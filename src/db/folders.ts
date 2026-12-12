@@ -29,7 +29,7 @@ export const listFolders = (): Promise<FolderWithCount[]> =>
     const db = await getDb();
     const rows = await db.getAllAsync<FolderRow>(
       `SELECT f.*, (
-         SELECT COUNT(*) FROM documents d WHERE d.folder_id = f.id AND d.deleted_at IS NULL AND d.trashed_at IS NULL
+         SELECT COUNT(*) FROM documents d WHERE d.folder_id = f.id AND d.deleted_at IS NULL AND d.trashed_at IS NULL AND d.is_locked = 0
        ) AS document_count
        FROM folders f
        WHERE f.deleted_at IS NULL

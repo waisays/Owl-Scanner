@@ -17,6 +17,7 @@ import { TranslateScreen } from '../screens/document/TranslateScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
 import { TrashScreen } from '../screens/library/TrashScreen';
+import { VaultScreen } from '../screens/library/VaultScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
@@ -113,6 +114,7 @@ export function RootStack() {
         />
         <Stack.Screen name="PdfTool" component={PdfToolScreen} options={{ title: '' }} />
         <Stack.Screen name="Trash" component={TrashScreen} options={{ title: t('trash.title') }} />
+        <Stack.Screen name="Vault" component={VaultScreen} options={{ title: t('vault.title') }} />
         <Stack.Screen
           name="CodeScanner"
           component={CodeScannerScreen}

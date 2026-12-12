@@ -23,6 +23,7 @@ import { Skeleton } from '../../components/ui/Skeleton';
 import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { canAuthenticate } from '../../services/biometrics';
 import { successFeedback, tapFeedback } from '../../services/haptics';
 import { buildPdfFromPages, type PdfPageSize } from '../../services/pdf';
 import { MIME, shareFile } from '../../services/share';
@@ -34,7 +35,7 @@ import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
-type DocAction = 'pdf' | 'pdfA4' | 'text' | 'rename' | 'move' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'text' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
@@ -143,6 +144,20 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     }
   };
 
+  /** Moving into the Vault needs a working screen lock, otherwise it could never be opened. */
+  const toggleVault = async (current: DocumentRecord) => {
+    const locking = !current.isLocked;
+    if (locking && !(await canAuthenticate())) {
+      showToast(t('lock.noScreenLock'), 'error');
+      return;
+    }
+    await change(
+      'document.vault',
+      () => documentsRepo.setLocked(current.id, locking),
+      locking ? t('vault.added') : t('vault.removed'),
+    );
+  };
+
   const onDocAction = (action: DocAction) => {
     if (!doc) return;
     if (action === 'pdf' || action === 'pdfA4') {
@@ -152,6 +167,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
     else if (action === 'rename') setRenaming(true);
     else if (action === 'move') setMoveSheet(true);
+    else if (action === 'vault') void toggleVault(doc);
     else confirmDelete(doc);
   };
 
@@ -214,6 +230,12 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },
     { key: 'move', label: t('document.move'), icon: 'library' },
+    {
+      key: 'vault',
+      label: doc.isLocked ? t('vault.remove') : t('vault.add'),
+      icon: 'lock',
+      subtitle: doc.isLocked ? undefined : t('vault.addHint'),
+    },
     { key: 'delete', label: t('common.delete'), icon: 'trash', destructive: true },
   ];
 

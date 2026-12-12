@@ -141,6 +141,14 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
             onPress={() => navigation.navigate('Settings')}
           />
           <ListItem
+            icon="lock"
+            iconColor="accent"
+            title={t('vault.title')}
+            subtitle={t('vault.profileHint')}
+            showChevron
+            onPress={() => navigation.navigate('Vault')}
+          />
+          <ListItem
             icon="trash"
             iconColor="textMuted"
             title={t('trash.title')}

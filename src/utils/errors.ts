@@ -15,6 +15,7 @@ export type ErrorKey =
   | 'errors.ocr'
   | 'errors.translate'
   | 'errors.pdfExport'
+  | 'errors.pdfLocked'
   | 'errors.share'
   | 'errors.shareUnavailable'
   | 'errors.fullAppOnly';

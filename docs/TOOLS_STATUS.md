@@ -1,0 +1,29 @@
+# Owl Scanner - Tools status
+
+What each tool does today, where it runs and what it needs. Everything is free and
+on-device unless noted. "Expo Go" = works in the Expo Go preview; "Full app" = needs our
+own EAS build (native modules).
+
+| Tool | Status | Runs in | Where in code | Notes |
+|---|---|---|---|---|
+| Smart document scan | Working | Full app (ML Kit); Expo Go uses own camera screen | `services/scanner.ts`, `screens/scan/CameraCaptureScreen.tsx` | Expo Go camera has no auto edges; crop afterwards |
+| From photos | Working | Expo Go + full app | `hooks/useCaptureFlow.ts` | |
+| Import files (PDF, images) | Working | Expo Go + full app | `services/storage.ts` (`importPdf`) | Word import: not yet |
+| Crop / perspective / rotate / resize | Working | Expo Go + full app | `screens/document/PageEditorScreen.tsx`, `services/imageFilters.ts` | No auto edge re-detection in crop yet |
+| Looks (filters) | Working | Expo Go + full app | `services/imageFilters.ts` (Skia) | |
+| Markup: pen, eraser, text, watermark | Working | Expo Go + full app | `components/editor/MarkupOverlay.tsx` | Eraser paints paper white |
+| Read text (OCR) | Working | Full app (ML Kit Latin) + Tesseract fallback (Expo Go, Urdu/Arabic/Hindi) | `services/ocr.ts`, `services/tesseract.ts` | Tesseract downloads engine + language data once (internet) |
+| Translate | Working | Full app (ML Kit) | `services/translate.ts` | Expo Go: "send to a translator app" fallback |
+| Share as PDF (fit / A4) | Working | Expo Go + full app | `services/pdf.ts`, `services/share.ts` | |
+| Join PDFs | Working | Expo Go + full app | `services/pdfTools.ts` (`mergeDocuments`) | Result is a new PDF document in the library |
+| Password lock | Working | Expo Go + full app | `services/pdfTools.ts` (`protectDocument`) | AES-256, shared copy only |
+| Shrink size | Working | Expo Go + full app | `services/pdfTools.ts` (`shrinkDocument`) | Scans re-encoded; imported PDFs only re-saved (small gains) |
+| Split PDF | Not yet | | | Phase 3 |
+| Extract / reorder / rotate / delete PDF pages | Partly | | `screens/document/DocumentScreen.tsx` | Scans: reorder and delete pages work; imported PDFs: not yet |
+| Sign, page numbers, redact, annotate PDF | Not yet | | | Phase 3 |
+| PDF to images / long image | Not yet | | | Phase 3 |
+| To Word / Excel / slides | Not yet | | | Phase 3 (docx, SheetJS, pptxgenjs are installed) |
+| QR / barcode reader | Not yet | | | Phase 3 (vision-camera code scanner) |
+| Count Cam | Not yet | | | Phase 3 |
+| Owl Solver (AI) | Not yet | | | Phase 3; optional env endpoint, no paid key in the app |
+| ID card / book / receipt / whiteboard modes | Not yet | | | Phase 3 |

@@ -18,6 +18,7 @@ import { Grid } from '../../components/ui/Grid';
 import { SearchPill } from '../../components/ui/SearchPill';
 import { ToolCard, type ToolTint } from '../../components/ui/ToolCard';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
+import type { PdfToolKind } from '../../navigation/types';
 import { pdfForDocument } from '../../services/pdf';
 import { MIME, shareFile } from '../../services/share';
 import { showToast } from '../../store/toastStore';
@@ -29,7 +30,9 @@ import { logError, userMessage } from '../../utils/errors';
 type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate';
 /** Tools that run straight away. */
 type DirectTool = 'scan' | 'photos' | 'files';
-type ToolId = DocTool | DirectTool | 'soon';
+/** Tools with their own screen (PdfToolScreen). */
+type ScreenTool = PdfToolKind;
+type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
 
 /** i18n base of each tool: toolbox.tool.<key>.title / .desc */
 type ToolKey =
@@ -71,10 +74,10 @@ const SECTIONS: Section[] = [
     tint: 'violet',
     tools: [
       { id: 'editPages', key: 'editPages', icon: 'edit' },
-      { id: 'soon', key: 'merge', icon: 'merge' },
+      { id: 'merge', key: 'merge', icon: 'merge' },
       { id: 'soon', key: 'split', icon: 'split' },
-      { id: 'soon', key: 'protect', icon: 'lock' },
-      { id: 'soon', key: 'compress', icon: 'compress' },
+      { id: 'protect', key: 'protect', icon: 'lock' },
+      { id: 'compress', key: 'compress', icon: 'compress' },
     ],
   },
   {
@@ -143,6 +146,9 @@ export function ToolboxScreen() {
     if (tool.id === 'scan') return void capture.scan();
     if (tool.id === 'photos') return void capture.gallery();
     if (tool.id === 'files') return void capture.files();
+    if (tool.id === 'merge' || tool.id === 'protect' || tool.id === 'compress') {
+      return navigation.navigate('PdfTool', { tool: tool.id });
+    }
     if (isDocTool(tool.id)) {
       if (tool.id === 'translate') showToast(t('toolbox.translateHint'));
       setPicking({ tool: tool.id, title: title(tool) });

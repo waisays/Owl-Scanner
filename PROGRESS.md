@@ -153,6 +153,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       labels capped; icon-only buttons checked for labels
 
 ## Phase 3 - Activate every tool (free, on-device first) + docs/TOOLS_STATUS.md
+- [x] docs/TOOLS_STATUS.md (tool-by-tool status; keep it updated)
+- [x] PDF tools group 1: Join PDFs, Password lock (AES-256), Shrink size -
+      `src/services/pdfTools.ts`, `src/screens/tools/PdfToolScreen.tsx`, opened from Toolbox
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

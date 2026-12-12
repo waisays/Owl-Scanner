@@ -30,7 +30,11 @@ export type RootStackParamList = {
   Settings: undefined;
   /** Owl Pro offer (price and limits from src/config/plans.ts). */
   Paywall: undefined;
+  /** Document-level PDF tools (src/services/pdfTools). */
+  PdfTool: { tool: PdfToolKind };
 };
+
+export type PdfToolKind = 'merge' | 'protect' | 'compress';
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<
   RootStackParamList,

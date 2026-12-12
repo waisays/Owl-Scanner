@@ -1,0 +1,310 @@
+// PdfToolScreen.tsx - One screen for the document-level PDF tools (src/services/pdfTools):
+//   merge     choose two or more documents in order -> a new PDF document in the library
+//   protect   choose one document, enter a password twice -> locked PDF to share
+//   compress  choose one document and a level -> smaller PDF, sizes compared, share or keep
+// Everything runs on the phone; nothing is uploaded.
+import { useCallback, useLayoutEffect, useState } from 'react';
+import { TextInput, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { AppText } from '../../components/AppText';
+import { BusyOverlay } from '../../components/BusyOverlay';
+import { Button } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { Chip } from '../../components/Chip';
+import { EmptyState } from '../../components/EmptyState';
+import { PromptModal } from '../../components/PromptModal';
+import { Screen } from '../../components/Screen';
+import { SectionHeader } from '../../components/SectionHeader';
+import { DocumentCard } from '../../components/ui/DocumentCard';
+import * as documentsRepo from '../../db/documents';
+import type { RootStackScreenProps } from '../../navigation/types';
+import { successFeedback } from '../../services/haptics';
+import { mergeDocuments, protectDocument, shrinkDocument, type ShrinkLevel, type ShrinkResult } from '../../services/pdfTools';
+import { MIME, shareFile } from '../../services/share';
+import { importPdf } from '../../services/storage';
+import { useLibraryStore } from '../../store/libraryStore';
+import { showToast } from '../../store/toastStore';
+import type { DocumentRecord } from '../../types/models';
+import { colors, makeStyles, radii, spacing, typography } from '../../theme';
+import { formatShortDate } from '../../utils/dates';
+import { logError, userMessage } from '../../utils/errors';
+import { formatBytes } from '../../utils/paths';
+
+const MIN_PASSWORD = 4;
+
+export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTool'>) {
+  const styles = useStyles();
+  const { tool } = route.params;
+  const { t } = useTranslation();
+  const [docs, setDocs] = useState<DocumentRecord[] | null>(null);
+  /** Selected document ids in tap order (merge uses the order, others keep one id). */
+  const [selected, setSelected] = useState<string[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [naming, setNaming] = useState(false);
+  const [password, setPassword] = useState('');
+  const [repeat, setRepeat] = useState('');
+  const [level, setLevel] = useState<ShrinkLevel>('balanced');
+  const [shrunk, setShrunk] = useState<(ShrinkResult & { title: string }) | null>(null);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({ title: t(`pdfTool.${tool}.title`) });
+  }, [navigation, t, tool]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      documentsRepo
+        .listAllDocuments('updated')
+        .then((all) => {
+          if (active) setDocs(all);
+        })
+        .catch((e: unknown) => {
+          logError('pdfTool.load', e);
+          showToast(userMessage(e), 'error');
+          if (active) setDocs([]);
+        });
+      return () => {
+        active = false;
+      };
+    }, []),
+  );
+
+  const multi = tool === 'merge';
+  const chosen = selected.map((id) => docs?.find((d) => d.id === id)).filter((d): d is DocumentRecord => !!d);
+
+  const toggle = (id: string) => {
+    setShrunk(null);
+    setSelected((cur) => {
+      if (cur.includes(id)) return cur.filter((x) => x !== id);
+      return multi ? [...cur, id] : [id];
+    });
+  };
+
+  /** Runs a tool step with the busy overlay and error toast. */
+  const run = async (label: string, task: () => Promise<void>) => {
+    try {
+      setBusy(t('pdfTool.working'));
+      await task();
+    } catch (e) {
+      logError(label, e);
+      showToast(userMessage(e), 'error');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const progress = (done: number, total: number) => setBusy(t('pdfTool.progress', { done, total }));
+
+  const doMerge = (title: string) =>
+    run('pdfTool.merge', async () => {
+      const uri = await mergeDocuments(chosen, title, progress);
+      const id = await importPdf(uri, title, null);
+      successFeedback();
+      showToast(t('pdfTool.merge.done'), 'success');
+      void useLibraryStore.getState().refresh();
+      navigation.replace('Document', { documentId: id });
+    });
+
+  const passwordError =
+    password.length > 0 && password.length < MIN_PASSWORD
+      ? t('pdfTool.protect.tooShort', { count: MIN_PASSWORD })
+      : repeat.length > 0 && repeat !== password
+        ? t('pdfTool.protect.mismatch')
+        : null;
+  const passwordOk = password.length >= MIN_PASSWORD && repeat === password;
+
+  const doProtect = () =>
+    run('pdfTool.protect', async () => {
+      const doc = chosen[0];
+      const uri = await protectDocument(doc, password, progress);
+      setBusy(null);
+      successFeedback();
+      await shareFile(uri, MIME.pdf, doc.title);
+    });
+
+  const doShrink = () =>
+    run('pdfTool.compress', async () => {
+      const doc = chosen[0];
+      const result = await shrinkDocument(doc, level, progress);
+      successFeedback();
+      setShrunk({ ...result, title: doc.title });
+    });
+
+  const keepShrunk = () =>
+    run('pdfTool.keep', async () => {
+      if (!shrunk) return;
+      const id = await importPdf(shrunk.uri, `${shrunk.title} (${t('pdfTool.compress.smallSuffix')})`, null);
+      void useLibraryStore.getState().refresh();
+      showToast(t('pdfTool.compress.kept'), 'success');
+      navigation.replace('Document', { documentId: id });
+    });
+
+  if (docs && docs.length < (multi ? 2 : 1)) {
+    return (
+      <Screen edges={['bottom']}>
+        <EmptyState
+          title={t(`pdfTool.${tool}.title`)}
+          body={multi ? t('pdfTool.merge.needTwo') : t('toolbox.noDocuments')}
+          actionLabel={t('home.scanCta')}
+          onAction={() => navigation.navigate('Scan')}
+        />
+      </Screen>
+    );
+  }
+
+  const canRun =
+    tool === 'merge' ? chosen.length >= 2 : tool === 'protect' ? chosen.length === 1 && passwordOk : chosen.length === 1;
+
+  return (
+    <Screen edges={['bottom']}>
+      <AppText color="textMuted">{t(`pdfTool.${tool}.intro`)}</AppText>
+
+      {/* Tool options and the main action stay above the long document list. */}
+      {tool === 'merge' && chosen.length > 0 ? (
+        <Card>
+          <AppText variant="label" color="textMuted">
+            {t('pdfTool.merge.order').toUpperCase()}
+          </AppText>
+          {chosen.map((d, i) => (
+            <AppText key={d.id} numberOfLines={1}>
+              {i + 1}. {d.title}
+            </AppText>
+          ))}
+        </Card>
+      ) : null}
+
+      {tool === 'protect' && chosen.length === 1 ? (
+        <Card style={styles.form}>
+          <TextInput
+            value={password}
+            onChangeText={setPassword}
+            placeholder={t('pdfTool.protect.password')}
+            placeholderTextColor={colors.textFaint}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            style={styles.input}
+            accessibilityLabel={t('pdfTool.protect.password')}
+          />
+          <TextInput
+            value={repeat}
+            onChangeText={setRepeat}
+            placeholder={t('pdfTool.protect.repeat')}
+            placeholderTextColor={colors.textFaint}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            style={[styles.input, passwordError ? styles.inputError : null]}
+            accessibilityLabel={t('pdfTool.protect.repeat')}
+          />
+          <AppText variant="caption" color={passwordError ? 'danger' : 'textFaint'}>
+            {passwordError ?? t('pdfTool.protect.note')}
+          </AppText>
+        </Card>
+      ) : null}
+
+      {tool === 'compress' && chosen.length === 1 ? (
+        <View style={styles.chips}>
+          {(['balanced', 'smallest'] as const).map((l) => (
+            <Chip
+              key={l}
+              label={t(`pdfTool.compress.${l}`)}
+              icon={l === level ? 'check' : undefined}
+              color={l === level ? 'accent' : 'text'}
+              onPress={() => {
+                setLevel(l);
+                setShrunk(null);
+              }}
+            />
+          ))}
+        </View>
+      ) : null}
+
+      {shrunk ? (
+        <Animated.View entering={FadeInDown.duration(300)}>
+          <Card glow style={styles.result}>
+            <AppText variant="heading">
+              {formatBytes(shrunk.before)} → {formatBytes(shrunk.after)}
+            </AppText>
+            <AppText variant="caption" color="textMuted">
+              {shrunk.after < shrunk.before
+                ? t('pdfTool.compress.saved', {
+                    percent: Math.round((1 - shrunk.after / Math.max(shrunk.before, 1)) * 100),
+                  })
+                : t('pdfTool.compress.noGain')}
+            </AppText>
+            <View style={styles.row}>
+              <Button
+                title={t('ocr.share')}
+                icon="share"
+                style={styles.flex}
+                onPress={() => void shareFile(shrunk.uri, MIME.pdf, shrunk.title).catch((e: unknown) => showToast(userMessage(e), 'error'))}
+              />
+              <Button title={t('pdfTool.compress.keep')} variant="secondary" style={styles.flex} onPress={() => void keepShrunk()} />
+            </View>
+          </Card>
+        </Animated.View>
+      ) : (
+        <Button
+          title={t(`pdfTool.${tool}.action`)}
+          icon={tool === 'merge' ? 'merge' : tool === 'protect' ? 'lock' : 'compress'}
+          disabled={!canRun}
+          onPress={() => {
+            if (tool === 'merge') setNaming(true);
+            else if (tool === 'protect') void doProtect();
+            else void doShrink();
+          }}
+        />
+      )}
+
+      <SectionHeader title={multi ? t('pdfTool.pickMany') : t('pdfTool.pickOne')} />
+      <Card>
+        {(docs ?? []).map((doc) => (
+          <DocumentCard
+            key={doc.id}
+            variant="list"
+            document={doc}
+            selected={selected.includes(doc.id)}
+            onPress={() => toggle(doc.id)}
+          />
+        ))}
+      </Card>
+
+      <PromptModal
+        visible={naming}
+        title={t('pdfTool.merge.nameTitle')}
+        label={t('document.name')}
+        initialValue={t('pdfTool.merge.defaultName', { date: formatShortDate(new Date().toISOString()) })}
+        confirmLabel={t('pdfTool.merge.action')}
+        onConfirm={(name) => {
+          setNaming(false);
+          void doMerge(name);
+        }}
+        onCancel={() => setNaming(false)}
+      />
+      <BusyOverlay visible={busy !== null} message={busy ?? ''} />
+    </Screen>
+  );
+}
+
+const useStyles = makeStyles(() => ({
+  form: { gap: spacing.md },
+  input: {
+    ...typography.body,
+    color: colors.text,
+    backgroundColor: colors.background,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    textAlign: 'auto',
+  },
+  inputError: { borderColor: colors.danger },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  result: { gap: spacing.sm },
+  row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
+  flex: { flex: 1 },
+}));

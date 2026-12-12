@@ -20,6 +20,7 @@ import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
 import { PaywallScreen } from '../screens/paywall/PaywallScreen';
+import { PdfToolScreen } from '../screens/tools/PdfToolScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
 import { colors, getThemeName } from '../theme';
 import { BottomTabs } from './BottomTabs';
@@ -108,6 +109,7 @@ export function RootStack() {
           component={PaywallScreen}
           options={{ title: '', presentation: 'modal', animation: 'slide_from_bottom' }}
         />
+        <Stack.Screen name="PdfTool" component={PdfToolScreen} options={{ title: '' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

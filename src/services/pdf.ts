@@ -4,6 +4,7 @@
 //   pageSize 'fit': every PDF page has the shape of its image (no white borders)
 //   pageSize 'a4':  A4 sheets (portrait or landscape per image), image centred with a margin
 import { File, Directory } from 'expo-file-system';
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import * as pagesRepo from '../db/pages';
 import type { DocumentRecord, Page } from '../types/models';
@@ -16,6 +17,9 @@ export type BuildPdfOptions = {
   pageSize?: PdfPageSize;
   /** Reports progress after each embedded page. */
   onProgress?: (done: number, total: number) => void;
+  /** Re-encode every image first (smaller files): longest edge in px and JPEG quality 0..1. */
+  maxEdge?: number;
+  quality?: number;
 };
 
 // PDF units are points (1/72 inch). A4 = 210 x 297 mm.
@@ -38,11 +42,29 @@ export function safeFileName(title: string, extension: string): string {
 const isPng = (bytes: Uint8Array): boolean =>
   bytes.length > 4 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
 
+/** JPEG bytes of an image scaled down to `maxEdge` (never up). The temp file is removed. */
+async function reencode(uri: string, maxEdge: number, quality: number): Promise<Uint8Array> {
+  const context = ImageManipulator.manipulate(uri);
+  let ref = await context.renderAsync();
+  if (Math.max(ref.width, ref.height) > maxEdge) {
+    ref = await ImageManipulator.manipulate(ref)
+      .resize(ref.width >= ref.height ? { width: maxEdge } : { height: maxEdge })
+      .renderAsync();
+  }
+  const saved = await ref.saveAsync({ compress: quality, format: SaveFormat.JPEG });
+  const file = new File(saved.uri);
+  try {
+    return await file.bytes();
+  } finally {
+    if (file.exists) file.delete();
+  }
+}
+
 /** Creates a PDF of the given pages (in their order) and returns its file:// URI. */
 export async function buildPdfFromPages(
   title: string,
   pages: Page[],
-  { pageSize = 'fit', onProgress }: BuildPdfOptions = {},
+  { pageSize = 'fit', onProgress, maxEdge, quality }: BuildPdfOptions = {},
 ): Promise<string> {
   if (pages.length === 0) throw new AppError('errors.pdfExport');
   try {
@@ -52,7 +74,7 @@ export async function buildPdfFromPages(
     pdf.setProducer('Owl Scanner');
 
     for (const [index, page] of pages.entries()) {
-      const bytes = await new File(page.imageUri).bytes();
+      const bytes = maxEdge ? await reencode(page.imageUri, maxEdge, quality ?? 0.7) : await new File(page.imageUri).bytes();
       const image = isPng(bytes) ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
       const landscape = image.width > image.height;
 

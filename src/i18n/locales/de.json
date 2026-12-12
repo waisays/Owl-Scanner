@@ -272,7 +272,8 @@
     "fullAppOnly": "Dafür brauchst du die volle Owl Scanner App.",
     "pdfExport": "Die PDF konnte nicht erstellt werden. Bitte versuche es erneut.",
     "share": "Die Datei konnte nicht geteilt werden.",
-    "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar."
+    "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
+    "pdfLocked": "Diese PDF ist passwortgeschützt und kann nicht verändert werden."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -500,6 +501,44 @@
     "private": {
       "title": "Deins, und offline",
       "body": "Scans bleiben auf diesem Gerät. Kein Konto nötig, und die Werkzeuge funktionieren ohne Internet."
+    }
+  },
+  "pdfTool": {
+    "working": "Wird bearbeitet…",
+    "progress": "Vorbereitung {{done}} von {{total}}",
+    "pickMany": "Dokumente wählen (in Reihenfolge)",
+    "pickOne": "Ein Dokument wählen",
+    "merge": {
+      "title": "PDFs verbinden",
+      "intro": "Tippe die Dokumente in der gewünschten Reihenfolge an. Scans und importierte PDFs lassen sich mischen.",
+      "action": "Verbinden",
+      "order": "Reihenfolge",
+      "nameTitle": "Name der verbundenen PDF",
+      "defaultName": "Verbunden {{date}}",
+      "done": "Verbundene PDF zur Bibliothek hinzugefügt",
+      "needTwo": "Zum Verbinden brauchst du mindestens zwei Dokumente."
+    },
+    "protect": {
+      "title": "Passwortschutz",
+      "intro": "Erstelle eine Kopie, die sich nur mit deinem Passwort öffnet. Die Kopie in der Bibliothek bleibt offen.",
+      "action": "Sperren und teilen",
+      "password": "Passwort",
+      "repeat": "Passwort wiederholen",
+      "tooShort": "Mindestens {{count}} Zeichen verwenden.",
+      "mismatch": "Die Passwörter stimmen nicht überein.",
+      "note": "Notiere das Passwort: Es kann nicht wiederhergestellt werden."
+    },
+    "compress": {
+      "title": "Verkleinern",
+      "intro": "Erstelle eine kleinere PDF für Mail und Upload. Die Seiten bleiben lesbar.",
+      "action": "Verkleinern",
+      "balanced": "Ausgewogen",
+      "smallest": "Am kleinsten",
+      "saved": "{{percent}} % kleiner",
+      "noGain": "Diese Datei ist schon so klein wie möglich.",
+      "keep": "In Bibliothek behalten",
+      "kept": "Kleinere Kopie zur Bibliothek hinzugefügt",
+      "smallSuffix": "klein"
     }
   }
 }

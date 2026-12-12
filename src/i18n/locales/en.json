@@ -272,7 +272,8 @@
     "fullAppOnly": "This needs the full Owl Scanner app.",
     "pdfExport": "The PDF could not be created. Please try again.",
     "share": "The file could not be shared.",
-    "shareUnavailable": "Sharing is not available on this device."
+    "shareUnavailable": "Sharing is not available on this device.",
+    "pdfLocked": "This PDF is password protected, so it cannot be changed."
   },
   "review": {
     "title": "Check your pages",
@@ -500,6 +501,44 @@
     "private": {
       "title": "Yours, and offline",
       "body": "Scans stay on this device. No account needed, and the tools work without internet."
+    }
+  },
+  "pdfTool": {
+    "working": "Working…",
+    "progress": "Preparing {{done}} of {{total}}",
+    "pickMany": "Choose documents (in order)",
+    "pickOne": "Choose a document",
+    "merge": {
+      "title": "Join PDFs",
+      "intro": "Tap documents in the order they should appear. Scans and imported PDFs can be mixed.",
+      "action": "Join",
+      "order": "Order",
+      "nameTitle": "Name the joined PDF",
+      "defaultName": "Joined {{date}}",
+      "done": "Joined PDF added to your library",
+      "needTwo": "You need at least two documents to join."
+    },
+    "protect": {
+      "title": "Password lock",
+      "intro": "Make a copy of a document that opens only with your password. Your library copy stays unlocked.",
+      "action": "Lock and share",
+      "password": "Password",
+      "repeat": "Repeat password",
+      "tooShort": "Use at least {{count}} characters.",
+      "mismatch": "The passwords do not match.",
+      "note": "Write the password down: it cannot be recovered."
+    },
+    "compress": {
+      "title": "Shrink size",
+      "intro": "Make a smaller PDF for mail and uploads. Pages stay readable.",
+      "action": "Shrink",
+      "balanced": "Balanced",
+      "smallest": "Smallest",
+      "saved": "{{percent}} % smaller",
+      "noGain": "This file is already as small as it gets.",
+      "keep": "Keep in library",
+      "kept": "Smaller copy added to your library",
+      "smallSuffix": "small"
     }
   }
 }

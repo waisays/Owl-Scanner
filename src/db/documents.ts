@@ -18,6 +18,7 @@ export type DocumentRow = {
   is_favorite: number;
   created_at: string;
   updated_at: string;
+  trashed_at: string | null;
 };
 
 export const toDocument = (r: DocumentRow): DocumentRecord => ({
@@ -30,6 +31,7 @@ export const toDocument = (r: DocumentRow): DocumentRecord => ({
   thumbnailUri: r.thumbnail_uri,
   isLocked: r.is_locked === 1,
   isFavorite: r.is_favorite === 1,
+  trashedAt: r.trashed_at ?? null,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
@@ -49,7 +51,7 @@ export const listRecentDocuments = (limit = 10): Promise<DocumentRecord[]> =>
   guard(async () => {
     const db = await getDb();
     const rows = await db.getAllAsync<DocumentRow>(
-      'SELECT * FROM documents WHERE deleted_at IS NULL ORDER BY updated_at DESC LIMIT ?',
+      'SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL ORDER BY updated_at DESC LIMIT ?',
       limit,
     );
     return rows.map(toDocument);
@@ -80,10 +82,10 @@ export const listDocumentsInFolder = (
     const rows =
       folderId === null
         ? await db.getAllAsync<DocumentRow>(
-            `SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id IS NULL ORDER BY ${order}`,
+            `SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL AND folder_id IS NULL ORDER BY ${order}`,
           )
         : await db.getAllAsync<DocumentRow>(
-            `SELECT * FROM documents WHERE deleted_at IS NULL AND folder_id = ? ORDER BY ${order}`,
+            `SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL AND folder_id = ? ORDER BY ${order}`,
             folderId,
           );
     return rows.map(toDocument);
@@ -94,7 +96,7 @@ export const listAllDocuments = (sort: DocumentSort = 'updated'): Promise<Docume
   guard(async () => {
     const db = await getDb();
     const rows = await db.getAllAsync<DocumentRow>(
-      `SELECT * FROM documents WHERE deleted_at IS NULL ORDER BY ${ORDER_BY[sort]}`,
+      `SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL ORDER BY ${ORDER_BY[sort]}`,
     );
     return rows.map(toDocument);
   });
@@ -123,7 +125,7 @@ export const searchDocuments = (
     if (folderId) params.push(folderId);
     const rows = await db.getAllAsync<DocumentRow>(
       `SELECT d.* FROM documents d
-       WHERE d.deleted_at IS NULL
+       WHERE d.deleted_at IS NULL AND d.trashed_at IS NULL
          AND (
            d.title LIKE ? ESCAPE '\\'
            OR EXISTS (
@@ -160,7 +162,65 @@ export const moveDocument = (id: string, folderId: string | null): Promise<void>
     );
   });
 
-/** Soft-deletes the document row (kept for sync) and removes its image files. */
+/** Days a document stays in the trash before it is deleted for good. */
+export const TRASH_DAYS = 30;
+
+/** Moves documents to the trash: hidden from the library, files kept, restorable. */
+export const trashDocuments = (ids: readonly string[]): Promise<void> =>
+  guard(async () => {
+    if (ids.length === 0) return;
+    const db = await getDb();
+    const now = nowIso();
+    await db.withTransactionAsync(async () => {
+      for (const id of ids) {
+        await db.runAsync('UPDATE documents SET trashed_at = ? WHERE id = ? AND deleted_at IS NULL', now, id);
+      }
+    });
+  });
+
+/** Brings documents back from the trash to where they were. */
+export const restoreDocuments = (ids: readonly string[]): Promise<void> =>
+  guard(async () => {
+    if (ids.length === 0) return;
+    const db = await getDb();
+    const now = nowIso();
+    await db.withTransactionAsync(async () => {
+      for (const id of ids) {
+        // Its folder may have been deleted meanwhile: then it returns to the library root.
+        await db.runAsync(
+          `UPDATE documents SET trashed_at = NULL, updated_at = ?,
+             folder_id = CASE WHEN folder_id IN (SELECT id FROM folders WHERE deleted_at IS NULL) THEN folder_id ELSE NULL END
+           WHERE id = ?`,
+          now,
+          id,
+        );
+      }
+    });
+  });
+
+/** Documents in the trash, most recently trashed first. */
+export const listTrashedDocuments = (): Promise<DocumentRecord[]> =>
+  guard(async () => {
+    const db = await getDb();
+    const rows = await db.getAllAsync<DocumentRow>(
+      'SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NOT NULL ORDER BY trashed_at DESC',
+    );
+    return rows.map(toDocument);
+  });
+
+/** Ids of trashed documents older than TRASH_DAYS (to be deleted for good). */
+export const listExpiredTrash = (): Promise<string[]> =>
+  guard(async () => {
+    const db = await getDb();
+    const cutoff = new Date(Date.now() - TRASH_DAYS * 24 * 60 * 60 * 1000).toISOString();
+    const rows = await db.getAllAsync<{ id: string }>(
+      'SELECT id FROM documents WHERE deleted_at IS NULL AND trashed_at IS NOT NULL AND trashed_at < ?',
+      cutoff,
+    );
+    return rows.map((r) => r.id);
+  });
+
+/** Deletes for good: soft-deletes the document row (kept for sync) and removes its files. */
 export const deleteDocument = (id: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
@@ -182,7 +242,7 @@ export const listFavoriteDocuments = (limit = 20): Promise<DocumentRecord[]> =>
   guard(async () => {
     const db = await getDb();
     const rows = await db.getAllAsync<DocumentRow>(
-      'SELECT * FROM documents WHERE deleted_at IS NULL AND is_favorite = 1 ORDER BY updated_at DESC LIMIT ?',
+      'SELECT * FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL AND is_favorite = 1 ORDER BY updated_at DESC LIMIT ?',
       limit,
     );
     return rows.map(toDocument);
@@ -248,8 +308,9 @@ export const getLibraryStats = (): Promise<LibraryStats> =>
     const db = await getDb();
     const row = await db.getFirstAsync<LibraryStats>(
       `SELECT
-         (SELECT COUNT(*) FROM documents WHERE deleted_at IS NULL) AS documents,
-         (SELECT COUNT(*) FROM pages WHERE deleted_at IS NULL) AS pages,
+         (SELECT COUNT(*) FROM documents WHERE deleted_at IS NULL AND trashed_at IS NULL) AS documents,
+         (SELECT COUNT(*) FROM pages p JOIN documents d ON d.id = p.document_id
+           WHERE p.deleted_at IS NULL AND d.deleted_at IS NULL AND d.trashed_at IS NULL) AS pages,
          (SELECT COUNT(*) FROM folders WHERE deleted_at IS NULL) AS folders`,
     );
     return row ?? { documents: 0, pages: 0, folders: 0 };

@@ -57,4 +57,11 @@ export const MIGRATIONS: readonly string[] = [
   ALTER TABLE documents ADD COLUMN kind TEXT NOT NULL DEFAULT 'scan';
   ALTER TABLE documents ADD COLUMN source_uri TEXT;
   `,
+
+  // v3: trash. A trashed document keeps its files until it is restored or deleted for
+  // good (by the user, or automatically after TRASH_DAYS).
+  `
+  ALTER TABLE documents ADD COLUMN trashed_at TEXT;
+  CREATE INDEX IF NOT EXISTS idx_documents_trashed ON documents(trashed_at);
+  `,
 ];

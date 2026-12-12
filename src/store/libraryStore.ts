@@ -24,7 +24,11 @@ type LibraryState = {
   deleteFolder: (id: string) => Promise<boolean>;
   /** Bulk actions used by multi-select. folderId null = library root. */
   moveDocuments: (ids: readonly string[], folderId: string | null) => Promise<boolean>;
+  /** Moves documents to the trash (restorable for TRASH_DAYS). */
   deleteDocuments: (ids: readonly string[]) => Promise<boolean>;
+  restoreDocuments: (ids: readonly string[]) => Promise<boolean>;
+  /** Deletes for good, files included (trash screen). */
+  deleteForever: (ids: readonly string[]) => Promise<boolean>;
   setFavorite: (id: string, favorite: boolean) => Promise<boolean>;
 };
 
@@ -79,6 +83,8 @@ export const useLibraryStore = create<LibraryState>()((set, get) => {
     setFavorite: (id, favorite) =>
       mutate('library.setFavorite', () => documentsRepo.setFavorite(id, favorite)),
     deleteDocuments: (ids) =>
-      mutate('library.deleteDocuments', () => documentsRepo.deleteDocuments(ids)),
+      mutate('library.trashDocuments', () => documentsRepo.trashDocuments(ids)),
+    restoreDocuments: (ids) => mutate('library.restoreDocuments', () => documentsRepo.restoreDocuments(ids)),
+    deleteForever: (ids) => mutate('library.deleteForever', () => documentsRepo.deleteDocuments(ids)),
   };
 });

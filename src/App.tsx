@@ -1,6 +1,7 @@
 // App.tsx - Application root. Boot sequence while the splash screen stays visible:
 //   1. load persisted settings   2. start i18n (saved or device language)
 //   3. create storage folders    4. open + migrate the SQLite database
+//   5. (background) empty documents that sat in the trash for longer than TRASH_DAYS
 // (web preview: step 4 runs in the background so a browser storage problem cannot block)
 // If any step fails, a friendly error screen with "Try again" is shown instead.
 import { Fragment, useCallback, useEffect, useState } from 'react';
@@ -15,6 +16,7 @@ import { OwlLogo } from './components/OwlLogo';
 import { TesseractHost } from './components/TesseractHost';
 import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
+import { deleteDocuments, listExpiredTrash } from './db/documents';
 import i18n, { detectDeviceLanguage, initI18n } from './i18n';
 import { RootStack } from './navigation/RootStack';
 import { OnboardingScreen } from './screens/onboarding/OnboardingScreen';
@@ -41,7 +43,14 @@ async function boot(): Promise<void> {
     getDb().catch((e: unknown) => logError('boot.webDb', e));
   } else {
     await getDb();
+    // Documents older than TRASH_DAYS leave the trash for good (in the background).
+    purgeExpiredTrash().catch((e: unknown) => logError('boot.purgeTrash', e));
   }
+}
+
+async function purgeExpiredTrash(): Promise<void> {
+  const ids = await listExpiredTrash();
+  if (ids.length > 0) await deleteDocuments(ids);
 }
 
 export default function App() {

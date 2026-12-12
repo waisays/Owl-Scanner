@@ -140,6 +140,13 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
             showChevron
             onPress={() => navigation.navigate('Settings')}
           />
+          <ListItem
+            icon="trash"
+            iconColor="textMuted"
+            title={t('trash.title')}
+            showChevron
+            onPress={() => navigation.navigate('Trash')}
+          />
           <ListItem icon="storage" iconColor="secondary" title={t('profile.storage')} subtitle={storage} />
           <ListItem
             icon="info"

@@ -28,3 +28,4 @@ own EAS build (native modules).
 | Count Cam | Not yet | | | Phase 3 |
 | Owl Solver (AI) | Not yet | | | Phase 3; optional env endpoint, no paid key in the app |
 | ID card / book / receipt / whiteboard modes | Not yet | | | Phase 3 |
+| Trash | Working | Expo Go + full app | `db/documents.ts` (`trashDocuments`, `restoreDocuments`), `screens/library/TrashScreen.tsx` | Deleting moves to trash (files kept); restore or delete for good; auto-removed after 30 days at app start |

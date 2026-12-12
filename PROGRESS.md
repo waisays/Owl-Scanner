@@ -163,6 +163,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       actions per code type, torch, history - `src/screens/tools/CodeScannerScreen.tsx`
 - [x] Pages as pictures: save every page to the photo library, long stitched image (Skia)
       - `src/services/imageExport.ts`; imported PDFs not supported (no renderer)
+- [x] Trash: SQLite v3 (`documents.trashed_at`), delete = move to trash, Trash screen
+      (Profile > Trash) with restore / delete for good / empty, auto-purge after 30 days
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)

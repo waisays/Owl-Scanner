@@ -100,14 +100,14 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   };
 
   const confirmDelete = (current: DocumentRecord) => {
-    Alert.alert(t('document.deleteTitle'), t('document.deleteBody', { name: current.title }), [
+    Alert.alert(t('document.deleteTitle'), t('document.deleteBody', { name: current.title, days: documentsRepo.TRASH_DAYS }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
           try {
-            await documentsRepo.deleteDocument(current.id);
+            await documentsRepo.trashDocuments([current.id]);
             successFeedback();
             showToast(t('document.deleted'), 'success');
             void useLibraryStore.getState().refresh();

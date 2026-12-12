@@ -29,6 +29,8 @@ export type DocumentRecord = {
   thumbnailUri: string | null;
   isLocked: boolean;
   isFavorite: boolean;
+  /** Set while the document is in the trash (ISO time it was moved there). */
+  trashedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };

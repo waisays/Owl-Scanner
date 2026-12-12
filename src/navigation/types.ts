@@ -34,6 +34,8 @@ export type RootStackParamList = {
   PdfTool: { tool: PdfToolKind };
   /** QR / barcode reader (expo-camera). */
   CodeScanner: undefined;
+  /** Trashed documents: restore or delete for good. */
+  Trash: undefined;
 };
 
 export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';

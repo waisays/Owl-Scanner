@@ -16,6 +16,7 @@ import { ReadTextScreen } from '../screens/document/ReadTextScreen';
 import { TranslateScreen } from '../screens/document/TranslateScreen';
 import { PageViewerScreen } from '../screens/document/PageViewerScreen';
 import { FolderScreen } from '../screens/library/FolderScreen';
+import { TrashScreen } from '../screens/library/TrashScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
@@ -111,6 +112,7 @@ export function RootStack() {
           options={{ title: '', presentation: 'modal', animation: 'slide_from_bottom' }}
         />
         <Stack.Screen name="PdfTool" component={PdfToolScreen} options={{ title: '' }} />
+        <Stack.Screen name="Trash" component={TrashScreen} options={{ title: t('trash.title') }} />
         <Stack.Screen
           name="CodeScanner"
           component={CodeScannerScreen}

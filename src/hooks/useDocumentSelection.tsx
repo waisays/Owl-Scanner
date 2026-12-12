@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { ChoiceSheet, type Choice } from '../components/ChoiceSheet';
 import { SelectionBar } from '../components/SelectionBar';
 import { successFeedback } from '../services/haptics';
+import { TRASH_DAYS } from '../db/documents';
 import { useLibraryStore } from '../store/libraryStore';
 import { showToast } from '../store/toastStore';
 
@@ -120,7 +121,7 @@ export function useDocumentSelection({ visibleIds, currentFolderId, onChanged }:
 
   const confirmDelete = () => {
     const count = ids.length;
-    Alert.alert(t('library.deleteSelectedTitle', { count }), t('library.deleteSelectedBody'), [
+    Alert.alert(t('library.deleteSelectedTitle', { count }), t('library.deleteSelectedBody', { days: TRASH_DAYS }), [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.delete'),

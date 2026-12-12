@@ -252,6 +252,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A2 ar (Arabic, 6 plural forms, RTL) added and registered; checker passes. Next: id.
 - A2 hi (Hindi) added and registered; checker passes. Next: ar.
 - A2 zh (Simplified Chinese, plural other only) added and registered; checker passes. Next: hi.
 - A2 ru (Russian, plural one/few/many/other) added and registered; checker passes. Next: zh.

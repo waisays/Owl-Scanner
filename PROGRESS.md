@@ -208,7 +208,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
 - [x] A1 Device language detection over the ordered locale list with region mapping
       (pt-BR/pt-PT -> pt, zh-CN/zh-Hans -> zh, es-MX -> es, fr-CA -> fr), English fallback;
       Settings: Automatic (follows device changes) or manual; instant switch
-- [ ] A2 Languages en, de, ur + es, fr, pt, ru, zh (Simplified), hi, ar, id: one JSON each,
+- [x] A2 Languages en, de, ur + es, fr, pt, ru, zh (Simplified), hi, ar, id: one JSON each,
       identical keys to en.json, every key translated
 - [ ] A3 Layout: full RTL for ar/ur (icons, chevrons, alignment, swipes, tab bar, carousels,
       editor toolbars), font fallback for Devanagari/Arabic/Cyrillic/CJK, long words wrap,
@@ -252,6 +252,8 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A2 id (Indonesian) added; all 11 languages registered and pass the checker.
+  Next: A3 RTL/fonts/Intl formatting, A4 supportedLocales + OCR/translate defaults, A5 jest.
 - A2 ar (Arabic, 6 plural forms, RTL) added and registered; checker passes. Next: id.
 - A2 hi (Hindi) added and registered; checker passes. Next: ar.
 - A2 zh (Simplified Chinese, plural other only) added and registered; checker passes. Next: hi.

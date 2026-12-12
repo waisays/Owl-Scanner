@@ -1,0 +1,653 @@
+{
+  "common": {
+    "appName": "Owl Scanner",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "delete": "Hapus",
+    "rename": "Ganti nama",
+    "create": "Buat",
+    "ok": "OK",
+    "close": "Tutup",
+    "back": "Kembali",
+    "soon": "Segera hadir",
+    "openSettings": "Buka pengaturan",
+    "notNow": "Nanti saja",
+    "pages_other": "{{count}} halaman",
+    "documents_other": "{{count}} dokumen",
+    "done": "Selesai"
+  },
+  "tabs": {
+    "home": "Beranda",
+    "library": "Pustaka",
+    "scan": "Pindai",
+    "toolbox": "Alat",
+    "profile": "Profil"
+  },
+  "home": {
+    "greetingMorning": "Selamat pagi",
+    "greetingAfternoon": "Selamat siang",
+    "greetingEvening": "Selamat malam",
+    "greetingNight": "Halo, burung hantu malam",
+    "headline": "Apa yang kita pindai hari ini?",
+    "statDocuments": "Dokumen",
+    "statPages": "Halaman",
+    "statFolders": "Folder",
+    "recent": "Dokumen terbaru",
+    "seeAll": "Lihat semua",
+    "emptyTitle": "Sarangmu masih kosong",
+    "emptyBody": "Ketuk mata burung hantu di bawah untuk memindai dokumen pertamamu.",
+    "scanCta": "Mulai memindai",
+    "recentScans": "Pindaian terbaru",
+    "favorites": "Favorit",
+    "collections": "Folder kamu"
+  },
+  "library": {
+    "title": "Pustaka",
+    "folders": "Folder",
+    "documents": "Dokumen",
+    "newFolder": "Folder baru",
+    "folderName": "Nama folder",
+    "folderNamePlaceholder": "mis. Tagihan",
+    "renameFolder": "Ganti nama folder",
+    "deleteFolderTitle": "Hapus folder?",
+    "deleteFolderBody": "\"{{name}}\" akan dihapus. Dokumen di dalamnya kembali ke akar pustaka.",
+    "folderCreated": "Folder dibuat",
+    "folderRenamed": "Nama folder diganti",
+    "folderDeleted": "Folder dihapus",
+    "nameRequired": "Masukkan nama",
+    "emptyTitle": "Belum ada apa-apa",
+    "emptyBody": "Buat folder untuk merapikan pindaian, atau pindai dokumen untuk memulai.",
+    "updated": "Diperbarui {{date}}",
+    "searchPlaceholder": "Cari nama dan teks halaman",
+    "clearSearch": "Hapus pencarian",
+    "results": "Hasil",
+    "noResultsTitle": "Tidak ada hasil",
+    "noResultsBody": "Tidak ada yang cocok dengan \"{{query}}\". Coba kata yang lebih pendek.",
+    "sort": "Urutkan",
+    "sortTitle": "Urutkan dokumen",
+    "sortUpdated": "Terakhir diubah",
+    "sortCreated": "Terbaru",
+    "sortTitleAsc": "Nama (A sampai Z)",
+    "sortPages": "Halaman terbanyak",
+    "select": "Pilih",
+    "selectHint": "Tekan lama sebuah dokumen untuk memilih beberapa sekaligus.",
+    "selected_other": "{{count}} dipilih",
+    "selectAll": "Pilih semua",
+    "deselectAll": "Batalkan pilihan",
+    "moveSelected": "Pindahkan",
+    "moveSelectedTitle": "Pindahkan ke folder",
+    "deleteSelectedTitle_other": "Pindahkan {{count}} dokumen ke sampah?",
+    "deleteSelectedBody": "Kamu bisa memulihkannya dari sampah selama {{days}} hari.",
+    "movedMany_other": "{{count}} dokumen dipindahkan",
+    "deletedMany_other": "{{count}} dokumen dipindahkan ke sampah",
+    "catAll": "Semua",
+    "catScans": "Dokumen",
+    "catPdfs": "PDF",
+    "catFavorites": "Favorit",
+    "viewGrid": "Tampilan kisi",
+    "viewList": "Tampilan daftar",
+    "emptyCategoryTitle": "Belum ada apa-apa di sini",
+    "emptyCategoryBody": "Dokumen dalam kategori ini akan muncul di sini.",
+    "folderActions": "Opsi folder"
+  },
+  "scan": {
+    "title": "Tangkap",
+    "subtitle": "Pilih cara burung hantu melihat kertasmu.",
+    "modeDocument": "Dokumen pintar",
+    "modeDocumentHint": "Menemukan tepi dan meluruskan halaman",
+    "modeImport": "Dari galeri",
+    "modeImportHint": "Ubah foto yang ada menjadi dokumen",
+    "modeFile": "Dari file",
+    "modeFileHint": "Impor PDF dan gambar",
+    "modeCode": "Pembaca kode",
+    "modeCodeHint": "Kode QR dan barcode",
+    "notReady": "Mode tangkap ini hadir di pembaruan berikutnya.",
+    "working": "Menyiapkan halaman…",
+    "progress": "Menyiapkan halaman {{done}} dari {{total}}",
+    "pdfImported_other": "{{count}} PDF ditambahkan ke pustakamu",
+    "skippedFiles": "File yang bukan gambar atau PDF dilewati: {{names}}",
+    "defaultTitle": "Pindaian {{date}}",
+    "cameraFallbackHint": "Foto kamera; luruskan tepinya nanti dengan Potong",
+    "start": "Mulai memindai",
+    "modeIdCard": "Kartu identitas",
+    "modeIdCardHint": "Kedua sisi dalam satu halaman",
+    "modeBook": "Buku",
+    "modeBookHint": "Dua halaman berhadapan dipisah",
+    "addingTo": "Menambahkan halaman ke \"{{name}}\"",
+    "savingIn": "Menyimpan ke folder \"{{name}}\""
+  },
+  "toolbox": {
+    "title": "Alat",
+    "subtitle": "Semua yang bisa dilakukan burung hantu dengan halamanmu.",
+    "sectionConvert": "Konversi",
+    "sectionSmart": "Alat pintar",
+    "notReady": "Alat ini hadir di pembaruan mendatang.",
+    "sectionImport": "Impor",
+    "sectionEdit": "Edit",
+    "search": "Cari alat",
+    "noMatch": "Tidak ada alat yang cocok dengan pencarianmu.",
+    "noDocuments": "Pindai atau impor dokumen terlebih dahulu.",
+    "translateHint": "Pilih dokumen: burung hantu membacanya, lalu ketuk Terjemahkan.",
+    "tool": {
+      "scan": {
+        "title": "Pindai dokumen",
+        "desc": "Kamera dengan deteksi tepi, banyak halaman"
+      },
+      "photos": {
+        "title": "Dari foto",
+        "desc": "Ubah gambar galeri menjadi dokumen"
+      },
+      "files": {
+        "title": "Impor file",
+        "desc": "Impor PDF dan gambar"
+      },
+      "sharePdf": {
+        "title": "Bagikan sebagai PDF",
+        "desc": "Buat PDF dari dokumen lalu kirim"
+      },
+      "word": {
+        "title": "Ke Word",
+        "desc": "Teks yang bisa diedit sebagai file .docx"
+      },
+      "excel": {
+        "title": "Ke Excel",
+        "desc": "Tabel ke lembar kerja"
+      },
+      "slides": {
+        "title": "Ke slide",
+        "desc": "Halaman sebagai presentasi"
+      },
+      "editPages": {
+        "title": "Edit halaman",
+        "desc": "Potong, luruskan, gaya, dan coretan"
+      },
+      "merge": {
+        "title": "Gabungkan PDF",
+        "desc": "Satukan beberapa dokumen menjadi satu"
+      },
+      "split": {
+        "title": "Pisahkan PDF",
+        "desc": "Ambil halaman ke file baru"
+      },
+      "protect": {
+        "title": "Kunci kata sandi",
+        "desc": "Lindungi PDF dengan kata sandi"
+      },
+      "compress": {
+        "title": "Perkecil ukuran",
+        "desc": "File lebih kecil untuk email dan unggahan"
+      },
+      "readText": {
+        "title": "Baca teks",
+        "desc": "Ubah halaman menjadi teks yang bisa disalin"
+      },
+      "translate": {
+        "title": "Terjemahkan",
+        "desc": "Baca halaman lalu terjemahkan"
+      },
+      "codes": {
+        "title": "Kode",
+        "desc": "Baca kode QR dan barcode"
+      },
+      "count": {
+        "title": "Kamera penghitung",
+        "desc": "Hitung benda serupa di foto"
+      },
+      "solver": {
+        "title": "Owl Solver",
+        "desc": "Bantuan langkah demi langkah untuk soal"
+      },
+      "numbers": {
+        "title": "Nomor halaman",
+        "desc": "Beri nomor setiap halaman PDF"
+      },
+      "images": {
+        "title": "Simpan sebagai gambar",
+        "desc": "Setiap halaman ke galeri foto"
+      },
+      "longImage": {
+        "title": "Gambar panjang",
+        "desc": "Semua halaman dalam satu gambar tinggi"
+      }
+    },
+    "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Burung hantu tamu",
+    "guestHint": "Semua tetap di perangkat ini. Cadangan cloud hadir nanti.",
+    "settings": "Pengaturan",
+    "language": "Bahasa",
+    "about": "Tentang Owl Scanner",
+    "version": "Versi {{version}}",
+    "storage": "Penyimpanan terpakai",
+    "proHint": "Tugas tanpa batas dan tanpa iklan seharga {{price}} per bulan",
+    "seePro": "Lihat Owl Pro",
+    "darkMode": "Mode burung hantu malam",
+    "statDocuments": "Dokumen",
+    "statPages": "Halaman",
+    "statFolders": "Folder",
+    "freePlan": "Paket gratis · {{count}} tugas per hari"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "general": "Umum",
+    "language": "Bahasa",
+    "haptics": "Getaran sentuh",
+    "hapticsHint": "Getaran kecil saat mengetuk",
+    "languageChanged": "Bahasa diubah",
+    "data": "Data",
+    "clearCache": "Hapus file sementara",
+    "cacheCleared": "File sementara dihapus",
+    "appearance": "Tampilan",
+    "theme": {
+      "light": "Terang",
+      "dark": "Gelap (burung hantu malam)",
+      "system": "Ikuti ponsel"
+    },
+    "languageAuto": "Otomatis",
+    "languageAutoHint": "Mengikuti ponselmu: {{language}}"
+  },
+  "permissions": {
+    "cameraTitle": "Akses kamera",
+    "cameraRationale": "Owl Scanner memerlukan kamera untuk memindai dokumen dan membaca kode.",
+    "mediaTitle": "Akses foto",
+    "mediaRationale": "Owl Scanner memerlukan fotomu untuk mengimpor gambar dan menyimpan hasil ekspor.",
+    "notificationsTitle": "Notifikasi",
+    "notificationsRationale": "Owl Scanner bisa mengingatkanmu tentang dokumen yang ingin kamu lihat lagi.",
+    "deniedTitle": "Izin diperlukan",
+    "deniedBody": "Akses ditolak. Kamu bisa mengizinkannya di pengaturan sistem."
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Coba lagi.",
+    "database": "Pustakamu tidak dapat dibaca atau ditulis.",
+    "storage": "Penyimpanan perangkat tidak dapat diakses.",
+    "startup": "Owl Scanner tidak dapat dimulai.",
+    "retry": "Coba lagi",
+    "scanner": "Pemindai dokumen tidak dapat dimulai. Pastikan Layanan Google Play sudah diperbarui.",
+    "import": "File ini tidak dapat diimpor.",
+    "pdfRead": "PDF ini tidak dapat dibaca. Mungkin rusak.",
+    "notFound": "Item ini sudah tidak ada.",
+    "editor": "Perubahan ini tidak dapat diterapkan. Coba lagi.",
+    "ocr": "Teks halaman ini tidak dapat dibaca. Coba lagi.",
+    "translate": "Terjemahan gagal. Periksa koneksi internet untuk unduhan pertama lalu coba lagi.",
+    "fullAppOnly": "Ini memerlukan aplikasi Owl Scanner lengkap.",
+    "pdfExport": "PDF tidak dapat dibuat. Coba lagi.",
+    "share": "File tidak dapat dibagikan.",
+    "shareUnavailable": "Berbagi tidak tersedia di perangkat ini.",
+    "pdfLocked": "PDF ini dilindungi kata sandi sehingga tidak dapat diubah.",
+    "officeExport": "File Office tidak dapat dibuat. Coba lagi.",
+    "officeNeedsScan": "Ekspor Office berfungsi untuk dokumen hasil pindai. PDF yang diimpor tidak didukung.",
+    "codeRead": "Tidak dapat mencari kode di gambar.",
+    "imageExport": "Gambar tidak dapat dibuat atau disimpan."
+  },
+  "review": {
+    "title": "Periksa halamanmu",
+    "pageOf": "Halaman {{current}} dari {{total}}",
+    "docTitle": "Nama dokumen",
+    "saveTo": "Simpan ke",
+    "noFolder": "Pustaka",
+    "moveEarlier": "Lebih awal",
+    "moveLater": "Lebih akhir",
+    "retake": "Ulangi",
+    "remove": "Hapus",
+    "scanMore": "Pindai lagi",
+    "addPhotos": "Tambah foto",
+    "save": "Simpan dokumen",
+    "addToDocument": "Tambahkan ke dokumen",
+    "saved": "Dokumen disimpan",
+    "pagesAdded": "Halaman ditambahkan",
+    "discardTitle": "Buang halaman ini?",
+    "discardBody": "Halaman yang ditangkap belum disimpan.",
+    "discard": "Buang",
+    "empty": "Tidak ada halaman tersisa. Pindai atau tambah foto untuk lanjut."
+  },
+  "document": {
+    "pages": "Halaman",
+    "rename": "Ganti nama dokumen",
+    "name": "Nama dokumen",
+    "renamed": "Nama dokumen diganti",
+    "deleteTitle": "Pindahkan ke sampah?",
+    "deleteBody": "\"{{name}}\" masuk ke sampah. Kamu bisa memulihkannya di sana selama {{days}} hari.",
+    "deleted": "Dipindahkan ke sampah",
+    "move": "Pindahkan ke folder",
+    "moved": "Dokumen dipindahkan",
+    "addPages": "Tambah halaman",
+    "pageHint": "Ketuk halaman untuk melihatnya, tekan lama untuk opsi.",
+    "pageLabel": "Halaman {{number}}",
+    "movePageEarlier": "Pindahkan lebih awal",
+    "movePageLater": "Pindahkan lebih akhir",
+    "deletePage": "Hapus halaman",
+    "pageDeleted": "Halaman dihapus",
+    "pdfBadge": "PDF impor",
+    "pdfLoadError": "PDF ini tidak dapat ditampilkan.",
+    "more": "Lainnya",
+    "noPages": "Dokumen ini belum punya halaman.",
+    "editPage": "Edit halaman",
+    "readText": "Baca teks",
+    "sharePdf": "Bagikan sebagai PDF",
+    "sharePdfA4": "Bagikan sebagai PDF (halaman A4)",
+    "shareOriginalPdf": "Bagikan PDF",
+    "buildingPdf": "Membuat PDF... {{done}} / {{total}}",
+    "openExternally": "Buka di aplikasi lain",
+    "pdfShort": "PDF"
+  },
+  "folder": {
+    "emptyTitle": "Folder ini kosong",
+    "emptyBody": "Pindai langsung ke folder ini dengan tombol di bawah.",
+    "scanHere": "Pindai ke folder ini",
+    "importHere": "Tambah foto di sini"
+  },
+  "editor": {
+    "title": "Edit halaman",
+    "toolCrop": "Potong",
+    "toolRotate": "Putar & ukuran",
+    "toolFilter": "Gaya",
+    "toolMarkup": "Coretan",
+    "cropHint": "Seret keempat sudut ke tepi halaman. Halaman miring akan diluruskan.",
+    "cropFull": "Gambar penuh",
+    "apply": "Terapkan",
+    "invalidCrop": "Sudut-sudutnya bersilangan. Kembalikan ke tepi halaman.",
+    "rotateLeft": "Putar ke kiri",
+    "rotateRight": "Putar ke kanan",
+    "size": "Ukuran gambar",
+    "sizeHint": "Halaman lebih kecil membuat file lebih ringan.",
+    "sizeLarge": "Besar",
+    "sizeMedium": "Sedang",
+    "sizeSmall": "Kecil",
+    "filterOriginal": "Asli",
+    "filterEnhance": "Tajam",
+    "filterGrayscale": "Abu-abu",
+    "filterBlackWhite": "Tinta",
+    "filterVivid": "Cerah",
+    "pen": "Pena",
+    "eraser": "Penghapus",
+    "text": "Teks",
+    "watermark": "Tanda air",
+    "colorDark": "Tinta gelap",
+    "colorBlue": "Tinta biru",
+    "colorRed": "Tinta merah",
+    "markupHint": "Gambar atau tanda tangan dengan jari. Penghapus mewarnai putih kertas.",
+    "textHint": "Ketuk halaman di tempat teks harus dimulai.",
+    "addText": "Tambah teks",
+    "textLabel": "Teks",
+    "watermarkTitle": "Teks tanda air",
+    "watermarkPlaceholder": "mis. SALINAN",
+    "removeWatermark": "Hapus tanda air",
+    "clearMarks": "Hapus coretan",
+    "undo": "Urungkan",
+    "startOver": "Mulai ulang",
+    "startOverTitle": "Mulai ulang?",
+    "startOverBody": "Semua perubahan diganti dengan tangkapan asli halaman ini.",
+    "save": "Simpan halaman",
+    "saved": "Halaman disimpan",
+    "working": "Menerapkan…",
+    "discardTitle": "Buang perubahan?",
+    "discardBody": "Perubahan pada halaman ini belum disimpan.",
+    "discard": "Buang"
+  },
+  "ocr": {
+    "title": "Teks halaman",
+    "documentTitle": "Teks dokumen",
+    "reading": "Membaca halaman {{current}} dari {{total}}...",
+    "readAgain": "Baca ulang",
+    "copy": "Salin",
+    "copied": "Teks disalin",
+    "share": "Bagikan",
+    "saved": "Teks disimpan",
+    "emptyTitle": "Teks tidak ditemukan",
+    "emptyBody": "Burung hantu tidak menemukan teks yang terbaca di sini. Coba pindaian yang lebih tajam dengan cahaya cukup.",
+    "editHint": "Perbaiki kesalahan lalu simpan. Teks ini dipakai untuk pencarian di pustaka.",
+    "scriptNote": "Membaca teks berhuruf Latin seperti bahasa Indonesia, Inggris, dan Jerman.",
+    "replaceTitle": "Ganti perubahanmu?",
+    "replaceBody": "Membaca ulang halaman akan mengganti teks yang sudah kamu edit.",
+    "replace": "Ganti",
+    "pdfNotSupported": "Pembacaan teks berfungsi untuk halaman hasil pindai. PDF yang diimpor belum didukung.",
+    "unsavedTitle": "Buang perubahan teks?",
+    "unsavedBody": "Perubahan pada teks ini belum disimpan.",
+    "translate": "Terjemahkan",
+    "tesseractNote": "Pembacaan dilakukan di ponselmu dengan mesin open source Tesseract. Pertama kali, data bahasanya diunduh satu kali (perlu internet)."
+  },
+  "translate": {
+    "title": "Terjemahkan",
+    "from": "Dari",
+    "to": "Ke",
+    "swap": "Tukar bahasa",
+    "pickFrom": "Terjemahkan dari",
+    "pickTo": "Terjemahkan ke",
+    "start": "Terjemahkan",
+    "working": "Menerjemahkan {{done}} dari {{total}}...",
+    "firstUseNote": "Berjalan di ponselmu. Saat pertama memakai sebuah bahasa, paketnya (sekitar 30 MB) diunduh satu kali.",
+    "original": "Asli",
+    "result": "Terjemahan",
+    "emptyText": "Belum ada teks untuk diterjemahkan.",
+    "sameLanguage": "Pilih dua bahasa yang berbeda.",
+    "lang": {
+      "en": "Inggris",
+      "de": "Jerman",
+      "ur": "Urdu",
+      "ar": "Arab",
+      "fa": "Persia",
+      "hi": "Hindi",
+      "tr": "Turki",
+      "fr": "Prancis",
+      "es": "Spanyol",
+      "it": "Italia",
+      "pt": "Portugis",
+      "nl": "Belanda",
+      "pl": "Polandia",
+      "ru": "Rusia",
+      "uk": "Ukraina",
+      "zh": "Tionghoa"
+    },
+    "shareToApp": "Kirim teks ke aplikasi penerjemah"
+  },
+  "fullApp": {
+    "title": "Ini memerlukan aplikasi Owl Scanner lengkap",
+    "titleFeature": "{{feature}} memerlukan aplikasi Owl Scanner lengkap",
+    "bodyExpoGo": "Kamu memakai pratinjau di Expo Go, yang tidak menyertakan bagian burung hantu ini. Pasang aplikasi Owl Scanner untuk memakainya.",
+    "bodyWeb": "Ini hanya berfungsi di aplikasi Owl Scanner untuk ponsel. Pratinjau browser hanya menampilkan desain."
+  },
+  "ui": {
+    "searchPlaceholder": "Cari dokumen, teks, folder",
+    "filter": "Urutkan dan saring",
+    "typeScan": "Pindaian",
+    "typePdf": "PDF",
+    "favorite": "Tambahkan ke favorit",
+    "unfavorite": "Hapus dari favorit",
+    "loading": "Memuat"
+  },
+  "camera": {
+    "hint": "Jaga halaman tetap di dalam bingkai. Satu foto per halaman.",
+    "shutter": "Ambil foto",
+    "done_other": "Selesai ({{count}})"
+  },
+  "paywall": {
+    "subtitle": "Burung hantu yang sama, tanpa batas.",
+    "monthly": "Bulanan",
+    "pricePerMonth": "{{price}} / bulan",
+    "cancelAnytime": "Batalkan kapan saja di langganan toko aplikasimu.",
+    "subscribe": "Dapatkan Owl Pro seharga {{price}}",
+    "stayFree": "Tetap di paket gratis",
+    "freeNote": "Paket gratis: semua alat, {{count}} tugas per hari, dengan iklan.",
+    "storeNotConnected": "Langganan dibuka di versi Owl Scanner dari toko aplikasi.",
+    "benefit": {
+      "unlimited": {
+        "title": "Tugas tanpa batas",
+        "body": "Tanpa batas harian (gratis: {{count}} per hari)"
+      },
+      "noAds": {
+        "title": "Tanpa iklan",
+        "body": "Aplikasi yang tenang, tak ada yang mengganggu halamanmu"
+      },
+      "allTools": {
+        "title": "Semua alat, setiap hari",
+        "body": "Pindai, konversi, baca, dan terjemahkan sepuasnya"
+      },
+      "support": {
+        "title": "Dukung burung hantu",
+        "body": "Membantu Owl Scanner tetap bebas dari layanan cloud berbayar"
+      }
+    }
+  },
+  "onboarding": {
+    "skip": "Lewati",
+    "next": "Lanjut",
+    "start": "Ayo pindai",
+    "step": "{{current}} dari {{total}}",
+    "scan": {
+      "title": "Kertas masuk, PDF keluar",
+      "body": "Arahkan kamera ke halaman mana pun. Burung hantu menemukan tepinya, meluruskannya, dan menjaganya tetap tajam."
+    },
+    "read": {
+      "title": "Burung hantu membaca untukmu",
+      "body": "Salin teks dari halaman, temukan lagi nanti, dan terjemahkan, langsung di ponselmu."
+    },
+    "private": {
+      "title": "Milikmu, dan offline",
+      "body": "Pindaian tetap di perangkat ini dan alat bekerja tanpa internet. Akun gratismu menjaga paketmu tetap aman."
+    }
+  },
+  "pdfTool": {
+    "working": "Memproses…",
+    "progress": "Menyiapkan {{done}} dari {{total}}",
+    "pickMany": "Pilih dokumen (berurutan)",
+    "pickOne": "Pilih dokumen",
+    "merge": {
+      "title": "Gabungkan PDF",
+      "intro": "Ketuk dokumen sesuai urutan yang diinginkan. Pindaian dan PDF impor bisa dicampur.",
+      "action": "Gabungkan",
+      "order": "Urutan",
+      "nameTitle": "Nama PDF gabungan",
+      "defaultName": "Gabungan {{date}}",
+      "done": "PDF gabungan ditambahkan ke pustakamu",
+      "needTwo": "Perlu setidaknya dua dokumen untuk digabungkan."
+    },
+    "protect": {
+      "title": "Kunci kata sandi",
+      "intro": "Buat salinan dokumen yang hanya terbuka dengan kata sandimu. Salinan di pustakamu tetap tidak terkunci.",
+      "action": "Kunci & bagikan",
+      "password": "Kata sandi",
+      "repeat": "Ulangi kata sandi",
+      "tooShort": "Gunakan minimal {{count}} karakter.",
+      "mismatch": "Kata sandi tidak cocok.",
+      "note": "Catat kata sandinya: kata sandi tidak dapat dipulihkan."
+    },
+    "compress": {
+      "title": "Perkecil ukuran",
+      "intro": "Buat PDF lebih kecil untuk email dan unggahan. Halaman tetap terbaca.",
+      "action": "Perkecil",
+      "balanced": "Seimbang",
+      "smallest": "Terkecil",
+      "saved": "{{percent}}% lebih kecil",
+      "noGain": "File ini sudah sekecil mungkin.",
+      "smallSuffix": "kecil"
+    },
+    "kept": "Salinan ditambahkan ke pustakamu",
+    "keep": "Simpan di pustaka",
+    "split": {
+      "title": "Pisahkan PDF",
+      "intro": "Ambil beberapa halaman dokumen ke PDF baru. Dokumen asli tidak berubah.",
+      "action": "Buat PDF baru",
+      "label": "Halaman yang diambil",
+      "placeholder": "mis. 1-3, 5",
+      "hint": "Dokumen ini punya {{count}} halaman. Tulis halaman seperti 1-3, 5 atau 8-.",
+      "invalid": "Gunakan nomor halaman 1 sampai {{count}}, seperti 1-3, 5.",
+      "willTake_other": "{{count}} halaman akan disalin.",
+      "pagesSuffix": "halaman {{pages}}",
+      "done": "PDF baru ditambahkan ke pustakamu"
+    },
+    "numbers": {
+      "title": "Nomor halaman",
+      "intro": "Tambahkan nomor halaman seperti \"2 / 7\" di bawah setiap halaman.",
+      "action": "Tambah nomor",
+      "suffix": "bernomor",
+      "ready": "Salinan bernomor siap"
+    }
+  },
+  "office": {
+    "reading": "Membaca halaman {{done}} dari {{total}}",
+    "building": "Membuat file {{done}} / {{total}}"
+  },
+  "codes": {
+    "hint": "Arahkan ke kode QR atau barcode",
+    "torch": "Senter",
+    "fromPhoto": "Dari foto",
+    "history": "Kode terbaru",
+    "historyEmpty": "Belum ada kode yang dipindai.",
+    "clearHistory": "Hapus riwayat",
+    "noneInPhoto": "Tidak ada kode di gambar ini.",
+    "moreInPhoto": "Ditemukan {{count}} kode; yang pertama ditampilkan.",
+    "cannotOpen": "Tidak ada aplikasi di ponsel ini yang bisa membukanya.",
+    "wifiPassword": "Kata sandi",
+    "wifiOpen": "tidak ada (jaringan terbuka)",
+    "copyPassword": "Salin kata sandi",
+    "passwordCopied": "Kata sandi disalin",
+    "copied": "Disalin",
+    "again": "Pindai kode lain",
+    "kind": {
+      "url": "Tautan",
+      "wifi": "Wi-Fi",
+      "email": "Email",
+      "phone": "Nomor telepon",
+      "sms": "Pesan teks",
+      "geo": "Lokasi",
+      "contact": "Kontak",
+      "product": "Nomor produk",
+      "text": "Teks"
+    },
+    "open": {
+      "url": "Buka tautan",
+      "email": "Tulis email",
+      "phone": "Telepon",
+      "sms": "Kirim pesan",
+      "geo": "Tampilkan di peta",
+      "product": "Cari di web"
+    }
+  },
+  "trash": {
+    "title": "Sampah",
+    "intro": "Dokumen yang dihapus menunggu di sini selama {{days}} hari, lalu dihapus permanen. Ketuk salah satu untuk memulihkannya.",
+    "emptyTitle": "Sampah kosong",
+    "emptyBody": "Dokumen yang dihapus tetap di sini selama {{days}} hari sebelum dihapus permanen.",
+    "restore": "Pulihkan",
+    "restored": "\"{{name}}\" kembali ke pustakamu",
+    "deleteForever": "Hapus permanen",
+    "deleted_other": "{{count}} dokumen dihapus permanen",
+    "deleteOneTitle": "Hapus permanen?",
+    "deleteOneBody": "\"{{name}}\" dan halamannya akan dihapus dari perangkat ini. Tindakan ini tidak dapat diurungkan.",
+    "emptyAll": "Kosongkan sampah",
+    "emptyAllTitle": "Kosongkan sampah?",
+    "emptyAllBody_other": "{{count}} dokumen akan dihapus dari perangkat ini. Tindakan ini tidak dapat diurungkan.",
+    "daysLeft_other": "{{count}} hari lagi",
+    "oldest_other": "Dokumen berikutnya keluar dari sampah dalam {{count}} hari."
+  },
+  "lock": {
+    "section": "Privasi",
+    "setting": "Kunci aplikasi",
+    "settingHint": "Sidik jari, wajah, atau kunci layar saat membuka Owl Scanner",
+    "reason": "Buka kunci Owl Scanner",
+    "confirmReason": "Pastikan ini kamu",
+    "title": "Owl Scanner terkunci",
+    "body": "Dokumenmu tetap pribadi sampai kamu membuka kunci.",
+    "unlock": "Buka kunci",
+    "noScreenLock": "Atur dulu kunci layar atau sidik jari di pengaturan ponsel.",
+    "enabled": "Kunci aplikasi aktif",
+    "disabled": "Kunci aplikasi nonaktif"
+  },
+  "vault": {
+    "title": "Brankas",
+    "profileHint": "Dokumen pribadi yang dilindungi sidik jarimu",
+    "reason": "Buka brankas",
+    "lockedTitle": "Brankas terkunci",
+    "lockedBody": "Buka dengan sidik jari, wajah, atau kunci layar untuk melihat dokumen pribadimu.",
+    "intro": "Dokumen ini tersembunyi dari pustaka, pencarian, dan alat.",
+    "emptyTitle": "Brankas masih kosong",
+    "emptyBody": "Buka dokumen, ketuk Lainnya, lalu pilih \"Pindahkan ke brankas\".",
+    "add": "Pindahkan ke brankas",
+    "addHint": "Sembunyikan dari pustaka di balik sidik jarimu",
+    "remove": "Keluarkan dari brankas",
+    "added": "Dipindahkan ke brankas",
+    "removed": "Kembali ke pustakamu"
+  }
+}

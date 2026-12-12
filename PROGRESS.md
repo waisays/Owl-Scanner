@@ -128,7 +128,7 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       (PDF viewer: open in another app; Translate: send text to a translator app; Scan:
       camera fallback; OCR: Tesseract; page editor card only in the web preview)
 
-## Phase 2 - Full design on every screen (split into small groups)
+## Phase 2 - Full design on every screen - DONE (code; check on a phone in both themes)
 - [x] Toolbox: ToolCard grid in Import / Convert / Edit / Smart sections, tool search,
       working tools wired (scan, photos, files, share as PDF, edit pages, read text,
       translate via document picker sheet); later tools show a Soon pill
@@ -148,7 +148,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Empty states (amber halo, configurable action icon), bottom sheets (selection
       haptic, labelled backdrop, divider before destructive rows), skeletons (document,
       folder), haptics (selection tick, error buzz on every error toast)
-- [ ] Accessibility labels and font scaling pass
+- [x] Accessibility and font scaling: per-variant font-scale caps in AppText, headings
+      announced as headers, ListItem rows read as one label and wrap to 2 lines, tab bar
+      labels capped; icon-only buttons checked for labels
 
 ## Phase 3 - Activate every tool (free, on-device first) + docs/TOOLS_STATUS.md
 - [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business

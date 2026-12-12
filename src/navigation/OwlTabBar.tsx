@@ -56,7 +56,8 @@ function TabButton({
         <Animated.View style={[styles.pill, pillStyle]} />
         <Icon name={TAB_ICONS[name]} size={24} color={focused ? colors.accent : colors.textFaint} />
       </View>
-      <AppText variant="label" style={{ color }} numberOfLines={1}>
+      {/* The floating bar has a fixed height, so its labels scale only a little. */}
+      <AppText variant="label" style={{ color }} numberOfLines={1} maxFontSizeMultiplier={1.2}>
         {t(TAB_LABELS[name])}
       </AppText>
     </PressableScale>

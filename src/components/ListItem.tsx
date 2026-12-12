@@ -35,11 +35,12 @@ export function ListItem({
         <Icon name={icon} size={22} color={colors[iconColor]} />
       </View>
       <View style={styles.text}>
-        <AppText variant="bodyStrong" numberOfLines={1}>
+        {/* Two lines each, so large font settings wrap instead of cutting words off. */}
+        <AppText variant="bodyStrong" numberOfLines={2}>
           {title}
         </AppText>
         {subtitle ? (
-          <AppText variant="caption" color="textMuted" numberOfLines={1}>
+          <AppText variant="caption" color="textMuted" numberOfLines={2}>
             {subtitle}
           </AppText>
         ) : null}
@@ -54,9 +55,23 @@ export function ListItem({
     </>
   );
 
-  if (!onPress && !onLongPress) return <View style={styles.row}>{content}</View>;
+  // One announcement per row ("Language, English") instead of separate text pieces.
+  const label = subtitle ? `${title}, ${subtitle}` : title;
+  if (!onPress && !onLongPress) {
+    return (
+      <View style={styles.row} accessible={!trailing} accessibilityLabel={trailing ? undefined : label}>
+        {content}
+      </View>
+    );
+  }
   return (
-    <PressableScale onPress={onPress} onLongPress={onLongPress} style={styles.row} pressedScale={0.98}>
+    <PressableScale
+      onPress={onPress}
+      onLongPress={onLongPress}
+      style={styles.row}
+      pressedScale={0.98}
+      accessibilityLabel={label}
+    >
       {content}
     </PressableScale>
   );

@@ -6,6 +6,7 @@ export type MobileAdsModule = typeof import('react-native-google-mobile-ads');
 
 export const getMobileAds = lazyOptional<MobileAdsModule>(
   'react-native-google-mobile-ads',
+  [{ turbo: 'RNGoogleMobileAdsModule' }],
   () => require('react-native-google-mobile-ads') as MobileAdsModule,
 );
 

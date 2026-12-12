@@ -7,5 +7,6 @@ export type NotificationsModule = typeof import('expo-notifications');
 
 export const getNotifications = lazyOptional<NotificationsModule>(
   'expo-notifications',
+  [{ expo: 'ExpoNotificationPermissionsModule' }],
   () => require('expo-notifications') as NotificationsModule,
 );

@@ -18,6 +18,8 @@ type PdfModule = typeof import('react-native-pdf');
 
 const getPdf = lazyOptional<PdfModule['default']>(
   'react-native-pdf',
+  // The native PDF view plus react-native-blob-util, which react-native-pdf imports.
+  [{ view: 'RNPDFPdfView' }, { turbo: 'ReactNativeBlobUtil' }],
   () => (require('react-native-pdf') as PdfModule).default,
 );
 

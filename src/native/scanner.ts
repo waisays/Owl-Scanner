@@ -7,6 +7,8 @@ export type DocumentScannerModule = typeof import('react-native-document-scanner
 // require() (not import) so the package only initialises when it is first needed.
 export const getDocumentScanner = lazyOptional<DocumentScannerModule>(
   'react-native-document-scanner-plugin',
+  // Registered name from the package's NativeDocumentScanner spec.
+  [{ turbo: 'DocumentScanner' }],
   () => require('react-native-document-scanner-plugin') as DocumentScannerModule,
 );
 

@@ -95,28 +95,65 @@ assumed to be in the 0..1 range), text/watermark font rendering and positions in
       Opened from the text screen's Translate button. Language packs download on first use.
 - [x] Searchable document text stored in SQLite (pages.ocr_text, matched by Library search)
 
-## Phase e - PDF and office export
-- [ ] Export to PDF (pdf-lib), page size/quality options
-- [ ] PDF viewer (react-native-pdf)
-- [ ] PDF tools: merge, split, reorder, compress, password protect (@cantoo/pdf-lib)
-- [ ] Office export: Word (docx), Excel (xlsx), PowerPoint (pptxgenjs)
-- [ ] Share / save to device / print (expo-print)
+## Redesign (light theme default) - groups done so far
+- [x] Theme system: light (default) + dark palettes, live switch (applyTheme + makeStyles),
+      UI kit in src/components/ui (SearchPill, CategoryChips, DocumentCard, CarouselSection,
+      FolderCard, Grid, Skeleton) - commit 6b7b290
+- [x] Home redesign (shelves: recent, favourites, folders; skeletons) - 6b7b290
+- [x] Library + Folder redesign (search pill, category chips, grid/list, favourites) - e87e4c3
+- Remaining redesign work moved into MASTER PLAN phase 2.
 
-## Phase f - Toolbox and smart cameras
-- [ ] QR / barcode reader and generator (vision-camera code scanner)
-- [ ] Count Cam (object counting)
-- [ ] ID card / book / whiteboard modes
-- [ ] Optional "Owl Solver" AI endpoint (env-driven, hidden when not configured)
+# MASTER PLAN (from the user; replaces all older open items). Work in order.
 
-## Phase g - Cloud, security, notifications
-- [ ] Supabase Auth (email + Google Sign-In)
-- [ ] Sync of documents/pages to Supabase Storage + Postgres (offline first)
-- [ ] Edge Functions (Deno) where needed
-- [ ] Biometric lock for app / locked documents
-- [ ] Local notifications (reminders)
+Fixed decisions: all tools open to everyone; free plan = 20 tasks/day (a task = one
+processing action that produces a result; browsing/viewing/searching/organising are free);
+Owl Pro = 4.99 EUR/month, unlimited, no ads; price/limit/names ONLY in src/config/plans.ts.
+8 languages: en, de, ur, ar, hi, tr, ro, id (RTL: ur, ar). Backend: PocketBase at
+https://owl.pdfsimpler.com (NOT created yet; EXPO_PUBLIC_API_URL; app fully works offline).
+Payments: Google Play Billing behind src/services/billing/ (+ StripeProvider stub for a
+future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switch.
 
-## Phase h - Monetization and release
-- [ ] AdMob banners/interstitials (test ids by default)
-- [ ] "Owl Pro" subscription via RevenueCat (paywall, restore)
-- [ ] Profile and settings polish, onboarding
-- [ ] Store listing assets, production AAB build via EAS
+## Phase 1 - Expo Go stability
+- [ ] Every src/native wrapper checks native registration (TurboModuleRegistry.get /
+      NativeModules / UIManager / expo optional module) BEFORE require; never loaded in
+      Expo Go or web; nothing throws during render (fixes Scan screen crash in Expo Go)
+- [ ] Core flow in Expo Go: capture with expo-camera, gallery, crop, filters, save,
+      PDF export, OCR fallback via tesseract.js in a WebView
+- [ ] "Needs the full app" card only where truly impossible, always with the fallback
+
+## Phase 2 - Full design on every screen
+- [ ] Toolbox (tool cards: Convert, Edit, AI, Import), Profile, Scan, document view,
+      page editor toolbars, paywall, settings (dark switch), onboarding (3 skippable),
+      empty states, bottom sheets, skeletons, haptics, accessibility, font scaling
+
+## Phase 3 - Activate every tool (free, on-device first) + docs/TOOLS_STATUS.md
+- [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
+      card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
+      translate, smart erase, enhance, Solver AI (env provider, no client paid key)
+- [ ] QR/barcode; PDF create/merge/split/extract/reorder/rotate/delete; compress,
+      password, sign, watermark, text, annotate, redact, page numbers; PDF to images /
+      long image; images to PDF; Word/Excel/PPT best effort
+- [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
+      share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
+
+## Phase 4 - i18n: 8 languages, picker, RTL, completeness test, OCR/translation settings,
+##           offline translation packs (download, size, delete)
+- [ ] not started
+
+## Phase 5 - Accounts (PocketBase): auth, guest mode, delete account, backend/schema.md,
+##           import file, backend/README.md, sync queue, usage_daily, limit screen
+- [ ] not started
+
+## Phase 6 - Payments structure + ads switch (free plan only, never in the scan flow)
+- [ ] not started
+
+## Phase 7 - Quality: jest-expo tests, docs/TESTING.md, expo-doctor, web export, dead
+##           code, secrets check, .env.example, README (npx.cmd / npm.cmd on Windows)
+- [ ] not started
+
+## Phase 8 - Play Store readiness (prepare only): eas.json, versionCode, permissions +
+##           docs/PERMISSIONS.md, docs/PLAY_STORE.md, /legal (en, de), BRAND.md + Owly moods
+- [ ] not started
+
+## Machine-made translations to review
+- de and ur strings so far were written by the assistant; review before release.

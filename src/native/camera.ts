@@ -6,6 +6,8 @@ export type VisionCameraModule = typeof import('react-native-vision-camera');
 
 export const getVisionCamera = lazyOptional<VisionCameraModule>(
   'react-native-vision-camera',
+  // VisionCamera 5 is built on Nitro; its core TurboModule must exist first.
+  [{ turbo: 'NitroModules' }],
   () => require('react-native-vision-camera') as VisionCameraModule,
 );
 

@@ -6,6 +6,7 @@ export type PurchasesModule = typeof import('react-native-purchases');
 
 export const getPurchases = lazyOptional<PurchasesModule>(
   'react-native-purchases',
+  [{ legacy: 'RNPurchases' }],
   () => require('react-native-purchases') as PurchasesModule,
 );
 

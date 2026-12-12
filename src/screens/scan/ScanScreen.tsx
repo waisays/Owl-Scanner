@@ -38,7 +38,7 @@ type Mode = {
 const MODES: Mode[] = [
   { key: 'gallery', title: 'scan.modeImport', hint: 'scan.modeImportHint', icon: 'image', tint: 'teal' },
   { key: 'files', title: 'scan.modeFile', hint: 'scan.modeFileHint', icon: 'file', tint: 'blue' },
-  { key: 'code', title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr', tint: 'violet', soon: true },
+  { key: 'code', title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr', tint: 'violet' },
   { key: 'idCard', title: 'scan.modeIdCard', hint: 'scan.modeIdCardHint', icon: 'lock', tint: 'amber', soon: true },
   { key: 'book', title: 'scan.modeBook', hint: 'scan.modeBookHint', icon: 'split', tint: 'teal', soon: true },
 ];
@@ -83,6 +83,7 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
     if (mode.soon) return showToast(t('scan.notReady'));
     if (mode.key === 'gallery') return void gallery(target);
     if (mode.key === 'files') return void files(target);
+    if (mode.key === 'code') return navigation.replace('CodeScanner');
   };
 
   return (

@@ -31,7 +31,7 @@ import { logError, userMessage } from '../../utils/errors';
 /** Tools that need a document chosen first. */
 type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | OfficeFormat;
 /** Tools that run straight away. */
-type DirectTool = 'scan' | 'photos' | 'files';
+type DirectTool = 'scan' | 'photos' | 'files' | 'codes';
 /** Tools with their own screen (PdfToolScreen). */
 type ScreenTool = PdfToolKind;
 type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
@@ -89,7 +89,7 @@ const SECTIONS: Section[] = [
     tools: [
       { id: 'readText', key: 'readText', icon: 'text' },
       { id: 'translate', key: 'translate', icon: 'translate' },
-      { id: 'soon', key: 'codes', icon: 'qr' },
+      { id: 'codes', key: 'codes', icon: 'qr' },
       { id: 'soon', key: 'count', icon: 'count' },
       { id: 'soon', key: 'solver', icon: 'sparkle' },
     ],
@@ -173,6 +173,7 @@ export function ToolboxScreen() {
     if (tool.id === 'scan') return void capture.scan();
     if (tool.id === 'photos') return void capture.gallery();
     if (tool.id === 'files') return void capture.files();
+    if (tool.id === 'codes') return navigation.navigate('CodeScanner');
     if (
       tool.id === 'merge' ||
       tool.id === 'split' ||

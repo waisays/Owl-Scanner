@@ -32,6 +32,8 @@ export type RootStackParamList = {
   Paywall: undefined;
   /** Document-level PDF tools (src/services/pdfTools). */
   PdfTool: { tool: PdfToolKind };
+  /** QR / barcode reader (expo-camera). */
+  CodeScanner: undefined;
 };
 
 export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';

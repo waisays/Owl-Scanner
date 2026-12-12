@@ -279,7 +279,8 @@
     "shareUnavailable": "Sharing is not available on this device.",
     "pdfLocked": "This PDF is password protected, so it cannot be changed.",
     "officeExport": "The Office file could not be created. Please try again.",
-    "officeNeedsScan": "Office export works with scanned documents. Imported PDFs are not supported."
+    "officeNeedsScan": "Office export works with scanned documents. Imported PDFs are not supported.",
+    "codeRead": "The picture could not be checked for codes."
   },
   "review": {
     "title": "Check your pages",
@@ -570,5 +571,41 @@
   "office": {
     "reading": "Reading page {{done}} of {{total}}",
     "building": "Building file {{done}} / {{total}}"
+  },
+  "codes": {
+    "hint": "Point at a QR code or barcode",
+    "torch": "Flashlight",
+    "fromPhoto": "From photo",
+    "history": "Recent codes",
+    "historyEmpty": "No codes read yet.",
+    "clearHistory": "Clear history",
+    "noneInPhoto": "No code found in this picture.",
+    "moreInPhoto": "{{count}} codes found; showing the first.",
+    "cannotOpen": "No app on this phone can open this.",
+    "wifiPassword": "Password",
+    "wifiOpen": "none (open network)",
+    "copyPassword": "Copy password",
+    "passwordCopied": "Password copied",
+    "copied": "Copied",
+    "again": "Scan another code",
+    "kind": {
+      "url": "Link",
+      "wifi": "Wi-Fi",
+      "email": "E-mail",
+      "phone": "Phone number",
+      "sms": "Text message",
+      "geo": "Location",
+      "contact": "Contact",
+      "product": "Product number",
+      "text": "Text"
+    },
+    "open": {
+      "url": "Open link",
+      "email": "Write e-mail",
+      "phone": "Call",
+      "sms": "Send message",
+      "geo": "Show on map",
+      "product": "Search the web"
+    }
   }
 }

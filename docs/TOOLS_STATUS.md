@@ -24,7 +24,7 @@ own EAS build (native modules).
 | Sign, redact, annotate PDF | Not yet | | | Phase 3 (scans: pen/text markup already works in the page editor) |
 | PDF to images / long image | Not yet | | | Phase 3 |
 | To Word / Excel / slides | Working (best effort) | Expo Go + full app (text needs OCR: ML Kit or Tesseract) | `services/office.ts` | Word: text per page; Excel: lines to rows, 2+ spaces split cells; slides: page images. Scans only |
-| QR / barcode reader | Not yet | | | Phase 3 (vision-camera code scanner) |
+| QR / barcode reader | Working | Expo Go + full app (expo-camera) | `services/codes.ts`, `screens/tools/CodeScannerScreen.tsx` | Live or from a photo; links, Wi-Fi, e-mail, phone, SMS, map, contact, product numbers; on-device history (50) |
 | Count Cam | Not yet | | | Phase 3 |
 | Owl Solver (AI) | Not yet | | | Phase 3; optional env endpoint, no paid key in the app |
 | ID card / book / receipt / whiteboard modes | Not yet | | | Phase 3 |

@@ -212,6 +212,15 @@ const ICONS = {
   rotate: <Path d="M19 12 A7 7 0 1 1 15.5 5.9 M15.5 2.5 V6.5 H19.5" />,
   // A hook arrow pointing back.
   undo: <Path d="M9 7 L4.5 11.5 L9 16 M4.5 11.5 H15 A4.5 4.5 0 0 1 15 20.5 H12" />,
+  // A lightning bolt: flashlight / torch.
+  flash: <Path d="M13 2.5 L5 13.5 H11.5 L10.5 21.5 L19 10 H12.5 Z" />,
+  // A clock face: history.
+  history: (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 7 V12 L15.5 14" />
+    </>
+  ),
   // A pen nib on a short stroke.
   pen: <Path d="M4 20 L5 15.5 L15.5 5 A2.1 2.1 0 0 1 18.5 8 L8 18.5 Z M13.5 7 L16.5 10" />,
   // A phone outline: "follow the phone's setting".

@@ -279,7 +279,8 @@
     "shareUnavailable": "Teilen ist auf diesem Gerät nicht verfügbar.",
     "pdfLocked": "Diese PDF ist passwortgeschützt und kann nicht verändert werden.",
     "officeExport": "Die Office-Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
-    "officeNeedsScan": "Der Office-Export funktioniert mit gescannten Dokumenten. Importierte PDFs werden nicht unterstützt."
+    "officeNeedsScan": "Der Office-Export funktioniert mit gescannten Dokumenten. Importierte PDFs werden nicht unterstützt.",
+    "codeRead": "Das Bild konnte nicht nach Codes durchsucht werden."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -570,5 +571,41 @@
   "office": {
     "reading": "Lese Seite {{done}} von {{total}}",
     "building": "Erstelle Datei {{done}} / {{total}}"
+  },
+  "codes": {
+    "hint": "Auf einen QR-Code oder Barcode richten",
+    "torch": "Taschenlampe",
+    "fromPhoto": "Aus Foto",
+    "history": "Letzte Codes",
+    "historyEmpty": "Noch keine Codes gelesen.",
+    "clearHistory": "Verlauf löschen",
+    "noneInPhoto": "Kein Code in diesem Bild gefunden.",
+    "moreInPhoto": "{{count}} Codes gefunden; der erste wird gezeigt.",
+    "cannotOpen": "Keine App auf diesem Handy kann das öffnen.",
+    "wifiPassword": "Passwort",
+    "wifiOpen": "keins (offenes Netz)",
+    "copyPassword": "Passwort kopieren",
+    "passwordCopied": "Passwort kopiert",
+    "copied": "Kopiert",
+    "again": "Weiteren Code scannen",
+    "kind": {
+      "url": "Link",
+      "wifi": "WLAN",
+      "email": "E-Mail",
+      "phone": "Telefonnummer",
+      "sms": "SMS",
+      "geo": "Ort",
+      "contact": "Kontakt",
+      "product": "Produktnummer",
+      "text": "Text"
+    },
+    "open": {
+      "url": "Link öffnen",
+      "email": "E-Mail schreiben",
+      "phone": "Anrufen",
+      "sms": "Nachricht senden",
+      "geo": "Auf Karte zeigen",
+      "product": "Im Web suchen"
+    }
   }
 }

@@ -2,12 +2,14 @@
 // <iframe>. Metro picks this file on web instead of pdf.tsx (react-native-pdf is
 // native-only and cannot be bundled for the web).
 import { createElement } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import type { PdfViewerProps } from './pdf';
+import { makeStyles } from '../theme';
 
 export type { PdfViewerProps } from './pdf';
 
 export function PdfViewer({ uri, style, onError }: PdfViewerProps) {
+  const styles = useStyles();
   return (
     <View style={[styles.root, style]}>
       {/* react-native-web renders plain DOM elements made with createElement. */}
@@ -21,6 +23,6 @@ export function PdfViewer({ uri, style, onError }: PdfViewerProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1 },
-});
+}));

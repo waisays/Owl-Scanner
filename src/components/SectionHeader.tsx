@@ -1,12 +1,13 @@
 // SectionHeader.tsx - Small uppercase label above a group, with an optional action link.
-import { StyleSheet, View } from 'react-native';
-import { spacing } from '../theme';
+import { View } from 'react-native';
+import { spacing, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { PressableScale } from './PressableScale';
 
 type Props = { title: string; actionLabel?: string; onAction?: () => void };
 
 export function SectionHeader({ title, actionLabel, onAction }: Props) {
+  const styles = useStyles();
   return (
     <View style={styles.row}>
       <AppText variant="label" color="textMuted" style={styles.title}>
@@ -23,7 +24,7 @@ export function SectionHeader({ title, actionLabel, onAction }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.sm },
   title: { flex: 1 },
-});
+}));

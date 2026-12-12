@@ -1,11 +1,11 @@
 // DocumentRow.tsx - One document in a list: thumbnail (or owl placeholder tile), title,
 // page count and last change date. In selection mode a round check mark at the start
 // shows whether the document is picked.
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { DocumentRecord } from '../types/models';
 import { formatShortDate } from '../utils/dates';
-import { colors, radii, spacing } from '../theme';
+import { colors, radii, spacing, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -19,6 +19,7 @@ type Props = {
 };
 
 export function DocumentRow({ document, onPress, onLongPress, selected }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const selecting = selected !== undefined;
   return (
@@ -56,7 +57,7 @@ export function DocumentRow({ document, onPress, onLongPress, selected }: Props)
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
   thumb: {
     width: 48,
@@ -79,4 +80,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   markOn: { backgroundColor: colors.accent, borderColor: colors.accent },
-});
+}));

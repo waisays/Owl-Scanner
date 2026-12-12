@@ -1,7 +1,7 @@
 // SearchField.tsx - Rounded search input with a magnifier icon and a clear button.
 // Text direction follows the layout (start/end), so it works in Urdu (RTL) too.
 import { StyleSheet, TextInput, View } from 'react-native';
-import { colors, radii, spacing, typography } from '../theme';
+import { colors, radii, spacing, typography, makeStyles } from '../theme';
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';
 
@@ -13,6 +13,7 @@ type Props = {
 };
 
 export function SearchField({ value, onChangeText, placeholder, clearLabel }: Props) {
+  const styles = useStyles();
   return (
     <View style={styles.root}>
       <Icon name="search" size={20} color={colors.textMuted} />
@@ -44,7 +45,7 @@ export function SearchField({ value, onChangeText, placeholder, clearLabel }: Pr
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -62,4 +63,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     textAlign: 'auto',
   },
-});
+}));

@@ -6,7 +6,7 @@
 import { useRef } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
-import { colors } from '../../theme';
+import { colors, makeStyles } from '../../theme';
 import type { Point, Quad } from '../../types/editor';
 
 const HANDLE = 40; // touch target size in points
@@ -69,6 +69,7 @@ type HandleProps = {
 };
 
 function CornerHandle(props: HandleProps) {
+  const styles = useStyles();
   // PanResponder is created once, so it reads the newest props through this ref.
   const latest = useRef(props);
   latest.current = props;
@@ -106,7 +107,7 @@ function CornerHandle(props: HandleProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   handle: {
     position: 'absolute',
     width: HANDLE,
@@ -122,4 +123,4 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: colors.background,
   },
-});
+}));

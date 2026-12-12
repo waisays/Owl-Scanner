@@ -1,8 +1,8 @@
 // ListItem.tsx - A row with a round icon badge, title, optional subtitle and trailing
 // element. Uses row layout so it mirrors automatically in RTL (Urdu).
 import type { ReactNode } from 'react';
-import { I18nManager, StyleSheet, View } from 'react-native';
-import { colors, radii, spacing, type ColorName } from '../theme';
+import { I18nManager, View } from 'react-native';
+import { colors, radii, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -28,6 +28,7 @@ export function ListItem({
   onPress,
   onLongPress,
 }: Props) {
+  const styles = useStyles();
   const content = (
     <>
       <View style={styles.badge}>
@@ -61,7 +62,7 @@ export function ListItem({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -78,4 +79,4 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: spacing.xxs },
   flip: { transform: [{ scaleX: -1 }] },
-});
+}));

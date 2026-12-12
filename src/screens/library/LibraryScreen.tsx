@@ -3,7 +3,7 @@
 // documents in every folder by name or page text; the sort choice orders document lists;
 // long-pressing a document starts multi-select (move / delete). All changes go to SQLite.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
@@ -27,7 +27,7 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, FolderWithCount } from '../../types/models';
-import { spacing } from '../../theme';
+import { spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 type PromptState = { mode: 'create' } | { mode: 'rename'; folder: FolderWithCount } | null;
@@ -46,6 +46,7 @@ const SORT_LABEL_KEY = {
 } as const satisfies Record<DocumentSort, string>;
 
 export function LibraryScreen({ navigation }: TabScreenProps<'Library'>) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { folders, rootDocuments, loading, refresh, createFolder, renameFolder, deleteFolder } =
     useLibraryStore();
@@ -266,8 +267,8 @@ export function LibraryScreen({ navigation }: TabScreenProps<'Library'>) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   footer: { marginTop: spacing.xs },
   toolbar: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   hint: { flex: 1 },
-});
+}));

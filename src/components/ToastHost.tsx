@@ -1,11 +1,11 @@
 // ToastHost.tsx - Renders the current toast from toastStore near the top of the screen,
 // slides it in with Reanimated and hides it automatically after a few seconds.
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, { FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useToastStore, type ToastKind } from '../store/toastStore';
-import { colors, radii, shadows, spacing, type ColorName } from '../theme';
+import { colors, radii, shadows, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -19,6 +19,7 @@ const KIND_STYLE: Record<ToastKind, { icon: IconName; color: ColorName }> = {
 };
 
 export function ToastHost() {
+  const styles = useStyles();
   const toast = useToastStore((s) => s.toast);
   const hide = useToastStore((s) => s.hide);
   const insets = useSafeAreaInsets();
@@ -51,7 +52,7 @@ export function ToastHost() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   host: { position: 'absolute', start: spacing.lg, end: spacing.lg, zIndex: 1000 },
   toast: {
     flexDirection: 'row',
@@ -65,4 +66,4 @@ const styles = StyleSheet.create({
     ...shadows.soft,
   },
   text: { flex: 1 },
-});
+}));

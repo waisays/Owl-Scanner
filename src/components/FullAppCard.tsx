@@ -1,10 +1,10 @@
 // FullAppCard.tsx - Friendly owl card shown where a feature needs native code that the
 // current runtime does not have: Expo Go (design preview) or the web preview.
 // The text explains which app is needed instead of failing silently or crashing.
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { colors, radii, spacing } from '../theme';
+import { colors, radii, spacing, makeStyles } from '../theme';
 import { isWeb } from '../utils/runtime';
 import { AppText } from './AppText';
 import { OwlLogo } from './OwlLogo';
@@ -17,6 +17,7 @@ type Props = {
 };
 
 export function FullAppCard({ feature, compact, style }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   return (
     <Animated.View entering={FadeInDown.duration(300)} style={[styles.card, compact && styles.compact, style]}>
@@ -33,7 +34,7 @@ export function FullAppCard({ feature, compact, style }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -46,4 +47,4 @@ const styles = StyleSheet.create({
   },
   compact: { padding: spacing.md, gap: spacing.md },
   text: { flex: 1, gap: spacing.xs },
-});
+}));

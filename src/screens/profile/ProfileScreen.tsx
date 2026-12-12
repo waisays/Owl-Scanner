@@ -1,7 +1,7 @@
 // ProfileScreen.tsx - Profile tab: local guest identity, Owl Pro teaser, links to
 // settings, storage usage of the library folder and app version.
 import { useCallback, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Constants from 'expo-constants';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -13,11 +13,12 @@ import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
 import { isLanguage } from '../../i18n';
 import type { TabScreenProps } from '../../navigation/types';
-import { spacing } from '../../theme';
+import { spacing, makeStyles } from '../../theme';
 import { logError } from '../../utils/errors';
 import { directorySize, formatBytes, libraryDir } from '../../utils/paths';
 
 export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
+  const styles = useStyles();
   const { t, i18n } = useTranslation();
   const [storage, setStorage] = useState<string>('…');
   const version = Constants.expoConfig?.version ?? '1.0.0';
@@ -83,7 +84,7 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   identity: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   identityText: { flex: 1, gap: spacing.xs },
-});
+}));

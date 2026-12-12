@@ -167,6 +167,24 @@ export const deleteDocument = (id: string): Promise<void> =>
     deleteDocumentFiles(id);
   });
 
+/** Favourite documents across the library, most recently changed first. */
+export const listFavoriteDocuments = (limit = 20): Promise<DocumentRecord[]> =>
+  guard(async () => {
+    const db = await getDb();
+    const rows = await db.getAllAsync<DocumentRow>(
+      'SELECT * FROM documents WHERE deleted_at IS NULL AND is_favorite = 1 ORDER BY updated_at DESC LIMIT ?',
+      limit,
+    );
+    return rows.map(toDocument);
+  });
+
+/** Marks or unmarks a document as favourite. updated_at is kept: starring is not an edit. */
+export const setFavorite = (id: string, favorite: boolean): Promise<void> =>
+  guard(async () => {
+    const db = await getDb();
+    await db.runAsync('UPDATE documents SET is_favorite = ? WHERE id = ?', favorite ? 1 : 0, id);
+  });
+
 /** Moves several documents to one folder (null = library root) in a single transaction. */
 export const moveDocuments = (ids: readonly string[], folderId: string | null): Promise<void> =>
   guard(async () => {

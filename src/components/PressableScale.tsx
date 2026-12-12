@@ -15,7 +15,7 @@ type Props = Omit<PressableProps, 'style'> & {
 
 export function PressableScale({
   style,
-  pressedScale = 0.97,
+  pressedScale = 0.98,
   haptic = true,
   onPressIn,
   onPressOut,

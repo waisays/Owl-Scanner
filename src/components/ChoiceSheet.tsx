@@ -4,7 +4,7 @@
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { colors, radii, spacing } from '../theme';
+import { colors, radii, spacing, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
@@ -29,6 +29,7 @@ type Props<K extends string> = {
 };
 
 export function ChoiceSheet<K extends string>({ visible, title, choices, onSelect, onClose }: Props<K>) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
@@ -65,7 +66,7 @@ export function ChoiceSheet<K extends string>({ visible, title, choices, onSelec
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.overlay },
   sheet: {
     backgroundColor: colors.surface,
@@ -87,4 +88,4 @@ const styles = StyleSheet.create({
   },
   list: { flexGrow: 0 },
   listContent: { gap: spacing.xxs },
-});
+}));

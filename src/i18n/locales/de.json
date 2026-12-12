@@ -38,7 +38,10 @@
     "seeAll": "Alle anzeigen",
     "emptyTitle": "Dein Nest ist noch leer",
     "emptyBody": "Tippe unten auf das Eulenauge, um dein erstes Dokument aufzunehmen.",
-    "scanCta": "Scan starten"
+    "scanCta": "Scan starten",
+    "recentScans": "Neueste Scans",
+    "favorites": "Favoriten",
+    "collections": "Deine Ordner"
   },
   "library": {
     "title": "Bibliothek",
@@ -336,5 +339,14 @@
     "titleFeature": "{{feature}} braucht die volle Owl Scanner App",
     "bodyExpoGo": "Du nutzt eine Vorschau in Expo Go, in der dieser Teil der Eule fehlt. Installiere die Owl Scanner App, um ihn zu nutzen.",
     "bodyWeb": "Das funktioniert nur in der Owl Scanner Handy-App. Die Browser-Vorschau zeigt das Design."
+  },
+  "ui": {
+    "searchPlaceholder": "Dokumente, Text, Ordner suchen",
+    "filter": "Sortieren und filtern",
+    "typeScan": "Scan",
+    "typePdf": "PDF",
+    "favorite": "Zu Favoriten hinzufügen",
+    "unfavorite": "Aus Favoriten entfernen",
+    "loading": "Wird geladen"
   }
 }

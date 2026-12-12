@@ -1,7 +1,7 @@
 // ScanScreen.tsx - Opened by the owl-eye button (or "scan into this folder/document").
 // Smart document = ML Kit scanner, From gallery = photo picker, From files = images and
 // PDFs. The code reader is delivered in phase f and says so when tapped.
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
@@ -17,7 +17,7 @@ import { useCaptureFlow, type CaptureTarget } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { isScannerAvailable } from '../../native/scanner';
 import { showToast } from '../../store/toastStore';
-import { spacing } from '../../theme';
+import { spacing, makeStyles } from '../../theme';
 
 type ModeKey = 'document' | 'gallery' | 'files' | 'code';
 
@@ -37,6 +37,7 @@ const MODES: Mode[] = [
 ];
 
 export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const { busyMessage, scan, gallery, files } = useCaptureFlow();
   const target: CaptureTarget = {
@@ -92,7 +93,7 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   hero: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   heroText: { flex: 1, gap: spacing.xs },
-});
+}));

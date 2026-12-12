@@ -1,7 +1,7 @@
 // Chip.tsx - Small rounded action button (icon + short label) for compact action rows,
 // e.g. the per-page actions on the review screen. Use Button for main actions.
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, radii, spacing, type ColorName } from '../theme';
+import { colors, radii, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -16,6 +16,7 @@ type Props = {
 };
 
 export function Chip({ label, onPress, icon, color = 'text', disabled, style }: Props) {
+  const styles = useStyles();
   return (
     <PressableScale
       onPress={onPress}
@@ -32,7 +33,7 @@ export function Chip({ label, onPress, icon, color = 'text', disabled, style }: 
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -45,4 +46,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   disabled: { opacity: 0.4 },
-});
+}));

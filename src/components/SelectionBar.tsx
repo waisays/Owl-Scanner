@@ -1,9 +1,9 @@
 // SelectionBar.tsx - Action strip shown while several documents are selected:
 // selected count, select all / deselect all, move, delete and done.
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, FadeOutUp } from 'react-native-reanimated';
-import { colors, radii, shadows, spacing } from '../theme';
+import { colors, radii, shadows, spacing, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Chip } from './Chip';
 
@@ -17,6 +17,7 @@ type Props = {
 };
 
 export function SelectionBar({ count, allSelected, onToggleAll, onMove, onDelete, onDone }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const none = count === 0;
   return (
@@ -39,7 +40,7 @@ export function SelectionBar({ count, allSelected, onToggleAll, onMove, onDelete
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: {
     backgroundColor: colors.surface,
     borderRadius: radii.card,
@@ -52,4 +53,4 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   count: { flex: 1 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-});
+}));

@@ -2,7 +2,7 @@
 // with a pulsing halo. The pupil drifts slowly side to side as if the owl is watching,
 // and the eye "blinks" (squashes) when pressed.
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -14,7 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { strongFeedback } from '../services/haptics';
-import { colors, shadows } from '../theme';
+import { colors, shadows, makeStyles } from '../theme';
 import { PressableScale } from './PressableScale';
 
 const SIZE = 68;
@@ -22,6 +22,7 @@ const SIZE = 68;
 type Props = { onPress: () => void; accessibilityLabel: string };
 
 export function OwlEyeScanButton({ onPress, accessibilityLabel }: Props) {
+  const styles = useStyles();
   const halo = useSharedValue(0);
   const look = useSharedValue(0);
   const blink = useSharedValue(1);
@@ -81,7 +82,7 @@ export function OwlEyeScanButton({ onPress, accessibilityLabel }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   wrap: { width: SIZE + 24, height: SIZE + 24, alignItems: 'center', justifyContent: 'center' },
   halo: {
     position: 'absolute',
@@ -102,4 +103,4 @@ const styles = StyleSheet.create({
     ...shadows.glow,
   },
   eye: { alignItems: 'center', justifyContent: 'center' },
-});
+}));

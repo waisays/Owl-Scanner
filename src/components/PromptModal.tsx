@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { colors, radii, spacing, typography } from '../theme';
+import { colors, radii, spacing, typography, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Button } from './Button';
 
@@ -28,6 +28,7 @@ export function PromptModal({
   onConfirm,
   onCancel,
 }: Props) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const [value, setValue] = useState(initialValue);
   const [error, setError] = useState<string | null>(null);
@@ -91,7 +92,7 @@ export function PromptModal({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.overlay,
@@ -119,4 +120,4 @@ const styles = StyleSheet.create({
   },
   inputError: { borderColor: colors.danger },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: spacing.sm },
-});
+}));

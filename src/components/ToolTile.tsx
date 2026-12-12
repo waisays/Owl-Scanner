@@ -1,7 +1,7 @@
 // ToolTile.tsx - Square tile for the Toolbox and Scan grids: icon badge, label, and an
 // optional "Soon" chip for tools that ship in a later update.
 import { StyleSheet, View } from 'react-native';
-import { colors, radii, spacing, type ColorName } from '../theme';
+import { colors, radii, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -15,6 +15,7 @@ type Props = {
 };
 
 export function ToolTile({ icon, label, tint = 'accent', badge, onPress }: Props) {
+  const styles = useStyles();
   return (
     <PressableScale onPress={onPress} style={styles.tile} accessibilityLabel={label}>
       <View style={[styles.iconWrap, { backgroundColor: tint === 'secondary' ? colors.secondarySoft : colors.accentSoft }]}>
@@ -34,7 +35,7 @@ export function ToolTile({ icon, label, tint = 'accent', badge, onPress }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   tile: {
     flexBasis: '30%',
     flexGrow: 1,
@@ -63,4 +64,4 @@ const styles = StyleSheet.create({
     borderRadius: radii.pill,
     backgroundColor: colors.surfaceRaised,
   },
-});
+}));

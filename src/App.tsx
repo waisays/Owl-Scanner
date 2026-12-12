@@ -3,8 +3,8 @@
 //   3. create storage folders    4. open + migrate the SQLite database
 // (web preview: step 4 runs in the background so a browser storage problem cannot block)
 // If any step fails, a friendly error screen with "Try again" is shown instead.
-import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Fragment, useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -17,7 +17,8 @@ import { getDb } from './db/database';
 import i18n, { detectDeviceLanguage, initI18n } from './i18n';
 import { RootStack } from './navigation/RootStack';
 import { useSettingsStore, waitForSettingsHydration } from './store/settingsStore';
-import { colors, spacing } from './theme';
+import { colors, spacing, makeStyles, applyTheme, getThemeName } from './theme';
+import { useThemeName } from './hooks/useThemeName';
 import { logError } from './utils/errors';
 import { ensureBaseDirs } from './utils/paths';
 import { isWeb } from './utils/runtime';
@@ -42,6 +43,11 @@ async function boot(): Promise<void> {
 }
 
 export default function App() {
+  // Theme switch: copy the palette into the live `colors` first, then build styles, then
+  // re-mount the app tree below (key) so every screen redraws with the new colors.
+  const themeName = useThemeName();
+  if (getThemeName() !== themeName) applyTheme(themeName);
+  const styles = useStyles();
   const [state, setState] = useState<BootState>('loading');
 
   const start = useCallback(async () => {
@@ -64,12 +70,12 @@ export default function App() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <StatusBar style="light" />
+        <StatusBar style={themeName === 'dark' ? 'light' : 'dark'} />
         {state === 'ready' ? (
-          <>
+          <Fragment key={themeName}>
             <RootStack />
             <ToastHost />
-          </>
+          </Fragment>
         ) : state === 'loading' ? (
           <View style={styles.center}>
             <ActivityIndicator color={colors.accent} />
@@ -92,7 +98,7 @@ export default function App() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1, backgroundColor: colors.background },
   center: {
     flex: 1,
@@ -102,4 +108,4 @@ const styles = StyleSheet.create({
     padding: spacing.xxl,
     backgroundColor: colors.background,
   },
-});
+}));

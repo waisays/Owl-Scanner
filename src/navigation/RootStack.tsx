@@ -1,7 +1,13 @@
 // RootStack.tsx - Top-level native stack: the tab shell plus screens that cover the tabs
 // (Scan sheet, scan review, document, folder, page viewer, page editor and Settings). Also defines
 // the navigation theme from src/theme.
-import { DarkTheme, NavigationContainer, type Theme } from '@react-navigation/native';
+import {
+  DarkTheme,
+  DefaultTheme,
+  NavigationContainer,
+  type NavigationState,
+  type Theme,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
@@ -13,29 +19,43 @@ import { FolderScreen } from '../screens/library/FolderScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
-import { colors } from '../theme';
+import { colors, getThemeName } from '../theme';
 import { BottomTabs } from './BottomTabs';
 import type { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-const navigationTheme: Theme = {
-  ...DarkTheme,
-  colors: {
-    ...DarkTheme.colors,
-    primary: colors.accent,
-    background: colors.background,
-    card: colors.surface,
-    text: colors.text,
-    border: colors.border,
-    notification: colors.secondary,
-  },
-};
+/** Navigation colors from the active theme (built on each mount, so it follows theme switches). */
+function navigationTheme(): Theme {
+  const base = getThemeName() === 'dark' ? DarkTheme : DefaultTheme;
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.accent,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+      notification: colors.secondary,
+    },
+  };
+}
+
+// Switching the theme re-mounts the app (see ThemeGate in App.tsx). The last navigation
+// state is kept here so the user stays on the same screen, e.g. Settings.
+let savedNavState: NavigationState | undefined;
 
 export function RootStack() {
   const { t } = useTranslation();
   return (
-    <NavigationContainer theme={navigationTheme}>
+    <NavigationContainer
+      theme={navigationTheme()}
+      initialState={savedNavState}
+      onStateChange={(state) => {
+        savedNavState = state;
+      }}
+    >
       <Stack.Navigator
         screenOptions={{
           headerStyle: { backgroundColor: colors.background },

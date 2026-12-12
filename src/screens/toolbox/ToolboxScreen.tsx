@@ -1,7 +1,7 @@
 // ToolboxScreen.tsx - Toolbox tab: every page tool grouped by purpose. Tools that are
 // not built yet carry a "Soon" chip and explain that they arrive in an upcoming update
 // (each one is delivered in phases c to f, see PROGRESS.md).
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import type { IconName } from '../../components/Icon';
@@ -9,7 +9,7 @@ import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
 import { ToolTile } from '../../components/ToolTile';
 import { showToast } from '../../store/toastStore';
-import { spacing, type ColorName } from '../../theme';
+import { spacing, type ColorName, makeStyles } from '../../theme';
 
 type ToolKey =
   | 'toolbox.toolReadText'
@@ -71,6 +71,7 @@ const SECTIONS: Section[] = [
 ];
 
 export function ToolboxScreen() {
+  const styles = useStyles();
   const { t } = useTranslation();
   return (
     <Screen title={t('toolbox.title')} subtitle={t('toolbox.subtitle')}>
@@ -95,6 +96,6 @@ export function ToolboxScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.sm },
-});
+}));

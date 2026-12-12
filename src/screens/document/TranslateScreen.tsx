@@ -2,7 +2,7 @@
 // on the device with ML Kit. The user picks "from" and "to" languages (remembered for
 // next time), can swap them, and can copy or share the translation.
 import { useLayoutEffect, useState } from 'react';
-import { Share, StyleSheet, View } from 'react-native';
+import { Share, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -26,12 +26,13 @@ import {
 } from '../../services/translate';
 import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
-import { spacing } from '../../theme';
+import { spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 type Picker = 'from' | 'to' | null;
 
 export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Translate'>) {
+  const styles = useStyles();
   const { text } = route.params;
   const { t } = useTranslation();
   const from = useSettingsStore((s) => s.translateFrom);
@@ -194,10 +195,10 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   pair: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, flexWrap: 'wrap' },
   side: { gap: spacing.xs },
   block: { gap: spacing.md },
   resultHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
-});
+}));

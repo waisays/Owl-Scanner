@@ -2,7 +2,7 @@
 // `glow` adds the soft amber halo for highlighted content.
 import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, radii, shadows, spacing } from '../theme';
+import { colors, radii, shadows, spacing, makeStyles, getThemeName, PRESS_SCALE } from '../theme';
 import { PressableScale } from './PressableScale';
 
 type Props = {
@@ -15,6 +15,7 @@ type Props = {
 };
 
 export function Card({ children, onPress, onLongPress, glow, style, accessibilityLabel }: Props) {
+  const styles = useStyles();
   const cardStyle = [styles.card, glow ? styles.glow : shadows.card, style];
   if (!onPress && !onLongPress) {
     return <View style={cardStyle}>{children}</View>;
@@ -24,6 +25,7 @@ export function Card({ children, onPress, onLongPress, glow, style, accessibilit
       onPress={onPress}
       onLongPress={onLongPress}
       style={cardStyle}
+      pressedScale={PRESS_SCALE}
       accessibilityLabel={accessibilityLabel}
     >
       {children}
@@ -31,16 +33,17 @@ export function Card({ children, onPress, onLongPress, glow, style, accessibilit
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   card: {
     backgroundColor: colors.surface,
     borderRadius: radii.card,
     padding: spacing.lg,
-    borderWidth: StyleSheet.hairlineWidth,
+    // Light theme: the shadow lifts the card; dark theme: a subtle border outlines it.
+    borderWidth: getThemeName() === 'dark' ? StyleSheet.hairlineWidth : 0,
     borderColor: colors.border,
   },
   glow: {
     ...shadows.glow,
     borderColor: colors.accent,
   },
-});
+}));

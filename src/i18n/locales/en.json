@@ -38,7 +38,10 @@
     "seeAll": "See all",
     "emptyTitle": "Your nest is empty",
     "emptyBody": "Tap the owl eye below to capture your first document.",
-    "scanCta": "Start a scan"
+    "scanCta": "Start a scan",
+    "recentScans": "Recent scans",
+    "favorites": "Favourites",
+    "collections": "Your folders"
   },
   "library": {
     "title": "Library",
@@ -336,5 +339,14 @@
     "titleFeature": "{{feature}} needs the full Owl Scanner app",
     "bodyExpoGo": "You are using a preview in Expo Go, which does not include this part of the owl. Install the Owl Scanner app build to use it.",
     "bodyWeb": "This works only in the Owl Scanner phone app. The browser preview shows the design."
+  },
+  "ui": {
+    "searchPlaceholder": "Search documents, text, folders",
+    "filter": "Sort and filter",
+    "typeScan": "Scan",
+    "typePdf": "PDF",
+    "favorite": "Add to favourites",
+    "unfavorite": "Remove from favourites",
+    "loading": "Loading"
   }
 }

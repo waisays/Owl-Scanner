@@ -179,6 +179,24 @@ const ICONS = {
       <Path d="M15 15 L20 20" />
     </>
   ),
+  heart: <Path d="M12 20 C6 15.5 3 12.6 3 9 A4.5 4.5 0 0 1 12 6.6 A4.5 4.5 0 0 1 21 9 C21 12.6 18 15.5 12 20 Z" />,
+  // Two sliders: "filter / sort options".
+  filter: (
+    <>
+      <Path d="M4 7 H14 M18 7 H20 M4 17 H6 M10 17 H20" />
+      <Circle cx={16} cy={7} r={2} />
+      <Circle cx={8} cy={17} r={2} />
+    </>
+  ),
+  grid: (
+    <>
+      <Rect x={4} y={4} width={7} height={7} rx={2} />
+      <Rect x={13} y={4} width={7} height={7} rx={2} />
+      <Rect x={4} y={13} width={7} height={7} rx={2} />
+      <Rect x={13} y={13} width={7} height={7} rx={2} />
+    </>
+  ),
+  list: <Path d="M8 6.5 H20 M8 12 H20 M8 17.5 H20 M4 6.5 H4.01 M4 12 H4.01 M4 17.5 H4.01" />,
   // Three bars of falling length: "order this list".
   sort: <Path d="M4 6.5 H20 M4 12 H15 M4 17.5 H10" />,
 } as const;
@@ -190,15 +208,17 @@ type Props = {
   size?: number;
   color?: string;
   strokeWidth?: number;
+  /** Fill color for closed shapes (e.g. a filled heart). Default: outline only. */
+  fill?: string;
 };
 
-export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2 }: Props) {
+export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2, fill = 'none' }: Props) {
   return (
     <Svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill}
       stroke={color}
       strokeWidth={strokeWidth}
       strokeLinecap="round"

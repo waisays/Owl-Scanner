@@ -1,4 +1,4 @@
-// spacing.ts - Spacing scale (4pt grid) and corner radii.
+// spacing.ts - Spacing scale (8px grid; xs/md are half steps for tight spots) and radii.
 
 export const spacing = {
   none: 0,
@@ -18,7 +18,7 @@ export const radii = {
   md: 12,
   lg: 16,
   card: 20, // the signature rounded card
-  xl: 28,
+  xl: 24, // sheets, the floating tab bar, hero cards
   pill: 999,
 } as const;
 

@@ -6,7 +6,8 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 export type TabParamList = {
   Home: undefined;
-  Library: undefined;
+  /** focusSearch: open with the search field focused (from the Home search pill). */
+  Library: { focusSearch?: boolean } | undefined;
   Toolbox: undefined;
   Profile: undefined;
 };

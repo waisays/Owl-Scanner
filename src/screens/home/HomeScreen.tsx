@@ -1,20 +1,26 @@
-// HomeScreen.tsx - Start tab: greeting, library stats and the most recent documents.
-// Data comes from SQLite through libraryStore and reloads whenever the tab gains focus.
+// HomeScreen.tsx - Start tab: greeting with Owly, a search pill (opens the Library search),
+// library stats and shelves of cards: recent scans, favourites and folders. Shelves
+// without data are hidden. Data comes from SQLite through libraryStore and reloads
+// whenever the tab gains focus; skeletons show during the very first load.
 import { useCallback } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
-import { Card } from '../../components/Card';
-import { DocumentRow } from '../../components/DocumentRow';
 import { EmptyState } from '../../components/EmptyState';
+import { Icon, type IconName } from '../../components/Icon';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
-import { SectionHeader } from '../../components/SectionHeader';
+import { CarouselSection } from '../../components/ui/CarouselSection';
+import { DocumentCard } from '../../components/ui/DocumentCard';
+import { FolderCard } from '../../components/ui/FolderCard';
+import { SearchPill } from '../../components/ui/SearchPill';
+import { DocumentCardSkeleton, Skeleton } from '../../components/ui/Skeleton';
 import type { TabScreenProps } from '../../navigation/types';
 import { useLibraryStore } from '../../store/libraryStore';
-import { spacing, type ColorName } from '../../theme';
+import type { DocumentRecord } from '../../types/models';
+import { colors, makeStyles, radii, shadows, spacing, type ColorName } from '../../theme';
 import { dayPart } from '../../utils/dates';
 
 const GREETING = {
@@ -24,9 +30,16 @@ const GREETING = {
   night: 'home.greetingNight',
 } as const;
 
+// Width of one card on a shelf: about two and a half cards fit on a phone screen.
+const SHELF_CARD_WIDTH = 150;
+
+type Stat = { label: string; value: number; icon: IconName; tint: ColorName; tintSoft: ColorName };
+
 export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
+  const styles = useStyles();
   const { t } = useTranslation();
-  const { stats, recentDocuments, loading, refresh } = useLibraryStore();
+  const { stats, recentDocuments, favoriteDocuments, folders, loading, loaded, refresh, setFavorite } =
+    useLibraryStore();
 
   useFocusEffect(
     useCallback(() => {
@@ -34,38 +47,70 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
     }, [refresh]),
   );
 
-  const statItems: { label: string; value: number; color: ColorName }[] = [
-    { label: t('home.statDocuments'), value: stats.documents, color: 'accent' },
-    { label: t('home.statPages'), value: stats.pages, color: 'secondary' },
-    { label: t('home.statFolders'), value: stats.folders, color: 'text' },
+  const statItems: Stat[] = [
+    { label: t('home.statDocuments'), value: stats.documents, icon: 'file', tint: 'accent', tintSoft: 'accentSoft' },
+    { label: t('home.statPages'), value: stats.pages, icon: 'scanFrame', tint: 'secondary', tintSoft: 'secondarySoft' },
+    { label: t('home.statFolders'), value: stats.folders, icon: 'library', tint: 'info', tintSoft: 'infoSoft' },
   ];
 
+  const openDocument = (doc: DocumentRecord) => navigation.navigate('Document', { documentId: doc.id });
+
+  const shelfCard = (doc: DocumentRecord) => (
+    <DocumentCard
+      key={doc.id}
+      document={doc}
+      width={SHELF_CARD_WIDTH}
+      onPress={() => openDocument(doc)}
+      onToggleFavorite={() => void setFavorite(doc.id, !doc.isFavorite)}
+    />
+  );
+
   return (
-    <Screen refreshing={loading} onRefresh={refresh}>
+    <Screen refreshing={loading && loaded} onRefresh={refresh}>
       <Animated.View entering={FadeInDown.duration(400)} style={styles.hero}>
         <View style={styles.heroText}>
-          <AppText variant="caption" color="accent">
+          <AppText variant="bodyStrong" color="accent">
             {t(GREETING[dayPart()])}
           </AppText>
-          <AppText variant="display">{t('home.headline')}</AppText>
+          <AppText variant="display" accessibilityRole="header">
+            {t('home.headline')}
+          </AppText>
         </View>
-        <OwlLogo size={84} />
+        <OwlLogo size={80} />
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(80).duration(400)} style={styles.stats}>
-        {statItems.map((item) => (
-          <Card key={item.label} style={styles.stat}>
-            <AppText variant="title" color={item.color}>
-              {item.value}
-            </AppText>
-            <AppText variant="caption" color="textMuted" numberOfLines={1}>
-              {item.label}
-            </AppText>
-          </Card>
-        ))}
+      <Animated.View entering={FadeInDown.delay(60).duration(400)}>
+        <SearchPill
+          placeholder={t('ui.searchPlaceholder')}
+          onPress={() => navigation.navigate('Library', { focusSearch: true })}
+        />
       </Animated.View>
 
-      {recentDocuments.length === 0 ? (
+      <Animated.View entering={FadeInDown.delay(120).duration(400)} style={styles.stats}>
+        {statItems.map((item) =>
+          loaded ? (
+            <View key={item.label} style={[styles.stat, { backgroundColor: colors[item.tintSoft] }]}>
+              <Icon name={item.icon} size={20} color={colors[item.tint]} />
+              <AppText variant="title">{item.value}</AppText>
+              <AppText variant="caption" color="textMuted" numberOfLines={1}>
+                {item.label}
+              </AppText>
+            </View>
+          ) : (
+            <Skeleton key={item.label} height={112} radius={radii.card} style={styles.flex} />
+          ),
+        )}
+      </Animated.View>
+
+      {!loaded ? (
+        <View style={styles.skeletonShelf}>
+          <Skeleton width="45%" height={22} />
+          <View style={styles.skeletonRow}>
+            <DocumentCardSkeleton width={SHELF_CARD_WIDTH} />
+            <DocumentCardSkeleton width={SHELF_CARD_WIDTH} />
+          </View>
+        </View>
+      ) : recentDocuments.length === 0 ? (
         <EmptyState
           title={t('home.emptyTitle')}
           body={t('home.emptyBody')}
@@ -73,30 +118,58 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           onAction={() => navigation.navigate('Scan')}
         />
       ) : (
-        <Animated.View entering={FadeInDown.delay(160).duration(400)}>
-          <SectionHeader
-            title={t('home.recent')}
-            actionLabel={t('home.seeAll')}
-            onAction={() => navigation.navigate('Library')}
-          />
-          <Card>
-            {recentDocuments.map((doc) => (
-              <DocumentRow
-                key={doc.id}
-                document={doc}
-                onPress={() => navigation.navigate('Document', { documentId: doc.id })}
-              />
-            ))}
-          </Card>
-        </Animated.View>
+        <>
+          <CarouselSection
+            title={t('home.recentScans')}
+            seeAllLabel={t('home.seeAll')}
+            onSeeAll={() => navigation.navigate('Library')}
+            delay={160}
+          >
+            {recentDocuments.map(shelfCard)}
+          </CarouselSection>
+
+          {favoriteDocuments.length > 0 ? (
+            <CarouselSection title={t('home.favorites')} delay={200}>
+              {favoriteDocuments.map(shelfCard)}
+            </CarouselSection>
+          ) : null}
+
+          {folders.length > 0 ? (
+            <CarouselSection
+              title={t('home.collections')}
+              seeAllLabel={t('home.seeAll')}
+              onSeeAll={() => navigation.navigate('Library')}
+              delay={240}
+            >
+              {folders.map((folder) => (
+                <FolderCard
+                  key={folder.id}
+                  folder={folder}
+                  width={SHELF_CARD_WIDTH}
+                  onPress={() => navigation.navigate('Folder', { folderId: folder.id })}
+                />
+              ))}
+            </CarouselSection>
+          ) : null}
+        </>
       )}
     </Screen>
   );
 }
 
-const styles = StyleSheet.create({
-  hero: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+const useStyles = makeStyles(() => ({
+  hero: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.sm },
   heroText: { flex: 1, gap: spacing.xs },
   stats: { flexDirection: 'row', gap: spacing.md },
-  stat: { flex: 1, alignItems: 'center', paddingVertical: spacing.lg, gap: spacing.xxs },
-});
+  stat: {
+    flex: 1,
+    minHeight: 112,
+    padding: spacing.lg,
+    borderRadius: radii.card,
+    gap: spacing.xs,
+    ...shadows.none,
+  },
+  flex: { flex: 1 },
+  skeletonShelf: { gap: spacing.md },
+  skeletonRow: { flexDirection: 'row', gap: spacing.lg },
+}));

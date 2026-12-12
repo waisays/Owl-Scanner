@@ -44,7 +44,7 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import type { InkColor, Markup, Point, Quad, Stroke, WorkingImage } from '../../types/editor';
 import type { Page, PageFilter } from '../../types/models';
-import { colors, radii, spacing } from '../../theme';
+import { colors, radii, spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 import { createId } from '../../utils/ids';
 
@@ -94,6 +94,7 @@ export function PageEditorScreen(props: RootStackScreenProps<'PageEditor'>) {
 }
 
 function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEditor'>) {
+  const styles = useStyles();
   const { pageId } = route.params;
   const { t } = useTranslation();
 
@@ -528,7 +529,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1, backgroundColor: colors.background },
   canvas: { flex: 1, margin: spacing.md, direction: 'ltr' },
   frame: { position: 'absolute' },
@@ -558,4 +559,4 @@ const styles = StyleSheet.create({
   inkDotActive: { borderColor: colors.accent, borderWidth: 3 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   save: { flex: 1, paddingHorizontal: spacing.md },
-});
+}));

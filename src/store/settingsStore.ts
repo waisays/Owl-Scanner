@@ -7,17 +7,22 @@ import type { DocumentSort } from '../db/documents';
 import type { Language } from '../i18n';
 import type { TranslateLanguageCode } from '../services/translate';
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 type SettingsState = {
   language: Language | null;
   hapticsEnabled: boolean;
   /** Order of document lists in the Library and folders. */
   documentSort: DocumentSort;
+  /** Light is the default; 'system' follows the phone's dark mode setting. */
+  themeMode: ThemeMode;
   /** Last used translation pair, so the next translation starts there. */
   translateFrom: TranslateLanguageCode;
   translateTo: TranslateLanguageCode;
   setLanguage: (language: Language) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
+  setThemeMode: (mode: ThemeMode) => void;
   setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
 };
 
@@ -27,11 +32,13 @@ export const useSettingsStore = create<SettingsState>()(
       language: null,
       hapticsEnabled: true,
       documentSort: 'updated',
+      themeMode: 'light',
       translateFrom: 'de',
       translateTo: 'en',
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
+      setThemeMode: (themeMode) => set({ themeMode }),
       setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
     }),
     {
@@ -43,6 +50,7 @@ export const useSettingsStore = create<SettingsState>()(
         language: s.language,
         hapticsEnabled: s.hapticsEnabled,
         documentSort: s.documentSort,
+        themeMode: s.themeMode,
         translateFrom: s.translateFrom,
         translateTo: s.translateTo,
       }),

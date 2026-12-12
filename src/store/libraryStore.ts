@@ -13,6 +13,9 @@ type LibraryState = {
   folders: FolderWithCount[];
   rootDocuments: DocumentRecord[];
   recentDocuments: DocumentRecord[];
+  favoriteDocuments: DocumentRecord[];
+  /** false until the first refresh finished (screens show skeletons meanwhile). */
+  loaded: boolean;
   stats: LibraryStats;
   loading: boolean;
   refresh: () => Promise<void>;
@@ -22,6 +25,7 @@ type LibraryState = {
   /** Bulk actions used by multi-select. folderId null = library root. */
   moveDocuments: (ids: readonly string[], folderId: string | null) => Promise<boolean>;
   deleteDocuments: (ids: readonly string[]) => Promise<boolean>;
+  setFavorite: (id: string, favorite: boolean) => Promise<boolean>;
 };
 
 export const useLibraryStore = create<LibraryState>()((set, get) => {
@@ -42,24 +46,27 @@ export const useLibraryStore = create<LibraryState>()((set, get) => {
     folders: [],
     rootDocuments: [],
     recentDocuments: [],
+    favoriteDocuments: [],
+    loaded: false,
     stats: { documents: 0, pages: 0, folders: 0 },
     loading: false,
 
     refresh: async () => {
       set({ loading: true });
       try {
-        const [folders, rootDocuments, recentDocuments, stats] = await Promise.all([
+        const [folders, rootDocuments, recentDocuments, stats, favoriteDocuments] = await Promise.all([
           foldersRepo.listFolders(),
           documentsRepo.listDocumentsInFolder(null, useSettingsStore.getState().documentSort),
           documentsRepo.listRecentDocuments(8),
           documentsRepo.getLibraryStats(),
+          documentsRepo.listFavoriteDocuments(),
         ]);
-        set({ folders, rootDocuments, recentDocuments, stats });
+        set({ folders, rootDocuments, recentDocuments, stats, favoriteDocuments });
       } catch (e) {
         logError('library.refresh', e);
         showToast(userMessage(e), 'error');
       } finally {
-        set({ loading: false });
+        set({ loading: false, loaded: true });
       }
     },
 
@@ -69,6 +76,8 @@ export const useLibraryStore = create<LibraryState>()((set, get) => {
     deleteFolder: (id) => mutate('library.deleteFolder', () => foldersRepo.deleteFolder(id)),
     moveDocuments: (ids, folderId) =>
       mutate('library.moveDocuments', () => documentsRepo.moveDocuments(ids, folderId)),
+    setFavorite: (id, favorite) =>
+      mutate('library.setFavorite', () => documentsRepo.setFavorite(id, favorite)),
     deleteDocuments: (ids) =>
       mutate('library.deleteDocuments', () => documentsRepo.deleteDocuments(ids)),
   };

@@ -1,6 +1,6 @@
 // OwlTabBar.tsx - Custom floating tab bar: Home, Library, [owl-eye Scan], Toolbox, Profile.
 // The center button is not a tab; it opens the Scan screen in the root stack.
-// Row layout mirrors automatically in RTL.
+// The active tab sits on a soft amber pill. Row layout mirrors automatically in RTL.
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +9,7 @@ import { AppText } from '../components/AppText';
 import { Icon, type IconName } from '../components/Icon';
 import { OwlEyeScanButton } from '../components/OwlEyeScanButton';
 import { PressableScale } from '../components/PressableScale';
-import { colors, radii, shadows, spacing } from '../theme';
+import { colors, radii, shadows, spacing, makeStyles } from '../theme';
 import type { TabParamList } from './types';
 
 const TAB_ICONS: Record<keyof TabParamList, IconName> = {
@@ -37,12 +37,13 @@ function TabButton({
   focused: boolean;
   onPress: () => void;
 }) {
+  const styles = useStyles();
   const { t } = useTranslation();
-  const dotStyle = useAnimatedStyle(() => ({
+  const pillStyle = useAnimatedStyle(() => ({
     opacity: withSpring(focused ? 1 : 0),
-    transform: [{ scale: withSpring(focused ? 1 : 0.3) }],
+    transform: [{ scaleX: withSpring(focused ? 1 : 0.4) }],
   }));
-  const color = focused ? colors.accent : colors.textFaint;
+  const color = focused ? colors.accentText : colors.textFaint;
   return (
     <PressableScale
       onPress={onPress}
@@ -51,16 +52,19 @@ function TabButton({
       style={styles.tab}
       pressedScale={0.9}
     >
-      <Icon name={TAB_ICONS[name]} size={24} color={color} />
+      <View style={styles.iconSlot}>
+        <Animated.View style={[styles.pill, pillStyle]} />
+        <Icon name={TAB_ICONS[name]} size={24} color={focused ? colors.accent : colors.textFaint} />
+      </View>
       <AppText variant="label" style={{ color }} numberOfLines={1}>
         {t(TAB_LABELS[name])}
       </AppText>
-      <Animated.View style={[styles.dot, dotStyle]} />
     </PressableScale>
   );
 }
 
 export function OwlTabBar({ state, navigation, insets }: BottomTabBarProps) {
+  const styles = useStyles();
   const { t } = useTranslation();
 
   const renderTab = (index: number) => {
@@ -97,7 +101,7 @@ export function OwlTabBar({ state, navigation, insets }: BottomTabBarProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   container: {
     position: 'absolute',
     start: 0,
@@ -110,7 +114,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderRadius: radii.xl,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: colors.border,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.xs,
@@ -119,10 +123,10 @@ const styles = StyleSheet.create({
   tab: { flex: 1, alignItems: 'center', gap: spacing.xxs, paddingVertical: spacing.xs },
   centerSlot: { width: 76 },
   center: { position: 'absolute', start: 0, end: 0, alignItems: 'center' },
-  dot: {
-    width: 5,
-    height: 5,
+  iconSlot: { width: 56, height: 32, alignItems: 'center', justifyContent: 'center' },
+  pill: {
+    ...StyleSheet.absoluteFill,
     borderRadius: radii.pill,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.accentSoft,
   },
-});
+}));

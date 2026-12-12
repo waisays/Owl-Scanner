@@ -20,10 +20,11 @@ import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { showToast } from '../../store/toastStore';
 import type { Page } from '../../types/models';
-import { colors, spacing } from '../../theme';
+import { colors, spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'PageViewer'>) {
+  const styles = useStyles();
   const { documentId, initialIndex } = route.params;
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
@@ -123,9 +124,9 @@ export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'Pa
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1, backgroundColor: colors.background },
   page: { flex: 1, padding: spacing.md },
   image: { flex: 1, width: '100%' },
   headerActions: { flexDirection: 'row', gap: spacing.sm },
-});
+}));

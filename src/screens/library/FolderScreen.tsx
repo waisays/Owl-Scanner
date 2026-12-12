@@ -3,7 +3,7 @@
 // back to the library root). Documents follow the Library's sort choice; long-press starts
 // multi-select (move / delete). Reloads whenever the screen gains focus.
 import { useCallback, useLayoutEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -25,12 +25,13 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, Folder } from '../../types/models';
-import { spacing } from '../../theme';
+import { spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 type FolderAction = 'rename' | 'delete';
 
 export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder'>) {
+  const styles = useStyles();
   const { folderId } = route.params;
   const { t } = useTranslation();
   const capture = useCaptureFlow();
@@ -181,8 +182,8 @@ export function FolderScreen({ navigation, route }: RootStackScreenProps<'Folder
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   list: { gap: spacing.lg },
-});
+}));

@@ -1,7 +1,7 @@
 // Button.tsx - Pill-shaped buttons: primary (amber), secondary (teal outline),
 // ghost (text only) and danger.
-import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, radii, shadows, spacing, type ColorName } from '../theme';
+import { ActivityIndicator, View, type StyleProp, type ViewStyle } from 'react-native';
+import { colors, radii, shadows, spacing, type ColorName, makeStyles } from '../theme';
 import { AppText } from './AppText';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -26,6 +26,7 @@ const TEXT_COLOR: Record<Variant, ColorName> = {
 };
 
 export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style }: Props) {
+  const styles = useStyles();
   const textColor = TEXT_COLOR[variant];
   const inactive = disabled || loading;
   return (
@@ -49,7 +50,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   base: {
     minHeight: 50,
     borderRadius: radii.pill,
@@ -63,4 +64,4 @@ const styles = StyleSheet.create({
   ghost: { backgroundColor: colors.transparent },
   danger: { backgroundColor: colors.danger },
   disabled: { opacity: 0.5 },
-});
+}));

@@ -26,12 +26,13 @@ import { successFeedback } from '../../services/haptics';
 import { isOcrAvailable, recognizeText } from '../../services/ocr';
 import { showToast } from '../../store/toastStore';
 import type { Page } from '../../types/models';
-import { colors, radii, spacing, typography } from '../../theme';
+import { colors, radii, spacing, typography, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 
 type Status = 'loading' | 'ready' | 'pdf' | 'missing';
 
 export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'ReadText'>) {
+  const styles = useStyles();
   const { documentId, pageId } = route.params;
   const singlePage = pageId !== undefined;
   const { t } = useTranslation();
@@ -277,7 +278,7 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   block: { gap: spacing.md },
   pageCard: { gap: spacing.sm },
@@ -292,4 +293,4 @@ const styles = StyleSheet.create({
     minHeight: 240,
     textAlign: 'auto',
   },
-});
+}));

@@ -1,9 +1,9 @@
 // Screen.tsx - Page wrapper: navy background, safe-area padding, optional scrolling and
 // a big title header. Every screen starts with this.
 import type { ReactNode } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import { colors, spacing } from '../theme';
+import { colors, spacing, makeStyles } from '../theme';
 import { AppText } from './AppText';
 
 type Props = {
@@ -31,6 +31,7 @@ export function Screen({
   onRefresh,
   edges = ['top'],
 }: Props) {
+  const styles = useStyles();
   const header = title ? (
     <View style={styles.header}>
       <View style={styles.headerText}>
@@ -76,7 +77,7 @@ export function Screen({
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   root: { flex: 1, backgroundColor: colors.background },
   fill: { flex: 1 },
   content: {
@@ -87,4 +88,4 @@ const styles = StyleSheet.create({
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerText: { flex: 1, gap: spacing.xs },
-});
+}));

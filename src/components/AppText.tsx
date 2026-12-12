@@ -10,11 +10,18 @@ type Props = TextProps & {
   align?: 'auto' | 'center';
 };
 
+// Brand accents used as TEXT get their higher-contrast variants (same in dark theme,
+// deeper on the light theme's white surfaces).
+const TEXT_TONE: Partial<Record<ColorName, ColorName>> = {
+  accent: 'accentText',
+  secondary: 'secondaryText',
+};
+
 export function AppText({ variant = 'body', color = 'text', align = 'auto', style, ...rest }: Props) {
   return (
     <Text
       {...rest}
-      style={[typography[variant], { color: colors[color], textAlign: align }, style]}
+      style={[typography[variant], { color: colors[TEXT_TONE[color] ?? color], textAlign: align }, style]}
     />
   );
 }

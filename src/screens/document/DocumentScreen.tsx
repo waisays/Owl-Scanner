@@ -25,7 +25,7 @@ import { deletePageAndFile, reorderDocumentPages } from '../../services/storage'
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, Page } from '../../types/models';
-import { colors, radii, spacing } from '../../theme';
+import { colors, radii, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
@@ -35,6 +35,7 @@ type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 const ROOT_KEY = '__root__';
 
 export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Document'>) {
+  const styles = useStyles();
   const { documentId } = route.params;
   const { t } = useTranslation();
   const folders = useLibraryStore((s) => s.folders);
@@ -298,7 +299,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   header: { gap: spacing.sm },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
@@ -320,4 +321,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   pdf: { flex: 1, backgroundColor: colors.surface },
-});
+}));

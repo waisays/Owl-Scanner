@@ -4,7 +4,7 @@
 // folder) or appends the pages to the document the draft was started from.
 // Leaving with unsaved pages asks for confirmation (hardware back, swipe or header back).
 import { useEffect, useState } from 'react';
-import { Alert, Image, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Image, TextInput, View } from 'react-native';
 import { usePreventRemove } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
@@ -25,7 +25,7 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { useScanDraftStore } from '../../store/scanDraftStore';
 import { showToast } from '../../store/toastStore';
 import type { DraftPage } from '../../types/models';
-import { colors, radii, spacing, typography } from '../../theme';
+import { colors, radii, spacing, typography, makeStyles } from '../../theme';
 import { formatDateTime } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 
@@ -33,6 +33,7 @@ import { logError, userMessage } from '../../utils/errors';
 const ROOT_KEY = '__root__';
 
 export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanReview'>) {
+  const styles = useStyles();
   const { t } = useTranslation();
   const pages = useScanDraftStore((s) => s.pages);
   const folderId = useScanDraftStore((s) => s.folderId);
@@ -228,7 +229,7 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(() => ({
   pageCard: { gap: spacing.md },
   preview: {
     width: '100%',
@@ -251,4 +252,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     textAlign: 'auto',
   },
-});
+}));

@@ -109,8 +109,9 @@ assumed to be in the 0..1 range), text/watermark font rendering and positions in
 Fixed decisions: all tools open to everyone; free plan = 20 tasks/day (a task = one
 processing action that produces a result; browsing/viewing/searching/organising are free);
 Owl Pro = 4.99 EUR/month, unlimited, no ads; price/limit/names ONLY in src/config/plans.ts.
-8 languages: en, de, ur, ar, hi, tr, ro, id (RTL: ur, ar). Backend: PocketBase at
-https://owl.pdfsimpler.com (NOT created yet; EXPO_PUBLIC_API_URL; app fully works offline).
+Languages and accounts: REPLACED by MASTER PLAN UPDATE 2 below (11 languages, mandatory
+account, no guest mode). Backend: PocketBase at https://owl.pdfsimpler.com (created by the
+user; EXPO_PUBLIC_API_URL; the app must not crash when it is unreachable).
 Payments: Google Play Billing behind src/services/billing/ (+ StripeProvider stub for a
 future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switch.
 
@@ -180,11 +181,11 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
       share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
 
-## Phase 4 - i18n: 8 languages, picker, RTL, completeness test, OCR/translation settings,
+## Phase 4 - (superseded by UPDATE 2 phase A) i18n: 8 languages, picker, RTL, completeness test, OCR/translation settings,
 ##           offline translation packs (download, size, delete)
 - [ ] not started
 
-## Phase 5 - Accounts (PocketBase): auth, guest mode, delete account, backend/schema.md,
+## Phase 5 - (superseded by UPDATE 2 phases B + C) Accounts (PocketBase): auth, guest mode, delete account, backend/schema.md,
 ##           import file, backend/README.md, sync queue, usage_daily, limit screen
 - [ ] not started
 
@@ -198,6 +199,60 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 ## Phase 8 - Play Store readiness (prepare only): eas.json, versionCode, permissions +
 ##           docs/PERMISSIONS.md, docs/PLAY_STORE.md, /legal (en, de), BRAND.md + Owly moods
 - [ ] not started
+
+# MASTER PLAN UPDATE 2 (from the user, 2026-12-13). Work in this order NOW.
+Unfinished phase 3 items above stay open for later. Replaces the guest-mode decision and
+the old language list. Status lines: newest group at the top of "Update 2 log".
+
+## Phase A - Languages (11, automatic)
+- [ ] A1 Device language detection over the ordered locale list with region mapping
+      (pt-BR/pt-PT -> pt, zh-CN/zh-Hans -> zh, es-MX -> es, fr-CA -> fr), English fallback;
+      Settings: Automatic (follows device changes) or manual; instant switch
+- [ ] A2 Languages en, de, ur + es, fr, pt, ru, zh (Simplified), hi, ar, id: one JSON each,
+      identical keys to en.json, every key translated
+- [ ] A3 Layout: full RTL for ar/ur (icons, chevrons, alignment, swipes, tab bar, carousels,
+      editor toolbars), font fallback for Devanagari/Arabic/Cyrillic/CJK, long words wrap,
+      dates/numbers/sizes/prices via Intl with the active locale
+- [ ] A4 app.config.ts declares all 11 locales (expo-localization supportedLocales); OCR
+      default language and translation target follow the app language
+- [ ] A5 jest: missing/extra/empty keys fail; locale matching tests; docs/TRANSLATION_REVIEW.md
+
+## Phase B - Mandatory account (no guest mode)
+- [ ] B1 First start: language (auto) -> 3 onboarding slides -> register / log in; nothing
+      else reachable when signed out
+- [ ] B2 Email + password and Google (PocketBase OAuth2); register (strength hint, terms +
+      privacy, 16+), login, forgot password, verification + resend, logout, profile (name,
+      email, plan, tasks left today), change password, delete account (password confirm;
+      server data, local data, session)
+- [ ] B3 Session in expo-secure-store, auto refresh, offline after first login, sync queue
+      retries; invalid session -> login without losing local documents; translated errors,
+      login rate limit, no secrets in logs
+
+## Phase C - Backend: PocketBase on Hostinger
+- [ ] C1 EXPO_PUBLIC_API_URL (https://owl.pdfsimpler.com) in .env.example; unreachable
+      server -> clear message + retry, never a crash
+- [ ] C2 /backend: schema.md, pb_schema.json, API rules, SETUP.md (superuser, import, URL,
+      SMTP, Google OAuth, backups)
+- [ ] C3 Collections users (name, language, plan, plan_until), documents, usage_daily,
+      entitlements; own-records rules; 20 tasks/day enforced by pb_hooks (fallback documented);
+      Pro only from entitlements; per-user cloud quota in src/config/plans.ts
+
+## Phase D - Legal for Google Play
+- [ ] D1 docs/web/delete-account.html; privacy policy + terms (en, de) for accounts, stored
+      data, deletion, no data selling; all marked "must be reviewed before publishing"
+
+## Phase E - Brand under the user's company
+- [ ] E1 src/config/brand.ts single source (NEEDS ME placeholders); About ("Owl Scanner by
+      <company>"), Impressum screen, settings footer, paywall footer, store listing
+- [ ] E2 BRAND.md: architecture, naming, voice, logo, colour tokens, future-product checklist
+
+## Phase F - Quality
+- [ ] F1 Tests: session, auth gate, delete-account (mock server), usage counter,
+      entitlements, all 11 languages for new strings; tsc, jest, expo export web;
+      PROGRESS.md + docs/TOOLS_STATUS.md updated
+
+## Update 2 log (3-line status per group, newest first)
+- Plan recorded. Next: A1 language detection + Automatic setting.
 
 ## Machine-made translations to review
 - de and ur strings so far were written by the assistant; review before release.

@@ -60,6 +60,18 @@ export function deleteDocumentFiles(documentId: string): void {
   }
 }
 
+/** Deletes the whole document folder (every scan file) and recreates it empty. */
+export function clearLibraryDir(): void {
+  if (isWeb) return;
+  try {
+    const dir = libraryDir();
+    if (dir.exists) dir.delete();
+    ensureDir(dir);
+  } catch (e) {
+    throw new AppError('errors.storage', e);
+  }
+}
+
 /** Empties the scratch folder and recreates it. */
 export function clearTempDir(): void {
   try {

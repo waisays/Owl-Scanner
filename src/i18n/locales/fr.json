@@ -753,5 +753,26 @@
       "sessionExpired": "Ta session a expiré. Reconnecte-toi. Tes documents sont toujours sur ce téléphone.",
       "accountDeleted": "Ton compte et ses données ont été supprimés."
     }
+  },
+  "account": {
+    "title": "Compte",
+    "saved": "Enregistré.",
+    "passwordChanged": "Mot de passe modifié.",
+    "deleteConfirmTitle": "Supprimer ton compte ?",
+    "deleteConfirmBody": "Ton compte, tes données dans le cloud et tous les documents de ce téléphone seront supprimés définitivement. C'est irréversible.",
+    "deleteForever": "Supprimer définitivement",
+    "localWipeFailed": "Le compte a été supprimé, mais certains fichiers de ce téléphone n'ont pas pu être effacés.",
+    "offline": "Hors ligne : certaines infos du compte ne sont peut-être pas à jour.",
+    "plan": "Forfait",
+    "freePlan": "Gratuit",
+    "tasksLeft": "Encore {{left}} tâches sur {{limit}} aujourd'hui",
+    "changePassword": "Changer le mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "savePassword": "Enregistrer le nouveau mot de passe",
+    "logout": "Se déconnecter",
+    "deleteTitle": "Supprimer le compte",
+    "deleteBody": "Supprime ton compte et ses données sur le serveur, ainsi que tous les documents de ce téléphone.",
+    "localHint": "Tes scans sont enregistrés sur ce téléphone. Appuie pour gérer ton compte."
   }
 }

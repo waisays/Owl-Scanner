@@ -2,7 +2,7 @@
 // Pages are written by the scan flow (phase b); here we read and manage documents.
 import type { DocumentRecord, LibraryStats } from '../types/models';
 import { nowIso } from '../utils/dates';
-import { deleteDocumentFiles } from '../utils/paths';
+import { clearLibraryDir, deleteDocumentFiles } from '../utils/paths';
 import { getDb } from './database';
 import { guard } from './guard';
 
@@ -331,4 +331,21 @@ export const getLibraryStats = (): Promise<LibraryStats> =>
          (SELECT COUNT(*) FROM folders WHERE deleted_at IS NULL) AS folders`,
     );
     return row ?? { documents: 0, pages: 0, folders: 0 };
+  });
+
+/**
+ * Removes the whole local library for good: every page, document (also trashed) and folder
+ * row, then all document files. Used by "delete account", which must leave no data behind.
+ */
+export const wipeLibrary = (): Promise<void> =>
+  guard(async () => {
+    const db = await getDb();
+    const rows = await db.getAllAsync<{ id: string }>('SELECT id FROM documents');
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('DELETE FROM pages');
+      await db.runAsync('DELETE FROM documents');
+      await db.runAsync('DELETE FROM folders');
+    });
+    for (const row of rows) deleteDocumentFiles(row.id);
+    clearLibraryDir(); // also files of rows that were already gone
   });

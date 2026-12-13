@@ -28,6 +28,8 @@ export type RootStackParamList = {
   /** On-device translation of already recognized text. */
   Translate: { text: string };
   Settings: undefined;
+  /** Signed-in account: name, plan, tasks left, password, log out, delete account. */
+  Account: undefined;
   /** Owl Pro offer (price and limits from src/config/plans.ts). */
   Paywall: undefined;
   /** Document-level PDF tools (src/services/pdfTools). */

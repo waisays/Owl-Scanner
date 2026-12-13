@@ -753,5 +753,26 @@
       "sessionExpired": "Sua sessão terminou. Entre novamente. Seus documentos continuam neste celular.",
       "accountDeleted": "Sua conta e seus dados foram excluídos."
     }
+  },
+  "account": {
+    "title": "Conta",
+    "saved": "Salvo.",
+    "passwordChanged": "Senha alterada.",
+    "deleteConfirmTitle": "Excluir sua conta?",
+    "deleteConfirmBody": "Sua conta, seus dados na nuvem e todos os documentos deste celular serão excluídos para sempre. Não é possível desfazer.",
+    "deleteForever": "Excluir para sempre",
+    "localWipeFailed": "A conta foi excluída, mas alguns arquivos deste celular não puderam ser removidos.",
+    "offline": "Offline: alguns dados da conta podem estar desatualizados.",
+    "plan": "Plano",
+    "freePlan": "Grátis",
+    "tasksLeft": "Restam {{left}} de {{limit}} tarefas hoje",
+    "changePassword": "Alterar senha",
+    "currentPassword": "Senha atual",
+    "newPassword": "Nova senha",
+    "savePassword": "Salvar nova senha",
+    "logout": "Sair",
+    "deleteTitle": "Excluir conta",
+    "deleteBody": "Exclui sua conta e os dados dela no servidor, e todos os documentos deste celular.",
+    "localHint": "Seus scans ficam salvos neste celular. Toque para gerenciar sua conta."
   }
 }

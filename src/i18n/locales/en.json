@@ -739,5 +739,26 @@
       "sessionExpired": "Your session has ended. Please log in again. Your documents are still on this phone.",
       "accountDeleted": "Your account and its data were deleted."
     }
+  },
+  "account": {
+    "title": "Account",
+    "saved": "Saved.",
+    "passwordChanged": "Password changed.",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmBody": "Your account, your cloud data and every document on this phone are deleted for good. This cannot be undone.",
+    "deleteForever": "Delete for good",
+    "localWipeFailed": "The account was deleted, but some files on this phone could not be removed.",
+    "offline": "Offline: some account details may be out of date.",
+    "plan": "Plan",
+    "freePlan": "Free",
+    "tasksLeft": "{{left}} of {{limit}} tasks left today",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "savePassword": "Save new password",
+    "logout": "Log out",
+    "deleteTitle": "Delete account",
+    "deleteBody": "Deletes your account and its data on the server, and every document on this phone.",
+    "localHint": "Your scans are stored on this phone. Tap to manage your account."
   }
 }

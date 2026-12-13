@@ -252,6 +252,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- B2 part 2: Account screen (Profile card -> Account): edit name, email, plan, tasks left
+  today (server hook, hidden if missing), change password (re-login), log out, delete account
+  (password + confirm; server cascade, then local wipe: rows + files + code history). 11 languages.
+  Still open in B: Google sign-in (needs Google OAuth on the server), sync queue retries.
 - B1 + B2/B3 part 1: account required. App.tsx AccountGate: AuthStack (welcome, log in,
   register with strength hint + terms + 16+, forgot password) or verify-email screen (resend
   with 60 s pause) before the main app. authStore: session in expo-secure-store, works offline

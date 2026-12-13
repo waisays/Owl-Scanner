@@ -739,5 +739,26 @@
       "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an. Deine Dokumente sind weiterhin auf diesem Handy.",
       "accountDeleted": "Dein Konto und seine Daten wurden gelöscht."
     }
+  },
+  "account": {
+    "title": "Konto",
+    "saved": "Gespeichert.",
+    "passwordChanged": "Passwort geändert.",
+    "deleteConfirmTitle": "Konto löschen?",
+    "deleteConfirmBody": "Dein Konto, deine Cloud-Daten und alle Dokumente auf diesem Handy werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
+    "deleteForever": "Endgültig löschen",
+    "localWipeFailed": "Das Konto wurde gelöscht, aber einige Dateien auf diesem Handy konnten nicht entfernt werden.",
+    "offline": "Offline: Einige Kontodaten sind eventuell nicht aktuell.",
+    "plan": "Tarif",
+    "freePlan": "Kostenlos",
+    "tasksLeft": "Heute noch {{left}} von {{limit}} Aufgaben",
+    "changePassword": "Passwort ändern",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort",
+    "savePassword": "Neues Passwort speichern",
+    "logout": "Abmelden",
+    "deleteTitle": "Konto löschen",
+    "deleteBody": "Löscht dein Konto und seine Daten auf dem Server sowie alle Dokumente auf diesem Handy.",
+    "localHint": "Deine Scans sind auf diesem Handy gespeichert. Tippe, um dein Konto zu verwalten."
   }
 }

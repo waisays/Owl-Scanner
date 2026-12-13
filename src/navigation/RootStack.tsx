@@ -25,6 +25,7 @@ import { PaywallScreen } from '../screens/paywall/PaywallScreen';
 import { CodeScannerScreen } from '../screens/tools/CodeScannerScreen';
 import { PdfToolScreen } from '../screens/tools/PdfToolScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
+import { AccountScreen } from '../screens/profile/AccountScreen';
 import { colors, getThemeName } from '../theme';
 import { BottomTabs } from './BottomTabs';
 import type { RootStackParamList } from './types';
@@ -107,6 +108,7 @@ export function RootStack() {
           component={SettingsScreen}
           options={{ title: t('settings.title') }}
         />
+        <Stack.Screen name="Account" component={AccountScreen} options={{ title: t('account.title') }} />
         <Stack.Screen
           name="Paywall"
           component={PaywallScreen}

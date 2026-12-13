@@ -1,4 +1,4 @@
-// ProfileScreen.tsx - Profile tab: the local guest identity with library stats, the
+// ProfileScreen.tsx - Profile tab: the signed-in account (tap: Account screen) with library stats, the
 // Owl Pro card (price and limit from src/config/plans.ts, opens the paywall), a quick
 // night-owl (dark mode) switch, settings and language links, storage use and version.
 import { useCallback, useState } from 'react';
@@ -19,6 +19,7 @@ import { useThemeName } from '../../hooks/useThemeName';
 import { currentLanguage, languageName } from '../../i18n';
 import type { TabScreenProps } from '../../navigation/types';
 import { tapFeedback } from '../../services/haptics';
+import { useAuthStore } from '../../store/authStore';
 import { useLibraryStore } from '../../store/libraryStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { colors, makeStyles, radii, spacing } from '../../theme';
@@ -31,6 +32,7 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
   const stats = useLibraryStore((s) => s.stats);
+  const user = useAuthStore((s) => s.session?.user);
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const isDark = useThemeName() === 'dark';
   const [storage, setStorage] = useState<string>('…');
@@ -63,13 +65,13 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
   return (
     <Screen title={t('profile.title')}>
       <Animated.View entering={FadeInDown.duration(350)}>
-        <Card>
+        <Card onPress={() => navigation.navigate('Account')} accessibilityLabel={t('account.title')}>
           <View style={styles.identity}>
             <OwlLogo size={64} withBadge />
             <View style={styles.flex}>
-              <AppText variant="heading">{t('profile.guest')}</AppText>
+              <AppText variant="heading">{user?.name || user?.email || t('account.title')}</AppText>
               <AppText variant="caption" color="textMuted">
-                {t('profile.freePlan', { count: FREE_DAILY_TASKS })}
+                {user?.plan === 'pro' ? PRO_PLAN_NAME : t('profile.freePlan', { count: FREE_DAILY_TASKS })}
               </AppText>
             </View>
           </View>
@@ -86,7 +88,7 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
             ))}
           </View>
           <AppText variant="caption" color="textFaint">
-            {t('profile.guestHint')}
+            {t('account.localHint')}
           </AppText>
         </Card>
       </Animated.View>

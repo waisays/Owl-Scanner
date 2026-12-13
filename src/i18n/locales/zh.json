@@ -725,5 +725,26 @@
       "sessionExpired": "你的登录已过期，请重新登录。你的文档仍保存在这部手机上。",
       "accountDeleted": "你的账号及其数据已删除。"
     }
+  },
+  "account": {
+    "title": "账号",
+    "saved": "已保存。",
+    "passwordChanged": "密码已修改。",
+    "deleteConfirmTitle": "删除你的账号？",
+    "deleteConfirmBody": "你的账号、云端数据以及这部手机上的所有文档都将被永久删除，且无法恢复。",
+    "deleteForever": "永久删除",
+    "localWipeFailed": "账号已删除，但这部手机上的部分文件未能删除。",
+    "offline": "离线：部分账号信息可能不是最新的。",
+    "plan": "方案",
+    "freePlan": "免费",
+    "tasksLeft": "今天还剩 {{left}}/{{limit}} 个任务",
+    "changePassword": "修改密码",
+    "currentPassword": "当前密码",
+    "newPassword": "新密码",
+    "savePassword": "保存新密码",
+    "logout": "退出登录",
+    "deleteTitle": "删除账号",
+    "deleteBody": "删除你在服务器上的账号及数据，以及这部手机上的所有文档。",
+    "localHint": "你的扫描件保存在这部手机上。点按以管理账号。"
   }
 }

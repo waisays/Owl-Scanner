@@ -753,5 +753,26 @@
       "sessionExpired": "Tu sesión ha terminado. Vuelve a iniciar sesión. Tus documentos siguen en este teléfono.",
       "accountDeleted": "Tu cuenta y sus datos se han eliminado."
     }
+  },
+  "account": {
+    "title": "Cuenta",
+    "saved": "Guardado.",
+    "passwordChanged": "Contraseña cambiada.",
+    "deleteConfirmTitle": "¿Eliminar tu cuenta?",
+    "deleteConfirmBody": "Tu cuenta, tus datos en la nube y todos los documentos de este teléfono se eliminarán para siempre. No se puede deshacer.",
+    "deleteForever": "Eliminar para siempre",
+    "localWipeFailed": "La cuenta se eliminó, pero algunos archivos de este teléfono no se pudieron borrar.",
+    "offline": "Sin conexión: algunos datos de la cuenta pueden no estar actualizados.",
+    "plan": "Plan",
+    "freePlan": "Gratis",
+    "tasksLeft": "Hoy te quedan {{left}} de {{limit}} tareas",
+    "changePassword": "Cambiar contraseña",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Contraseña nueva",
+    "savePassword": "Guardar contraseña nueva",
+    "logout": "Cerrar sesión",
+    "deleteTitle": "Eliminar cuenta",
+    "deleteBody": "Elimina tu cuenta y sus datos del servidor, y todos los documentos de este teléfono.",
+    "localHint": "Tus escaneos están guardados en este teléfono. Toca para gestionar tu cuenta."
   }
 }

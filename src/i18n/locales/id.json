@@ -725,5 +725,26 @@
       "sessionExpired": "Sesi kamu telah berakhir. Silakan masuk lagi. Dokumen kamu masih ada di ponsel ini.",
       "accountDeleted": "Akun kamu beserta datanya telah dihapus."
     }
+  },
+  "account": {
+    "title": "Akun",
+    "saved": "Tersimpan.",
+    "passwordChanged": "Kata sandi diubah.",
+    "deleteConfirmTitle": "Hapus akun kamu?",
+    "deleteConfirmBody": "Akun, data cloud, dan semua dokumen di ponsel ini akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.",
+    "deleteForever": "Hapus permanen",
+    "localWipeFailed": "Akun sudah dihapus, tetapi beberapa file di ponsel ini tidak bisa dihapus.",
+    "offline": "Offline: beberapa data akun mungkin belum terbaru.",
+    "plan": "Paket",
+    "freePlan": "Gratis",
+    "tasksLeft": "Sisa {{left}} dari {{limit}} tugas hari ini",
+    "changePassword": "Ubah kata sandi",
+    "currentPassword": "Kata sandi saat ini",
+    "newPassword": "Kata sandi baru",
+    "savePassword": "Simpan kata sandi baru",
+    "logout": "Keluar",
+    "deleteTitle": "Hapus akun",
+    "deleteBody": "Menghapus akun dan datanya di server, serta semua dokumen di ponsel ini.",
+    "localHint": "Hasil pindaian tersimpan di ponsel ini. Ketuk untuk mengelola akun."
   }
 }

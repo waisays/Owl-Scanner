@@ -252,6 +252,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Recovery + tests: jest + jest-expo set up (`npm test`), backend tests: limit copies stay
+  equal to plans.ts, setup.mjs against a mock PocketBase (idempotent, OAuth2, fallback, errors,
+  no secrets in output). tsconfig: jest/node types (TS 6 default), backend/ excluded.
+- C2/C3 backend (earlier commits 52ba049, 735ef59, 152a390): pb_schema.json, schema.md,
+  fallback_rules.json, setup.mjs (`npm run backend:setup`), pb_hooks usage.pb.js + owl_lib.js,
+  SETUP.md for the Hostinger VPS. Running setup on the live server needs the user's credentials.
 - A3 part 1: src/utils/format.ts (Intl numbers, byte sizes, percent in the active language);
   stats/sizes use it; chevron + undo icons mirror automatically in ar/ur (Icon `reverse` prop).
   Paused A3 for the backend setup script task (Phase C); A3 rest follows after.

@@ -252,6 +252,9 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- C1 part 1: app.config.ts `extra.apiUrl` (EXPO_PUBLIC_API_URL, default https://owl.pdfsimpler.com,
+  live: /api/health OK). src/services/api.ts: fetch with timeout, typed ApiError kinds (offline,
+  timeout, auth, ...) translated in 11 languages; never throws anything else. expo-secure-store added.
 - Recovery + tests: jest + jest-expo set up (`npm test`), backend tests: limit copies stay
   equal to plans.ts, setup.mjs against a mock PocketBase (idempotent, OAuth2, fallback, errors,
   no secrets in output). tsconfig: jest/node types (TS 6 default), backend/ excluded.

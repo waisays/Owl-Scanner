@@ -11,6 +11,9 @@ const ADMOB_TEST_IOS_APP_ID = 'ca-app-pub-3940256099942544~1458002511';
 // web client id at runtime. This fallback keeps prebuild working until the user adds one.
 const GOOGLE_IOS_URL_SCHEME_FALLBACK = 'com.googleusercontent.apps.owlscanner-not-configured';
 
+// The project's PocketBase server (backend/SETUP.md). EXPO_PUBLIC_API_URL overrides it.
+const DEFAULT_API_URL = 'https://owl.pdfsimpler.com';
+
 const NAVY = '#0E1420';
 const AMBER = '#FFB020';
 
@@ -66,6 +69,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-sharing',
     'expo-localization',
     'expo-status-bar',
+    'expo-secure-store',
+    'expo-web-browser',
     [
       'expo-splash-screen',
       {
@@ -141,6 +146,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   extra: {
     ...config.extra, // keeps extra.eas.projectId written to app.json by `eas init`
     // Public runtime values. EXPO_PUBLIC_* vars are also inlined by Metro directly.
+    // Owl Scanner backend (PocketBase). Not a secret: defaults to the project's server.
+    apiUrl: env('EXPO_PUBLIC_API_URL') || DEFAULT_API_URL,
     supabaseUrl: env('EXPO_PUBLIC_SUPABASE_URL'),
     supabaseAnonKey: env('EXPO_PUBLIC_SUPABASE_ANON_KEY'),
     revenueCatAndroidKey: env('EXPO_PUBLIC_REVENUECAT_ANDROID_KEY'),

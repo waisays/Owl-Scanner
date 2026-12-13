@@ -4,6 +4,7 @@
 import Constants from 'expo-constants';
 
 type Extra = {
+  apiUrl?: string;
   supabaseUrl?: string;
   supabaseAnonKey?: string;
   revenueCatAndroidKey?: string;
@@ -21,6 +22,8 @@ const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
 const read = (value: string | undefined): string => (value ?? '').trim();
 
 export const appConfig = {
+  /** PocketBase base URL without a trailing slash (empty only if misconfigured). */
+  apiUrl: read(extra.apiUrl).replace(/\/+$/, ''),
   supabaseUrl: read(extra.supabaseUrl),
   supabaseAnonKey: read(extra.supabaseAnonKey),
   revenueCatAndroidKey: read(extra.revenueCatAndroidKey),

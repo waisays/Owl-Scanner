@@ -295,7 +295,18 @@
     "officeExport": "Le fichier Office n'a pas pu être créé. Réessaie.",
     "officeNeedsScan": "L'export Office fonctionne avec les documents scannés. Les PDF importés ne sont pas pris en charge.",
     "codeRead": "Impossible de chercher des codes dans l'image.",
-    "imageExport": "Les images n'ont pas pu être créées ou enregistrées."
+    "imageExport": "Les images n'ont pas pu être créées ou enregistrées.",
+    "api": {
+      "notConfigured": "Le serveur Owl Scanner n'est pas configuré dans cette version.",
+      "offline": "Impossible de joindre le serveur Owl Scanner. Vérifie ta connexion internet et réessaie.",
+      "timeout": "Le serveur met trop de temps à répondre. Réessaie.",
+      "badRequest": "Vérifie les informations saisies et réessaie.",
+      "auth": "Ta session a expiré. Reconnecte-toi.",
+      "forbidden": "Tu n'as pas l'autorisation de faire cela.",
+      "notFound": "Cet élément n'existe plus sur le serveur.",
+      "rateLimit": "Trop de tentatives. Patiente un instant et réessaie.",
+      "server": "Le serveur rencontre un problème. Réessaie plus tard."
+    }
   },
   "review": {
     "title": "Vérifie tes pages",

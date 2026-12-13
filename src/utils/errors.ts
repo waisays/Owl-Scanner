@@ -1,6 +1,7 @@
 // errors.ts - App error type carrying an i18n message key, plus helpers that turn any
 // thrown value into something safe to log and show to the user.
 import i18n from '../i18n';
+import { ApiError } from '../services/api';
 
 export type ErrorKey =
   | 'errors.generic'
@@ -39,6 +40,8 @@ export class AppError extends Error {
 /** Translated, user-facing message for any error value. */
 export function userMessage(error: unknown): string {
   if (error instanceof AppError) return i18n.t(error.key);
+  // Backend failures: one translated message per kind (offline, timeout, server, ...).
+  if (error instanceof ApiError) return i18n.t(`errors.api.${error.kind}`);
   return i18n.t('errors.generic');
 }
 

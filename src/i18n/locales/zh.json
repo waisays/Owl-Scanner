@@ -279,7 +279,18 @@
     "officeExport": "无法生成 Office 文件，请重试。",
     "officeNeedsScan": "Office 导出仅支持扫描的文档，不支持导入的 PDF。",
     "codeRead": "无法在图片中查找条码。",
-    "imageExport": "无法生成或保存图片。"
+    "imageExport": "无法生成或保存图片。",
+    "api": {
+      "notConfigured": "此版本未配置 Owl Scanner 服务器。",
+      "offline": "无法连接 Owl Scanner 服务器。请检查网络连接后重试。",
+      "timeout": "服务器响应时间过长，请重试。",
+      "badRequest": "请检查填写的信息后重试。",
+      "auth": "你的登录已过期，请重新登录。",
+      "forbidden": "你无权执行此操作。",
+      "notFound": "此项目在服务器上已不存在。",
+      "rateLimit": "尝试次数过多，请稍后再试。",
+      "server": "服务器暂时出现问题，请稍后再试。"
+    }
   },
   "review": {
     "title": "检查页面",

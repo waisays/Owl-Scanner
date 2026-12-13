@@ -287,7 +287,18 @@
     "officeExport": "Die Office-Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
     "officeNeedsScan": "Der Office-Export funktioniert mit gescannten Dokumenten. Importierte PDFs werden nicht unterstützt.",
     "codeRead": "Das Bild konnte nicht nach Codes durchsucht werden.",
-    "imageExport": "Die Bilder konnten nicht erstellt oder gespeichert werden."
+    "imageExport": "Die Bilder konnten nicht erstellt oder gespeichert werden.",
+    "api": {
+      "notConfigured": "Der Owl-Scanner-Server ist in dieser Version nicht eingerichtet.",
+      "offline": "Der Owl-Scanner-Server ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.",
+      "timeout": "Der Server antwortet zu langsam. Bitte versuche es erneut.",
+      "badRequest": "Bitte prüfe deine Eingaben und versuche es erneut.",
+      "auth": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+      "forbidden": "Dazu bist du nicht berechtigt.",
+      "notFound": "Dieses Element gibt es auf dem Server nicht mehr.",
+      "rateLimit": "Zu viele Versuche. Bitte warte kurz und versuche es erneut.",
+      "server": "Der Server hat gerade ein Problem. Bitte versuche es später erneut."
+    }
   },
   "review": {
     "title": "Seiten prüfen",

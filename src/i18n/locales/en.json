@@ -287,7 +287,18 @@
     "officeExport": "The Office file could not be created. Please try again.",
     "officeNeedsScan": "Office export works with scanned documents. Imported PDFs are not supported.",
     "codeRead": "The picture could not be checked for codes.",
-    "imageExport": "The pictures could not be created or saved."
+    "imageExport": "The pictures could not be created or saved.",
+    "api": {
+      "notConfigured": "The Owl Scanner server is not set up in this build.",
+      "offline": "Can't reach the Owl Scanner server. Check your internet connection and try again.",
+      "timeout": "The server is taking too long to answer. Please try again.",
+      "badRequest": "Please check your entries and try again.",
+      "auth": "Your session has ended. Please log in again.",
+      "forbidden": "You are not allowed to do this.",
+      "notFound": "This item no longer exists on the server.",
+      "rateLimit": "Too many attempts. Please wait a moment and try again.",
+      "server": "The server has a problem right now. Please try again later."
+    }
   },
   "review": {
     "title": "Check your pages",

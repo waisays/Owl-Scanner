@@ -279,7 +279,18 @@
     "officeExport": "File Office tidak dapat dibuat. Coba lagi.",
     "officeNeedsScan": "Ekspor Office berfungsi untuk dokumen hasil pindai. PDF yang diimpor tidak didukung.",
     "codeRead": "Tidak dapat mencari kode di gambar.",
-    "imageExport": "Gambar tidak dapat dibuat atau disimpan."
+    "imageExport": "Gambar tidak dapat dibuat atau disimpan.",
+    "api": {
+      "notConfigured": "Server Owl Scanner belum diatur di versi ini.",
+      "offline": "Tidak dapat terhubung ke server Owl Scanner. Periksa koneksi internet lalu coba lagi.",
+      "timeout": "Server terlalu lama merespons. Silakan coba lagi.",
+      "badRequest": "Periksa kembali isian kamu lalu coba lagi.",
+      "auth": "Sesi kamu telah berakhir. Silakan masuk lagi.",
+      "forbidden": "Kamu tidak diizinkan melakukan ini.",
+      "notFound": "Item ini sudah tidak ada di server.",
+      "rateLimit": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "server": "Server sedang bermasalah. Silakan coba lagi nanti."
+    }
   },
   "review": {
     "title": "Periksa halamanmu",

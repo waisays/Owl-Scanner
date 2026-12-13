@@ -688,5 +688,70 @@
     "remove": "Retirer du coffre",
     "added": "Mis au coffre",
     "removed": "De retour dans ta bibliothèque"
+  },
+  "auth": {
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "name": "Ton nom",
+    "welcome": {
+      "title": "Bienvenue sur Owl Scanner",
+      "body": "Un compte gratuit protège ton forfait et tes tâches du jour. Tes scans restent sur ce téléphone.",
+      "create": "Créer un compte gratuit",
+      "login": "J'ai déjà un compte"
+    },
+    "login": {
+      "title": "Bon retour",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Nouveau ? Crée un compte"
+    },
+    "register": {
+      "title": "Crée ton compte",
+      "submit": "Créer le compte",
+      "terms": "J'accepte les Conditions d'utilisation et la Politique de confidentialité",
+      "age": "J'ai 16 ans ou plus",
+      "haveAccount": "Déjà un compte ? Connecte-toi"
+    },
+    "strength": {
+      "weak": "Faible",
+      "fair": "Moyen",
+      "good": "Bon",
+      "strong": "Fort",
+      "hint": "Au moins 8 caractères. Plus long, avec des chiffres et des symboles, c'est plus sûr."
+    },
+    "forgot": {
+      "title": "Réinitialiser le mot de passe",
+      "body": "Saisis ton e-mail. S'il correspond à un compte, nous t'envoyons un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "sent": "Si le compte existe, le lien est en route. Vérifie ta boîte de réception et tes spams.",
+      "back": "Retour à la connexion"
+    },
+    "verify": {
+      "title": "Confirme ton e-mail",
+      "body": "Nous avons envoyé un lien à {{email}}. Ouvre-le, puis reviens et appuie sur le bouton ci-dessous.",
+      "done": "J'ai confirmé",
+      "notYet": "Pas encore confirmé. Ouvre d'abord le lien dans l'e-mail.",
+      "resend": "Renvoyer l'e-mail",
+      "resendIn": "Renvoyer dans {{seconds}} s",
+      "sent": "E-mail envoyé. Vérifie ta boîte de réception et tes spams.",
+      "otherAccount": "Utiliser un autre compte"
+    },
+    "errors": {
+      "emailInvalid": "Saisis une adresse e-mail valide.",
+      "passwordShort": "Le mot de passe doit contenir au moins 8 caractères.",
+      "passwordLong": "Le mot de passe peut contenir au maximum 72 caractères.",
+      "nameRequired": "Saisis ton nom.",
+      "acceptTerms": "Accepte les conditions et confirme ton âge.",
+      "wrongCredentials": "L'e-mail ou le mot de passe est incorrect.",
+      "wrongPassword": "Le mot de passe est incorrect.",
+      "emailTaken": "Cet e-mail ne peut pas être utilisé. Tu as peut-être déjà un compte ?",
+      "locked": "Trop de tentatives incorrectes. Réessaie dans {{seconds}} s."
+    },
+    "notice": {
+      "sessionExpired": "Ta session a expiré. Reconnecte-toi. Tes documents sont toujours sur ce téléphone.",
+      "accountDeleted": "Ton compte et ses données ont été supprimés."
+    }
   }
 }

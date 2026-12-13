@@ -688,5 +688,70 @@
     "remove": "Tirar do cofre",
     "added": "Movido para o cofre",
     "removed": "De volta à sua biblioteca"
+  },
+  "auth": {
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "email": "E-mail",
+    "password": "Senha",
+    "name": "Seu nome",
+    "welcome": {
+      "title": "Boas-vindas ao Owl Scanner",
+      "body": "Uma conta grátis protege seu plano e suas tarefas diárias. Seus scans ficam neste celular.",
+      "create": "Criar conta grátis",
+      "login": "Já tenho uma conta"
+    },
+    "login": {
+      "title": "Que bom te ver de novo",
+      "submit": "Entrar",
+      "forgot": "Esqueceu a senha?",
+      "noAccount": "É novo por aqui? Crie uma conta"
+    },
+    "register": {
+      "title": "Crie sua conta",
+      "submit": "Criar conta",
+      "terms": "Aceito os Termos de Uso e a Política de Privacidade",
+      "age": "Tenho 16 anos ou mais",
+      "haveAccount": "Já tem conta? Entrar"
+    },
+    "strength": {
+      "weak": "Fraca",
+      "fair": "Razoável",
+      "good": "Boa",
+      "strong": "Forte",
+      "hint": "Pelo menos 8 caracteres. Mais longa, com números e símbolos, é mais forte."
+    },
+    "forgot": {
+      "title": "Redefinir senha",
+      "body": "Digite seu e-mail. Se ele pertencer a uma conta, enviaremos um link para criar uma nova senha.",
+      "submit": "Enviar link",
+      "sent": "Se a conta existir, o link está a caminho. Confira sua caixa de entrada e o spam.",
+      "back": "Voltar para o login"
+    },
+    "verify": {
+      "title": "Confirme seu e-mail",
+      "body": "Enviamos um link para {{email}}. Abra-o, volte aqui e toque no botão abaixo.",
+      "done": "Já confirmei",
+      "notYet": "Ainda não confirmado. Abra primeiro o link do e-mail.",
+      "resend": "Enviar o e-mail de novo",
+      "resendIn": "Reenviar em {{seconds}} s",
+      "sent": "E-mail enviado. Confira sua caixa de entrada e o spam.",
+      "otherAccount": "Usar outra conta"
+    },
+    "errors": {
+      "emailInvalid": "Digite um e-mail válido.",
+      "passwordShort": "A senha precisa ter pelo menos 8 caracteres.",
+      "passwordLong": "A senha pode ter no máximo 72 caracteres.",
+      "nameRequired": "Digite seu nome.",
+      "acceptTerms": "Aceite os termos e confirme sua idade.",
+      "wrongCredentials": "E-mail ou senha incorretos.",
+      "wrongPassword": "A senha está incorreta.",
+      "emailTaken": "Este e-mail não pode ser usado. Talvez você já tenha uma conta?",
+      "locked": "Muitas tentativas erradas. Tente de novo em {{seconds}} s."
+    },
+    "notice": {
+      "sessionExpired": "Sua sessão terminou. Entre novamente. Seus documentos continuam neste celular.",
+      "accountDeleted": "Sua conta e seus dados foram excluídos."
+    }
   }
 }

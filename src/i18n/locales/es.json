@@ -688,5 +688,70 @@
     "remove": "Sacar de la caja fuerte",
     "added": "Movido a la caja fuerte",
     "removed": "De vuelta en tu biblioteca"
+  },
+  "auth": {
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "name": "Tu nombre",
+    "welcome": {
+      "title": "Te damos la bienvenida a Owl Scanner",
+      "body": "Una cuenta gratuita protege tu plan y tus tareas diarias. Tus escaneos se quedan en este teléfono.",
+      "create": "Crear cuenta gratis",
+      "login": "Ya tengo una cuenta"
+    },
+    "login": {
+      "title": "Hola de nuevo",
+      "submit": "Iniciar sesión",
+      "forgot": "¿Olvidaste la contraseña?",
+      "noAccount": "¿Eres nuevo? Crea una cuenta"
+    },
+    "register": {
+      "title": "Crea tu cuenta",
+      "submit": "Crear cuenta",
+      "terms": "Acepto las Condiciones de uso y la Política de privacidad",
+      "age": "Tengo 16 años o más",
+      "haveAccount": "¿Ya tienes cuenta? Inicia sesión"
+    },
+    "strength": {
+      "weak": "Débil",
+      "fair": "Aceptable",
+      "good": "Buena",
+      "strong": "Fuerte",
+      "hint": "Al menos 8 caracteres. Más larga, con números y símbolos, es más segura."
+    },
+    "forgot": {
+      "title": "Restablecer contraseña",
+      "body": "Escribe tu correo. Si pertenece a una cuenta, te enviaremos un enlace para crear una contraseña nueva.",
+      "submit": "Enviar enlace",
+      "sent": "Si la cuenta existe, el enlace va en camino. Revisa tu bandeja de entrada y la carpeta de spam.",
+      "back": "Volver a iniciar sesión"
+    },
+    "verify": {
+      "title": "Confirma tu correo",
+      "body": "Enviamos un enlace a {{email}}. Ábrelo, vuelve aquí y toca el botón de abajo.",
+      "done": "Ya lo confirmé",
+      "notYet": "Aún no está confirmado. Primero abre el enlace del correo.",
+      "resend": "Enviar el correo otra vez",
+      "resendIn": "Reenviar en {{seconds}} s",
+      "sent": "Correo enviado. Revisa tu bandeja de entrada y la carpeta de spam.",
+      "otherAccount": "Usar otra cuenta"
+    },
+    "errors": {
+      "emailInvalid": "Introduce un correo electrónico válido.",
+      "passwordShort": "La contraseña necesita al menos 8 caracteres.",
+      "passwordLong": "La contraseña puede tener como máximo 72 caracteres.",
+      "nameRequired": "Escribe tu nombre.",
+      "acceptTerms": "Acepta las condiciones y confirma tu edad.",
+      "wrongCredentials": "El correo o la contraseña no son correctos.",
+      "wrongPassword": "La contraseña no es correcta.",
+      "emailTaken": "No se puede usar este correo. ¿Quizás ya tienes una cuenta?",
+      "locked": "Demasiados intentos fallidos. Vuelve a intentarlo en {{seconds}} s."
+    },
+    "notice": {
+      "sessionExpired": "Tu sesión ha terminado. Vuelve a iniciar sesión. Tus documentos siguen en este teléfono.",
+      "accountDeleted": "Tu cuenta y sus datos se han eliminado."
+    }
   }
 }

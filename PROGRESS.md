@@ -218,7 +218,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
 - [ ] A5 jest: missing/extra/empty keys fail; locale matching tests; docs/TRANSLATION_REVIEW.md
 
 ## Phase B - Mandatory account (no guest mode)
-- [ ] B1 First start: language (auto) -> 3 onboarding slides -> register / log in; nothing
+- [x] B1 First start: language (auto) -> 3 onboarding slides -> register / log in; nothing
       else reachable when signed out
 - [ ] B2 Email + password and Google (PocketBase OAuth2); register (strength hint, terms +
       privacy, 16+), login, forgot password, verification + resend, logout, profile (name,
@@ -229,7 +229,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       login rate limit, no secrets in logs
 
 ## Phase C - Backend: PocketBase on Hostinger
-- [ ] C1 EXPO_PUBLIC_API_URL (https://owl.pdfsimpler.com) in .env.example; unreachable
+- [x] C1 EXPO_PUBLIC_API_URL (https://owl.pdfsimpler.com) in .env.example; unreachable
       server -> clear message + retry, never a crash
 - [ ] C2 /backend: schema.md, pb_schema.json, API rules, SETUP.md (superuser, import, URL,
       SMTP, Google OAuth, backups)
@@ -252,6 +252,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- B1 + B2/B3 part 1: account required. App.tsx AccountGate: AuthStack (welcome, log in,
+  register with strength hint + terms + 16+, forgot password) or verify-email screen (resend
+  with 60 s pause) before the main app. authStore: session in expo-secure-store, works offline
+  after first login, background refresh, rejected token -> login with notice (local documents
+  kept), lock after 5 wrong passwords. 11 languages. Next: profile (logout, change password,
+  delete account, tasks left), Google sign-in (needs OAuth setup on the server), sync queue.
 - C1 part 1: app.config.ts `extra.apiUrl` (EXPO_PUBLIC_API_URL, default https://owl.pdfsimpler.com,
   live: /api/health OK). src/services/api.ts: fetch with timeout, typed ApiError kinds (offline,
   timeout, auth, ...) translated in 11 languages; never throws anything else. expo-secure-store added.

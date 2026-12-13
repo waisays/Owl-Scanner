@@ -2,6 +2,10 @@
 //   1. load persisted settings   2. start i18n (saved or device language)
 //   3. create storage folders    4. open + migrate the SQLite database
 //   5. (background) empty documents that sat in the trash for longer than TRASH_DAYS
+//   6. read the stored account session (local only; the token refresh runs in the background)
+// The app needs an account: after the welcome slides, signed-out users only see the account
+// screens (AuthStack), and unconfirmed emails see the verify screen. A stored session works
+// offline, so an unreachable server never locks anyone out after the first login.
 // (web preview: step 4 runs in the background so a browser storage problem cannot block)
 // If any step fails, a friendly error screen with "Try again" is shown instead.
 import { Fragment, useCallback, useEffect, useState } from 'react';
@@ -19,8 +23,11 @@ import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
 import { deleteDocuments, listExpiredTrash } from './db/documents';
 import i18n, { changeLanguage, detectDeviceLanguage, initI18n, isRtlLanguage, resolveLanguage } from './i18n';
+import { AuthStack } from './navigation/AuthStack';
 import { RootStack } from './navigation/RootStack';
+import { VerifyEmailScreen } from './screens/auth/VerifyEmailScreen';
 import { OnboardingScreen } from './screens/onboarding/OnboardingScreen';
+import { useAuthStore } from './store/authStore';
 import { useSettingsStore, waitForSettingsHydration } from './store/settingsStore';
 import { colors, spacing, makeStyles, applyTheme, getThemeName } from './theme';
 import { useThemeName } from './hooks/useThemeName';
@@ -47,6 +54,7 @@ async function boot(): Promise<void> {
     // Documents older than TRASH_DAYS leave the trash for good (in the background).
     purgeExpiredTrash().catch((e: unknown) => logError('boot.purgeTrash', e));
   }
+  await useAuthStore.getState().init();
 }
 
 async function purgeExpiredTrash(): Promise<void> {
@@ -81,8 +89,10 @@ export default function App() {
   }, [start]);
 
   // Automatic language: when the app comes back, follow a changed phone language.
+  // Also renew the account token when it is due (never throws, works offline).
   useEffect(() => {
     const sub = AppState.addEventListener('change', (next) => {
+      if (next === 'active') void useAuthStore.getState().refresh();
       if (next !== 'active' || !i18n.isInitialized) return;
       if (useSettingsStore.getState().language !== null) return;
       changeLanguage(detectDeviceLanguage()).catch((e: unknown) => logError('i18n.follow', e));
@@ -107,7 +117,7 @@ export default function App() {
         {state === 'ready' ? (
           <Fragment key={themeName}>
             <AppLockGate>
-              {onboardingDone ? <RootStack /> : <OnboardingScreen />}
+              {onboardingDone ? <AccountGate /> : <OnboardingScreen />}
             </AppLockGate>
             <ToastHost />
             <TesseractHost />
@@ -132,6 +142,23 @@ export default function App() {
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
+}
+
+/** Main app only with an account; account screens or the verify screen otherwise. */
+function AccountGate() {
+  const styles = useStyles();
+  const status = useAuthStore((s) => s.status);
+  const verified = useAuthStore((s) => s.session?.user.verified ?? false);
+  if (status === 'loading') {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator color={colors.accent} />
+      </View>
+    );
+  }
+  if (status === 'signedOut') return <AuthStack />;
+  if (!verified) return <VerifyEmailScreen />;
+  return <RootStack />;
 }
 
 const useStyles = makeStyles(() => ({

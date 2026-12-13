@@ -232,6 +232,32 @@ const ICONS = {
       <Path d="M10.5 18.5 H13.5" />
     </>
   ),
+  eye: (
+    <>
+      <Path d="M2.5 12 C5 7 8.5 5 12 5 C15.5 5 19 7 21.5 12 C19 17 15.5 19 12 19 C8.5 19 5 17 2.5 12 Z" />
+      <Circle cx={12} cy={12} r={3} />
+    </>
+  ),
+  eyeOff: (
+    <>
+      <Path d="M4.5 8.5 C3.7 9.5 3 10.7 2.5 12 C5 17 8.5 19 12 19 C13.4 19 14.8 18.7 16 18" />
+      <Path d="M9 5.5 C10 5.2 11 5 12 5 C15.5 5 19 7 21.5 12 C21 13.1 20.3 14.1 19.6 15" />
+      <Path d="M3 3 L21 21" />
+    </>
+  ),
+  mail: (
+    <>
+      <Rect x={3} y={5} width={18} height={14} rx={2.5} />
+      <Path d="M4 7 L12 13 L20 7" />
+    </>
+  ),
+  logout: (
+    <>
+      <Path d="M14 4 H6.5 A2 2 0 0 0 4.5 6 V18 A2 2 0 0 0 6.5 20 H14" />
+      <Path d="M10 12 H20.5" />
+      <Path d="M17 8.5 L20.5 12 L17 15.5" />
+    </>
+  ),
 } as const;
 
 export type IconName = keyof typeof ICONS;
@@ -252,7 +278,7 @@ type Props = {
  * chevron still points towards the next step (to the left). Symmetric icons and icons
  * with a fixed physical meaning (rotate left/right) are never mirrored.
  */
-const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron', 'undo']);
+const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron', 'undo', 'logout']);
 const MIRROR = { transform: [{ scaleX: -1 }] };
 
 export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2, fill = 'none', reverse = false }: Props) {

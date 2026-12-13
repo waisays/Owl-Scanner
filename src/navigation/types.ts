@@ -40,6 +40,16 @@ export type RootStackParamList = {
   Vault: undefined;
 };
 
+/** Account screens, shown while signed out (the app requires an account). */
+export type AuthStackParamList = {
+  Welcome: undefined;
+  Login: { email?: string } | undefined;
+  Register: undefined;
+  ForgotPassword: { email?: string } | undefined;
+};
+
+export type AuthScreenProps<T extends keyof AuthStackParamList> = NativeStackScreenProps<AuthStackParamList, T>;
+
 export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<

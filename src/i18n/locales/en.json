@@ -674,5 +674,70 @@
     "remove": "Remove from Vault",
     "added": "Moved to the Vault",
     "removed": "Back in your library"
+  },
+  "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "email": "Email",
+    "password": "Password",
+    "name": "Your name",
+    "welcome": {
+      "title": "Welcome to Owl Scanner",
+      "body": "A free account keeps your plan and your daily tasks safe. Your scans stay on this phone.",
+      "create": "Create free account",
+      "login": "I already have an account"
+    },
+    "login": {
+      "title": "Welcome back",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "New here? Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "submit": "Create account",
+      "terms": "I accept the Terms of Use and the Privacy Policy",
+      "age": "I am 16 years or older",
+      "haveAccount": "Already have an account? Log in"
+    },
+    "strength": {
+      "weak": "Weak",
+      "fair": "Okay",
+      "good": "Good",
+      "strong": "Strong",
+      "hint": "At least 8 characters. Longer, with numbers and symbols, is stronger."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "body": "Enter your email. If it belongs to an account, we send you a link to set a new password.",
+      "submit": "Send link",
+      "sent": "If the account exists, the link is on its way. Check your inbox and spam folder.",
+      "back": "Back to log in"
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "body": "We sent a link to {{email}}. Open it, then come back and tap the button below.",
+      "done": "I have confirmed",
+      "notYet": "Not confirmed yet. Please open the link in the email first.",
+      "resend": "Send the email again",
+      "resendIn": "Send again in {{seconds}} s",
+      "sent": "Email sent. Check your inbox and spam folder.",
+      "otherAccount": "Use a different account"
+    },
+    "errors": {
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordShort": "The password needs at least 8 characters.",
+      "passwordLong": "The password can have at most 72 characters.",
+      "nameRequired": "Please enter your name.",
+      "acceptTerms": "Please accept the terms and confirm your age.",
+      "wrongCredentials": "Email or password is wrong.",
+      "wrongPassword": "The password is wrong.",
+      "emailTaken": "This email can't be used. Maybe you already have an account?",
+      "locked": "Too many wrong attempts. Try again in {{seconds}} s."
+    },
+    "notice": {
+      "sessionExpired": "Your session has ended. Please log in again. Your documents are still on this phone.",
+      "accountDeleted": "Your account and its data were deleted."
+    }
   }
 }

@@ -674,5 +674,70 @@
     "remove": "Aus dem Tresor nehmen",
     "added": "In den Tresor verschoben",
     "removed": "Wieder in deiner Bibliothek"
+  },
+  "auth": {
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "name": "Dein Name",
+    "welcome": {
+      "title": "Willkommen bei Owl Scanner",
+      "body": "Ein kostenloses Konto sichert deinen Tarif und deine täglichen Aufgaben. Deine Scans bleiben auf diesem Handy.",
+      "create": "Kostenloses Konto erstellen",
+      "login": "Ich habe schon ein Konto"
+    },
+    "login": {
+      "title": "Willkommen zurück",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Neu hier? Konto erstellen"
+    },
+    "register": {
+      "title": "Konto erstellen",
+      "submit": "Konto erstellen",
+      "terms": "Ich akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung",
+      "age": "Ich bin 16 Jahre oder älter",
+      "haveAccount": "Schon ein Konto? Anmelden"
+    },
+    "strength": {
+      "weak": "Schwach",
+      "fair": "Okay",
+      "good": "Gut",
+      "strong": "Stark",
+      "hint": "Mindestens 8 Zeichen. Länger, mit Zahlen und Sonderzeichen, ist stärker."
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "body": "Gib deine E-Mail ein. Gehört sie zu einem Konto, schicken wir dir einen Link für ein neues Passwort.",
+      "submit": "Link senden",
+      "sent": "Falls das Konto existiert, ist der Link unterwegs. Sieh in deinem Posteingang und im Spam-Ordner nach.",
+      "back": "Zurück zur Anmeldung"
+    },
+    "verify": {
+      "title": "E-Mail bestätigen",
+      "body": "Wir haben einen Link an {{email}} geschickt. Öffne ihn, komm dann zurück und tippe unten auf den Button.",
+      "done": "Ich habe bestätigt",
+      "notYet": "Noch nicht bestätigt. Bitte öffne zuerst den Link in der E-Mail.",
+      "resend": "E-Mail erneut senden",
+      "resendIn": "Erneut senden in {{seconds}} s",
+      "sent": "E-Mail gesendet. Sieh im Posteingang und im Spam-Ordner nach.",
+      "otherAccount": "Anderes Konto verwenden"
+    },
+    "errors": {
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "passwordShort": "Das Passwort braucht mindestens 8 Zeichen.",
+      "passwordLong": "Das Passwort darf höchstens 72 Zeichen haben.",
+      "nameRequired": "Bitte gib deinen Namen ein.",
+      "acceptTerms": "Bitte akzeptiere die Bedingungen und bestätige dein Alter.",
+      "wrongCredentials": "E-Mail oder Passwort ist falsch.",
+      "wrongPassword": "Das Passwort ist falsch.",
+      "emailTaken": "Diese E-Mail kann nicht verwendet werden. Hast du vielleicht schon ein Konto?",
+      "locked": "Zu viele Fehlversuche. Versuche es in {{seconds}} s erneut."
+    },
+    "notice": {
+      "sessionExpired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an. Deine Dokumente sind weiterhin auf diesem Handy.",
+      "accountDeleted": "Dein Konto und seine Daten wurden gelöscht."
+    }
   }
 }

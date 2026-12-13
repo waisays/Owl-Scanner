@@ -660,5 +660,70 @@
     "remove": "移出保险箱",
     "added": "已移入保险箱",
     "removed": "已回到文档库"
+  },
+  "auth": {
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "email": "电子邮箱",
+    "password": "密码",
+    "name": "你的名字",
+    "welcome": {
+      "title": "欢迎使用 Owl Scanner",
+      "body": "免费账号会保存你的方案和每日任务。你的扫描件保留在这部手机上。",
+      "create": "创建免费账号",
+      "login": "我已有账号"
+    },
+    "login": {
+      "title": "欢迎回来",
+      "submit": "登录",
+      "forgot": "忘记密码？",
+      "noAccount": "第一次来？创建账号"
+    },
+    "register": {
+      "title": "创建账号",
+      "submit": "创建账号",
+      "terms": "我接受使用条款和隐私政策",
+      "age": "我已年满 16 岁",
+      "haveAccount": "已有账号？登录"
+    },
+    "strength": {
+      "weak": "弱",
+      "fair": "一般",
+      "good": "良好",
+      "strong": "强",
+      "hint": "至少 8 个字符。更长并包含数字和符号会更安全。"
+    },
+    "forgot": {
+      "title": "重置密码",
+      "body": "输入你的邮箱。如果它属于某个账号，我们会发送设置新密码的链接。",
+      "submit": "发送链接",
+      "sent": "如果账号存在，链接已发出。请查看收件箱和垃圾邮件。",
+      "back": "返回登录"
+    },
+    "verify": {
+      "title": "验证你的邮箱",
+      "body": "我们已向 {{email}} 发送了链接。打开链接后，回到这里点击下方按钮。",
+      "done": "我已验证",
+      "notYet": "尚未验证。请先打开邮件中的链接。",
+      "resend": "重新发送邮件",
+      "resendIn": "{{seconds}} 秒后可重新发送",
+      "sent": "邮件已发送。请查看收件箱和垃圾邮件。",
+      "otherAccount": "使用其他账号"
+    },
+    "errors": {
+      "emailInvalid": "请输入有效的邮箱地址。",
+      "passwordShort": "密码至少需要 8 个字符。",
+      "passwordLong": "密码最多 72 个字符。",
+      "nameRequired": "请输入你的名字。",
+      "acceptTerms": "请接受条款并确认你的年龄。",
+      "wrongCredentials": "邮箱或密码错误。",
+      "wrongPassword": "密码错误。",
+      "emailTaken": "此邮箱无法使用。你可能已经有账号了？",
+      "locked": "错误次数过多。请在 {{seconds}} 秒后重试。"
+    },
+    "notice": {
+      "sessionExpired": "你的登录已过期，请重新登录。你的文档仍保存在这部手机上。",
+      "accountDeleted": "你的账号及其数据已删除。"
+    }
   }
 }

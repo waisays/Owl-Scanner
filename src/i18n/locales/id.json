@@ -660,5 +660,70 @@
     "remove": "Keluarkan dari brankas",
     "added": "Dipindahkan ke brankas",
     "removed": "Kembali ke pustakamu"
+  },
+  "auth": {
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
+    "email": "Email",
+    "password": "Kata sandi",
+    "name": "Nama kamu",
+    "welcome": {
+      "title": "Selamat datang di Owl Scanner",
+      "body": "Akun gratis menjaga paket dan tugas harian kamu. Hasil pindaian tetap di ponsel ini.",
+      "create": "Buat akun gratis",
+      "login": "Saya sudah punya akun"
+    },
+    "login": {
+      "title": "Selamat datang kembali",
+      "submit": "Masuk",
+      "forgot": "Lupa kata sandi?",
+      "noAccount": "Baru di sini? Buat akun"
+    },
+    "register": {
+      "title": "Buat akun kamu",
+      "submit": "Buat akun",
+      "terms": "Saya menerima Ketentuan Penggunaan dan Kebijakan Privasi",
+      "age": "Saya berusia 16 tahun atau lebih",
+      "haveAccount": "Sudah punya akun? Masuk"
+    },
+    "strength": {
+      "weak": "Lemah",
+      "fair": "Cukup",
+      "good": "Bagus",
+      "strong": "Kuat",
+      "hint": "Minimal 8 karakter. Lebih panjang, dengan angka dan simbol, lebih kuat."
+    },
+    "forgot": {
+      "title": "Atur ulang kata sandi",
+      "body": "Masukkan email kamu. Jika terdaftar, kami kirim tautan untuk membuat kata sandi baru.",
+      "submit": "Kirim tautan",
+      "sent": "Jika akunnya ada, tautan sedang dikirim. Periksa kotak masuk dan folder spam.",
+      "back": "Kembali ke halaman masuk"
+    },
+    "verify": {
+      "title": "Konfirmasi email kamu",
+      "body": "Kami mengirim tautan ke {{email}}. Buka tautannya, lalu kembali dan ketuk tombol di bawah.",
+      "done": "Sudah saya konfirmasi",
+      "notYet": "Belum terkonfirmasi. Buka dulu tautan di email.",
+      "resend": "Kirim ulang email",
+      "resendIn": "Kirim ulang dalam {{seconds}} dtk",
+      "sent": "Email terkirim. Periksa kotak masuk dan folder spam.",
+      "otherAccount": "Gunakan akun lain"
+    },
+    "errors": {
+      "emailInvalid": "Masukkan alamat email yang valid.",
+      "passwordShort": "Kata sandi minimal 8 karakter.",
+      "passwordLong": "Kata sandi maksimal 72 karakter.",
+      "nameRequired": "Masukkan nama kamu.",
+      "acceptTerms": "Terima ketentuan dan konfirmasi usia kamu.",
+      "wrongCredentials": "Email atau kata sandi salah.",
+      "wrongPassword": "Kata sandi salah.",
+      "emailTaken": "Email ini tidak bisa digunakan. Mungkin kamu sudah punya akun?",
+      "locked": "Terlalu banyak percobaan salah. Coba lagi dalam {{seconds}} dtk."
+    },
+    "notice": {
+      "sessionExpired": "Sesi kamu telah berakhir. Silakan masuk lagi. Dokumen kamu masih ada di ponsel ini.",
+      "accountDeleted": "Akun kamu beserta datanya telah dihapus."
+    }
   }
 }

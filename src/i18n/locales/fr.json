@@ -784,5 +784,21 @@
     "cloudWaiting": "En attente d’envoi : {{n}}",
     "cloudRetrying": "Échec de l’envoi pour {{n}}, nouvel essai automatique",
     "syncNow": "Envoyer maintenant"
+  },
+  "about": {
+    "title": "À propos",
+    "byCompany": "{{app}} par {{company}}",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "deleteAccount": "Comment supprimer ton compte",
+    "contact": "Contact",
+    "imprint": "Mentions légales",
+    "company": "Entreprise",
+    "address": "Adresse",
+    "representative": "Représentée par",
+    "register": "Registre du commerce",
+    "vatId": "N° de TVA",
+    "detailsMissing": "Les informations sur l’entreprise ne sont pas encore complètes. Elles seront ajoutées avant la publication de l’app.",
+    "openFailed": "Impossible d’ouvrir la page."
   }
 }

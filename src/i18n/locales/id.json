@@ -756,5 +756,21 @@
     "cloudWaiting": "Menunggu diunggah: {{n}}",
     "cloudRetrying": "Gagal mengunggah {{n}}, akan dicoba lagi otomatis",
     "syncNow": "Unggah sekarang"
+  },
+  "about": {
+    "title": "Tentang",
+    "byCompany": "{{app}} oleh {{company}}",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan penggunaan",
+    "deleteAccount": "Cara menghapus akunmu",
+    "contact": "Kontak",
+    "imprint": "Informasi hukum",
+    "company": "Perusahaan",
+    "address": "Alamat",
+    "representative": "Diwakili oleh",
+    "register": "Daftar perusahaan",
+    "vatId": "Nomor PPN",
+    "detailsMissing": "Data perusahaan belum lengkap. Data akan ditambahkan sebelum aplikasi diterbitkan.",
+    "openFailed": "Halaman tidak dapat dibuka."
   }
 }

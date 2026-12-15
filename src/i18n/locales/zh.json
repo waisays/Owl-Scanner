@@ -756,5 +756,21 @@
     "cloudWaiting": "等待上传：{{n}}",
     "cloudRetrying": "{{n}} 个上传失败，将自动重试",
     "syncNow": "立即上传"
+  },
+  "about": {
+    "title": "关于",
+    "byCompany": "{{app}}，由 {{company}} 提供",
+    "privacy": "隐私政策",
+    "terms": "使用条款",
+    "deleteAccount": "如何删除账户",
+    "contact": "联系我们",
+    "imprint": "法律信息",
+    "company": "公司",
+    "address": "地址",
+    "representative": "法定代表",
+    "register": "商业登记",
+    "vatId": "增值税号",
+    "detailsMissing": "公司信息尚未填写完整，将在应用发布前补充。",
+    "openFailed": "无法打开该页面。"
   }
 }

@@ -784,5 +784,21 @@
     "cloudWaiting": "Pendientes de subir: {{n}}",
     "cloudRetrying": "Falló la subida de {{n}}, se reintentará automáticamente",
     "syncNow": "Subir ahora"
+  },
+  "about": {
+    "title": "Acerca de",
+    "byCompany": "{{app}} de {{company}}",
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "deleteAccount": "Cómo eliminar tu cuenta",
+    "contact": "Contacto",
+    "imprint": "Aviso legal",
+    "company": "Empresa",
+    "address": "Dirección",
+    "representative": "Representada por",
+    "register": "Registro mercantil",
+    "vatId": "NIF-IVA",
+    "detailsMissing": "Los datos de la empresa aún no están completos. Se añadirán antes de publicar la app.",
+    "openFailed": "No se pudo abrir la página."
   }
 }

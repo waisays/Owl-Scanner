@@ -6,6 +6,7 @@ import { reloadAppAsync } from 'expo';
 import { useTranslation } from 'react-i18next';
 import { AppText } from '../../components/AppText';
 import { Card } from '../../components/Card';
+import { BRAND, COMPANY } from '../../config/brand';
 import { Icon, type IconName } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
 import { Screen } from '../../components/Screen';
@@ -19,6 +20,7 @@ import {
   type Language,
 } from '../../i18n';
 import { directionNeedsRestart, useLayoutDirection } from '../../i18n/direction';
+import type { RootStackScreenProps } from '../../navigation/types';
 import { authenticate, canAuthenticate } from '../../services/biometrics';
 import { successFeedback } from '../../services/haptics';
 import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
@@ -33,7 +35,7 @@ const THEME_MODES: { mode: ThemeMode; icon: IconName }[] = [
   { mode: 'system', icon: 'device' },
 ];
 
-export function SettingsScreen() {
+export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>) {
   const { t, i18n } = useTranslation();
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
@@ -188,6 +190,18 @@ export function SettingsScreen() {
       <SectionHeader title={t('settings.data')} />
       <Card>
         <ListItem icon="trash" iconColor="danger" title={t('settings.clearCache')} onPress={clearCache} />
+      </Card>
+
+      {/* Footer: who makes the app (src/config/brand.ts) and the way to the legal notice. */}
+      <Card>
+        <ListItem
+          icon="info"
+          iconColor="textMuted"
+          title={t('about.title')}
+          subtitle={COMPANY.name ? t('about.byCompany', { app: BRAND.appName, company: COMPANY.name }) : BRAND.appName}
+          showChevron
+          onPress={() => navigation.navigate('About')}
+        />
       </Card>
     </Screen>
   );

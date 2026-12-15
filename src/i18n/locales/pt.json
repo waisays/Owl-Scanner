@@ -784,5 +784,21 @@
     "cloudWaiting": "Aguardando envio: {{n}}",
     "cloudRetrying": "Falha no envio de {{n}}, nova tentativa automática",
     "syncNow": "Enviar agora"
+  },
+  "about": {
+    "title": "Sobre",
+    "byCompany": "{{app}} por {{company}}",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de uso",
+    "deleteAccount": "Como excluir sua conta",
+    "contact": "Contato",
+    "imprint": "Informações legais",
+    "company": "Empresa",
+    "address": "Endereço",
+    "representative": "Representada por",
+    "register": "Registro comercial",
+    "vatId": "Nº de IVA",
+    "detailsMissing": "Os dados da empresa ainda não estão completos. Eles serão adicionados antes da publicação do app.",
+    "openFailed": "Não foi possível abrir a página."
   }
 }

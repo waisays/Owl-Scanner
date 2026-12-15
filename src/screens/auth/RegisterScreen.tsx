@@ -9,9 +9,11 @@ import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
 import { TextField, type TextFieldHandle } from '../../components/TextField';
+import { LEGAL_URLS } from '../../config/brand';
 import { currentLanguage } from '../../i18n';
 import type { AuthScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
+import { openWebPage } from '../../services/links';
 import { useAuthStore } from '../../store/authStore';
 import { colors, makeStyles, radii, spacing } from '../../theme';
 import {
@@ -120,6 +122,15 @@ export function RegisterScreen({ navigation }: AuthScreenProps<'Register'>) {
           {t('auth.strength.hint')}
         </AppText>
       </View>
+      {/* The documents the first checkbox accepts (public pages, src/config/brand.ts). */}
+      <View style={styles.legal}>
+        <AppText variant="caption" color="secondary" accessibilityRole="link" onPress={() => void openWebPage(LEGAL_URLS.terms)}>
+          {t('about.terms')}
+        </AppText>
+        <AppText variant="caption" color="secondary" accessibilityRole="link" onPress={() => void openWebPage(LEGAL_URLS.privacy)}>
+          {t('about.privacy')}
+        </AppText>
+      </View>
       <Check checked={terms} onToggle={() => setTerms(!terms)} label={t('auth.register.terms')} />
       <Check checked={age} onToggle={() => setAge(!age)} label={t('auth.register.age')} />
       {errors.consent ? (
@@ -156,6 +167,7 @@ function Check({ checked, onToggle, label }: { checked: boolean; onToggle: () =>
 }
 
 const useStyles = makeStyles(() => ({
+  legal: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
   flex: { flex: 1 },
   gapSm: { gap: spacing.sm },
   strengthRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

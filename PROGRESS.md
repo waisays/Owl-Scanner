@@ -242,9 +242,9 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       data, deletion, no data selling; all marked "must be reviewed before publishing"
 
 ## Phase E - Brand under the user's company
-- [ ] E1 src/config/brand.ts single source (NEEDS ME placeholders); About ("Owl Scanner by
+- [x] E1 src/config/brand.ts single source (NEEDS ME placeholders); About ("Owl Scanner by
       <company>"), Impressum screen, settings footer, paywall footer, store listing
-- [ ] E2 BRAND.md: architecture, naming, voice, logo, colour tokens, future-product checklist
+- [x] E2 BRAND.md: architecture, naming, voice, logo, colour tokens, future-product checklist
 
 ## Phase F - Quality
 - [ ] F1 Tests: session, auth gate, delete-account (mock server), usage counter,
@@ -252,6 +252,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- E1 + E2 brand: src/config/brand.ts (COMPANY + support/privacy email = NEEDS ME, legal URLs);
+  About screen (Profile > About, Settings footer): by-line, version, privacy/terms/delete
+  links, contact, legal notice (Impressum) or a "not complete yet" note; paywall and register
+  link terms + privacy (src/services/links.ts). BRAND.md: architecture, naming, voice, Owly
+  moods, logo, colour tokens, future-product checklist. 11 languages; __tests__/brand.test.ts.
+  Needs the user: company name, address, country, representative, emails (brand.ts + docs/web).
 - D1 legal drafts: docs/web/privacy.html, terms.html, delete-account.html (+ legal.css), each
   English + German, marked DRAFT, [PLACEHOLDER]s for company, address, emails, retention.
   Hosting via PocketBase pb_public (backend/SETUP.md step 11). __tests__/legalPages.test.ts

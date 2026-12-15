@@ -770,5 +770,21 @@
     "cloudWaiting": "Waiting to upload: {{n}}",
     "cloudRetrying": "Upload failed for {{n}}, trying again automatically",
     "syncNow": "Upload now"
+  },
+  "about": {
+    "title": "About",
+    "byCompany": "{{app}} by {{company}}",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "deleteAccount": "How to delete your account",
+    "contact": "Contact",
+    "imprint": "Legal notice",
+    "company": "Company",
+    "address": "Address",
+    "representative": "Represented by",
+    "register": "Commercial register",
+    "vatId": "VAT ID",
+    "detailsMissing": "The company details are not complete yet. They are added before the app is published.",
+    "openFailed": "The page could not be opened."
   }
 }

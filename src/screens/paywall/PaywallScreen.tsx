@@ -13,8 +13,10 @@ import { Card } from '../../components/Card';
 import { Icon, type IconName } from '../../components/Icon';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
+import { BRAND, COMPANY, LEGAL_URLS } from '../../config/brand';
 import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { openWebPage } from '../../services/links';
 import { showToast } from '../../store/toastStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../../theme';
 
@@ -89,6 +91,23 @@ export function PaywallScreen({ navigation }: RootStackScreenProps<'Paywall'>) {
       <AppText variant="caption" color="textFaint" align="center">
         {t('paywall.freeNote', { count: FREE_DAILY_TASKS })}
       </AppText>
+      {/* Store rules: the subscription screen links the terms and the privacy policy. */}
+      <View style={styles.legal}>
+        <AppText variant="caption" color="secondary" accessibilityRole="link" onPress={() => void openWebPage(LEGAL_URLS.terms)}>
+          {t('about.terms')}
+        </AppText>
+        <AppText variant="caption" color="textFaint">
+          ·
+        </AppText>
+        <AppText variant="caption" color="secondary" accessibilityRole="link" onPress={() => void openWebPage(LEGAL_URLS.privacy)}>
+          {t('about.privacy')}
+        </AppText>
+      </View>
+      {COMPANY.name ? (
+        <AppText variant="caption" color="textFaint" align="center">
+          {t('about.byCompany', { app: BRAND.appName, company: COMPANY.name })}
+        </AppText>
+      ) : null}
     </Screen>
   );
 }
@@ -107,4 +126,5 @@ const useStyles = makeStyles(() => ({
   },
   flex: { flex: 1 },
   priceCard: { alignItems: 'center', gap: spacing.xs },
+  legal: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.sm },
 }));

@@ -770,5 +770,21 @@
     "cloudWaiting": "Warten auf Upload: {{n}}",
     "cloudRetrying": "Upload fehlgeschlagen bei {{n}}, neuer Versuch erfolgt automatisch",
     "syncNow": "Jetzt hochladen"
+  },
+  "about": {
+    "title": "Über die App",
+    "byCompany": "{{app}} von {{company}}",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "deleteAccount": "So löschst du dein Konto",
+    "contact": "Kontakt",
+    "imprint": "Impressum",
+    "company": "Unternehmen",
+    "address": "Anschrift",
+    "representative": "Vertreten durch",
+    "register": "Handelsregister",
+    "vatId": "USt-IdNr.",
+    "detailsMissing": "Die Firmenangaben sind noch nicht vollständig. Sie werden vor der Veröffentlichung ergänzt.",
+    "openFailed": "Die Seite konnte nicht geöffnet werden."
   }
 }

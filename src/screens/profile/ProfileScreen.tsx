@@ -164,6 +164,8 @@ export function ProfileScreen({ navigation }: TabScreenProps<'Profile'>) {
             iconColor="textMuted"
             title={t('profile.about')}
             subtitle={t('profile.version', { version })}
+            showChevron
+            onPress={() => navigation.navigate('About')}
           />
         </Card>
       </Animated.View>

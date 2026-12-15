@@ -40,6 +40,8 @@ export type RootStackParamList = {
   Trash: undefined;
   /** Private documents behind a fingerprint / screen-lock check. */
   Vault: undefined;
+  /** App and company info, legal links and legal notice (src/config/brand.ts). */
+  About: undefined;
 };
 
 /** Account screens, shown while signed out (the app requires an account). */

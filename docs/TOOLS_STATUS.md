@@ -12,8 +12,8 @@ own EAS build (native modules).
 | Crop / perspective / rotate / resize | Working | Expo Go + full app | `screens/document/PageEditorScreen.tsx`, `services/imageFilters.ts` | No auto edge re-detection in crop yet |
 | Looks (filters) | Working | Expo Go + full app | `services/imageFilters.ts` (Skia) | |
 | Markup: pen, eraser, text, watermark | Working | Expo Go + full app | `components/editor/MarkupOverlay.tsx` | Eraser paints paper white |
-| Read text (OCR) | Working | Full app (ML Kit Latin) + Tesseract fallback (Expo Go, Urdu/Arabic/Hindi) | `services/ocr.ts`, `services/tesseract.ts` | Tesseract downloads engine + language data once (internet) |
-| Translate | Working | Full app (ML Kit) | `services/translate.ts` | Expo Go: "send to a translator app" fallback |
+| Read text (OCR) | Working | Full app (ML Kit Latin: en, de, es, fr, pt, tr, ro, id) + Tesseract (Expo Go; ur, ar, hi, ru, zh) | `services/ocr.ts`, `services/tesseract.ts`, `services/languageDefaults.ts` | Reads English + German + the app language; Tesseract downloads engine + language data once (internet) |
+| Translate | Working | Full app (ML Kit) | `services/translate.ts` | 17 languages incl. all 11 app languages; starts as English -> app language; Expo Go: "send to a translator app" fallback |
 | Share as PDF (fit / A4) | Working | Expo Go + full app | `services/pdf.ts`, `services/share.ts` | |
 | Join PDFs | Working | Expo Go + full app | `services/pdfTools.ts` (`mergeDocuments`) | Result is a new PDF document in the library |
 | Password lock | Working | Expo Go + full app | `services/pdfTools.ts` (`protectDocument`) | AES-256, shared copy only |
@@ -31,3 +31,6 @@ own EAS build (native modules).
 | Trash | Working | Expo Go + full app | `db/documents.ts` (`trashDocuments`, `restoreDocuments`), `screens/library/TrashScreen.tsx` | Deleting moves to trash (files kept); restore or delete for good; auto-removed after 30 days at app start |
 | App lock | Working | Expo Go + full app | `services/biometrics.ts`, `components/AppLockGate.tsx` | Settings > Privacy; needs a phone screen lock |
 | Vault | Working | Expo Go + full app | `db/documents.ts` (`setLocked`), `screens/library/VaultScreen.tsx` | Hidden from lists/search; opens after biometric or screen-lock check |
+| Cloud copy (sync) | Working (needs backend setup) | Expo Go + full app | `services/sync.ts`, `services/syncEngine.ts`, `db/sync.ts` | Names, page counts and text to the account (no images, no Vault); retries with growing pauses; Account screen shows status |
+| Account (sign in, verify, delete) | Working | Expo Go + full app | `store/authStore.ts`, `services/auth.ts`, `services/accountDeletion.ts` | Email + password; Google sign-in not yet (needs the owner's Google OAuth client) |
+| Daily task limit (20 free) | Server ready, app not wired yet | Server hook | `backend/pb_hooks/usage.pb.js` | Account screen shows tasks left; tools do not call /api/owl/usage/consume yet (planned with phase 6 payments) |

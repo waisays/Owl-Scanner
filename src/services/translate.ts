@@ -26,6 +26,7 @@ export const TRANSLATE_LANGUAGES = [
   'ru',
   'uk',
   'zh',
+  'id',
 ] as const;
 
 export type TranslateLanguageCode = (typeof TRANSLATE_LANGUAGES)[number];

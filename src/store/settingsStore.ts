@@ -21,9 +21,13 @@ type SettingsState = {
   themeMode: ThemeMode;
   /** Document lists as image grid or compact list. */
   libraryView: LibraryView;
-  /** Last used translation pair, so the next translation starts there. */
-  translateFrom: TranslateLanguageCode;
-  translateTo: TranslateLanguageCode;
+  /**
+   * Last used translation pair, so the next translation starts there. null = not chosen
+   * yet: the Translate screen then starts with a pair based on the app language
+   * (services/languageDefaults.ts).
+   */
+  translateFrom: TranslateLanguageCode | null;
+  translateTo: TranslateLanguageCode | null;
   /** true once the welcome slides were finished or skipped. */
   onboardingDone: boolean;
   /** Ask for fingerprint / screen lock when the app opens or returns after a while. */
@@ -46,8 +50,8 @@ export const useSettingsStore = create<SettingsState>()(
       documentSort: 'updated',
       themeMode: 'light',
       libraryView: 'grid',
-      translateFrom: 'de',
-      translateTo: 'en',
+      translateFrom: null,
+      translateTo: null,
       onboardingDone: false,
       appLock: false,
       setLanguage: (language) => set({ language }),
@@ -61,8 +65,17 @@ export const useSettingsStore = create<SettingsState>()(
     }),
     {
       name: 'owl-settings',
-      version: 1,
+      version: 2,
       storage: createJSONStorage(() => AsyncStorage),
+      // v1 -> v2: the old fixed default pair (German -> English) becomes "not chosen", so it
+      // now follows the app language. A pair the user picked themselves is kept.
+      migrate: (persisted, version) => {
+        const saved = (persisted ?? {}) as Partial<SettingsState>;
+        if (version < 2 && saved.translateFrom === 'de' && saved.translateTo === 'en') {
+          return { ...saved, translateFrom: null, translateTo: null };
+        }
+        return saved;
+      },
       // Fields missing from older saved data fall back to the defaults above (shallow merge).
       partialize: (s) => ({
         language: s.language,

@@ -14,6 +14,11 @@ const GOOGLE_IOS_URL_SCHEME_FALLBACK = 'com.googleusercontent.apps.owlscanner-no
 // The project's PocketBase server (backend/SETUP.md). EXPO_PUBLIC_API_URL overrides it.
 const DEFAULT_API_URL = 'https://owl.pdfsimpler.com';
 
+// The app's 11 languages (src/i18n/languages.ts ALL_LANGUAGES; a jest test keeps both
+// lists equal). Declared so Android 13+ lists Owl Scanner under per-app language settings
+// and iOS shows the languages in its settings. Simplified Chinese is tagged with its script.
+export const SUPPORTED_LOCALES = ['en', 'de', 'ur', 'es', 'fr', 'pt', 'ru', 'zh-Hans', 'hi', 'ar', 'id'];
+
 const NAVY = '#0E1420';
 const AMBER = '#FFB020';
 
@@ -67,7 +72,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-dev-client',
     'expo-sqlite',
     'expo-sharing',
-    'expo-localization',
+    [
+      'expo-localization',
+      {
+        supportedLocales: SUPPORTED_LOCALES,
+        // Arabic and Urdu: let the native layout mirror (the app switches it at runtime).
+        supportsRTL: true,
+      },
+    ],
     'expo-status-bar',
     'expo-secure-store',
     'expo-web-browser',

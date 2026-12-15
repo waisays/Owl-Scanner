@@ -10,26 +10,17 @@ import type { TextRecognitionResult } from '@react-native-ml-kit/text-recognitio
 import i18n from '../i18n';
 import { getTextRecognition, isOcrAvailable as isMlKitAvailable } from '../native/ocr';
 import { AppError } from '../utils/errors';
-import {
-  isTesseractAvailable,
-  recognizeWithTesseract,
-  TESSERACT_LANG,
-  type OcrLanguage,
-} from './tesseract';
+import { ocrLanguagesFor } from './languageDefaults';
+import { isTesseractAvailable, recognizeWithTesseract, type OcrLanguage } from './tesseract';
 
 export type { OcrLanguage };
 
 /** Languages ML Kit's on-device Latin model reads. */
-const LATIN: readonly OcrLanguage[] = ['en', 'de', 'tr', 'ro', 'id'];
+const LATIN: readonly OcrLanguage[] = ['en', 'de', 'tr', 'ro', 'id', 'es', 'fr', 'pt'];
 
-const isOcrLanguage = (code: string): code is OcrLanguage => code in TESSERACT_LANG;
-
-/** Default reading languages: English and German plus the app language. */
+/** Default reading languages: English and German plus the app language (languageDefaults.ts). */
 export function defaultOcrLanguages(): OcrLanguage[] {
-  const app = i18n.language;
-  const langs: OcrLanguage[] = ['en', 'de'];
-  if (isOcrLanguage(app) && !langs.includes(app)) langs.push(app);
-  return langs;
+  return ocrLanguagesFor(i18n.language);
 }
 
 /** Some engine can read text here (false only in the web preview). */

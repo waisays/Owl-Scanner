@@ -7,8 +7,9 @@
 import { File } from 'expo-file-system';
 import { AppError } from '../utils/errors';
 import { isWeb } from '../utils/runtime';
+import type { OcrLanguageCode } from './languageDefaults';
 
-/** Tesseract language codes for the app's OCR languages. */
+/** Tesseract traineddata name per reading language (each downloaded on first use). */
 export const TESSERACT_LANG = {
   en: 'eng',
   de: 'deu',
@@ -18,7 +19,12 @@ export const TESSERACT_LANG = {
   tr: 'tur',
   ro: 'ron',
   id: 'ind',
-} as const;
+  es: 'spa',
+  fr: 'fra',
+  pt: 'por',
+  ru: 'rus',
+  zh: 'chi_sim',
+} as const satisfies Record<OcrLanguageCode, string>;
 
 export type OcrLanguage = keyof typeof TESSERACT_LANG;
 

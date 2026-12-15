@@ -213,7 +213,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
 - [x] A3 Layout: full RTL for ar/ur (icons, chevrons, alignment, swipes, tab bar, carousels,
       editor toolbars), font fallback for Devanagari/Arabic/Cyrillic/CJK, long words wrap,
       dates/numbers/sizes/prices via Intl with the active locale
-- [ ] A4 app.config.ts declares all 11 locales (expo-localization supportedLocales); OCR
+- [x] A4 app.config.ts declares all 11 locales (expo-localization supportedLocales); OCR
       default language and translation target follow the app language
 - [ ] A5 jest: missing/extra/empty keys fail; locale matching tests; docs/TRANSLATION_REVIEW.md
 
@@ -252,6 +252,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A4: app.config.ts declares the 11 locales (expo-localization supportedLocales, zh-Hans,
+  supportsRTL) for Android 13+ per-app language and iOS settings. OCR reads en + de + app
+  language, now also es/fr/pt (ML Kit Latin) and ru/zh (Tesseract rus/chi_sim); translation
+  starts with "English -> app language" until the user picks a pair (settings v2 migrates the
+  old fixed de->en default); Indonesian added to the translator. src/services/languageDefaults.ts
+  + tests. Needs a new dev build for the locale declarations. Next: A5.
 - A3 part 2: all 11 languages now really registered in i18next (only en/de/ur/es were, the
   others were imported but unused). Header, back arrow and push animation follow the language
   direction (NavigationContainer `direction`); page viewer swipes in reading direction

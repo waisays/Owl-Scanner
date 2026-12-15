@@ -17,6 +17,7 @@ import { FullAppCard } from '../../components/FullAppCard';
 import { Screen } from '../../components/Screen';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
+import { defaultTranslatePair } from '../../services/languageDefaults';
 import {
   isRtlLanguage,
   isTranslateAvailable,
@@ -34,9 +35,11 @@ type Picker = 'from' | 'to' | null;
 export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Translate'>) {
   const styles = useStyles();
   const { text } = route.params;
-  const { t } = useTranslation();
-  const from = useSettingsStore((s) => s.translateFrom);
-  const to = useSettingsStore((s) => s.translateTo);
+  const { t, i18n } = useTranslation();
+  // Until the user picks a pair, translate into the app language (see languageDefaults.ts).
+  const fallbackPair = defaultTranslatePair(i18n.language, TRANSLATE_LANGUAGES);
+  const from = useSettingsStore((s) => s.translateFrom) ?? fallbackPair.from;
+  const to = useSettingsStore((s) => s.translateTo) ?? fallbackPair.to;
   const setPair = useSettingsStore((s) => s.setTranslatePair);
   const [picker, setPicker] = useState<Picker>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);

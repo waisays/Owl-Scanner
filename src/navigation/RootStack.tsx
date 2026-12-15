@@ -11,6 +11,7 @@ import {
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import { useLayoutDirection } from '../i18n/direction';
+import { useCloudSync } from '../services/sync';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
 import { PageEditorScreen } from '../screens/document/PageEditorScreen';
 import { ReadTextScreen } from '../screens/document/ReadTextScreen';
@@ -59,6 +60,8 @@ export function RootStack() {
   // The header (title, back arrow, header buttons) and the push animation follow the
   // language direction, so Arabic and Urdu read right to left without a restart.
   const direction = useLayoutDirection();
+  // The main app is only shown when signed in, so the cloud copy uploads from here.
+  useCloudSync();
   return (
     <NavigationContainer
       theme={navigationTheme()}

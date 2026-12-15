@@ -763,6 +763,12 @@
     "logout": "Abmelden",
     "deleteTitle": "Konto löschen",
     "deleteBody": "Löscht dein Konto und seine Daten auf dem Server sowie alle Dokumente auf diesem Handy.",
-    "localHint": "Deine Scans sind auf diesem Handy gespeichert. Tippe, um dein Konto zu verwalten."
+    "localHint": "Deine Scans sind auf diesem Handy gespeichert. Tippe, um dein Konto zu verwalten.",
+    "cloudCopy": "Cloud-Kopie",
+    "cloudCopyHint": "Namen und erkannter Text deiner Dokumente werden in deinem Konto gesichert. Seitenbilder und Tresor-Dokumente bleiben auf diesem Handy.",
+    "cloudUpToDate": "Aktuell",
+    "cloudWaiting": "Warten auf Upload: {{n}}",
+    "cloudRetrying": "Upload fehlgeschlagen bei {{n}}, neuer Versuch erfolgt automatisch",
+    "syncNow": "Jetzt hochladen"
   }
 }

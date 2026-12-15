@@ -749,6 +749,12 @@
     "logout": "Keluar",
     "deleteTitle": "Hapus akun",
     "deleteBody": "Menghapus akun dan datanya di server, serta semua dokumen di ponsel ini.",
-    "localHint": "Hasil pindaian tersimpan di ponsel ini. Ketuk untuk mengelola akun."
+    "localHint": "Hasil pindaian tersimpan di ponsel ini. Ketuk untuk mengelola akun.",
+    "cloudCopy": "Salinan cloud",
+    "cloudCopyHint": "Nama dan teks yang dikenali dari dokumenmu dicadangkan ke akunmu. Gambar halaman dan dokumen Brankas tetap di ponsel ini.",
+    "cloudUpToDate": "Sudah terbaru",
+    "cloudWaiting": "Menunggu diunggah: {{n}}",
+    "cloudRetrying": "Gagal mengunggah {{n}}, akan dicoba lagi otomatis",
+    "syncNow": "Unggah sekarang"
   }
 }

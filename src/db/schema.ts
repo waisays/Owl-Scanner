@@ -64,4 +64,17 @@ export const MIGRATIONS: readonly string[] = [
   ALTER TABLE documents ADD COLUMN trashed_at TEXT;
   CREATE INDEX IF NOT EXISTS idx_documents_trashed ON documents(trashed_at);
   `,
+
+  // v4: cloud copy of document details (title, kind, page count, recognised text) on the
+  // Owl Scanner server. Every change that matters for the copy raises sync_rev; a document
+  // is waiting while sync_rev > synced_rev. Failed uploads wait sync_next_at (growing pause).
+  // Existing documents start as waiting (sync_rev 1 > synced_rev 0).
+  `
+  ALTER TABLE documents ADD COLUMN remote_id TEXT;
+  ALTER TABLE documents ADD COLUMN sync_rev INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE documents ADD COLUMN synced_rev INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE documents ADD COLUMN sync_attempts INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE documents ADD COLUMN sync_next_at TEXT;
+  ALTER TABLE documents ADD COLUMN sync_error TEXT;
+  `,
 ];

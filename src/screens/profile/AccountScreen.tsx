@@ -3,6 +3,8 @@
 // password, log out, and delete account. Deleting asks for the password, deletes the
 // account on the server (documents, usage and entitlements go with it by cascade), then
 // removes every local document and folder and ends the session.
+// The cloud copy card shows how many documents still wait for upload (services/sync.ts)
+// and offers an immediate upload.
 import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -14,9 +16,11 @@ import { Screen } from '../../components/Screen';
 import { TextField } from '../../components/TextField';
 import { PRO_PLAN_NAME } from '../../config/plans';
 import { wipeLibrary } from '../../db/documents';
+import { getSyncCounts, type SyncCounts } from '../../db/sync';
 import type { RootStackScreenProps } from '../../navigation/types';
 import * as auth from '../../services/auth';
 import { successFeedback } from '../../services/haptics';
+import { syncNow } from '../../services/sync';
 import { useAuthStore } from '../../store/authStore';
 import { useCodeHistoryStore } from '../../store/codeHistoryStore';
 import { useLibraryStore } from '../../store/libraryStore';
@@ -42,6 +46,22 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
   const [password, setPassword] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [syncCounts, setSyncCounts] = useState<SyncCounts | null>(null);
+  const [syncing, setSyncing] = useState(false);
+
+  const loadSyncCounts = useCallback(() => {
+    getSyncCounts()
+      .then(setSyncCounts)
+      .catch((e: unknown) => logError('account.syncCounts', e));
+  }, []);
+  useFocusEffect(loadSyncCounts);
+
+  const uploadNow = async () => {
+    setSyncing(true);
+    await syncNow(); // never rejects; failures stay queued and retry by themselves
+    setSyncing(false);
+    loadSyncCounts();
+  };
 
   // Tasks left today: best effort, silently skipped offline or without the server hook.
   useFocusEffect(
@@ -185,6 +205,27 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
               </AppText>
             ) : null}
           </View>
+        </View>
+      </Card>
+
+      <Card>
+        <View style={styles.gap}>
+          <AppText variant="subheading">{t('account.cloudCopy')}</AppText>
+          <AppText variant="caption" color="textMuted">
+            {t('account.cloudCopyHint')}
+          </AppText>
+          {syncCounts ? (
+            <AppText color={syncCounts.failing > 0 ? 'accent' : 'text'}>
+              {syncCounts.pending === 0
+                ? t('account.cloudUpToDate')
+                : syncCounts.failing > 0
+                  ? t('account.cloudRetrying', { n: formatNumber(syncCounts.failing) })
+                  : t('account.cloudWaiting', { n: formatNumber(syncCounts.pending) })}
+            </AppText>
+          ) : null}
+          {syncCounts && syncCounts.pending > 0 ? (
+            <Button title={t('account.syncNow')} variant="secondary" loading={syncing} onPress={() => void uploadNow()} />
+          ) : null}
         </View>
       </Card>
 

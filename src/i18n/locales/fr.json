@@ -777,6 +777,12 @@
     "logout": "Se déconnecter",
     "deleteTitle": "Supprimer le compte",
     "deleteBody": "Supprime ton compte et ses données sur le serveur, ainsi que tous les documents de ce téléphone.",
-    "localHint": "Tes scans sont enregistrés sur ce téléphone. Appuie pour gérer ton compte."
+    "localHint": "Tes scans sont enregistrés sur ce téléphone. Appuie pour gérer ton compte.",
+    "cloudCopy": "Copie dans le cloud",
+    "cloudCopyHint": "Les noms et le texte reconnu de tes documents sont sauvegardés dans ton compte. Les images des pages et les documents du Coffre restent sur ce téléphone.",
+    "cloudUpToDate": "À jour",
+    "cloudWaiting": "En attente d’envoi : {{n}}",
+    "cloudRetrying": "Échec de l’envoi pour {{n}}, nouvel essai automatique",
+    "syncNow": "Envoyer maintenant"
   }
 }

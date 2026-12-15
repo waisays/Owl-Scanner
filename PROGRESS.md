@@ -224,7 +224,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       privacy, 16+), login, forgot password, verification + resend, logout, profile (name,
       email, plan, tasks left today), change password, delete account (password confirm;
       server data, local data, session)
-- [ ] B3 Session in expo-secure-store, auto refresh, offline after first login, sync queue
+- [x] B3 Session in expo-secure-store, auto refresh, offline after first login, sync queue
       retries; invalid session -> login without losing local documents; translated errors,
       login rate limit, no secrets in logs
 
@@ -252,6 +252,13 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- B3 sync queue: cloud copy of document details (title, kind, page count, recognised text;
+  never page images or Vault documents) to PocketBase `documents`. SQLite v4 (remote_id,
+  sync_rev/synced_rev, attempts, next_at, error); every relevant write raises sync_rev.
+  services/syncEngine.ts (tested): create/update/delete, 404 handling, pauses 30 s doubling
+  to 6 h, stop on offline/server/rate limit, token refresh on auth; services/sync.ts runs at
+  start, on foreground and every minute; account change re-uploads. Account screen: cloud
+  copy status + "Upload now". B3 done except Google sign-in (B2, needs the user).
 - A5: __tests__/locales.test.ts (all 11 files: missing/extra/empty keys, plural forms per
   Intl.PluralRules, placeholders, i18next registration + runtime switch),
   __tests__/languages.test.ts (locale matching), docs/TRANSLATION_REVIEW.md (review status

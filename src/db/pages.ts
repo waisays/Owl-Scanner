@@ -85,7 +85,7 @@ async function insertPagesTx(
 /** Recounts live pages and stores the count on the document. */
 async function syncPageCountTx(db: SQLite.SQLiteDatabase, documentId: string, now: string) {
   await db.runAsync(
-    `UPDATE documents SET updated_at = ?, page_count = (
+    `UPDATE documents SET updated_at = ?, sync_rev = sync_rev + 1, page_count = (
        SELECT COUNT(*) FROM pages WHERE document_id = ? AND deleted_at IS NULL
      ) WHERE id = ?`,
     now,
@@ -157,7 +157,8 @@ export const reorderPages = (documentId: string, orderedIds: string[]): Promise<
           documentId,
         );
       }
-      await db.runAsync('UPDATE documents SET updated_at = ? WHERE id = ?', now, documentId);
+      // Page order changes the order of the text in the cloud copy.
+      await db.runAsync('UPDATE documents SET updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?', now, documentId);
     });
   });
 
@@ -212,7 +213,10 @@ export const updatePageImage = (
         now,
         pageId,
       );
-      if (row) await db.runAsync('UPDATE documents SET updated_at = ? WHERE id = ?', now, row.document_id);
+      if (row) {
+        // The page's text was cleared, so the cloud copy's text changes too.
+        await db.runAsync('UPDATE documents SET updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?', now, row.document_id);
+      }
     });
   });
 
@@ -230,10 +234,12 @@ export const getPage = (pageId: string): Promise<Page | null> =>
 export const setPageText = (pageId: string, text: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
-    await db.runAsync(
-      'UPDATE pages SET ocr_text = ?, updated_at = ? WHERE id = ?',
-      text,
-      nowIso(),
-      pageId,
-    );
+    await db.withTransactionAsync(async () => {
+      await db.runAsync('UPDATE pages SET ocr_text = ?, updated_at = ? WHERE id = ?', text, nowIso(), pageId);
+      // The text is part of the document's cloud copy (searchable there too).
+      await db.runAsync(
+        'UPDATE documents SET sync_rev = sync_rev + 1 WHERE id = (SELECT document_id FROM pages WHERE id = ?)',
+        pageId,
+      );
+    });
   });

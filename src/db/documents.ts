@@ -144,7 +144,7 @@ export const renameDocument = (id: string, title: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
     await db.runAsync(
-      'UPDATE documents SET title = ?, updated_at = ? WHERE id = ?',
+      'UPDATE documents SET title = ?, updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?',
       title.trim(),
       nowIso(),
       id,
@@ -166,7 +166,7 @@ export const moveDocument = (id: string, folderId: string | null): Promise<void>
 export const setLocked = (id: string, locked: boolean): Promise<void> =>
   guard(async () => {
     const db = await getDb();
-    await db.runAsync('UPDATE documents SET is_locked = ? WHERE id = ?', locked ? 1 : 0, id);
+    await db.runAsync('UPDATE documents SET is_locked = ?, sync_rev = sync_rev + 1 WHERE id = ?', locked ? 1 : 0, id);
   });
 
 /** Documents in the Vault, most recently changed first. */
@@ -190,7 +190,7 @@ export const trashDocuments = (ids: readonly string[]): Promise<void> =>
     const now = nowIso();
     await db.withTransactionAsync(async () => {
       for (const id of ids) {
-        await db.runAsync('UPDATE documents SET trashed_at = ? WHERE id = ? AND deleted_at IS NULL', now, id);
+        await db.runAsync('UPDATE documents SET trashed_at = ?, sync_rev = sync_rev + 1 WHERE id = ? AND deleted_at IS NULL', now, id);
       }
     });
   });
@@ -205,7 +205,7 @@ export const restoreDocuments = (ids: readonly string[]): Promise<void> =>
       for (const id of ids) {
         // Its folder may have been deleted meanwhile: then it returns to the library root.
         await db.runAsync(
-          `UPDATE documents SET trashed_at = NULL, updated_at = ?,
+          `UPDATE documents SET trashed_at = NULL, updated_at = ?, sync_rev = sync_rev + 1,
              folder_id = CASE WHEN folder_id IN (SELECT id FROM folders WHERE deleted_at IS NULL) THEN folder_id ELSE NULL END
            WHERE id = ?`,
           now,
@@ -245,7 +245,7 @@ export const deleteDocument = (id: string): Promise<void> =>
     await db.withTransactionAsync(async () => {
       await db.runAsync('UPDATE pages SET deleted_at = ? WHERE document_id = ?', now, id);
       await db.runAsync(
-        'UPDATE documents SET deleted_at = ?, updated_at = ? WHERE id = ?',
+        'UPDATE documents SET deleted_at = ?, updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?',
         now,
         now,
         id,
@@ -300,7 +300,7 @@ export const deleteDocuments = (ids: readonly string[]): Promise<void> =>
       for (const id of ids) {
         await db.runAsync('UPDATE pages SET deleted_at = ? WHERE document_id = ?', now, id);
         await db.runAsync(
-          'UPDATE documents SET deleted_at = ?, updated_at = ? WHERE id = ?',
+          'UPDATE documents SET deleted_at = ?, updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?',
           now,
           now,
           id,

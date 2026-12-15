@@ -763,6 +763,12 @@
     "logout": "Log out",
     "deleteTitle": "Delete account",
     "deleteBody": "Deletes your account and its data on the server, and every document on this phone.",
-    "localHint": "Your scans are stored on this phone. Tap to manage your account."
+    "localHint": "Your scans are stored on this phone. Tap to manage your account.",
+    "cloudCopy": "Cloud copy",
+    "cloudCopyHint": "Names and recognised text of your documents are backed up to your account. Page images and Vault documents stay on this phone.",
+    "cloudUpToDate": "Up to date",
+    "cloudWaiting": "Waiting to upload: {{n}}",
+    "cloudRetrying": "Upload failed for {{n}}, trying again automatically",
+    "syncNow": "Upload now"
   }
 }

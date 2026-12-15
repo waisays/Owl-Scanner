@@ -777,6 +777,12 @@
     "logout": "Sair",
     "deleteTitle": "Excluir conta",
     "deleteBody": "Exclui sua conta e os dados dela no servidor, e todos os documentos deste celular.",
-    "localHint": "Seus scans ficam salvos neste celular. Toque para gerenciar sua conta."
+    "localHint": "Seus scans ficam salvos neste celular. Toque para gerenciar sua conta.",
+    "cloudCopy": "Cópia na nuvem",
+    "cloudCopyHint": "Os nomes e o texto reconhecido dos seus documentos são salvos na sua conta. As imagens das páginas e os documentos do Cofre ficam neste telefone.",
+    "cloudUpToDate": "Atualizado",
+    "cloudWaiting": "Aguardando envio: {{n}}",
+    "cloudRetrying": "Falha no envio de {{n}}, nova tentativa automática",
+    "syncNow": "Enviar agora"
   }
 }

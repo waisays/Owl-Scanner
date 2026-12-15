@@ -777,6 +777,12 @@
     "logout": "Cerrar sesión",
     "deleteTitle": "Eliminar cuenta",
     "deleteBody": "Elimina tu cuenta y sus datos del servidor, y todos los documentos de este teléfono.",
-    "localHint": "Tus escaneos están guardados en este teléfono. Toca para gestionar tu cuenta."
+    "localHint": "Tus escaneos están guardados en este teléfono. Toca para gestionar tu cuenta.",
+    "cloudCopy": "Copia en la nube",
+    "cloudCopyHint": "Los nombres y el texto reconocido de tus documentos se guardan en tu cuenta. Las imágenes de las páginas y los documentos de la Caja fuerte se quedan en este teléfono.",
+    "cloudUpToDate": "Al día",
+    "cloudWaiting": "Pendientes de subir: {{n}}",
+    "cloudRetrying": "Falló la subida de {{n}}, se reintentará automáticamente",
+    "syncNow": "Subir ahora"
   }
 }

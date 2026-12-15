@@ -749,6 +749,12 @@
     "logout": "退出登录",
     "deleteTitle": "删除账号",
     "deleteBody": "删除你在服务器上的账号及数据，以及这部手机上的所有文档。",
-    "localHint": "你的扫描件保存在这部手机上。点按以管理账号。"
+    "localHint": "你的扫描件保存在这部手机上。点按以管理账号。",
+    "cloudCopy": "云端副本",
+    "cloudCopyHint": "文档名称和识别出的文字会备份到你的账户。页面图片和保险箱中的文档只保存在这部手机上。",
+    "cloudUpToDate": "已是最新",
+    "cloudWaiting": "等待上传：{{n}}",
+    "cloudRetrying": "{{n}} 个上传失败，将自动重试",
+    "syncNow": "立即上传"
   }
 }

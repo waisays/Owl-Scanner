@@ -6,10 +6,10 @@ own EAS build (native modules).
 
 | Tool | Status | Runs in | Where in code | Notes |
 |---|---|---|---|---|
-| Smart document scan | Working | Full app (ML Kit); Expo Go uses own camera screen | `services/scanner.ts`, `screens/scan/CameraCaptureScreen.tsx` | Expo Go camera has no auto edges; crop afterwards |
+| Smart document scan | Working | Full app (ML Kit); Expo Go uses own camera screen | `services/scanner.ts`, `screens/scan/CameraCaptureScreen.tsx` | Own camera, gallery and file imports: automatic page edges + perspective crop (`services/pageDetect.ts`, `services/autoCrop.ts`), corners adjustable on the review screen; setting "Find page edges" |
 | From photos | Working | Expo Go + full app | `hooks/useCaptureFlow.ts` | |
 | Import files (PDF, images) | Working | Expo Go + full app | `services/storage.ts` (`importPdf`) | Word import: not yet |
-| Crop / perspective / rotate / resize | Working | Expo Go + full app | `screens/document/PageEditorScreen.tsx`, `services/imageFilters.ts` | No auto edge re-detection in crop yet |
+| Crop / perspective / rotate / resize | Working | Expo Go + full app | `screens/document/PageEditorScreen.tsx`, `services/imageFilters.ts` | "Find edges" places the corners automatically (pure TypeScript detector) |
 | Looks (filters) | Working | Expo Go + full app | `services/imageFilters.ts` (Skia) | |
 | Markup: pen, eraser, text, watermark | Working | Expo Go + full app | `components/editor/MarkupOverlay.tsx` | Eraser paints paper white |
 | Read text (OCR) | Working | Full app (ML Kit Latin: en, de, es, fr, pt, tr, ro, id) + Tesseract (Expo Go; ur, ar, hi, ru, zh) | `services/ocr.ts`, `services/tesseract.ts`, `services/languageDefaults.ts` | Reads English + German + the app language; Tesseract downloads engine + language data once (internet) |

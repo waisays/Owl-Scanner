@@ -815,5 +815,23 @@
     "vatId": "NIF-IVA",
     "detailsMissing": "Los datos de la empresa aún no están completos. Se añadirán antes de publicar la app.",
     "openFailed": "No se pudo abrir la página."
+  },
+  "autocrop": {
+    "progress": "Preparando y enderezando {{done}} de {{total}}",
+    "found": "Bordes encontrados",
+    "check": "Revisa las esquinas",
+    "none": "No se encontraron bordes",
+    "manual": "Tus esquinas",
+    "adjust": "Ajustar esquinas",
+    "title": "Esquinas de la página",
+    "hint": "Arrastra las cuatro esquinas a los bordes de la página. Se endereza al aplicar.",
+    "detect": "Buscar bordes",
+    "wholePhoto": "Foto completa",
+    "apply": "Aplicar esquinas",
+    "notFound": "No se encontraron los bordes de la página. Coloca las esquinas a mano.",
+    "detecting": "Buscando los bordes de la página…",
+    "setting": "Buscar bordes de página",
+    "settingHint": "Endereza fotos e importaciones automáticamente. Siempre puedes ajustar las esquinas.",
+    "missing": "Esta página ya no forma parte del escaneo."
   }
 }

@@ -40,6 +40,8 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
   const setLanguage = useSettingsStore((s) => s.setLanguage);
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);
+  const autoCrop = useSettingsStore((s) => s.autoCrop);
+  const setAutoCrop = useSettingsStore((s) => s.setAutoCrop);
   const themeMode = useSettingsStore((s) => s.themeMode);
   const appLock = useSettingsStore((s) => s.appLock);
   const devSimulatePro = useSettingsStore((s) => s.devSimulatePro);
@@ -164,6 +166,20 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
               onValueChange={setHapticsEnabled}
               trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
               thumbColor={hapticsEnabled ? colors.accent : colors.textMuted}
+            />
+          }
+        />
+        <ListItem
+          icon="crop"
+          iconColor="accent"
+          title={t('autocrop.setting')}
+          subtitle={t('autocrop.settingHint')}
+          trailing={
+            <Switch
+              value={autoCrop}
+              onValueChange={setAutoCrop}
+              trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
+              thumbColor={autoCrop ? colors.accent : colors.textMuted}
             />
           }
         />

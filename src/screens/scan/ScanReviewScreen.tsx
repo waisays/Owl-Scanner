@@ -1,6 +1,8 @@
 // ScanReviewScreen.tsx - Shows the pages of the current scan draft before they are saved.
 // Each page can be moved earlier/later, retaken (one-page scan) or removed; more pages can
-// be scanned or picked from the gallery. Saving creates a new document (name + target
+// be scanned or picked from the gallery. Photos that went through automatic page detection
+// show what happened (edges found / check the corners / no edges) and every page can open
+// the corner adjust screen (DraftCrop). Saving creates a new document (name + target
 // folder) or appends the pages to the document the draft was started from.
 // Leaving with unsaved pages asks for confirmation (hardware back, swipe or header back).
 import { useEffect, useState } from 'react';
@@ -14,11 +16,13 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
 import { Chip } from '../../components/Chip';
+import { Icon, type IconName } from '../../components/Icon';
 import { EmptyState } from '../../components/EmptyState';
 import { ListItem } from '../../components/ListItem';
 import { Screen } from '../../components/Screen';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { cropBadge, type CropBadge } from '../../services/autoCrop';
 import { successFeedback } from '../../services/haptics';
 import { appendDraftToDocument, saveDraftAsDocument } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
@@ -29,6 +33,14 @@ import { colors, radii, spacing, typography, makeStyles } from '../../theme';
 import { formatDateTime } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 import { useUsageStore } from '../../store/usageStore';
+
+/** Icon, colour and text of each framing badge. */
+const BADGES: Record<CropBadge, { icon: IconName; color: 'secondary' | 'accent' | 'textMuted'; label: `autocrop.${CropBadge}` }> = {
+  found: { icon: 'check', color: 'secondary', label: 'autocrop.found' },
+  check: { icon: 'info', color: 'accent', label: 'autocrop.check' },
+  none: { icon: 'crop', color: 'textMuted', label: 'autocrop.none' },
+  manual: { icon: 'edit', color: 'secondary', label: 'autocrop.manual' },
+};
 
 /** Folder picker keys: a folder id, or ROOT_KEY for the library root. */
 const ROOT_KEY = '__root__';
@@ -135,12 +147,25 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
       {pages.length === 0 ? (
         <EmptyState title={t('review.title')} body={t('review.empty')} />
       ) : (
-        pages.map((page, index) => (
+        pages.map((page, index) => {
+          const badge = cropBadge(page);
+          const info = badge ? BADGES[badge] : null;
+          return (
           <Animated.View key={page.id} entering={FadeInDown.duration(300)} layout={LinearTransition}>
             <Card style={styles.pageCard}>
-              <AppText variant="caption" color="textMuted">
-                {t('review.pageOf', { current: index + 1, total: pages.length })}
-              </AppText>
+              <View style={styles.headerRow}>
+                <AppText variant="caption" color="textMuted" style={styles.flexText}>
+                  {t('review.pageOf', { current: index + 1, total: pages.length })}
+                </AppText>
+                {info ? (
+                  <View style={styles.badge}>
+                    <Icon name={info.icon} size={14} color={colors[info.color]} />
+                    <AppText variant="caption" color={info.color}>
+                      {t(info.label)}
+                    </AppText>
+                  </View>
+                ) : null}
+              </View>
               <Image
                 source={{ uri: page.uri }}
                 resizeMode="contain"
@@ -160,6 +185,12 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
                   disabled={index === pages.length - 1}
                   onPress={() => useScanDraftStore.getState().move(page.id, 1)}
                 />
+                <Chip
+                  label={t('autocrop.adjust')}
+                  icon="crop"
+                  color={badge === 'check' || badge === 'none' ? 'accent' : 'text'}
+                  onPress={() => navigation.navigate('DraftCrop', { pageId: page.id })}
+                />
                 <Chip label={t('review.retake')} icon="scanFrame" color="accent" onPress={() => void retake(page)} />
                 <Chip
                   label={t('review.remove')}
@@ -170,7 +201,8 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
               </View>
             </Card>
           </Animated.View>
-        ))
+          );
+        })
       )}
 
       <View style={styles.row}>
@@ -236,6 +268,17 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
 
 const useStyles = makeStyles(() => ({
   pageCard: { gap: spacing.md },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  flexText: { flex: 1 },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xxs,
+    borderRadius: radii.pill,
+    backgroundColor: colors.surfaceRaised,
+  },
   preview: {
     width: '100%',
     maxHeight: 420,

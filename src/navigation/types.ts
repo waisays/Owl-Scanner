@@ -19,6 +19,8 @@ export type RootStackParamList = {
   ScanReview: undefined;
   /** expo-camera multi-shot capture (fallback when the ML Kit scanner is missing). */
   CameraCapture: { folderId?: string | null; documentId?: string | null } | undefined;
+  /** Manual corner adjust for one scan-draft page (fallback for automatic page detection). */
+  DraftCrop: { pageId: string };
   Document: { documentId: string };
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };

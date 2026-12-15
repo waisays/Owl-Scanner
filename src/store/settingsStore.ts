@@ -32,6 +32,8 @@ type SettingsState = {
   onboardingDone: boolean;
   /** Ask for fingerprint / screen lock when the app opens or returns after a while. */
   appLock: boolean;
+  /** Find and straighten the page in photos taken with our camera or imported (not ML Kit scans). */
+  autoCrop: boolean;
   /** Development builds only: act as Owl Pro without buying (ignored in release builds). */
   devSimulatePro: boolean;
   setLanguage: (language: Language | null) => void;
@@ -43,6 +45,7 @@ type SettingsState = {
   finishOnboarding: () => void;
   setAppLock: (enabled: boolean) => void;
   setDevSimulatePro: (enabled: boolean) => void;
+  setAutoCrop: (enabled: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -58,6 +61,7 @@ export const useSettingsStore = create<SettingsState>()(
       onboardingDone: false,
       appLock: false,
       devSimulatePro: false,
+      autoCrop: true,
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
@@ -67,6 +71,7 @@ export const useSettingsStore = create<SettingsState>()(
       finishOnboarding: () => set({ onboardingDone: true }),
       setAppLock: (appLock) => set({ appLock }),
       setDevSimulatePro: (devSimulatePro) => set({ devSimulatePro }),
+      setAutoCrop: (autoCrop) => set({ autoCrop }),
     }),
     {
       name: 'owl-settings',
@@ -93,6 +98,7 @@ export const useSettingsStore = create<SettingsState>()(
         onboardingDone: s.onboardingDone,
         appLock: s.appLock,
         devSimulatePro: s.devSimulatePro,
+        autoCrop: s.autoCrop,
       }),
     },
   ),

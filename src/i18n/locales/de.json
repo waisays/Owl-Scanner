@@ -801,5 +801,23 @@
     "vatId": "USt-IdNr.",
     "detailsMissing": "Die Firmenangaben sind noch nicht vollständig. Sie werden vor der Veröffentlichung ergänzt.",
     "openFailed": "Die Seite konnte nicht geöffnet werden."
+  },
+  "autocrop": {
+    "progress": "Seiten werden vorbereitet und begradigt: {{done}} von {{total}}",
+    "found": "Kanten erkannt",
+    "check": "Ecken prüfen",
+    "none": "Keine Kanten erkannt",
+    "manual": "Eigene Ecken",
+    "adjust": "Ecken anpassen",
+    "title": "Seitenecken",
+    "hint": "Zieh die vier Ecken auf die Kanten der Seite. Beim Übernehmen wird sie begradigt.",
+    "detect": "Kanten finden",
+    "wholePhoto": "Ganzes Foto",
+    "apply": "Ecken übernehmen",
+    "notFound": "Keine Seitenkanten gefunden. Setz die Ecken von Hand.",
+    "detecting": "Seitenkanten werden gesucht…",
+    "setting": "Seitenkanten finden",
+    "settingHint": "Fotos und Importe automatisch begradigen. Die Ecken kannst du jederzeit anpassen.",
+    "missing": "Diese Seite gehört nicht mehr zum Scan."
   }
 }

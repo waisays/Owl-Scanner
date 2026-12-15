@@ -1,6 +1,7 @@
 // models.ts - Domain types shared by the database, stores and screens.
 // Timestamps are ISO-8601 strings. `deletedAt` marks soft deletes so sync can
 // propagate removals to the cloud later.
+import type { Quad } from './editor';
 
 export type Folder = {
   id: string;
@@ -56,10 +57,30 @@ export type LibraryStats = {
   folders: number;
 };
 
+/**
+ * How a draft page was framed (see services/autoCrop.ts):
+ *   auto   = page edges were found and the photo was straightened automatically
+ *   manual = the user placed the corners
+ *   none   = no edges found (or detection turned off): the whole photo is used
+ */
+export type DraftCropSource = 'auto' | 'manual' | 'none';
+
+export type DraftCrop = {
+  /** The photo before cropping; kept until the draft is saved so corners can be changed. */
+  original: { uri: string; width: number; height: number };
+  /** Corners in `original` pixels (TL, TR, BR, BL); null = the whole photo. */
+  quad: Quad | null;
+  source: DraftCropSource;
+  /** Detection confidence 0..1 (0 for manual / none). */
+  confidence: number;
+};
+
 /** A page that is captured but not saved yet (lives in the scan draft). */
 export type DraftPage = {
   id: string;
   uri: string;
   width: number;
   height: number;
+  /** Only for photos taken with our camera or imported from the gallery / files. */
+  crop?: DraftCrop;
 };

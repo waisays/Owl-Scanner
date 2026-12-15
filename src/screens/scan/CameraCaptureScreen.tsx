@@ -1,7 +1,8 @@
 // CameraCaptureScreen.tsx - Simple multi-page camera built on expo-camera. Used when the
 // ML Kit document scanner is not available (Expo Go, or phones without Google Play
 // services). Take as many shots as needed, then "Done" prepares them as draft pages and
-// opens the review screen; edges can be straightened afterwards in the page editor (Crop).
+// opens the review screen. Page edges are found and straightened automatically (setting
+// "Find page edges"); corners can be adjusted on the review screen.
 import { useEffect, useRef, useState } from 'react';
 import { Image, ScrollView, View } from 'react-native';
 import { CameraView } from 'expo-camera';
@@ -15,8 +16,9 @@ import { Icon } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { strongFeedback } from '../../services/haptics';
-import { normalizeImages } from '../../services/storage';
+import { prepareDraftPages } from '../../services/autoCrop';
 import { useScanDraftStore } from '../../store/scanDraftStore';
+import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import { colors, makeStyles, radii, spacing } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
@@ -65,7 +67,10 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
       const draft = useScanDraftStore.getState();
       draft.begin({ folderId: route.params?.folderId ?? null, documentId: route.params?.documentId ?? null });
       setBusyMessage(t('scan.working'));
-      const pages = await normalizeImages(shots, (done, total) => setBusyMessage(t('scan.progress', { done, total })));
+      const autoCrop = useSettingsStore.getState().autoCrop;
+      const pages = await prepareDraftPages(shots, autoCrop, (done, total) =>
+        setBusyMessage(t(autoCrop ? 'autocrop.progress' : 'scan.progress', { done, total })),
+      );
       useScanDraftStore.getState().add(pages);
       navigation.replace('ScanReview');
     } catch (e) {

@@ -1,5 +1,6 @@
 // PageEditorScreen.tsx - Edits one scanned page. Four tools:
-//   - Crop: drag four corners; tilted pages are straightened (Skia perspective warp)
+//   - Crop: drag four corners or let "Find edges" place them (pageDetect); tilted pages
+//     are straightened (Skia perspective warp)
 //   - Turn & size: rotate 90 degrees left/right, shrink to large/medium/small
 //   - Look: page filters (original, crisp, grey, ink, vivid) with a quick preview
 //   - Markup: pen (notes, signatures), eraser (paints paper white), text, watermark
@@ -20,6 +21,7 @@ import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { CropOverlay } from '../../components/editor/CropOverlay';
+import { detectPageInImage } from '../../services/autoCrop';
 import { MarkupOverlay, textSize, type MarkTool } from '../../components/editor/MarkupOverlay';
 import { EmptyState } from '../../components/EmptyState';
 import { Icon, type IconName } from '../../components/Icon';
@@ -364,6 +366,19 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
               {t('editor.cropHint')}
             </AppText>
             <View style={styles.chips}>
+              <Chip
+                label={t('autocrop.detect')}
+                icon="sparkle"
+                color="accent"
+                onPress={() =>
+                  void runBusy('editor.detect', async () => {
+                    if (!working) return;
+                    const found = await detectPageInImage(working);
+                    if (found.found) setQuad(found.quad);
+                    else showToast(t('autocrop.notFound'), 'error');
+                  })
+                }
+              />
               <Chip
                 label={t('editor.cropFull')}
                 icon="crop"

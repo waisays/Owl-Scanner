@@ -58,9 +58,15 @@ export async function normalizeImages(
   return pages;
 }
 
-/** Deletes draft image files (after saving or discarding). */
+/** Every file a draft page owns: its image and, when cropped, the original photo. */
+export function draftPageFiles(page: DraftPage): string[] {
+  const original = page.crop?.original.uri;
+  return original && original !== page.uri ? [page.uri, original] : [page.uri];
+}
+
+/** Deletes draft image files (after saving or discarding), originals included. */
 export function discardDraftFiles(pages: DraftPage[]): void {
-  pages.forEach((p) => deleteFileQuietly(p.uri));
+  pages.forEach((p) => draftPageFiles(p).forEach(deleteFileQuietly));
 }
 
 /** Writes a small thumbnail JPEG of `imageUri` into the document folder. */

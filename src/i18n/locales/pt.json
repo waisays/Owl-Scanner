@@ -815,5 +815,23 @@
     "vatId": "Nº de IVA",
     "detailsMissing": "Os dados da empresa ainda não estão completos. Eles serão adicionados antes da publicação do app.",
     "openFailed": "Não foi possível abrir a página."
+  },
+  "autocrop": {
+    "progress": "Preparando e endireitando {{done}} de {{total}}",
+    "found": "Bordas encontradas",
+    "check": "Confira os cantos",
+    "none": "Nenhuma borda encontrada",
+    "manual": "Seus cantos",
+    "adjust": "Ajustar cantos",
+    "title": "Cantos da página",
+    "hint": "Arraste os quatro cantos até as bordas da página. Ela é endireitada ao aplicar.",
+    "detect": "Encontrar bordas",
+    "wholePhoto": "Foto inteira",
+    "apply": "Aplicar cantos",
+    "notFound": "Nenhuma borda de página encontrada. Posicione os cantos manualmente.",
+    "detecting": "Procurando as bordas da página…",
+    "setting": "Encontrar bordas da página",
+    "settingHint": "Endireita fotos e importações automaticamente. Você sempre pode ajustar os cantos.",
+    "missing": "Esta página não faz mais parte da digitalização."
   }
 }

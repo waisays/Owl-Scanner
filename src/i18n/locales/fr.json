@@ -815,5 +815,23 @@
     "vatId": "N° de TVA",
     "detailsMissing": "Les informations sur l’entreprise ne sont pas encore complètes. Elles seront ajoutées avant la publication de l’app.",
     "openFailed": "Impossible d’ouvrir la page."
+  },
+  "autocrop": {
+    "progress": "Préparation et redressement : {{done}} sur {{total}}",
+    "found": "Bords trouvés",
+    "check": "Vérifiez les coins",
+    "none": "Aucun bord trouvé",
+    "manual": "Vos coins",
+    "adjust": "Ajuster les coins",
+    "title": "Coins de la page",
+    "hint": "Faites glisser les quatre coins sur les bords de la page. Elle est redressée quand vous appliquez.",
+    "detect": "Trouver les bords",
+    "wholePhoto": "Photo entière",
+    "apply": "Appliquer les coins",
+    "notFound": "Aucun bord de page trouvé. Placez les coins à la main.",
+    "detecting": "Recherche des bords de la page…",
+    "setting": "Trouver les bords de page",
+    "settingHint": "Redresser automatiquement les photos et les imports. Vous pouvez toujours ajuster les coins.",
+    "missing": "Cette page ne fait plus partie du scan."
   }
 }

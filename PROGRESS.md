@@ -172,7 +172,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       pickers; Vault screen (Profile > Vault) opens after a fingerprint / screen-lock check;
       Document More menu: Move to / Remove from Vault. Note: trashed Vault documents are
       listed by title in the Trash.
-- [ ] Scanning modes (edge detect, crop, perspective, batch, book, ID, passport, business
+- [x] Edge detect + auto perspective crop on capture/import, manual corner adjust fallback
+      (pageDetect.ts, autoCrop.ts, DraftCropScreen) - needs a check on real photos
+- [ ] Scanning modes (batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)
 - [ ] QR/barcode; PDF create/merge/split/extract/reorder/rotate/delete; compress,
@@ -258,6 +260,13 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 3 scanning: automatic page edges + perspective crop for our camera, gallery and file
+  imports (services/pageDetect.ts pure TS detector, services/autoCrop.ts: Skia pixels, crop from
+  the kept original, never blocks a capture). Review: badge per page (edges found / check the
+  corners / no edges / your corners) + "Adjust corners" (screens/scan/DraftCropScreen.tsx: Find
+  edges, Whole photo, Apply). Page editor crop: "Find edges". Settings: "Find page edges".
+  11 languages; __tests__/pageDetect.test.ts (12), autoCrop.test.ts (10). Device check needed:
+  detection quality on real photos and speed on slow phones. ML Kit scans unchanged.
 - Phase 6 billing layer: src/services/billing (BillingProvider; RevenueCat for Google Play with
   the PocketBase user id as store user id; Stripe placeholder for a future web version that
   sells nothing). Paywall: store price, Subscribe (cancelled / pending / failed / activated),

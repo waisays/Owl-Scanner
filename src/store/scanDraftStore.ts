@@ -3,7 +3,7 @@
 // new document or appends it to `targetDocumentId`. Draft image files live in the temp
 // draft folder and are deleted when pages are removed or the draft is cleared.
 import { create } from 'zustand';
-import { discardDraftFiles } from '../services/storage';
+import { discardDraftFiles, draftPageFiles } from '../services/storage';
 import type { DraftPage } from '../types/models';
 
 type DraftTarget = { folderId: string | null; documentId: string | null };
@@ -14,6 +14,11 @@ type ScanDraftState = DraftTarget & {
   begin: (target?: Partial<DraftTarget>) => void;
   add: (pages: DraftPage[]) => void;
   replace: (id: string, page: DraftPage) => void;
+  /**
+   * Swaps in a new version of the same page (e.g. new corners). Only files the new
+   * version no longer uses are deleted, so the kept original photo survives.
+   */
+  update: (id: string, page: DraftPage) => void;
   remove: (id: string) => void;
   /** Moves a page by `delta` places (-1 = earlier, +1 = later). */
   move: (id: string, delta: number) => void;
@@ -35,6 +40,14 @@ export const useScanDraftStore = create<ScanDraftState>()((set, get) => ({
   replace: (id, page) => {
     const old = get().pages.find((p) => p.id === id);
     if (old) discardDraftFiles([old]);
+    set({ pages: get().pages.map((p) => (p.id === id ? page : p)) });
+  },
+  update: (id, page) => {
+    const old = get().pages.find((p) => p.id === id);
+    if (!old) return;
+    const keep = new Set(draftPageFiles(page));
+    const unused = draftPageFiles(old).filter((uri) => !keep.has(uri));
+    unused.forEach((uri) => discardDraftFiles([{ id: old.id, uri, width: 0, height: 0 }]));
     set({ pages: get().pages.map((p) => (p.id === id ? page : p)) });
   },
   remove: (id) => {

@@ -5,11 +5,14 @@
 //   - filterImage / filterPreview: Skia colour matrix (full size, or a small data-URI preview)
 //   - drawMarkup: pen and eraser strokes, text and a repeated diagonal watermark with Skia
 //   - savePageEdit: copies the final image into the document folder and updates the page
+//   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
 // Skia renders on a CPU raster surface, which works the same on every device.
 import { Platform } from 'react-native';
 import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import {
+  AlphaType,
+  ColorType,
   FilterMode,
   ImageFormat,
   matchFont,
@@ -87,6 +90,54 @@ export const measureImage = (uri: string): Promise<WorkingImage> =>
   step(async () => {
     const ref = await ImageManipulator.manipulate(toFileUri(uri)).renderAsync();
     return { uri, width: ref.width, height: ref.height };
+  });
+
+/**
+ * Decodes an image and returns a downscaled RGBA copy (long edge <= maxEdge) for page
+ * edge detection. Skia draws the scaled copy on a CPU surface and reads its pixels back.
+ */
+export const readSmallRgba = (
+  uri: string,
+  maxEdge: number,
+): Promise<{ data: Uint8Array; width: number; height: number; sourceWidth: number; sourceHeight: number }> =>
+  step(async () => {
+    const image = await loadSkImage(uri);
+    try {
+      const sourceWidth = image.width();
+      const sourceHeight = image.height();
+      const scale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
+      const width = Math.max(1, Math.round(sourceWidth * scale));
+      const height = Math.max(1, Math.round(sourceHeight * scale));
+      const surface = Skia.Surface.Make(width, height);
+      if (!surface) throw new AppError('errors.editor');
+      try {
+        const canvas = surface.getCanvas();
+        canvas.drawImageRectOptions(
+          image,
+          Skia.XYWHRect(0, 0, sourceWidth, sourceHeight),
+          Skia.XYWHRect(0, 0, width, height),
+          FilterMode.Linear,
+          MipmapMode.Linear,
+          Skia.Paint(),
+        );
+        surface.flush();
+        const snapshot = surface.makeImageSnapshot();
+        const pixels = snapshot.readPixels(0, 0, {
+          width,
+          height,
+          colorType: ColorType.RGBA_8888,
+          alphaType: AlphaType.Unpremul,
+        });
+        snapshot.dispose();
+        // RGBA_8888 always comes back as bytes; a float array would mean an unexpected format.
+        if (!(pixels instanceof Uint8Array)) throw new AppError('errors.editor');
+        return { data: pixels, width, height, sourceWidth, sourceHeight };
+      } finally {
+        surface.dispose();
+      }
+    } finally {
+      image.dispose();
+    }
   });
 
 /** Turns the page by 90-degree steps (positive = clockwise). */

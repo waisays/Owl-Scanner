@@ -787,5 +787,23 @@
     "vatId": "增值税号",
     "detailsMissing": "公司信息尚未填写完整，将在应用发布前补充。",
     "openFailed": "无法打开该页面。"
+  },
+  "autocrop": {
+    "progress": "正在准备并拉直 {{done}}/{{total}}",
+    "found": "已找到边缘",
+    "check": "请检查角点",
+    "none": "未找到边缘",
+    "manual": "手动角点",
+    "adjust": "调整角点",
+    "title": "页面角点",
+    "hint": "将四个角拖到页面边缘。应用后页面会被拉直。",
+    "detect": "查找边缘",
+    "wholePhoto": "整张照片",
+    "apply": "应用角点",
+    "notFound": "未找到页面边缘。请手动放置角点。",
+    "detecting": "正在查找页面边缘…",
+    "setting": "查找页面边缘",
+    "settingHint": "自动拉直照片和导入的图片。角点随时可以调整。",
+    "missing": "此页面已不在本次扫描中。"
   }
 }

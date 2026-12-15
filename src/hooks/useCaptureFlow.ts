@@ -2,6 +2,8 @@
 // sheet, the review screen (scan more / add photos), folders and documents.
 //   - scan / gallery: images are normalized into the scan draft, then ScanReview opens
 //   - files: images go to the draft as well; PDFs are imported directly as documents
+// Photos that did not come from the ML Kit scanner (gallery, files, system camera) get
+// automatic page detection + perspective crop when the setting is on (services/autoCrop).
 // `busyMessage` is non-null while work is running (render it with <BusyOverlay />).
 import { useCallback, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
@@ -14,10 +16,12 @@ import {
   takeOnePhoto,
   titleFromFileName,
 } from '../services/scanner';
-import { importPdf, normalizeImages } from '../services/storage';
+import { prepareDraftPages } from '../services/autoCrop';
+import { importPdf } from '../services/storage';
 import { successFeedback } from '../services/haptics';
 import { useLibraryStore } from '../store/libraryStore';
 import { useScanDraftStore } from '../store/scanDraftStore';
+import { useSettingsStore } from '../store/settingsStore';
 import { showToast } from '../store/toastStore';
 import type { DraftPage } from '../types/models';
 import { logError, userMessage } from '../utils/errors';
@@ -36,12 +40,14 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
 
   /** Normalizes raw image URIs into the draft and opens the review screen. */
   const addToDraft = useCallback(
-    async (uris: string[], target: CaptureTarget) => {
+    async (uris: string[], target: CaptureTarget, fromScanner: boolean) => {
       const draft = useScanDraftStore.getState();
       if (!appendToDraft) draft.begin({ folderId: target.folderId ?? null, documentId: target.documentId ?? null });
       setBusyMessage(t('scan.working'));
-      const pages = await normalizeImages(uris, (done, total) =>
-        setBusyMessage(t('scan.progress', { done, total })),
+      // ML Kit already found and straightened the page; everything else gets our detection.
+      const autoCrop = !fromScanner && useSettingsStore.getState().autoCrop;
+      const pages = await prepareDraftPages(uris, autoCrop, (done, total) =>
+        setBusyMessage(t(autoCrop ? 'autocrop.progress' : 'scan.progress', { done, total })),
       );
       useScanDraftStore.getState().add(pages);
       if (!appendToDraft) navigation.navigate('ScanReview');
@@ -73,7 +79,7 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
           return;
         }
         const uris = await scanWithCamera();
-        if (uris) await addToDraft(uris, target);
+        if (uris) await addToDraft(uris, target, true);
       }),
     [addToDraft, navigation, run],
   );
@@ -82,7 +88,7 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
     (target: CaptureTarget = {}) =>
       run('capture.gallery', async () => {
         const uris = await pickImagesFromGallery();
-        if (uris) await addToDraft(uris, target);
+        if (uris) await addToDraft(uris, target, false);
       }),
     [addToDraft, run],
   );
@@ -106,7 +112,7 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
           void useLibraryStore.getState().refresh();
         }
         if (picked.images.length > 0) {
-          await addToDraft(picked.images, target);
+          await addToDraft(picked.images, target, false);
         } else if (lastPdfId && picked.pdfs.length === 1 && !appendToDraft) {
           navigation.navigate('Document', { documentId: lastPdfId });
         }
@@ -120,10 +126,12 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
       // A holder object, because TypeScript does not track assignments made in closures.
       const box: { page: DraftPage | null } = { page: null };
       await run('capture.retake', async () => {
-        const uris = isScannerAvailable() ? await scanWithCamera(1) : await takeOnePhoto().then((u) => (u ? [u] : null));
+        const fromScanner = isScannerAvailable();
+        const uris = fromScanner ? await scanWithCamera(1) : await takeOnePhoto().then((u) => (u ? [u] : null));
         if (!uris) return;
         setBusyMessage(t('scan.working'));
-        const [page] = await normalizeImages(uris.slice(0, 1));
+        const autoCrop = !fromScanner && useSettingsStore.getState().autoCrop;
+        const [page] = await prepareDraftPages(uris.slice(0, 1), autoCrop);
         box.page = page ?? null;
       });
       return box.page;

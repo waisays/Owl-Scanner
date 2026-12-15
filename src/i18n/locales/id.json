@@ -787,5 +787,23 @@
     "vatId": "Nomor PPN",
     "detailsMissing": "Data perusahaan belum lengkap. Data akan ditambahkan sebelum aplikasi diterbitkan.",
     "openFailed": "Halaman tidak dapat dibuka."
+  },
+  "autocrop": {
+    "progress": "Menyiapkan dan meluruskan {{done}} dari {{total}}",
+    "found": "Tepi ditemukan",
+    "check": "Periksa sudutnya",
+    "none": "Tidak ada tepi ditemukan",
+    "manual": "Sudut Anda",
+    "adjust": "Atur sudut",
+    "title": "Sudut halaman",
+    "hint": "Seret keempat sudut ke tepi halaman. Halaman diluruskan saat Anda menerapkan.",
+    "detect": "Cari tepi",
+    "wholePhoto": "Seluruh foto",
+    "apply": "Terapkan sudut",
+    "notFound": "Tepi halaman tidak ditemukan. Letakkan sudut secara manual.",
+    "detecting": "Mencari tepi halaman…",
+    "setting": "Cari tepi halaman",
+    "settingHint": "Luruskan foto dan impor secara otomatis. Sudut selalu bisa Anda atur.",
+    "missing": "Halaman ini tidak lagi menjadi bagian dari pindaian."
   }
 }

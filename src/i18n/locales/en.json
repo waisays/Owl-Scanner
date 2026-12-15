@@ -801,5 +801,23 @@
     "vatId": "VAT ID",
     "detailsMissing": "The company details are not complete yet. They are added before the app is published.",
     "openFailed": "The page could not be opened."
+  },
+  "autocrop": {
+    "progress": "Preparing and straightening {{done}} of {{total}}",
+    "found": "Edges found",
+    "check": "Check the corners",
+    "none": "No edges found",
+    "manual": "Your corners",
+    "adjust": "Adjust corners",
+    "title": "Page corners",
+    "hint": "Drag the four corners onto the edges of the page. It is straightened when you apply.",
+    "detect": "Find edges",
+    "wholePhoto": "Whole photo",
+    "apply": "Apply corners",
+    "notFound": "No page edges found. Place the corners by hand.",
+    "detecting": "Looking for the page edges…",
+    "setting": "Find page edges",
+    "settingHint": "Straighten photos and imports automatically. You can always adjust the corners.",
+    "missing": "This page is no longer part of the scan."
   }
 }

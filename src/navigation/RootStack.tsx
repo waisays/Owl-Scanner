@@ -23,6 +23,7 @@ import { AboutScreen } from '../screens/profile/AboutScreen';
 import { VaultScreen } from '../screens/library/VaultScreen';
 import { ScanReviewScreen } from '../screens/scan/ScanReviewScreen';
 import { CameraCaptureScreen } from '../screens/scan/CameraCaptureScreen';
+import { DraftCropScreen } from '../screens/scan/DraftCropScreen';
 import { ScanScreen } from '../screens/scan/ScanScreen';
 import { PaywallScreen } from '../screens/paywall/PaywallScreen';
 import { CodeScannerScreen } from '../screens/tools/CodeScannerScreen';
@@ -98,6 +99,7 @@ export function RootStack() {
           component={CameraCaptureScreen}
           options={{ headerShown: false, animation: 'slide_from_bottom' }}
         />
+        <Stack.Screen name="DraftCrop" component={DraftCropScreen} options={{ title: t('autocrop.title') }} />
         <Stack.Screen name="Document" component={DocumentScreen} options={{ title: '' }} />
         <Stack.Screen name="Folder" component={FolderScreen} options={{ title: '' }} />
         <Stack.Screen

@@ -521,7 +521,9 @@
         "title": "Apoya al búho",
         "body": "Ayuda a mantener Owl Scanner libre de servicios en la nube de pago"
       }
-    }
+    },
+    "limitTitle": "Las tareas gratuitas de hoy se han agotado",
+    "limitBody": "Has usado las {{limit}} tareas gratuitas de hoy. Habrá nuevas a las {{time}}, o usa Owl Pro sin límites."
   },
   "onboarding": {
     "skip": "Saltar",

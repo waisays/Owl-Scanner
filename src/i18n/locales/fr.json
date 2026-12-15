@@ -521,7 +521,9 @@
         "title": "Soutiens la chouette",
         "body": "Aide à garder Owl Scanner sans services cloud payants"
       }
-    }
+    },
+    "limitTitle": "Les tâches gratuites du jour sont épuisées",
+    "limitBody": "Vous avez utilisé les {{limit}} tâches gratuites d'aujourd'hui. De nouvelles arrivent à {{time}}, ou passez à Owl Pro sans limite."
   },
   "onboarding": {
     "skip": "Passer",

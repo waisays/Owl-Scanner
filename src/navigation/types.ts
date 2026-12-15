@@ -30,8 +30,8 @@ export type RootStackParamList = {
   Settings: undefined;
   /** Signed-in account: name, plan, tasks left, password, log out, delete account. */
   Account: undefined;
-  /** Owl Pro offer (price and limits from src/config/plans.ts). */
-  Paywall: undefined;
+  /** Owl Pro offer (price and limits from src/config/plans.ts); reason 'limit' = daily limit reached. */
+  Paywall: { reason?: 'limit' } | undefined;
   /** Document-level PDF tools (src/services/pdfTools). */
   PdfTool: { tool: PdfToolKind };
   /** QR / barcode reader (expo-camera). */

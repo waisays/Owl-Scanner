@@ -28,6 +28,7 @@ import type { DraftPage } from '../../types/models';
 import { colors, radii, spacing, typography, makeStyles } from '../../theme';
 import { formatDateTime } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
+import { useUsageStore } from '../../store/usageStore';
 
 /** Folder picker keys: a folder id, or ROOT_KEY for the library root. */
 const ROOT_KEY = '__root__';
@@ -102,6 +103,8 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
         successFeedback();
         showToast(t('review.saved'), 'success');
       }
+      // Saving a scan counts as a task but is never blocked, so a capture is never lost.
+      void useUsageStore.getState().record();
       void useLibraryStore.getState().refresh();
     } catch (e) {
       logError('review.save', e);

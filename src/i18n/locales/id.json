@@ -503,7 +503,9 @@
         "title": "Dukung burung hantu",
         "body": "Membantu Owl Scanner tetap bebas dari layanan cloud berbayar"
       }
-    }
+    },
+    "limitTitle": "Tugas gratis hari ini sudah habis",
+    "limitBody": "Kamu sudah memakai semua {{limit}} tugas gratis hari ini. Tugas baru tersedia pukul {{time}}, atau pakai Owl Pro tanpa batas."
   },
   "onboarding": {
     "skip": "Lewati",

@@ -190,7 +190,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [ ] not started
 
 ## Phase 6 - Payments structure + ads switch (free plan only, never in the scan flow)
-- [ ] not started
+- [x] Daily task limit in the app (usage store + task gate on every processing tool)
+- [ ] src/services/billing/ (Google Play Billing provider, StripeProvider stub), DEV simulate Pro
+- [ ] Ads switch (free plan only, never in the scan flow)
 
 ## Phase 7 - Quality: jest-expo tests, docs/TESTING.md, expo-doctor, web export, dead
 ##           code, secrets check, .env.example, README (npx.cmd / npm.cmd on Windows)
@@ -252,6 +254,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Daily task limit wired (phase 6 prep): services/usage.ts (UTC day rules), store/usageStore.ts
+  (persisted, offline tasks reported later, daily_limit / missing hook handled), hooks/useTaskGate
+  (ensureTask before, taskDone after success). Wired: Document + Toolbox PDF, PDF tools (split
+  cancel and "keep" free), Office, images, read text, translate; scan save counted, never blocked.
+  Limit -> Owl Pro screen with "back at hh:mm" note (11 languages). Account uses the store.
+  __tests__/usage.test.ts (10). Next: phase 6 billing layer + DEV "simulate Pro" switch.
 - F1 done: jest 14 suites / 146 tests pass (session + auth gate in auth.test.ts and
   accountDeletion.test.ts, hooks, sync, locales); `npx expo export --platform web` builds;
   TOOLS_STATUS has cloud copy, account and daily limit rows. Next: wire the daily task limit.

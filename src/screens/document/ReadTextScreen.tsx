@@ -28,6 +28,7 @@ import { showToast } from '../../store/toastStore';
 import type { Page } from '../../types/models';
 import { colors, radii, spacing, typography, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
+import { useTaskGate } from '../../hooks/useTaskGate';
 
 type Status = 'loading' | 'ready' | 'pdf' | 'missing';
 
@@ -36,6 +37,7 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
   const { documentId, pageId } = route.params;
   const singlePage = pageId !== undefined;
   const { t } = useTranslation();
+  const { ensureTask, taskDone } = useTaskGate();
   const [status, setStatus] = useState<Status>('loading');
   const [pages, setPages] = useState<Page[]>([]);
   // Page number (1-based) of each listed page inside the whole document.
@@ -60,6 +62,8 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
   const readPages = useCallback(async (list: Page[], onlyUnread: boolean): Promise<Page[]> => {
     const todo = list.filter((p) => !onlyUnread || p.ocrText === null);
     const updated = new Map<string, string>();
+    // Reading text is one task per run (already read pages are shown for free).
+    if (todo.length > 0 && !ensureTask()) return list;
     try {
       for (let i = 0; i < todo.length; i += 1) {
         if (!mounted.current) break;
@@ -74,8 +78,9 @@ export function ReadTextScreen({ navigation, route }: RootStackScreenProps<'Read
     } finally {
       if (mounted.current) setProgress(null);
     }
+    if (updated.size > 0) taskDone();
     return list.map((p) => (updated.has(p.id) ? { ...p, ocrText: updated.get(p.id) ?? '' } : p));
-  }, []);
+  }, [ensureTask, taskDone]);
 
   // Load the document's pages once, then read any page that has no text yet.
   useEffect(() => {

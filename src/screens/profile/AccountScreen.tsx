@@ -1,5 +1,5 @@
 // AccountScreen.tsx - The signed-in account: name (editable), email, plan and today's tasks
-// left (from the server's usage hook; hidden when the hook is not installed), change
+// left (store/usageStore: server hook + tasks done offline), change
 // password, log out, and delete account. Deleting asks for the password, deletes the
 // account on the server (documents, usage and entitlements go with it by cascade), then
 // removes every local document and folder and ends the session.
@@ -14,7 +14,7 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { Screen } from '../../components/Screen';
 import { TextField } from '../../components/TextField';
-import { PRO_PLAN_NAME } from '../../config/plans';
+import { FREE_DAILY_TASKS, PRO_PLAN_NAME } from '../../config/plans';
 import { getSyncCounts, type SyncCounts } from '../../db/sync';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { deleteAccountEverywhere } from '../../services/accountDeletion';
@@ -22,6 +22,7 @@ import * as auth from '../../services/auth';
 import { successFeedback } from '../../services/haptics';
 import { syncNow } from '../../services/sync';
 import { useAuthStore } from '../../store/authStore';
+import { useUsageStore } from '../../store/usageStore';
 import { showToast } from '../../store/toastStore';
 import { makeStyles, spacing } from '../../theme';
 import { authErrorMessage, passwordProblem } from '../../utils/authForms';
@@ -37,7 +38,9 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
   const offline = useAuthStore((s) => s.offline);
   const [name, setName] = useState(session?.user.name ?? '');
   const [savingName, setSavingName] = useState(false);
-  const [usage, setUsage] = useState<auth.Usage | null>(null);
+  // Today's counter (store keeps it across screens, counts offline tasks too).
+  const usedTasks = useUsageStore((s) => s.used);
+  const serverPro = useUsageStore((s) => s.pro);
   const [panel, setPanel] = useState<Panel>('none');
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -61,25 +64,18 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
     loadSyncCounts();
   };
 
-  // Tasks left today: best effort, silently skipped offline or without the server hook.
+  // Tasks left today: best effort refresh from the server hook (never throws).
   useFocusEffect(
     useCallback(() => {
-      const token = useAuthStore.getState().session?.token;
-      if (!token) return;
-      let active = true;
-      auth
-        .fetchUsage(token)
-        .then((u) => active && setUsage(u))
-        .catch((e: unknown) => logError('account.usage', e));
-      return () => {
-        active = false;
-      };
+      void useUsageStore.getState().refresh();
     }, []),
   );
 
   if (!session) return null;
   const user = session.user;
-  const pro = usage?.pro ?? user.plan === 'pro';
+  const pro = serverPro || user.plan === 'pro';
+  // The focus refresh above also starts a new day's counter after midnight.
+  const tasksLeft = pro ? null : Math.max(0, FREE_DAILY_TASKS - usedTasks);
 
   const openPanel = (next: Panel) => {
     setPanel(panel === next ? 'none' : next);
@@ -184,11 +180,11 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
               {t('account.plan')}
             </AppText>
             <AppText>{pro ? PRO_PLAN_NAME : t('account.freePlan')}</AppText>
-            {usage && !pro && usage.remaining !== null && usage.limit !== null ? (
+            {!pro && tasksLeft !== null ? (
               <AppText variant="caption" color="textMuted">
                 {t('account.tasksLeft', {
-                  left: formatNumber(usage.remaining),
-                  limit: formatNumber(usage.limit),
+                  left: formatNumber(tasksLeft),
+                  limit: formatNumber(FREE_DAILY_TASKS),
                 })}
               </AppText>
             ) : null}

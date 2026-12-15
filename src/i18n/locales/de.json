@@ -512,7 +512,9 @@
         "title": "Unterstütze die Eule",
         "body": "Hilft, Owl Scanner frei von bezahlten Cloud-Diensten zu halten"
       }
-    }
+    },
+    "limitTitle": "Die freien Aufgaben für heute sind aufgebraucht",
+    "limitBody": "Du hast alle {{limit}} freien Aufgaben für heute genutzt. Neue gibt es um {{time}}, oder unbegrenzt mit Owl Pro."
   },
   "onboarding": {
     "skip": "Überspringen",

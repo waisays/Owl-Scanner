@@ -512,7 +512,9 @@
         "title": "Support the owl",
         "body": "Helps keep Owl Scanner free of paid cloud services"
       }
-    }
+    },
+    "limitTitle": "Today's free tasks are used up",
+    "limitBody": "You used all {{limit}} free tasks for today. New ones arrive at {{time}}, or go unlimited with Owl Pro."
   },
   "onboarding": {
     "skip": "Skip",

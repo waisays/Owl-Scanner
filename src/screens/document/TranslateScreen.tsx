@@ -29,6 +29,7 @@ import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import { spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
+import { useTaskGate } from '../../hooks/useTaskGate';
 
 type Picker = 'from' | 'to' | null;
 
@@ -36,6 +37,7 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
   const styles = useStyles();
   const { text } = route.params;
   const { t, i18n } = useTranslation();
+  const { ensureTask, taskDone } = useTaskGate();
   // Until the user picks a pair, translate into the app language (see languageDefaults.ts).
   const fallbackPair = defaultTranslatePair(i18n.language, TRANSLATE_LANGUAGES);
   const from = useSettingsStore((s) => s.translateFrom) ?? fallbackPair.from;
@@ -70,10 +72,12 @@ export function TranslateScreen({ navigation, route }: RootStackScreenProps<'Tra
       showToast(t('translate.sameLanguage'), 'info');
       return;
     }
+    if (!ensureTask()) return;
     setProgress({ done: 0, total: 1 });
     try {
       const translated = await translateText(text, from, to, (done, total) => setProgress({ done, total }));
       setResult({ text: translated, lang: to });
+      taskDone();
       successFeedback();
     } catch (e) {
       logError('translate.run', e);

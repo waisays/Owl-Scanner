@@ -43,6 +43,7 @@ import { colors, makeStyles, radii, spacing, typography } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 import { formatBytes, formatPercentValue } from '../../utils/format';
+import { useTaskGate } from '../../hooks/useTaskGate';
 
 const MIN_PASSWORD = 4;
 
@@ -61,6 +62,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const styles = useStyles();
   const { tool } = route.params;
   const { t } = useTranslation();
+  const { ensureTask, taskDone } = useTaskGate();
   const [docs, setDocs] = useState<DocumentRecord[] | null>(null);
   /** Selected document ids in tap order (merge uses the order, others keep one id). */
   const [selected, setSelected] = useState<string[]>([]);
@@ -106,11 +108,16 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
     });
   };
 
-  /** Runs a tool step with the busy overlay and error toast. */
-  const run = async (label: string, task: () => Promise<void>) => {
+  /**
+   * Runs a tool step with the busy overlay and error toast. `counts`: the step is a daily
+   * task (it builds a new PDF); a task that returns false produced nothing and costs nothing.
+   */
+  const run = async (label: string, task: () => Promise<void | false>, counts = true) => {
+    if (counts && !ensureTask()) return;
     try {
       setBusy(t('pdfTool.working'));
-      await task();
+      const produced = await task();
+      if (counts && produced !== false) taskDone();
     } catch (e) {
       logError(label, e);
       showToast(userMessage(e), 'error');
@@ -169,7 +176,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const doSplit = () =>
     run('pdfTool.split', async () => {
       const doc = chosen[0];
-      if (!pickedIndices) return;
+      if (!pickedIndices) return false;
       const title = `${doc.title} (${t('pdfTool.split.pagesSuffix', { pages: ranges.trim() })})`;
       const uri = await extractPages(doc, pickedIndices, title, progress);
       const id = await importPdf(uri, title, doc.folderId);
@@ -199,7 +206,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       void useLibraryStore.getState().refresh();
       showToast(t('pdfTool.kept'), 'success');
       navigation.replace('Document', { documentId: id });
-    });
+    }, false);
 
   if (docs && docs.length < (multi ? 2 : 1)) {
     return (

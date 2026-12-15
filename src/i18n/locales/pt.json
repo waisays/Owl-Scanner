@@ -521,7 +521,9 @@
         "title": "Apoie a coruja",
         "body": "Ajuda a manter o Owl Scanner livre de serviços de nuvem pagos"
       }
-    }
+    },
+    "limitTitle": "As tarefas grátis de hoje acabaram",
+    "limitBody": "Você usou todas as {{limit}} tarefas grátis de hoje. Novas chegam às {{time}}, ou use o Owl Pro sem limites."
   },
   "onboarding": {
     "skip": "Pular",

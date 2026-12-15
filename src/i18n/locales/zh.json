@@ -503,7 +503,9 @@
         "title": "支持猫头鹰",
         "body": "帮助 Owl Scanner 不依赖付费云服务"
       }
-    }
+    },
+    "limitTitle": "今天的免费任务已用完",
+    "limitBody": "你已用完今天的 {{limit}} 个免费任务。新的任务将在 {{time}} 到来，或使用 Owl Pro 无限制使用。"
   },
   "onboarding": {
     "skip": "跳过",

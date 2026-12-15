@@ -11,6 +11,7 @@ import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { listDueSync, markSyncFailed, markSynced, resetSyncState } from '../db/sync';
 import { useAuthStore } from '../store/authStore';
+import { useUsageStore } from '../store/usageStore';
 import { logError } from '../utils/errors';
 import { ApiError, apiRequest } from './api';
 import { runSyncOnce, type RemoteDocument, type SyncOutcome, type SyncRemote, type SyncStore } from './syncEngine';
@@ -78,17 +79,26 @@ export function syncNow(): Promise<SyncOutcome | null> {
   return running;
 }
 
-/** Runs the upload at start, on return to the foreground and every minute while open. */
+/**
+ * Runs the upload at start, on return to the foreground and every minute while open.
+ * The same moments report tasks done offline (store/usageStore); start also reads the
+ * server's task counter.
+ */
 export function useCloudSync(): void {
   const userId = useAuthStore((s) => (s.session?.user.verified ? s.session.user.id : null));
   useEffect(() => {
     if (!userId) return;
+    const tick = () => {
+      void syncNow();
+      void useUsageStore.getState().flush();
+    };
     void syncNow();
-    let timer: ReturnType<typeof setInterval> | null = setInterval(() => void syncNow(), INTERVAL_MS);
+    void useUsageStore.getState().refresh();
+    let timer: ReturnType<typeof setInterval> | null = setInterval(tick, INTERVAL_MS);
     const sub = AppState.addEventListener('change', (next) => {
       if (next === 'active') {
-        void syncNow();
-        timer ??= setInterval(() => void syncNow(), INTERVAL_MS);
+        tick();
+        timer ??= setInterval(tick, INTERVAL_MS);
       } else if (timer) {
         // No uploads in the background: the OS may stop the app at any moment there.
         clearInterval(timer);

@@ -28,6 +28,7 @@ import { showToast } from '../../store/toastStore';
 import type { DocumentRecord } from '../../types/models';
 import { makeStyles, spacing } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
+import { useTaskGate } from '../../hooks/useTaskGate';
 
 /** Tools that need a document chosen first. */
 type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | OfficeFormat;
@@ -109,6 +110,7 @@ export function ToolboxScreen() {
   const styles = useStyles();
   const { t } = useTranslation();
   const navigation = useNavigation();
+  const { ensureTask, taskDone } = useTaskGate();
   const capture = useCaptureFlow();
   const [query, setQuery] = useState('');
   const [picking, setPicking] = useState<{ tool: DocTool; title: string } | null>(null);
@@ -129,12 +131,16 @@ export function ToolboxScreen() {
   }, [query, t]);
 
   const sharePdf = async (doc: DocumentRecord) => {
+    // Building a PDF from scans is a task; an imported PDF is shared as it is.
+    const builds = doc.kind === 'scan';
+    if (builds && !ensureTask()) return;
     try {
       setExporting(t('document.buildingPdf', { done: 0, total: doc.pageCount }));
       const uri = await pdfForDocument(doc, {
         onProgress: (done, total) => setExporting(t('document.buildingPdf', { done, total })),
       });
       setExporting(null);
+      if (builds) taskDone();
       await shareFile(uri, MIME.pdf, doc.title);
     } catch (e) {
       logError('toolbox.sharePdf', e);
@@ -146,6 +152,7 @@ export function ToolboxScreen() {
 
   /** Builds a Word / Excel / PowerPoint file on the phone and opens the share sheet. */
   const shareOffice = async (doc: DocumentRecord, format: OfficeFormat) => {
+    if (!ensureTask()) return;
     try {
       setExporting(t('pdfTool.working'));
       const uri = await exportOffice(doc, format, (step, done, total) =>
@@ -156,6 +163,7 @@ export function ToolboxScreen() {
         ),
       );
       setExporting(null);
+      taskDone();
       successFeedback();
       await shareFile(uri, OFFICE_MIME[format], doc.title);
     } catch (e) {
@@ -169,16 +177,19 @@ export function ToolboxScreen() {
   /** Pages to the photo library, or one long picture to share. */
   const exportImages = async (doc: DocumentRecord, long: boolean) => {
     const progress = (done: number, total: number) => setExporting(t('pdfTool.progress', { done, total }));
+    if (!ensureTask()) return;
     try {
       setExporting(t('pdfTool.working'));
       if (long) {
         const uri = await buildLongImage(doc, progress);
         setExporting(null);
+        taskDone();
         successFeedback();
         await shareFile(uri, MIME.jpeg, doc.title);
       } else {
         const saved = await savePagesToGallery(doc, progress);
         if (saved !== null) {
+          taskDone();
           successFeedback();
           showToast(t('toolbox.imagesSaved', { count: saved }), 'success');
         }

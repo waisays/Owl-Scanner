@@ -34,6 +34,7 @@ import type { DocumentRecord, Page } from '../../types/models';
 import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
+import { useTaskGate } from '../../hooks/useTaskGate';
 
 type DocAction = 'pdf' | 'pdfA4' | 'text' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
@@ -44,6 +45,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const styles = useStyles();
   const { documentId } = route.params;
   const { t } = useTranslation();
+  const { ensureTask, taskDone } = useTaskGate();
   const folders = useLibraryStore((s) => s.folders);
 
   const [doc, setDoc] = useState<DocumentRecord | null>(null);
@@ -124,6 +126,9 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
 
   /** Builds a PDF of all pages (imported PDFs are shared as they are) and opens the share sheet. */
   const sharePdf = async (current: DocumentRecord, pageSize: PdfPageSize) => {
+    // Building a PDF from scans is a task; an imported PDF is shared as it is.
+    const builds = current.kind === 'scan';
+    if (builds && !ensureTask()) return;
     try {
       let uri = current.sourceUri;
       if (current.kind === 'scan') {
@@ -132,6 +137,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
           pageSize,
           onProgress: (done, total) => setBusyMessage(t('document.buildingPdf', { done, total })),
         });
+        taskDone();
       }
       setBusyMessage(null);
       if (!uri) throw new Error('document has no file');

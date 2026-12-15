@@ -3,6 +3,8 @@
 // on the free plan; Pro only removes the daily task limit and the ads.
 // Buying runs through the store billing layer (master plan phase 6). Until that layer is
 // connected the button says so clearly instead of pretending to sell anything.
+// Opened with { reason: 'limit' } when today's free tasks are used up (hooks/useTaskGate):
+// a note at the top then says so and when new free tasks arrive.
 import { useLayoutEffect } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +19,7 @@ import { BRAND, COMPANY, LEGAL_URLS } from '../../config/brand';
 import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { openWebPage } from '../../services/links';
+import { nextResetAt } from '../../services/usage';
 import { showToast } from '../../store/toastStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../../theme';
 
@@ -29,10 +32,11 @@ const BENEFITS: Benefit[] = [
   { icon: 'heart', key: 'support' },
 ];
 
-export function PaywallScreen({ navigation }: RootStackScreenProps<'Paywall'>) {
+export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywall'>) {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
   const price = formatProPrice(i18n.language);
+  const limitReached = route.params?.reason === 'limit';
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: PRO_PLAN_NAME });
@@ -40,6 +44,19 @@ export function PaywallScreen({ navigation }: RootStackScreenProps<'Paywall'>) {
 
   return (
     <Screen edges={['bottom']}>
+      {limitReached ? (
+        <Animated.View entering={FadeInDown.duration(300)}>
+          <Card style={styles.limitCard}>
+            <Icon name="history" size={22} color={colors.accent} />
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong">{t('paywall.limitTitle')}</AppText>
+              <AppText variant="caption" color="textMuted">
+                {t('paywall.limitBody', { limit: FREE_DAILY_TASKS, time: resetTime(i18n.language) })}
+              </AppText>
+            </View>
+          </Card>
+        </Animated.View>
+      ) : null}
       <Animated.View entering={ZoomIn.duration(400)} style={styles.hero}>
         <View style={styles.halo}>
           <OwlLogo size={96} withBadge />
@@ -112,6 +129,16 @@ export function PaywallScreen({ navigation }: RootStackScreenProps<'Paywall'>) {
   );
 }
 
+/** Local clock time of the next UTC midnight, when free tasks come back. */
+function resetTime(locale: string): string {
+  const at = new Date(nextResetAt(Date.now()));
+  try {
+    return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(at);
+  } catch {
+    return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+  }
+}
+
 const useStyles = makeStyles(() => ({
   hero: { alignItems: 'center', gap: spacing.sm, paddingTop: spacing.lg },
   halo: { borderRadius: radii.pill, ...shadows.glow, marginBottom: spacing.sm },
@@ -125,6 +152,7 @@ const useStyles = makeStyles(() => ({
     justifyContent: 'center',
   },
   flex: { flex: 1 },
+  limitCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   priceCard: { alignItems: 'center', gap: spacing.xs },
   legal: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.sm },
 }));

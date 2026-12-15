@@ -238,7 +238,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       Pro only from entitlements; per-user cloud quota in src/config/plans.ts
 
 ## Phase D - Legal for Google Play
-- [ ] D1 docs/web/delete-account.html; privacy policy + terms (en, de) for accounts, stored
+- [x] D1 docs/web/delete-account.html; privacy policy + terms (en, de) for accounts, stored
       data, deletion, no data selling; all marked "must be reviewed before publishing"
 
 ## Phase E - Brand under the user's company
@@ -252,6 +252,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- D1 legal drafts: docs/web/privacy.html, terms.html, delete-account.html (+ legal.css), each
+  English + German, marked DRAFT, [PLACEHOLDER]s for company, address, emails, retention.
+  Hosting via PocketBase pb_public (backend/SETUP.md step 11). __tests__/legalPages.test.ts
+  keeps price/limit equal to plans.ts. Needs the user: fill placeholders, legal review, upload.
 - B3 sync queue: cloud copy of document details (title, kind, page count, recognised text;
   never page images or Vault documents) to PocketBase `documents`. SQLite v4 (remote_id,
   sync_rev/synced_rev, attempts, next_at, error); every relevant write raises sync_rev.

@@ -110,3 +110,22 @@ For EAS builds: `eas env:create --name EXPO_PUBLIC_API_URL --value https://owl.p
 Admin UI > Settings > Backups: enable scheduled backups (for example daily, keep 7).
 Download a backup now and then, or configure S3-compatible storage there. Also keep a copy
 of `/opt/owl-pb/pb_data` before PocketBase upgrades.
+
+## 11. Legal pages (privacy, terms, delete account)
+
+Google Play needs public links to a privacy policy and to an account deletion page. Drafts
+(English + German) are in `docs/web/`: `privacy.html`, `terms.html`, `delete-account.html`
+and `legal.css`. **They are drafts: replace every `[PLACEHOLDER]` and have them reviewed
+before publishing.**
+
+PocketBase serves every file in the `pb_public/` folder next to the binary, so no extra web
+server is needed. Upload the four files to `/opt/owl-pb/pb_public/` (same way as the hooks
+in step 4, e.g. with the Hostinger file manager or from PowerShell:
+`scp docs/web/* root@<your-vps-ip>:/opt/owl-pb/pb_public/`). They are then available at:
+
+- https://owl.pdfsimpler.com/privacy.html
+- https://owl.pdfsimpler.com/terms.html
+- https://owl.pdfsimpler.com/delete-account.html
+
+These are the URLs the app opens (src/config/brand.ts) and the ones to enter in the Play
+Console (App content > Privacy policy, and Data safety > Delete account URL).

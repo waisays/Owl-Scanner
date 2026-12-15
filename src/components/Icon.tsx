@@ -47,6 +47,8 @@ const ICONS = {
   ),
   plus: <Path d="M12 5 V19 M5 12 H19" />,
   chevron: <Path d="M9 5 L16 12 L9 19" />,
+  // The same chevron pointing back (e.g. "move earlier"). Mirrors in RTL like `chevron`.
+  chevronBack: <Path d="M15 5 L8 12 L15 19" />,
   image: (
     <>
       <Rect x={3} y={4.5} width={18} height={15} rx={2.5} />
@@ -212,6 +214,8 @@ const ICONS = {
   crop: <Path d="M7 3 V17 H21 M3 7 H17 V21" />,
   // A curved arrow turning right.
   rotate: <Path d="M19 12 A7 7 0 1 1 15.5 5.9 M15.5 2.5 V6.5 H19.5" />,
+  // Rotate counter-clockwise: `rotate` drawn mirrored. Physical meaning, never mirrored.
+  rotateLeft: <Path d="M5 12 A7 7 0 1 0 8.5 5.9 M8.5 2.5 V6.5 H4.5" />,
   // A hook arrow pointing back.
   undo: <Path d="M9 7 L4.5 11.5 L9 16 M4.5 11.5 H15 A4.5 4.5 0 0 1 15 20.5 H12" />,
   // A lightning bolt: flashlight / torch.
@@ -278,7 +282,7 @@ type Props = {
  * chevron still points towards the next step (to the left). Symmetric icons and icons
  * with a fixed physical meaning (rotate left/right) are never mirrored.
  */
-const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron', 'undo', 'logout']);
+const DIRECTIONAL: ReadonlySet<IconName> = new Set<IconName>(['chevron', 'chevronBack', 'undo', 'logout']);
 const MIRROR = { transform: [{ scaleX: -1 }] };
 
 export function Icon({ name, size = 24, color = colors.text, strokeWidth = 2, fill = 'none', reverse = false }: Props) {

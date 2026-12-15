@@ -1,7 +1,7 @@
 // PageViewerScreen.tsx - Full-screen, swipeable view of a scanned document's pages,
 // starting at the page that was tapped. The header shows "Page x of y", a Text button
 // (read the visible page's text) and an Edit button that opens the page editor. Pages reload on focus, so
-// edits show up right after saving.
+// edits show up right after saving. Swiping follows the reading direction (RTL in ar/ur).
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -16,6 +16,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { Chip } from '../../components/Chip';
 import { EmptyState } from '../../components/EmptyState';
+import { pagerDirectionProps, useLayoutDirection } from '../../i18n/direction';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { showToast } from '../../store/toastStore';
@@ -28,6 +29,8 @@ export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'Pa
   const { documentId, initialIndex } = route.params;
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
+  // Page 1 starts at the reading start; in Arabic/Urdu the next page comes from the left.
+  const pager = pagerDirectionProps(useLayoutDirection());
   const [pages, setPages] = useState<Page[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [index, setIndex] = useState(initialIndex);
@@ -108,6 +111,8 @@ export function PageViewerScreen({ navigation, route }: RootStackScreenProps<'Pa
           data={pages}
           keyExtractor={(p) => p.id}
           horizontal
+          inverted={pager.inverted}
+          style={pager.style}
           pagingEnabled
           showsHorizontalScrollIndicator={false}
           initialScrollIndex={index}

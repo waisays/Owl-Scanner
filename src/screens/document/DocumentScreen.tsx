@@ -254,7 +254,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   const pageChoices: Choice<PageAction>[] = [
     { key: 'edit', label: t('document.editPage'), icon: 'edit' },
     { key: 'text', label: t('document.readText'), icon: 'text' },
-    ...(pageIndex > 0 ? [{ key: 'earlier' as const, label: t('document.movePageEarlier'), icon: 'chevron' as const }] : []),
+    ...(pageIndex > 0 ? [{ key: 'earlier' as const, label: t('document.movePageEarlier'), icon: 'chevronBack' as const }] : []),
     ...(pageIndex >= 0 && pageIndex < pages.length - 1
       ? [{ key: 'later' as const, label: t('document.movePageLater'), icon: 'chevron' as const }]
       : []),

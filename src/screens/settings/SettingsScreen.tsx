@@ -2,7 +2,9 @@
 // follow the phone, or a fixed language), app lock, haptic feedback and clearing temporary
 // files. Theme and language changes (including right-to-left) apply instantly.
 import { Switch, View } from 'react-native';
+import { reloadAppAsync } from 'expo';
 import { useTranslation } from 'react-i18next';
+import { AppText } from '../../components/AppText';
 import { Card } from '../../components/Card';
 import { Icon, type IconName } from '../../components/Icon';
 import { ListItem } from '../../components/ListItem';
@@ -16,6 +18,7 @@ import {
   SUPPORTED_LANGUAGES,
   type Language,
 } from '../../i18n';
+import { directionNeedsRestart, useLayoutDirection } from '../../i18n/direction';
 import { authenticate, canAuthenticate } from '../../services/biometrics';
 import { successFeedback } from '../../services/haptics';
 import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
@@ -54,6 +57,16 @@ export function SettingsScreen() {
   const setThemeMode = useSettingsStore((s) => s.setThemeMode);
 
   const savedLanguage = useSettingsStore((s) => s.language);
+  // After switching between left-to-right and right-to-left languages, screens mirror at
+  // once but system parts (back gesture, list scrolling maths) wait for the next start.
+  const needsRestart = directionNeedsRestart(useLayoutDirection());
+
+  const restartApp = () => {
+    reloadAppAsync('layout direction changed').catch((e: unknown) => {
+      logError('settings.restart', e);
+      showToast(userMessage(e), 'error');
+    });
+  };
 
   /** lang null = Automatic (follow the phone). The UI switches instantly. */
   const selectLanguage = async (lang: Language | null) => {
@@ -101,6 +114,20 @@ export function SettingsScreen() {
 
       <SectionHeader title={t('settings.language')} />
       <Card>
+        {needsRestart ? (
+          <ListItem
+            icon="info"
+            iconColor="accent"
+            title={t('settings.directionRestartTitle')}
+            subtitle={t('settings.directionRestartHint')}
+            onPress={restartApp}
+            trailing={
+              <AppText variant="bodyStrong" color="accent">
+                {t('settings.restartNow')}
+              </AppText>
+            }
+          />
+        ) : null}
         <ListItem
           icon="device"
           iconColor={savedLanguage === null ? 'accent' : 'textFaint'}

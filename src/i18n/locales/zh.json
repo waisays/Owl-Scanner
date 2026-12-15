@@ -246,7 +246,10 @@
       "system": "跟随手机"
     },
     "languageAuto": "自动",
-    "languageAutoHint": "跟随手机：{{language}}"
+    "languageAutoHint": "跟随手机：{{language}}",
+    "directionRestartTitle": "重启以完成切换",
+    "directionRestartHint": "界面已按新的阅读方向显示。快速重启后，返回手势等系统部分也会随之切换。",
+    "restartNow": "立即重启"
   },
   "permissions": {
     "cameraTitle": "相机权限",

@@ -382,8 +382,9 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
       case 'rotate':
         return (
           <>
-            <View style={styles.chips}>
-              <Chip label={t('editor.rotateLeft')} icon="undo" onPress={() => rotate(-90)} />
+            {/* Physical directions: "left" stays on the left even in Arabic/Urdu. */}
+            <View style={[styles.chips, styles.physicalRow]}>
+              <Chip label={t('editor.rotateLeft')} icon="rotateLeft" onPress={() => rotate(-90)} />
               <Chip label={t('editor.rotateRight')} icon="rotate" onPress={() => rotate(90)} />
             </View>
             <AppText variant="caption" color="textMuted">
@@ -601,6 +602,7 @@ const useStyles = makeStyles(() => ({
   disabled: { opacity: 0.4 },
   toolPanel: { gap: spacing.sm, minHeight: 72 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  physicalRow: { direction: 'ltr' },
   inkDot: {
     width: 30,
     height: 30,

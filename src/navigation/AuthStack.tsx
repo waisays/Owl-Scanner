@@ -6,6 +6,7 @@ import { ForgotPasswordScreen } from '../screens/auth/ForgotPasswordScreen';
 import { LoginScreen } from '../screens/auth/LoginScreen';
 import { RegisterScreen } from '../screens/auth/RegisterScreen';
 import { WelcomeScreen } from '../screens/auth/WelcomeScreen';
+import { useLayoutDirection } from '../i18n/direction';
 import { colors, getThemeName } from '../theme';
 import type { AuthStackParamList } from './types';
 
@@ -17,8 +18,10 @@ function authTheme(): Theme {
 }
 
 export function AuthStack() {
+  // The header, back arrow and push animation follow the language direction (RTL in ar/ur).
+  const direction = useLayoutDirection();
   return (
-    <NavigationContainer theme={authTheme()}>
+    <NavigationContainer theme={authTheme()} direction={direction}>
       <Stack.Navigator
         screenOptions={{
           headerTransparent: true,
@@ -26,7 +29,7 @@ export function AuthStack() {
           headerTintColor: colors.accent,
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
-          animation: 'slide_from_right',
+          animation: direction === 'rtl' ? 'slide_from_left' : 'slide_from_right',
         }}
       >
         <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />

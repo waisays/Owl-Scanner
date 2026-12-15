@@ -210,7 +210,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       Settings: Automatic (follows device changes) or manual; instant switch
 - [x] A2 Languages en, de, ur + es, fr, pt, ru, zh (Simplified), hi, ar, id: one JSON each,
       identical keys to en.json, every key translated
-- [ ] A3 Layout: full RTL for ar/ur (icons, chevrons, alignment, swipes, tab bar, carousels,
+- [x] A3 Layout: full RTL for ar/ur (icons, chevrons, alignment, swipes, tab bar, carousels,
       editor toolbars), font fallback for Devanagari/Arabic/Cyrillic/CJK, long words wrap,
       dates/numbers/sizes/prices via Intl with the active locale
 - [ ] A4 app.config.ts declares all 11 locales (expo-localization supportedLocales); OCR
@@ -252,6 +252,15 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A3 part 2: all 11 languages now really registered in i18next (only en/de/ur/es were, the
+  others were imported but unused). Header, back arrow and push animation follow the language
+  direction (NavigationContainer `direction`); page viewer swipes in reading direction
+  (src/i18n/direction.ts, inverted pager until restart); Settings offers "Restart now" while
+  native and language direction differ; chevronBack / rotateLeft icons (rotate never mirrors,
+  rotate row stays physical); per-script text (no tracking for ar/ur/hi/zh, taller lines,
+  Urdu most; system font fallback covers Devanagari/Arabic/Cyrillic/CJK); Android hyphenation,
+  wrapping Button/Chip labels. Device check: horizontal carousels/chips in ar/ur (Fabric
+  per-view direction), Urdu line heights. Next: A4.
 - B2 part 2: Account screen (Profile card -> Account): edit name, email, plan, tasks left
   today (server hook, hidden if missing), change password (re-login), log out, delete account
   (password + confirm; server cascade, then local wipe: rows + files + code history). 11 languages.

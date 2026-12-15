@@ -26,7 +26,8 @@ export function Chip({ label, onPress, icon, color = 'text', disabled, style }: 
       style={[styles.chip, disabled && styles.disabled, style]}
     >
       {icon ? <Icon name={icon} size={16} color={colors[color]} /> : null}
-      <AppText variant="caption" color={color} numberOfLines={1}>
+      {/* Up to two lines, so long translated labels stay readable inside narrow rows. */}
+      <AppText variant="caption" color={color} numberOfLines={2} style={styles.label}>
         {label}
       </AppText>
     </PressableScale>
@@ -34,6 +35,7 @@ export function Chip({ label, onPress, icon, color = 'text', disabled, style }: 
 }
 
 const useStyles = makeStyles(() => ({
+  label: { flexShrink: 1 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',

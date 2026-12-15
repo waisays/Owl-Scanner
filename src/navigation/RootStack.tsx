@@ -10,6 +10,7 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { useLayoutDirection } from '../i18n/direction';
 import { DocumentScreen } from '../screens/document/DocumentScreen';
 import { PageEditorScreen } from '../screens/document/PageEditorScreen';
 import { ReadTextScreen } from '../screens/document/ReadTextScreen';
@@ -55,9 +56,13 @@ let savedNavState: NavigationState | undefined;
 
 export function RootStack() {
   const { t } = useTranslation();
+  // The header (title, back arrow, header buttons) and the push animation follow the
+  // language direction, so Arabic and Urdu read right to left without a restart.
+  const direction = useLayoutDirection();
   return (
     <NavigationContainer
       theme={navigationTheme()}
+      direction={direction}
       initialState={savedNavState}
       onStateChange={(state) => {
         savedNavState = state;
@@ -70,7 +75,7 @@ export function RootStack() {
           headerTitleStyle: { color: colors.text },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
-          animation: 'slide_from_right',
+          animation: direction === 'rtl' ? 'slide_from_left' : 'slide_from_right',
         }}
       >
         <Stack.Screen name="Tabs" component={BottomTabs} options={{ headerShown: false }} />

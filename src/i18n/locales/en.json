@@ -254,7 +254,10 @@
       "system": "Same as phone"
     },
     "languageAuto": "Automatic",
-    "languageAutoHint": "Follows your phone: {{language}}"
+    "languageAutoHint": "Follows your phone: {{language}}",
+    "directionRestartTitle": "Restart to finish the switch",
+    "directionRestartHint": "Screens already follow the new reading direction. A quick restart also turns system parts such as the back gesture.",
+    "restartNow": "Restart now"
   },
   "permissions": {
     "cameraTitle": "Camera access",

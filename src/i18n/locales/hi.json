@@ -254,7 +254,10 @@
       "system": "फ़ोन जैसा"
     },
     "languageAuto": "अपने आप",
-    "languageAutoHint": "आपके फ़ोन के अनुसार: {{language}}"
+    "languageAutoHint": "आपके फ़ोन के अनुसार: {{language}}",
+    "directionRestartTitle": "बदलाव पूरा करने के लिए फिर से शुरू करें",
+    "directionRestartHint": "स्क्रीन पहले से नई पढ़ने की दिशा में हैं। एक छोटा रीस्टार्ट वापस जाने के जेस्चर जैसे सिस्टम हिस्सों को भी बदल देगा।",
+    "restartNow": "अभी फिर से शुरू करें"
   },
   "permissions": {
     "cameraTitle": "कैमरा एक्सेस",

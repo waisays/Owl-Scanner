@@ -254,7 +254,10 @@
       "system": "فون کے مطابق"
     },
     "languageAuto": "خودکار",
-    "languageAutoHint": "آپ کے فون کے مطابق: {{language}}"
+    "languageAutoHint": "آپ کے فون کے مطابق: {{language}}",
+    "directionRestartTitle": "تبدیلی مکمل کرنے کے لیے دوبارہ شروع کریں",
+    "directionRestartHint": "اسکرینیں پہلے ہی نئی پڑھنے کی سمت پر ہیں۔ ایک فوری ری اسٹارٹ سے واپس جانے کا اشارہ جیسے سسٹم حصے بھی بدل جائیں گے۔",
+    "restartNow": "ابھی دوبارہ شروع کریں"
   },
   "permissions": {
     "cameraTitle": "کیمرے تک رسائی",

@@ -286,7 +286,10 @@
       "system": "مثل الهاتف"
     },
     "languageAuto": "تلقائي",
-    "languageAutoHint": "يتبع هاتفك: {{language}}"
+    "languageAutoHint": "يتبع هاتفك: {{language}}",
+    "directionRestartTitle": "أعد التشغيل لإكمال التبديل",
+    "directionRestartHint": "الشاشات تتبع اتجاه القراءة الجديد بالفعل. إعادة تشغيل سريعة تقلب أيضًا أجزاء النظام مثل إيماءة الرجوع.",
+    "restartNow": "أعد التشغيل الآن"
   },
   "permissions": {
     "cameraTitle": "الوصول إلى الكاميرا",

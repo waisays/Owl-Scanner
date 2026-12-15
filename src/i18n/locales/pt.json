@@ -262,7 +262,10 @@
       "system": "Igual ao telefone"
     },
     "languageAuto": "Automático",
-    "languageAutoHint": "Segue o seu telefone: {{language}}"
+    "languageAutoHint": "Segue o seu telefone: {{language}}",
+    "directionRestartTitle": "Reinicie para concluir a mudança",
+    "directionRestartHint": "As telas já seguem a nova direção de leitura. Um reinício rápido também ajusta partes do sistema, como o gesto de voltar.",
+    "restartNow": "Reiniciar agora"
   },
   "permissions": {
     "cameraTitle": "Acesso à câmera",

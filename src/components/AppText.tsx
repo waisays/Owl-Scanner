@@ -4,8 +4,13 @@
 // Accessibility: text follows the phone's font size setting. Each variant has a cap so
 // very large settings stay readable without breaking layouts (big type is capped lower
 // because it starts large), and the title variants are announced as headings.
+// Scripts: letter spacing and line height are adapted to the active language (Arabic, Urdu,
+// Hindi, Chinese; see theme/scripts.ts), and Android hyphenates long words (German
+// compounds) instead of cutting them off.
 import { Text, type TextProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { colors, typography, type ColorName, type TypographyVariant } from '../theme';
+import { scriptTextStyle } from '../theme/scripts';
 
 type Props = TextProps & {
   variant?: TypographyVariant;
@@ -34,12 +39,15 @@ const MAX_SCALE: Record<TypographyVariant, number> = {
 const HEADER_VARIANTS: ReadonlySet<TypographyVariant> = new Set(['display', 'title', 'heading']);
 
 export function AppText({ variant = 'body', color = 'text', align = 'auto', style, ...rest }: Props) {
+  // Subscribing to i18n re-renders the text with the new script settings on a language change.
+  const { i18n } = useTranslation();
   return (
     <Text
       maxFontSizeMultiplier={MAX_SCALE[variant]}
+      android_hyphenationFrequency="normal"
       accessibilityRole={HEADER_VARIANTS.has(variant) ? 'header' : undefined}
       {...rest}
-      style={[typography[variant], { color: colors[TEXT_TONE[color] ?? color], textAlign: align }, style]}
+      style={[scriptTextStyle(typography[variant], i18n.language), { color: colors[TEXT_TONE[color] ?? color], textAlign: align }, style]}
     />
   );
 }

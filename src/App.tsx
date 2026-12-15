@@ -22,7 +22,8 @@ import { TesseractHost } from './components/TesseractHost';
 import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
 import { deleteDocuments, listExpiredTrash } from './db/documents';
-import i18n, { changeLanguage, detectDeviceLanguage, initI18n, isRtlLanguage, resolveLanguage } from './i18n';
+import i18n, { changeLanguage, detectDeviceLanguage, initI18n, resolveLanguage } from './i18n';
+import { useLayoutDirection } from './i18n/direction';
 import { AuthStack } from './navigation/AuthStack';
 import { RootStack } from './navigation/RootStack';
 import { VerifyEmailScreen } from './screens/auth/VerifyEmailScreen';
@@ -100,15 +101,8 @@ export default function App() {
     return () => sub.remove();
   }, []);
 
-  // Layout direction follows the active language at once (see i18n/index.ts). Listening to
-  // i18next directly works before init too (useTranslation would warn there).
-  const [language, setLanguage] = useState(i18n.language ?? 'en');
-  useEffect(() => {
-    const onChange = (lng: string) => setLanguage(lng);
-    i18n.on('languageChanged', onChange);
-    return () => i18n.off('languageChanged', onChange);
-  }, []);
-  const direction = isRtlLanguage(language) ? 'rtl' : 'ltr';
+  // Layout direction follows the active language at once (see i18n/direction.ts).
+  const direction = useLayoutDirection();
 
   return (
     <GestureHandlerRootView style={[styles.root, { direction }]}>

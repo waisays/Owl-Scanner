@@ -147,11 +147,13 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
               <View style={styles.actions}>
                 <Chip
                   label={t('review.moveEarlier')}
+                  icon="chevronBack"
                   disabled={index === 0}
                   onPress={() => useScanDraftStore.getState().move(page.id, -1)}
                 />
                 <Chip
                   label={t('review.moveLater')}
+                  icon="chevron"
                   disabled={index === pages.length - 1}
                   onPress={() => useScanDraftStore.getState().move(page.id, 1)}
                 />

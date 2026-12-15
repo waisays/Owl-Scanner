@@ -270,7 +270,10 @@
       "system": "Как в телефоне"
     },
     "languageAuto": "Автоматически",
-    "languageAutoHint": "Как в телефоне: {{language}}"
+    "languageAutoHint": "Как в телефоне: {{language}}",
+    "directionRestartTitle": "Перезапустите, чтобы завершить переключение",
+    "directionRestartHint": "Экраны уже следуют новому направлению чтения. Быстрый перезапуск развернёт и системные элементы, например жест «Назад».",
+    "restartNow": "Перезапустить"
   },
   "permissions": {
     "cameraTitle": "Доступ к камере",

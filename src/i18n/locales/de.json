@@ -254,7 +254,10 @@
       "system": "Wie am Handy"
     },
     "languageAuto": "Automatisch",
-    "languageAutoHint": "Folgt deinem Handy: {{language}}"
+    "languageAutoHint": "Folgt deinem Handy: {{language}}",
+    "directionRestartTitle": "Neu starten, um den Wechsel abzuschließen",
+    "directionRestartHint": "Die Bildschirme folgen schon der neuen Leserichtung. Ein kurzer Neustart dreht auch Systemteile wie die Zurück-Geste.",
+    "restartNow": "Jetzt neu starten"
   },
   "permissions": {
     "cameraTitle": "Kamerazugriff",

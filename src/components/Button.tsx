@@ -41,7 +41,8 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       ) : (
         <View style={styles.row}>
           {icon && <Icon name={icon} size={20} color={colors[textColor]} />}
-          <AppText variant="bodyStrong" color={textColor}>
+          {/* flexShrink lets long labels (German compounds) wrap instead of overflowing. */}
+          <AppText variant="bodyStrong" color={textColor} align="center" style={styles.label}>
             {title}
           </AppText>
         </View>
@@ -51,6 +52,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
 }
 
 const useStyles = makeStyles(() => ({
+  label: { flexShrink: 1 },
   base: {
     minHeight: 50,
     borderRadius: radii.pill,

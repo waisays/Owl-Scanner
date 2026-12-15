@@ -246,7 +246,10 @@
       "system": "Ikuti ponsel"
     },
     "languageAuto": "Otomatis",
-    "languageAutoHint": "Mengikuti ponselmu: {{language}}"
+    "languageAutoHint": "Mengikuti ponselmu: {{language}}",
+    "directionRestartTitle": "Mulai ulang untuk menyelesaikan perubahan",
+    "directionRestartHint": "Layar sudah mengikuti arah baca yang baru. Mulai ulang singkat juga membalik bagian sistem seperti gestur kembali.",
+    "restartNow": "Mulai ulang sekarang"
   },
   "permissions": {
     "cameraTitle": "Akses kamera",

@@ -1,5 +1,5 @@
-// i18n/index.ts - i18next setup. Languages are registered in RESOURCES as their JSON files
-// are added (the plan has 11: see languages.ts). The language is either the user's manual
+// i18n/index.ts - i18next setup with all 11 languages of languages.ts (a jest test checks
+// that every language there is registered here). The language is either the user's manual
 // choice or "Automatic": the best match of the phone's ordered locale list, re-checked when
 // the app returns to the foreground so a changed phone language is followed.
 //
@@ -31,6 +31,13 @@ export const resources = {
   de: { translation: de },
   ur: { translation: ur },
   es: { translation: es },
+  fr: { translation: fr },
+  pt: { translation: pt },
+  ru: { translation: ru },
+  zh: { translation: zh },
+  hi: { translation: hi },
+  ar: { translation: ar },
+  id: { translation: id },
 } as const;
 
 export type Language = keyof typeof resources & LanguageCode;

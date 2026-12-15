@@ -247,11 +247,14 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
 - [x] E2 BRAND.md: architecture, naming, voice, logo, colour tokens, future-product checklist
 
 ## Phase F - Quality
-- [ ] F1 Tests: session, auth gate, delete-account (mock server), usage counter,
+- [x] F1 Tests: session, auth gate, delete-account (mock server), usage counter,
       entitlements, all 11 languages for new strings; tsc, jest, expo export web;
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- F1 done: jest 14 suites / 146 tests pass (session + auth gate in auth.test.ts and
+  accountDeletion.test.ts, hooks, sync, locales); `npx expo export --platform web` builds;
+  TOOLS_STATUS has cloud copy, account and daily limit rows. Next: wire the daily task limit.
 - F1 part 2: delete account moved into src/services/accountDeletion.ts (server first, local
   wipe only after the server confirmed, session always ends, sync owner forgotten); account
   gate as pure gateView() in authStore (App.tsx uses it). __tests__/accountDeletion.test.ts:

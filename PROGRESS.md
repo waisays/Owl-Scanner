@@ -252,6 +252,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- F1 part 2: delete account moved into src/services/accountDeletion.ts (server first, local
+  wipe only after the server confirmed, session always ends, sync owner forgotten); account
+  gate as pure gateView() in authStore (App.tsx uses it). __tests__/accountDeletion.test.ts:
+  gate states, order of calls, wrong password / offline / server refusal change nothing,
+  failed local wipe still signs out. Next: expo export web, TOOLS_STATUS, F1 wrap-up.
 - F1 part 1: __tests__/backendHooks.test.ts runs the real pb_hooks (usage.pb.js + owl_lib.js)
   in a Node vm imitation of PocketBase's JSVM: 20 free tasks then 429 daily_limit, per user and
   UTC day, Pro unlimited for active/grace entitlements (not expired/cancelled), users.plan

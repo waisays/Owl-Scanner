@@ -28,7 +28,7 @@ import { AuthStack } from './navigation/AuthStack';
 import { RootStack } from './navigation/RootStack';
 import { VerifyEmailScreen } from './screens/auth/VerifyEmailScreen';
 import { OnboardingScreen } from './screens/onboarding/OnboardingScreen';
-import { useAuthStore } from './store/authStore';
+import { gateView, useAuthStore } from './store/authStore';
 import { useSettingsStore, waitForSettingsHydration } from './store/settingsStore';
 import { colors, spacing, makeStyles, applyTheme, getThemeName } from './theme';
 import { useThemeName } from './hooks/useThemeName';
@@ -141,17 +141,16 @@ export default function App() {
 /** Main app only with an account; account screens or the verify screen otherwise. */
 function AccountGate() {
   const styles = useStyles();
-  const status = useAuthStore((s) => s.status);
-  const verified = useAuthStore((s) => s.session?.user.verified ?? false);
-  if (status === 'loading') {
+  const view = useAuthStore((s) => gateView(s.status, s.session));
+  if (view === 'loading') {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.accent} />
       </View>
     );
   }
-  if (status === 'signedOut') return <AuthStack />;
-  if (!verified) return <VerifyEmailScreen />;
+  if (view === 'auth') return <AuthStack />;
+  if (view === 'verifyEmail') return <VerifyEmailScreen />;
   return <RootStack />;
 }
 

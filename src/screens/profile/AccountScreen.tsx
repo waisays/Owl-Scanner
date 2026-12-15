@@ -15,15 +15,13 @@ import { Card } from '../../components/Card';
 import { Screen } from '../../components/Screen';
 import { TextField } from '../../components/TextField';
 import { PRO_PLAN_NAME } from '../../config/plans';
-import { wipeLibrary } from '../../db/documents';
 import { getSyncCounts, type SyncCounts } from '../../db/sync';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { deleteAccountEverywhere } from '../../services/accountDeletion';
 import * as auth from '../../services/auth';
 import { successFeedback } from '../../services/haptics';
 import { syncNow } from '../../services/sync';
 import { useAuthStore } from '../../store/authStore';
-import { useCodeHistoryStore } from '../../store/codeHistoryStore';
-import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
 import { makeStyles, spacing } from '../../theme';
 import { authErrorMessage, passwordProblem } from '../../utils/authForms';
@@ -145,24 +143,14 @@ export function AccountScreen(_props: RootStackScreenProps<'Account'>) {
   const runDelete = async () => {
     setBusy(true);
     setFieldError(null);
-    try {
-      await auth.deleteAccount(session, password);
-    } catch (e) {
-      setFieldError(authErrorMessage(e, 'delete'));
+    // Server first, then local data, then the session (services/accountDeletion.ts).
+    const result = await deleteAccountEverywhere(session, password);
+    if (!result.ok) {
+      setFieldError(authErrorMessage(result.error, 'delete'));
       setBusy(false);
       return;
     }
-    // The server account is gone; now the local data. A local failure is reported but
-    // the session still ends (the account no longer exists).
-    try {
-      await wipeLibrary();
-      useCodeHistoryStore.getState().clear();
-      await useLibraryStore.getState().refresh();
-    } catch (e) {
-      logError('account.wipe', e);
-      showToast(t('account.localWipeFailed'), 'error');
-    }
-    await useAuthStore.getState().logout('accountDeleted');
+    if (result.localWipe === 'failed') showToast(t('account.localWipeFailed'), 'error');
   };
 
   return (

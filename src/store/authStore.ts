@@ -42,6 +42,15 @@ const isRejectedSession = (e: unknown): boolean =>
   e instanceof ApiError && (e.kind === 'auth' || e.kind === 'forbidden' || e.kind === 'notFound');
 
 /** Thrown by login() while the wrong-password lock is active. */
+/** What the app may show: nothing is reachable without a confirmed account. */
+export type GateView = 'loading' | 'auth' | 'verifyEmail' | 'app';
+
+export function gateView(status: AuthStatus, session: Session | null): GateView {
+  if (status === 'loading') return 'loading';
+  if (status === 'signedOut' || !session) return 'auth';
+  return session.user.verified ? 'app' : 'verifyEmail';
+}
+
 export class LoginLockedError extends Error {
   readonly until: number;
   constructor(until: number) {

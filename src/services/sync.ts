@@ -47,6 +47,11 @@ async function ensureOwner(userId: string): Promise<void> {
   await AsyncStorage.setItem(OWNER_KEY, userId);
 }
 
+/** Forgets which account the cloud copy belongs to (after the account was deleted). */
+export async function forgetSyncOwner(): Promise<void> {
+  await AsyncStorage.removeItem(OWNER_KEY);
+}
+
 let running: Promise<SyncOutcome | null> | null = null;
 
 /**

@@ -252,6 +252,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- F1 part 1: __tests__/backendHooks.test.ts runs the real pb_hooks (usage.pb.js + owl_lib.js)
+  in a Node vm imitation of PocketBase's JSVM: 20 free tasks then 429 daily_limit, per user and
+  UTC day, Pro unlimited for active/grace entitlements (not expired/cancelled), users.plan
+  mirror, deleted users. Next: account deletion + auth gate tests.
 - E1 + E2 brand: src/config/brand.ts (COMPANY + support/privacy email = NEEDS ME, legal URLs);
   About screen (Profile > About, Settings footer): by-line, version, privacy/terms/delete
   links, contact, legal notice (Impressum) or a "not complete yet" note; paywall and register

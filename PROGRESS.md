@@ -215,7 +215,7 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       dates/numbers/sizes/prices via Intl with the active locale
 - [x] A4 app.config.ts declares all 11 locales (expo-localization supportedLocales); OCR
       default language and translation target follow the app language
-- [ ] A5 jest: missing/extra/empty keys fail; locale matching tests; docs/TRANSLATION_REVIEW.md
+- [x] A5 jest: missing/extra/empty keys fail; locale matching tests; docs/TRANSLATION_REVIEW.md
 
 ## Phase B - Mandatory account (no guest mode)
 - [x] B1 First start: language (auto) -> 3 onboarding slides -> register / log in; nothing
@@ -252,6 +252,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- A5: __tests__/locales.test.ts (all 11 files: missing/extra/empty keys, plural forms per
+  Intl.PluralRules, placeholders, i18next registration + runtime switch),
+  __tests__/languages.test.ts (locale matching), docs/TRANSLATION_REVIEW.md (review status
+  per language, what to check). Phase A done. Next: B2 Google sign-in (PocketBase OAuth2 needs
+  the server redirect + a realtime listener in the app; needs the user's Google OAuth client).
 - A4: app.config.ts declares the 11 locales (expo-localization supportedLocales, zh-Hans,
   supportsRTL) for Android 13+ per-app language and iOS settings. OCR reads en + de + app
   language, now also es/fr/pt (ML Kit Latin) and ru/zh (Tesseract rus/chi_sim); translation
@@ -306,4 +311,4 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
 - Plan recorded. Next: A1 language detection + Automatic setting.
 
 ## Machine-made translations to review
-- de and ur strings so far were written by the assistant; review before release.
+- All 10 non-English languages were written by the assistant; see docs/TRANSLATION_REVIEW.md.

@@ -10,6 +10,7 @@ cd Owl-Scanner
 npm install
 copy .env.example .env   # optional: fill in keys you have, every value is optional
 npx tsc --noEmit         # type check
+npm test                 # jest: translations (all 11 languages), backend, auth
 npx expo start --dev-client
 ```
 

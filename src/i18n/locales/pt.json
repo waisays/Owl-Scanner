@@ -265,7 +265,10 @@
     "languageAutoHint": "Segue o seu telefone: {{language}}",
     "directionRestartTitle": "Reinicie para concluir a mudança",
     "directionRestartHint": "As telas já seguem a nova direção de leitura. Um reinício rápido também ajusta partes do sistema, como o gesto de voltar.",
-    "restartNow": "Reiniciar agora"
+    "restartNow": "Reiniciar agora",
+    "devSection": "Desenvolvedor",
+    "devSimulatePro": "Simular Owl Pro",
+    "devSimulateProHint": "Só em versões de desenvolvimento: sem limite diário, sem compra."
   },
   "permissions": {
     "cameraTitle": "Acesso à câmera",
@@ -503,7 +506,6 @@
     "subscribe": "Assinar Owl Pro por {{price}}",
     "stayFree": "Continuar no plano gratuito",
     "freeNote": "Plano gratuito: todas as ferramentas, {{count}} tarefas por dia, com anúncios.",
-    "storeNotConnected": "As assinaturas abrem com a versão do Owl Scanner na loja.",
     "benefit": {
       "unlimited": {
         "title": "Tarefas ilimitadas",
@@ -523,7 +525,18 @@
       }
     },
     "limitTitle": "As tarefas grátis de hoje acabaram",
-    "limitBody": "Você usou todas as {{limit}} tarefas grátis de hoje. Novas chegam às {{time}}, ou use o Owl Pro sem limites."
+    "limitBody": "Você usou todas as {{limit}} tarefas grátis de hoje. Novas chegam às {{time}}, ou use o Owl Pro sem limites.",
+    "billing": {
+      "notInBuild": "Para comprar o Owl Pro é preciso a versão da loja (não esta prévia).",
+      "noKey": "Esta versão ainda não está ligada à loja. O Owl Pro chega com a versão da loja.",
+      "notSupported": "O Owl Pro ainda não pode ser comprado nesta plataforma.",
+      "pending": "Seu pagamento está pendente. O Owl Pro começa assim que a loja confirmar.",
+      "failed": "A compra não foi concluída. Nada foi cobrado. Tente de novo.",
+      "activated": "Obrigado! O Owl Pro está sendo ativado.",
+      "restored": "Sua assinatura do Owl Pro foi restaurada.",
+      "nothingToRestore": "Nenhuma compra anterior do Owl Pro foi encontrada para esta conta da loja."
+    },
+    "restore": "Restaurar compra"
   },
   "onboarding": {
     "skip": "Pular",

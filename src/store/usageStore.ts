@@ -21,6 +21,7 @@ import {
 } from '../services/usage';
 import { logError } from '../utils/errors';
 import { useAuthStore } from './authStore';
+import { useSettingsStore } from './settingsStore';
 
 type UsageStore = UsageState & {
   canStart: () => boolean;
@@ -58,7 +59,8 @@ export const useUsageStore = create<UsageStore>()(
       return {
         ...emptyUsage(null, utcDay(Date.now())),
 
-        isPro: () => current().pro || account().planPro,
+        // DEV only: the simulate-Pro switch (Settings) never works in a release build.
+        isPro: () => current().pro || account().planPro || (__DEV__ && useSettingsStore.getState().devSimulatePro),
         canStart: () => canStartTask(current(), get().isPro()),
         remaining: () => remainingTasks(current(), get().isPro()),
 

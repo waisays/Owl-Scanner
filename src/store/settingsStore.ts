@@ -32,6 +32,8 @@ type SettingsState = {
   onboardingDone: boolean;
   /** Ask for fingerprint / screen lock when the app opens or returns after a while. */
   appLock: boolean;
+  /** Development builds only: act as Owl Pro without buying (ignored in release builds). */
+  devSimulatePro: boolean;
   setLanguage: (language: Language | null) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setDocumentSort: (sort: DocumentSort) => void;
@@ -40,6 +42,7 @@ type SettingsState = {
   setTranslatePair: (from: TranslateLanguageCode, to: TranslateLanguageCode) => void;
   finishOnboarding: () => void;
   setAppLock: (enabled: boolean) => void;
+  setDevSimulatePro: (enabled: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -54,6 +57,7 @@ export const useSettingsStore = create<SettingsState>()(
       translateTo: null,
       onboardingDone: false,
       appLock: false,
+      devSimulatePro: false,
       setLanguage: (language) => set({ language }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setDocumentSort: (documentSort) => set({ documentSort }),
@@ -62,6 +66,7 @@ export const useSettingsStore = create<SettingsState>()(
       setTranslatePair: (translateFrom, translateTo) => set({ translateFrom, translateTo }),
       finishOnboarding: () => set({ onboardingDone: true }),
       setAppLock: (appLock) => set({ appLock }),
+      setDevSimulatePro: (devSimulatePro) => set({ devSimulatePro }),
     }),
     {
       name: 'owl-settings',
@@ -87,6 +92,7 @@ export const useSettingsStore = create<SettingsState>()(
         translateTo: s.translateTo,
         onboardingDone: s.onboardingDone,
         appLock: s.appLock,
+        devSimulatePro: s.devSimulatePro,
       }),
     },
   ),

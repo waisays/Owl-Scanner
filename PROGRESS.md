@@ -191,7 +191,11 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 
 ## Phase 6 - Payments structure + ads switch (free plan only, never in the scan flow)
 - [x] Daily task limit in the app (usage store + task gate on every processing tool)
-- [ ] src/services/billing/ (Google Play Billing provider, StripeProvider stub), DEV simulate Pro
+- [x] src/services/billing/ (RevenueCat for Google Play, Stripe placeholder), paywall buy +
+      restore, DEV simulate Pro
+- [ ] Server: RevenueCat webhook -> entitlements (pb_hook, secret from server env)
+- [ ] OWNER: Play Console product `owl_pro_monthly`, RevenueCat project + Android key in EAS
+      env (EXPO_PUBLIC_REVENUECAT_ANDROID_KEY), webhook secret on the server
 - [ ] Ads switch (free plan only, never in the scan flow)
 
 ## Phase 7 - Quality: jest-expo tests, docs/TESTING.md, expo-doctor, web export, dead
@@ -254,6 +258,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 6 billing layer: src/services/billing (BillingProvider; RevenueCat for Google Play with
+  the PocketBase user id as store user id; Stripe placeholder for a future web version that
+  sells nothing). Paywall: store price, Subscribe (cancelled / pending / failed / activated),
+  Restore purchase, clear message when the build cannot sell. DEV-only "Simulate Owl Pro" in
+  Settings. 11 languages; __tests__/billing.test.ts. Next: server webhook that writes
+  entitlements from RevenueCat events (backend/pb_hooks), then the ads switch.
 - Daily task limit wired (phase 6 prep): services/usage.ts (UTC day rules), store/usageStore.ts
   (persisted, offline tasks reported later, daily_limit / missing hook handled), hooks/useTaskGate
   (ensureTask before, taskDone after success). Wired: Document + Toolbox PDF, PDF tools (split

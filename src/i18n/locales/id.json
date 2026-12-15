@@ -249,7 +249,10 @@
     "languageAutoHint": "Mengikuti ponselmu: {{language}}",
     "directionRestartTitle": "Mulai ulang untuk menyelesaikan perubahan",
     "directionRestartHint": "Layar sudah mengikuti arah baca yang baru. Mulai ulang singkat juga membalik bagian sistem seperti gestur kembali.",
-    "restartNow": "Mulai ulang sekarang"
+    "restartNow": "Mulai ulang sekarang",
+    "devSection": "Pengembang",
+    "devSimulatePro": "Simulasikan Owl Pro",
+    "devSimulateProHint": "Hanya versi pengembangan: tanpa batas harian, tanpa pembelian."
   },
   "permissions": {
     "cameraTitle": "Akses kamera",
@@ -485,7 +488,6 @@
     "subscribe": "Dapatkan Owl Pro seharga {{price}}",
     "stayFree": "Tetap di paket gratis",
     "freeNote": "Paket gratis: semua alat, {{count}} tugas per hari, dengan iklan.",
-    "storeNotConnected": "Langganan dibuka di versi Owl Scanner dari toko aplikasi.",
     "benefit": {
       "unlimited": {
         "title": "Tugas tanpa batas",
@@ -505,7 +507,18 @@
       }
     },
     "limitTitle": "Tugas gratis hari ini sudah habis",
-    "limitBody": "Kamu sudah memakai semua {{limit}} tugas gratis hari ini. Tugas baru tersedia pukul {{time}}, atau pakai Owl Pro tanpa batas."
+    "limitBody": "Kamu sudah memakai semua {{limit}} tugas gratis hari ini. Tugas baru tersedia pukul {{time}}, atau pakai Owl Pro tanpa batas.",
+    "billing": {
+      "notInBuild": "Membeli Owl Pro memerlukan versi aplikasi dari toko (bukan pratinjau ini).",
+      "noKey": "Versi ini belum terhubung ke toko. Owl Pro hadir bersama versi toko.",
+      "notSupported": "Owl Pro belum bisa dibeli di platform ini.",
+      "pending": "Pembayaranmu masih tertunda. Owl Pro aktif begitu toko mengonfirmasinya.",
+      "failed": "Pembelian tidak berhasil. Tidak ada biaya yang ditagih. Silakan coba lagi.",
+      "activated": "Terima kasih! Owl Pro sedang diaktifkan.",
+      "restored": "Langganan Owl Pro kamu telah dipulihkan.",
+      "nothingToRestore": "Tidak ada pembelian Owl Pro sebelumnya untuk akun toko ini."
+    },
+    "restore": "Pulihkan pembelian"
   },
   "onboarding": {
     "skip": "Lewati",

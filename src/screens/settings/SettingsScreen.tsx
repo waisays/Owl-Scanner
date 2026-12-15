@@ -42,6 +42,7 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
   const setHapticsEnabled = useSettingsStore((s) => s.setHapticsEnabled);
   const themeMode = useSettingsStore((s) => s.themeMode);
   const appLock = useSettingsStore((s) => s.appLock);
+  const devSimulatePro = useSettingsStore((s) => s.devSimulatePro);
   const setAppLock = useSettingsStore((s) => s.setAppLock);
 
   /** Turning the lock on (or off) needs a successful check, so nobody locks you out. */
@@ -186,6 +187,30 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
           }
         />
       </Card>
+
+      {/* Development builds only: test Pro behaviour (no limit) without a real purchase. */}
+      {__DEV__ ? (
+        <>
+          <SectionHeader title={t('settings.devSection')} />
+          <Card>
+            <ListItem
+              icon="star"
+              iconColor="accent"
+              title={t('settings.devSimulatePro')}
+              subtitle={t('settings.devSimulateProHint')}
+              trailing={
+                <Switch
+                  value={devSimulatePro}
+                  onValueChange={(v) => useSettingsStore.getState().setDevSimulatePro(v)}
+                  trackColor={{ false: colors.surfaceRaised, true: colors.accentGlow }}
+                  thumbColor={devSimulatePro ? colors.accent : colors.textMuted}
+                  accessibilityLabel={t('settings.devSimulatePro')}
+                />
+              }
+            />
+          </Card>
+        </>
+      ) : null}
 
       <SectionHeader title={t('settings.data')} />
       <Card>

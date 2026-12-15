@@ -257,7 +257,10 @@
     "languageAutoHint": "Folgt deinem Handy: {{language}}",
     "directionRestartTitle": "Neu starten, um den Wechsel abzuschließen",
     "directionRestartHint": "Die Bildschirme folgen schon der neuen Leserichtung. Ein kurzer Neustart dreht auch Systemteile wie die Zurück-Geste.",
-    "restartNow": "Jetzt neu starten"
+    "restartNow": "Jetzt neu starten",
+    "devSection": "Entwickler",
+    "devSimulatePro": "Owl Pro simulieren",
+    "devSimulateProHint": "Nur in Entwickler-Versionen: kein Tageslimit, kein Kauf."
   },
   "permissions": {
     "cameraTitle": "Kamerazugriff",
@@ -494,7 +497,6 @@
     "subscribe": "Owl Pro für {{price}} holen",
     "stayFree": "Beim kostenlosen Plan bleiben",
     "freeNote": "Kostenloser Plan: alle Werkzeuge, {{count}} Aufgaben pro Tag, mit Werbung.",
-    "storeNotConnected": "Abos starten mit der Store-Version von Owl Scanner.",
     "benefit": {
       "unlimited": {
         "title": "Unbegrenzte Aufgaben",
@@ -514,7 +516,18 @@
       }
     },
     "limitTitle": "Die freien Aufgaben für heute sind aufgebraucht",
-    "limitBody": "Du hast alle {{limit}} freien Aufgaben für heute genutzt. Neue gibt es um {{time}}, oder unbegrenzt mit Owl Pro."
+    "limitBody": "Du hast alle {{limit}} freien Aufgaben für heute genutzt. Neue gibt es um {{time}}, oder unbegrenzt mit Owl Pro.",
+    "billing": {
+      "notInBuild": "Owl Pro kann nur in der Store-Version der App gekauft werden (nicht in dieser Vorschau).",
+      "noKey": "Diese Version ist noch nicht mit dem Store verbunden. Owl Pro startet mit der Store-Version.",
+      "notSupported": "Owl Pro kann auf dieser Plattform noch nicht gekauft werden.",
+      "pending": "Deine Zahlung ist noch offen. Owl Pro startet, sobald der Store sie bestätigt.",
+      "failed": "Der Kauf hat nicht geklappt. Es wurde nichts berechnet. Bitte versuche es noch einmal.",
+      "activated": "Danke! Owl Pro wird aktiviert.",
+      "restored": "Dein Owl-Pro-Abo wurde wiederhergestellt.",
+      "nothingToRestore": "Für dieses Store-Konto wurde kein früherer Owl-Pro-Kauf gefunden."
+    },
+    "restore": "Kauf wiederherstellen"
   },
   "onboarding": {
     "skip": "Überspringen",

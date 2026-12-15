@@ -257,7 +257,10 @@
     "languageAutoHint": "Follows your phone: {{language}}",
     "directionRestartTitle": "Restart to finish the switch",
     "directionRestartHint": "Screens already follow the new reading direction. A quick restart also turns system parts such as the back gesture.",
-    "restartNow": "Restart now"
+    "restartNow": "Restart now",
+    "devSection": "Developer",
+    "devSimulatePro": "Simulate Owl Pro",
+    "devSimulateProHint": "Development builds only: no daily limit, no purchase."
   },
   "permissions": {
     "cameraTitle": "Camera access",
@@ -494,7 +497,6 @@
     "subscribe": "Get Owl Pro for {{price}}",
     "stayFree": "Stay on the free plan",
     "freeNote": "Free plan: every tool, {{count}} tasks a day, with ads.",
-    "storeNotConnected": "Subscriptions open with the store release of Owl Scanner.",
     "benefit": {
       "unlimited": {
         "title": "Unlimited tasks",
@@ -514,7 +516,18 @@
       }
     },
     "limitTitle": "Today's free tasks are used up",
-    "limitBody": "You used all {{limit}} free tasks for today. New ones arrive at {{time}}, or go unlimited with Owl Pro."
+    "limitBody": "You used all {{limit}} free tasks for today. New ones arrive at {{time}}, or go unlimited with Owl Pro.",
+    "billing": {
+      "notInBuild": "Buying Owl Pro needs the store version of the app (not this preview).",
+      "noKey": "This build has no store connection yet. Owl Pro opens with the store release.",
+      "notSupported": "Owl Pro cannot be bought on this platform yet.",
+      "pending": "Your payment is pending. Owl Pro starts as soon as the store confirms it.",
+      "failed": "The purchase did not go through. Nothing was charged. Please try again.",
+      "activated": "Thank you! Owl Pro is being activated.",
+      "restored": "Your Owl Pro subscription was restored.",
+      "nothingToRestore": "No earlier Owl Pro purchase was found for this store account."
+    },
+    "restore": "Restore purchase"
   },
   "onboarding": {
     "skip": "Skip",

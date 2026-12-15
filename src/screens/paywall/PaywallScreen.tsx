@@ -1,11 +1,13 @@
 // PaywallScreen.tsx - Presents Owl Pro: what changes compared with the free plan, the
 // monthly price (from src/config/plans.ts) and the subscribe button. Every tool stays open
 // on the free plan; Pro only removes the daily task limit and the ads.
-// Buying runs through the store billing layer (master plan phase 6). Until that layer is
-// connected the button says so clearly instead of pretending to sell anything.
+// Buying runs through src/services/billing (Google Play via RevenueCat). When the build
+// cannot sell (Expo Go, no store key, web) the button says why instead of pretending.
+// After a purchase the plan is re-read from the server (Pro is granted there by the
+// purchase webhook), so the app never decides Pro by itself.
 // Opened with { reason: 'limit' } when today's free tasks are used up (hooks/useTaskGate):
 // a note at the top then says so and when new free tasks arrive.
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
@@ -18,7 +20,11 @@ import { Screen } from '../../components/Screen';
 import { BRAND, COMPANY, LEGAL_URLS } from '../../config/brand';
 import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { billing, type BillingOffer } from '../../services/billing';
+import { successFeedback } from '../../services/haptics';
 import { openWebPage } from '../../services/links';
+import { useAuthStore } from '../../store/authStore';
+import { useUsageStore } from '../../store/usageStore';
 import { nextResetAt } from '../../services/usage';
 import { showToast } from '../../store/toastStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../../theme';
@@ -35,7 +41,75 @@ const BENEFITS: Benefit[] = [
 export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywall'>) {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
-  const price = formatProPrice(i18n.language);
+  const [offer, setOffer] = useState<BillingOffer | null>(null);
+  const [buying, setBuying] = useState(false);
+  // The store's own price (local currency) once known; plans.ts price until then.
+  const price = offer?.priceString ?? formatProPrice(i18n.language);
+  const userId = useAuthStore((s) => s.session?.user.id ?? null);
+
+  useEffect(() => {
+    if (!userId || billing.unavailable()) return;
+    let active = true;
+    void (async () => {
+      await billing.identify(userId);
+      const next = await billing.getOffer();
+      if (active) setOffer(next);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+
+  /** Shows why buying is impossible in this build; true when it is possible. */
+  const canSell = (): boolean => {
+    const reason = billing.unavailable();
+    if (reason) showToast(t(`paywall.billing.${reason}`), 'info');
+    return !reason && !!userId;
+  };
+
+  const subscribe = async () => {
+    if (!canSell() || !userId || buying) return;
+    setBuying(true);
+    try {
+      await billing.identify(userId);
+      const outcome = await billing.purchase();
+      if (outcome.kind === 'cancelled') return;
+      if (outcome.kind === 'pending') {
+        showToast(t('paywall.billing.pending'), 'info');
+        return;
+      }
+      if (outcome.kind === 'failed') {
+        showToast(t('paywall.billing.failed'), 'error');
+        return;
+      }
+      successFeedback();
+      showToast(t('paywall.billing.activated'), 'success');
+      // Pro comes from the server; re-read plan and counter (the webhook may need a moment).
+      await useAuthStore.getState().refresh(true);
+      await useUsageStore.getState().refresh();
+      navigation.goBack();
+    } finally {
+      setBuying(false);
+    }
+  };
+
+  const restore = async () => {
+    if (!canSell() || !userId || buying) return;
+    setBuying(true);
+    try {
+      await billing.identify(userId);
+      const outcome = await billing.restore();
+      if (outcome.kind === 'restored') {
+        showToast(t('paywall.billing.restored'), 'success');
+        await useAuthStore.getState().refresh(true);
+        await useUsageStore.getState().refresh();
+      } else {
+        showToast(t(outcome.kind === 'nothing' ? 'paywall.billing.nothingToRestore' : 'paywall.billing.failed'), 'info');
+      }
+    } finally {
+      setBuying(false);
+    }
+  };
   const limitReached = route.params?.reason === 'limit';
 
   useLayoutEffect(() => {
@@ -102,8 +176,10 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
       <Button
         title={t('paywall.subscribe', { price })}
         icon="star"
-        onPress={() => showToast(t('paywall.storeNotConnected'))}
+        loading={buying}
+        onPress={() => void subscribe()}
       />
+      <Button title={t('paywall.restore')} variant="ghost" onPress={() => void restore()} />
       <Button title={t('paywall.stayFree')} variant="ghost" onPress={() => navigation.goBack()} />
       <AppText variant="caption" color="textFaint" align="center">
         {t('paywall.freeNote', { count: FREE_DAILY_TASKS })}

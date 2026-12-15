@@ -249,7 +249,10 @@
     "languageAutoHint": "跟随手机：{{language}}",
     "directionRestartTitle": "重启以完成切换",
     "directionRestartHint": "界面已按新的阅读方向显示。快速重启后，返回手势等系统部分也会随之切换。",
-    "restartNow": "立即重启"
+    "restartNow": "立即重启",
+    "devSection": "开发者",
+    "devSimulatePro": "模拟 Owl Pro",
+    "devSimulateProHint": "仅限开发版本：无每日限制，无需购买。"
   },
   "permissions": {
     "cameraTitle": "相机权限",
@@ -485,7 +488,6 @@
     "subscribe": "以 {{price}} 开通 Owl Pro",
     "stayFree": "继续使用免费版",
     "freeNote": "免费版：所有工具，每天 {{count}} 个任务，含广告。",
-    "storeNotConnected": "订阅功能将在应用商店版 Owl Scanner 中开放。",
     "benefit": {
       "unlimited": {
         "title": "无限任务",
@@ -505,7 +507,18 @@
       }
     },
     "limitTitle": "今天的免费任务已用完",
-    "limitBody": "你已用完今天的 {{limit}} 个免费任务。新的任务将在 {{time}} 到来，或使用 Owl Pro 无限制使用。"
+    "limitBody": "你已用完今天的 {{limit}} 个免费任务。新的任务将在 {{time}} 到来，或使用 Owl Pro 无限制使用。",
+    "billing": {
+      "notInBuild": "购买 Owl Pro 需要应用商店版本（不是此预览版）。",
+      "noKey": "此版本尚未连接应用商店。Owl Pro 将随商店版本推出。",
+      "notSupported": "目前无法在此平台购买 Owl Pro。",
+      "pending": "你的付款正在处理中。商店确认后 Owl Pro 即会开始。",
+      "failed": "购买未成功，未扣任何费用。请重试。",
+      "activated": "谢谢！Owl Pro 正在激活。",
+      "restored": "你的 Owl Pro 订阅已恢复。",
+      "nothingToRestore": "未找到此商店账号之前的 Owl Pro 购买记录。"
+    },
+    "restore": "恢复购买"
   },
   "onboarding": {
     "skip": "跳过",

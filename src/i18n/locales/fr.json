@@ -265,7 +265,10 @@
     "languageAutoHint": "Suit ton téléphone : {{language}}",
     "directionRestartTitle": "Redémarre pour terminer le changement",
     "directionRestartHint": "Les écrans suivent déjà le nouveau sens de lecture. Un redémarrage rapide inverse aussi les éléments du système comme le geste retour.",
-    "restartNow": "Redémarrer maintenant"
+    "restartNow": "Redémarrer maintenant",
+    "devSection": "Développeur",
+    "devSimulatePro": "Simuler Owl Pro",
+    "devSimulateProHint": "Versions de développement uniquement : pas de limite quotidienne, pas d'achat."
   },
   "permissions": {
     "cameraTitle": "Accès à la caméra",
@@ -503,7 +506,6 @@
     "subscribe": "Obtenir Owl Pro pour {{price}}",
     "stayFree": "Rester sur l'offre gratuite",
     "freeNote": "Offre gratuite : tous les outils, {{count}} tâches par jour, avec publicité.",
-    "storeNotConnected": "Les abonnements ouvrent avec la version d'Owl Scanner sur le store.",
     "benefit": {
       "unlimited": {
         "title": "Tâches illimitées",
@@ -523,7 +525,18 @@
       }
     },
     "limitTitle": "Les tâches gratuites du jour sont épuisées",
-    "limitBody": "Vous avez utilisé les {{limit}} tâches gratuites d'aujourd'hui. De nouvelles arrivent à {{time}}, ou passez à Owl Pro sans limite."
+    "limitBody": "Vous avez utilisé les {{limit}} tâches gratuites d'aujourd'hui. De nouvelles arrivent à {{time}}, ou passez à Owl Pro sans limite.",
+    "billing": {
+      "notInBuild": "L'achat d'Owl Pro nécessite la version de la boutique (pas cet aperçu).",
+      "noKey": "Cette version n'est pas encore reliée à la boutique. Owl Pro arrive avec la version de la boutique.",
+      "notSupported": "Owl Pro ne peut pas encore être acheté sur cette plateforme.",
+      "pending": "Votre paiement est en attente. Owl Pro démarre dès que la boutique le confirme.",
+      "failed": "L'achat n'a pas abouti. Rien n'a été débité. Veuillez réessayer.",
+      "activated": "Merci ! Owl Pro est en cours d'activation.",
+      "restored": "Votre abonnement Owl Pro a été restauré.",
+      "nothingToRestore": "Aucun achat Owl Pro précédent trouvé pour ce compte de la boutique."
+    },
+    "restore": "Restaurer l'achat"
   },
   "onboarding": {
     "skip": "Passer",

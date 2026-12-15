@@ -265,7 +265,10 @@
     "languageAutoHint": "Sigue a tu teléfono: {{language}}",
     "directionRestartTitle": "Reinicia para completar el cambio",
     "directionRestartHint": "Las pantallas ya siguen la nueva dirección de lectura. Un reinicio rápido también cambia partes del sistema como el gesto para volver.",
-    "restartNow": "Reiniciar ahora"
+    "restartNow": "Reiniciar ahora",
+    "devSection": "Desarrollo",
+    "devSimulatePro": "Simular Owl Pro",
+    "devSimulateProHint": "Solo en versiones de desarrollo: sin límite diario y sin compra."
   },
   "permissions": {
     "cameraTitle": "Acceso a la cámara",
@@ -503,7 +506,6 @@
     "subscribe": "Obtener Owl Pro por {{price}}",
     "stayFree": "Seguir con el plan gratuito",
     "freeNote": "Plan gratuito: todas las herramientas, {{count}} tareas al día, con anuncios.",
-    "storeNotConnected": "Las suscripciones se abren con la versión de Owl Scanner en la tienda.",
     "benefit": {
       "unlimited": {
         "title": "Tareas ilimitadas",
@@ -523,7 +525,18 @@
       }
     },
     "limitTitle": "Las tareas gratuitas de hoy se han agotado",
-    "limitBody": "Has usado las {{limit}} tareas gratuitas de hoy. Habrá nuevas a las {{time}}, o usa Owl Pro sin límites."
+    "limitBody": "Has usado las {{limit}} tareas gratuitas de hoy. Habrá nuevas a las {{time}}, o usa Owl Pro sin límites.",
+    "billing": {
+      "notInBuild": "Para comprar Owl Pro necesitas la versión de la tienda (no esta vista previa).",
+      "noKey": "Esta versión aún no está conectada a la tienda. Owl Pro llegará con la versión de la tienda.",
+      "notSupported": "Owl Pro aún no se puede comprar en esta plataforma.",
+      "pending": "Tu pago está pendiente. Owl Pro empieza en cuanto la tienda lo confirme.",
+      "failed": "La compra no se completó. No se cobró nada. Inténtalo de nuevo.",
+      "activated": "¡Gracias! Owl Pro se está activando.",
+      "restored": "Tu suscripción a Owl Pro se ha restaurado.",
+      "nothingToRestore": "No se encontró ninguna compra anterior de Owl Pro para esta cuenta de la tienda."
+    },
+    "restore": "Restaurar compra"
   },
   "onboarding": {
     "skip": "Saltar",

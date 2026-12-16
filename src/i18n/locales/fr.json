@@ -226,6 +226,10 @@
       "arrange": {
         "title": "Organiser les pages",
         "desc": "Réordonner, tourner ou retirer des pages"
+      },
+      "stamp": {
+        "title": "Filigrane et texte",
+        "desc": "Apposer du texte sur chaque page"
       }
     },
     "imagesSaved_one": "{{count}} image enregistrée dans tes photos",
@@ -628,6 +632,25 @@
       "reset": "Réinitialiser",
       "suffix": "organisé",
       "done": "PDF organisé ajouté à votre bibliothèque"
+    },
+    "stamp": {
+      "title": "Filigrane et texte",
+      "intro": "Ajoutez votre texte sur chaque page : un grand filigrane clair en diagonale, ou une petite ligne en haut ou en bas. Vous obtenez une copie ; l'original ne change pas.",
+      "action": "Ajouter le texte",
+      "label": "Texte",
+      "placeholder": "ex. CONFIDENTIEL ou COPIE",
+      "note": "Fonctionne avec toutes les langues. Le texte fait partie de la copie et ne peut plus être retiré.",
+      "ready": "Copie avec votre texte prête",
+      "style": {
+        "watermark": "Filigrane",
+        "header": "Ligne en haut",
+        "footer": "Ligne en bas"
+      },
+      "suffix": {
+        "watermark": "filigrane",
+        "header": "avec texte",
+        "footer": "avec texte"
+      }
     }
   },
   "office": {

@@ -212,6 +212,10 @@
       "arrange": {
         "title": "Atur halaman",
         "desc": "Ubah urutan, putar atau hapus halaman"
+      },
+      "stamp": {
+        "title": "Watermark & teks",
+        "desc": "Cap teks di setiap halaman"
       }
     },
     "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
@@ -608,6 +612,25 @@
       "reset": "Atur ulang",
       "suffix": "diatur",
       "done": "PDF yang diatur ditambahkan ke pustakamu"
+    },
+    "stamp": {
+      "title": "Watermark & teks",
+      "intro": "Taruh teksmu di setiap halaman: watermark besar dan tipis secara diagonal, atau satu baris kecil di atas atau bawah. Kamu mendapat salinan; dokumen asli tidak berubah.",
+      "action": "Tambah teks",
+      "label": "Teks",
+      "placeholder": "mis. RAHASIA atau SALINAN",
+      "note": "Berfungsi untuk semua bahasa. Teks menjadi bagian salinan dan tidak bisa dihapus.",
+      "ready": "Salinan dengan teksmu siap",
+      "style": {
+        "watermark": "Watermark",
+        "header": "Baris atas",
+        "footer": "Baris bawah"
+      },
+      "suffix": {
+        "watermark": "watermark",
+        "header": "dengan teks",
+        "footer": "dengan teks"
+      }
     }
   },
   "office": {

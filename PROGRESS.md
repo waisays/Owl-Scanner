@@ -188,7 +188,10 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
   - [x] Arrange pages: reorder / turn / leave out pages of any document (scans and imported
         PDFs) -> new PDF (`services/pagePlan.ts`, `pdfTools.arrangePages`,
         `components/tools/PageArranger.tsx`, PdfTool 'arrange')
-  - [ ] PDF watermark + add text, sign, annotate, redact for whole PDFs
+  - [x] Watermark & text: diagonal watermark or top / bottom line on every page of any
+        document (`pdfTools.stampText`; Latin as PDF text, other scripts as a Skia text
+        picture via `services/textImage.ts`) - device check: Urdu/Arabic/Hindi rendering
+  - [ ] Sign, annotate, redact for whole PDFs
 - [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
       share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
 
@@ -273,6 +276,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 3 Watermark & text (Toolbox > Edit, PdfTool 'stamp'): text + Watermark / Top line /
+  Bottom line -> copy to share or keep. Latin = real PDF text; other scripts drawn with the
+  phone's fonts (Skia paragraph -> PNG) since pdf-lib's built-in font drops them silently.
+  11 languages; tests in __tests__/arrangePages.test.ts. Next: scan modes.
 - Phase 3 PDF page tools: "Arrange pages" (Toolbox > Edit): pick a document, reorder / turn /
   leave out pages (scan previews, page numbers for imported PDFs) -> new PDF in the library;
   original untouched. Images to PDF already covered by From photos. 11 languages;

@@ -43,7 +43,7 @@ type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
 type ToolKey =
   | 'scan' | 'photos' | 'files'
   | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides'
-  | 'editPages' | 'arrange' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
+  | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
   | 'readText' | 'translate' | 'codes' | 'count' | 'solver';
 
 type Tool = { id: ToolId; key: ToolKey; icon: IconName };
@@ -82,6 +82,7 @@ const SECTIONS: Section[] = [
     tools: [
       { id: 'editPages', key: 'editPages', icon: 'edit' },
       { id: 'arrange', key: 'arrange', icon: 'sort' },
+      { id: 'stamp', key: 'stamp', icon: 'text' },
       { id: 'merge', key: 'merge', icon: 'merge' },
       { id: 'split', key: 'split', icon: 'split' },
       { id: 'numbers', key: 'numbers', icon: 'list' },
@@ -224,7 +225,8 @@ export function ToolboxScreen() {
       tool.id === 'protect' ||
       tool.id === 'numbers' ||
       tool.id === 'compress' ||
-      tool.id === 'arrange'
+      tool.id === 'arrange' ||
+      tool.id === 'stamp'
     ) {
       return navigation.navigate('PdfTool', { tool: tool.id });
     }

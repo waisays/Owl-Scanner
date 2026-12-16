@@ -226,6 +226,10 @@
       "arrange": {
         "title": "Ordenar páginas",
         "desc": "Reordena, gira o quita páginas"
+      },
+      "stamp": {
+        "title": "Marca de agua y texto",
+        "desc": "Estampa texto en cada página"
       }
     },
     "imagesSaved_one": "{{count}} imagen guardada en tus fotos",
@@ -628,6 +632,25 @@
       "reset": "Restablecer",
       "suffix": "ordenado",
       "done": "PDF ordenado añadido a tu biblioteca"
+    },
+    "stamp": {
+      "title": "Marca de agua y texto",
+      "intro": "Pon tu texto en cada página: una marca de agua grande y clara en diagonal, o una línea pequeña arriba o abajo. Obtienes una copia; el original no cambia.",
+      "action": "Añadir texto",
+      "label": "Texto",
+      "placeholder": "p. ej. CONFIDENCIAL o COPIA",
+      "note": "Funciona con cualquier idioma. El texto pasa a formar parte de la copia y no se puede quitar.",
+      "ready": "Copia con tu texto lista",
+      "style": {
+        "watermark": "Marca de agua",
+        "header": "Línea arriba",
+        "footer": "Línea abajo"
+      },
+      "suffix": {
+        "watermark": "marca de agua",
+        "header": "con texto",
+        "footer": "con texto"
+      }
     }
   },
   "office": {

@@ -226,6 +226,10 @@
       "arrange": {
         "title": "Organizar páginas",
         "desc": "Reordene, gire ou remova páginas"
+      },
+      "stamp": {
+        "title": "Marca d'água e texto",
+        "desc": "Carimbe texto em cada página"
       }
     },
     "imagesSaved_one": "{{count}} imagem salva nas suas fotos",
@@ -628,6 +632,25 @@
       "reset": "Redefinir",
       "suffix": "organizado",
       "done": "PDF organizado adicionado à sua biblioteca"
+    },
+    "stamp": {
+      "title": "Marca d'água e texto",
+      "intro": "Coloque seu texto em todas as páginas: uma marca d'água grande e clara na diagonal, ou uma linha pequena em cima ou embaixo. Você recebe uma cópia; o original não muda.",
+      "action": "Adicionar texto",
+      "label": "Texto",
+      "placeholder": "ex. CONFIDENCIAL ou CÓPIA",
+      "note": "Funciona com qualquer idioma. O texto passa a fazer parte da cópia e não pode ser removido.",
+      "ready": "Cópia com seu texto pronta",
+      "style": {
+        "watermark": "Marca d'água",
+        "header": "Linha em cima",
+        "footer": "Linha embaixo"
+      },
+      "suffix": {
+        "watermark": "marca d'água",
+        "header": "com texto",
+        "footer": "com texto"
+      }
     }
   },
   "office": {

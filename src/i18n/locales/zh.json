@@ -212,6 +212,10 @@
       "arrange": {
         "title": "整理页面",
         "desc": "重新排序、旋转或删除页面"
+      },
+      "stamp": {
+        "title": "水印和文字",
+        "desc": "在每页加上文字"
       }
     },
     "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
@@ -608,6 +612,25 @@
       "reset": "重置",
       "suffix": "已整理",
       "done": "整理后的 PDF 已添加到文档库"
+    },
+    "stamp": {
+      "title": "水印和文字",
+      "intro": "在每一页加上文字：页面上一个大而浅的斜向水印，或顶部、底部的一行小字。会生成副本，原文档不变。",
+      "action": "添加文字",
+      "label": "文字",
+      "placeholder": "例如：机密 或 副本",
+      "note": "支持所有语言。文字会成为副本的一部分，无法再移除。",
+      "ready": "带文字的副本已就绪",
+      "style": {
+        "watermark": "水印",
+        "header": "顶部一行",
+        "footer": "底部一行"
+      },
+      "suffix": {
+        "watermark": "水印",
+        "header": "带文字",
+        "footer": "带文字"
+      }
     }
   },
   "office": {

@@ -219,6 +219,10 @@
       "arrange": {
         "title": "Seiten ordnen",
         "desc": "Seiten umsortieren, drehen oder entfernen"
+      },
+      "stamp": {
+        "title": "Wasserzeichen & Text",
+        "desc": "Text auf jede Seite stempeln"
       }
     },
     "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
@@ -618,6 +622,25 @@
       "reset": "Zurücksetzen",
       "suffix": "geordnet",
       "done": "Geordnetes PDF zur Bibliothek hinzugefügt"
+    },
+    "stamp": {
+      "title": "Wasserzeichen & Text",
+      "intro": "Setze deinen Text auf jede Seite: ein großes, helles Wasserzeichen quer über die Seite oder eine kleine Zeile oben oder unten. Du bekommst eine Kopie, das Original bleibt unverändert.",
+      "action": "Text hinzufügen",
+      "label": "Text",
+      "placeholder": "z. B. VERTRAULICH oder KOPIE",
+      "note": "Funktioniert mit jeder Sprache. Der Text wird Teil der Kopie und lässt sich nicht mehr entfernen.",
+      "ready": "Kopie mit deinem Text ist fertig",
+      "style": {
+        "watermark": "Wasserzeichen",
+        "header": "Zeile oben",
+        "footer": "Zeile unten"
+      },
+      "suffix": {
+        "watermark": "Wasserzeichen",
+        "header": "mit Text",
+        "footer": "mit Text"
+      }
     }
   },
   "office": {

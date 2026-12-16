@@ -1,7 +1,9 @@
-// arrangePages.test.ts - "Arrange pages": the pure plan helpers and the real pdf-lib
-// output (order, added rotation, pages left out) on a generated 3-page PDF.
+// arrangePages.test.ts - PDF page tools on real pdf-lib output (generated 3-page PDF):
+// "Arrange pages" (plan helpers, order, added rotation, pages left out) and
+// "Watermark & text" (layout maths, Latin text as PDF text, other scripts as a picture).
 import { degrees, PDFDocument } from '@cantoo/pdf-lib';
-import { arrangePages } from '../src/services/pdfTools';
+import { arrangePages, canUseStandardFont, rotatedAnchor, stampLayout, stampText } from '../src/services/pdfTools';
+import { renderTextPng } from '../src/services/textImage';
 import { initialPlan, isUnchanged, movePlanItem, removePlanItem, rotatePlanItem } from '../src/services/pagePlan';
 import type { DocumentRecord } from '../src/types/models';
 
@@ -35,6 +37,13 @@ jest.mock('expo-file-system', () => {
   return { File };
 });
 jest.mock('../src/db/pages', () => ({}));
+// A 1 x 1 transparent PNG stands in for the Skia text picture.
+const mockPng = Uint8Array.from(
+  Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64'),
+);
+jest.mock('../src/services/textImage', () => ({
+  renderTextPng: jest.fn(() => ({ png: mockPng, width: 600, height: 150 })),
+}));
 jest.mock('../src/utils/paths', () => ({ ensureDir: (d: string) => d }));
 jest.mock('../src/services/pdf', () => ({
   buildPdfFromPages: jest.fn(),
@@ -100,5 +109,50 @@ describe('arrangePages', () => {
   it('refuses an empty plan or pages that do not exist', async () => {
     await expect(arrangePages(doc, [], 'x')).rejects.toBeTruthy();
     await expect(arrangePages(doc, [{ source: 5, rotation: 0 }], 'x')).rejects.toBeTruthy();
+  });
+});
+
+describe('stampText', () => {
+  it('centres the turned watermark on the page and keeps lines inside the width', () => {
+    const box = stampLayout('watermark', 600, 800, 5, 1);
+    // Corner + half the turned box = page centre.
+    const a = (box.angle * Math.PI) / 180;
+    const cx = box.x + (box.width / 2) * Math.cos(a) - (box.height / 2) * Math.sin(a);
+    const cy = box.y + (box.width / 2) * Math.sin(a) + (box.height / 2) * Math.cos(a);
+    expect(cx).toBeCloseTo(300);
+    expect(cy).toBeCloseTo(400);
+    expect(rotatedAnchor(0, 0, 0, 0, 30)).toEqual({ x: 0, y: 0 });
+
+    const footer = stampLayout('footer', 600, 800, 100, 1);
+    expect(footer.width).toBeLessThanOrEqual(600 * 0.9 + 1e-6);
+    expect(footer.x).toBeGreaterThanOrEqual(0);
+    const header = stampLayout('header', 600, 800, 3, 1);
+    expect(header.y).toBeGreaterThan(700);
+  });
+
+  it('writes Latin text as PDF text on every page', async () => {
+    (renderTextPng as jest.Mock).mockClear();
+    const uri = await stampText(doc, '  CONFIDENTIAL  ', 'watermark');
+    const out = await PDFDocument.load(mockFiles.get(uri) as Uint8Array);
+    expect(out.getPageCount()).toBe(3);
+    expect(renderTextPng).not.toHaveBeenCalled();
+  });
+
+  it('draws other scripts as a picture made with the phone fonts', async () => {
+    const uri = await stampText(doc, 'خفیہ', 'footer');
+    expect(renderTextPng).toHaveBeenCalledWith('خفیہ', expect.any(Number), expect.any(String));
+    const out = await PDFDocument.load(mockFiles.get(uri) as Uint8Array);
+    expect(out.getPageCount()).toBe(3);
+  });
+
+  it('knows which text the built-in PDF font can write', () => {
+    expect(canUseStandardFont('Vertraulich – Größe 5 € “Kopie”')).toBe(true);
+    expect(canUseStandardFont('خفیہ')).toBe(false);
+    expect(canUseStandardFont('机密')).toBe(false);
+    expect(canUseStandardFont('Секрет')).toBe(false);
+  });
+
+  it('refuses empty text', async () => {
+    await expect(stampText(doc, '   ', 'header')).rejects.toBeTruthy();
   });
 });

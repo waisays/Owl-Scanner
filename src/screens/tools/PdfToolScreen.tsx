@@ -5,6 +5,7 @@
 //   numbers   choose one document -> copy with "n / N" page numbers, share or keep
 //   compress  choose one document and a level -> smaller PDF, sizes compared, share or keep
 //   arrange   choose one document, reorder / turn / leave out pages -> a new PDF document
+//   stamp     choose one document, type text, pick watermark / top / bottom -> share or keep
 // Everything runs on the phone; nothing is uploaded.
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
@@ -36,7 +37,9 @@ import {
   parsePageRanges,
   protectDocument,
   shrinkDocument,
+  stampText,
   type ShrinkLevel,
+  type StampStyle,
 } from '../../services/pdfTools';
 import { MIME, shareFile } from '../../services/share';
 import { importPdf } from '../../services/storage';
@@ -61,7 +64,12 @@ const TOOL_ICON: Record<PdfToolKind, IconName> = {
   numbers: 'list',
   compress: 'compress',
   arrange: 'sort',
+  stamp: 'text',
 };
+
+const STAMP_STYLES: StampStyle[] = ['watermark', 'header', 'footer'];
+/** Long enough for "CONFIDENTIAL - Company name - 2026", short enough for one line. */
+const STAMP_MAX = 60;
 
 export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTool'>) {
   const styles = useStyles();
@@ -80,6 +88,8 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const [ranges, setRanges] = useState('');
   /** Arrange: the new page order (reset whenever another document is chosen). */
   const [plan, setPlan] = useState<PlanItem[]>([]);
+  const [stamp, setStamp] = useState('');
+  const [stampStyle, setStampStyle] = useState<StampStyle>('watermark');
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: t(`pdfTool.${tool}.title`) });
@@ -221,6 +231,19 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       navigation.replace('Document', { documentId: id });
     });
 
+  const doStamp = () =>
+    run('pdfTool.stamp', async () => {
+      const doc = chosen[0];
+      const uri = await stampText(doc, stamp, stampStyle, progress);
+      successFeedback();
+      setResult({
+        uri,
+        title: `${doc.title} (${t(`pdfTool.stamp.suffix.${stampStyle}`)})`,
+        headline: t(`pdfTool.stamp.style.${stampStyle}`),
+        caption: `${t('pdfTool.stamp.ready')} · ${formatBytes(fileSize(uri))}`,
+      });
+    });
+
   const keepResult = () =>
     run('pdfTool.keep', async () => {
       if (!result) return;
@@ -250,7 +273,9 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         ? chosen.length === 1 && passwordOk
         : tool === 'split'
           ? pickedIndices !== null
-          : tool === 'arrange'
+          : tool === 'stamp'
+            ? chosen.length === 1 && stamp.trim().length > 0
+            : tool === 'arrange'
             ? chosen.length === 1 && plan.length > 0 && !isUnchanged(plan, chosen[0].pageCount)
             : chosen.length === 1;
 
@@ -341,6 +366,40 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         </View>
       ) : null}
 
+      {tool === 'stamp' && chosen.length === 1 ? (
+        <Card style={styles.form}>
+          <TextInput
+            value={stamp}
+            onChangeText={(v) => {
+              setStamp(v);
+              setResult(null);
+            }}
+            placeholder={t('pdfTool.stamp.placeholder')}
+            placeholderTextColor={colors.textFaint}
+            maxLength={STAMP_MAX}
+            style={styles.input}
+            accessibilityLabel={t('pdfTool.stamp.label')}
+          />
+          <View style={styles.chips}>
+            {STAMP_STYLES.map((s) => (
+              <Chip
+                key={s}
+                label={t(`pdfTool.stamp.style.${s}`)}
+                icon={s === stampStyle ? 'check' : undefined}
+                color={s === stampStyle ? 'accent' : 'text'}
+                onPress={() => {
+                  setStampStyle(s);
+                  setResult(null);
+                }}
+              />
+            ))}
+          </View>
+          <AppText variant="caption" color="textFaint">
+            {t('pdfTool.stamp.note')}
+          </AppText>
+        </Card>
+      ) : null}
+
       {tool === 'arrange' && chosen.length === 1 && plan.length > 0 ? (
         <>
           <View style={styles.chips}>
@@ -389,6 +448,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
             else if (tool === 'split') void doSplit();
             else if (tool === 'numbers') void doNumbers();
             else if (tool === 'arrange') void doArrange();
+            else if (tool === 'stamp') void doStamp();
             else void doShrink();
           }}
         />

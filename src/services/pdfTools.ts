@@ -5,17 +5,19 @@
 //   extractPages     copy chosen pages ("1-3, 5") into a new PDF (split / extract)
 //   addPageNumbers   stamp "n / N" at the bottom of every page
 //   arrangePages     new PDF with pages reordered, turned and/or left out (pagePlan.ts)
+//   stampText        a diagonal watermark or a header / footer line on every page
 //   shrinkDocument   smaller PDF: scans are re-encoded at a lower resolution/quality,
 //                    imported PDFs are re-saved with compressed object streams
 // Results are written to <cache>/owl-tmp/export/; callers share them or import them.
 import { File } from 'expo-file-system';
-import { degrees, PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
+import { degrees, PDFDocument, rgb, StandardFonts, type PDFPage } from '@cantoo/pdf-lib';
 import * as pagesRepo from '../db/pages';
 import type { DocumentRecord } from '../types/models';
 import { AppError } from '../utils/errors';
 import { ensureDir } from '../utils/paths';
 import { buildPdfFromPages, exportDir, pdfForDocument, safeFileName } from './pdf';
 import type { PlanItem } from './pagePlan';
+import { renderTextPng } from './textImage';
 
 export type Progress = (done: number, total: number) => void;
 
@@ -220,6 +222,141 @@ export async function arrangePages(doc: DocumentRecord, plan: PlanItem[], title:
       out.addPage(page);
     });
     return writeExport(title, await out.save());
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+export type StampStyle = 'watermark' | 'header' | 'footer';
+
+const WATERMARK_ANGLE = 35; // degrees, counter-clockwise (PDF coordinates)
+const WATERMARK_OPACITY = 0.22;
+const WATERMARK_RGB = { r: 0.45, g: 0.5, b: 0.58, hex: '#737F94' };
+const LINE_RGB = { r: 0.1, g: 0.12, b: 0.16, hex: '#1A1F29' };
+/** Pixel size the text image is rendered at (non-Latin text); drawn scaled to fit. */
+const TEXT_IMAGE_PX = 120;
+
+/** Characters of Windows-1252 above Latin-1 (curly quotes, dashes, euro ...). */
+const WIN_ANSI_EXTRA = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+
+/**
+ * True when the built-in PDF fonts can write every character of `text` (WinAnsi:
+ * Western European letters). The pdf-lib fork does not throw for other scripts, it
+ * silently drops them, so this check decides between PDF text and a text picture.
+ */
+export function canUseStandardFont(text: string): boolean {
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    if ((code >= 0x20 && code <= 0x7e) || (code >= 0xa0 && code <= 0xff)) continue;
+    if (!WIN_ANSI_EXTRA.includes(ch)) return false;
+  }
+  return true;
+}
+
+/**
+ * Where a box of `w` x `h` must start (its bottom-left corner) so that, turned by
+ * `angle` degrees around that corner, its centre lands on (cx, cy).
+ */
+export function rotatedAnchor(cx: number, cy: number, w: number, h: number, angle: number): { x: number; y: number } {
+  const a = (angle * Math.PI) / 180;
+  const dx = (w / 2) * Math.cos(a) - (h / 2) * Math.sin(a);
+  const dy = (w / 2) * Math.sin(a) + (h / 2) * Math.cos(a);
+  return { x: cx - dx, y: cy - dy };
+}
+
+/** Text size and box for one page and style; `widthAt1` = text width at size 1. */
+export function stampLayout(
+  style: StampStyle,
+  pageWidth: number,
+  pageHeight: number,
+  widthAt1: number,
+  heightAt1: number,
+): { size: number; x: number; y: number; width: number; height: number; angle: number } {
+  if (style === 'watermark') {
+    // About 70 % of the diagonal, never taller than a fifth of the short side.
+    const diagonal = Math.hypot(pageWidth, pageHeight);
+    const size = Math.min((diagonal * 0.7) / Math.max(widthAt1, 0.01), Math.min(pageWidth, pageHeight) / 5 / heightAt1);
+    const width = widthAt1 * size;
+    const height = heightAt1 * size;
+    const { x, y } = rotatedAnchor(pageWidth / 2, pageHeight / 2, width, height, WATERMARK_ANGLE);
+    return { size, x, y, width, height, angle: WATERMARK_ANGLE };
+  }
+  // Header / footer: small centred line; shrinks to fit 90 % of the page width.
+  let size = Math.max(8, Math.min(14, pageWidth / 45));
+  size = Math.min(size, (pageWidth * 0.9) / Math.max(widthAt1, 0.01));
+  const width = widthAt1 * size;
+  const height = heightAt1 * size;
+  // The footer sits above where "Page numbers" puts its label, so both can be used.
+  const y = style === 'header' ? pageHeight - size * 2.6 : size * 3.4;
+  return { size, x: (pageWidth - width) / 2, y, width, height, angle: 0 };
+}
+
+/** A white label behind a header / footer line keeps it readable on dark scans. */
+function drawBackdrop(page: PDFPage, box: { x: number; y: number; width: number; height: number; size: number }) {
+  const pad = box.size * 0.5;
+  page.drawRectangle({
+    x: box.x - pad,
+    y: box.y - pad * 0.8,
+    width: box.width + pad * 2,
+    height: box.height + pad * 1.2,
+    color: rgb(1, 1, 1),
+    opacity: 0.85,
+  });
+}
+
+/**
+ * A copy of the document's PDF with `text` on every page: a large light diagonal
+ * watermark, or a small line at the top / bottom. Latin text is written as real PDF
+ * text; other scripts (Urdu, Arabic, Hindi, Chinese ...) are drawn as a sharp picture of
+ * the text made with the phone's fonts. Returns the file URI.
+ */
+export async function stampText(doc: DocumentRecord, text: string, style: StampStyle, onProgress?: Progress): Promise<string> {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) throw new AppError('errors.pdfExport');
+  try {
+    const pdf = await loadEditable(await pdfForDocument(doc, { onProgress }));
+    const font = await pdf.embedFont(StandardFonts.HelveticaBold);
+    const tint = style === 'watermark' ? WATERMARK_RGB : LINE_RGB;
+    const opacity = style === 'watermark' ? WATERMARK_OPACITY : 1;
+
+    if (canUseStandardFont(clean)) {
+      const widthAt1 = font.widthOfTextAtSize(clean, 1);
+      const heightAt1 = font.heightAtSize(1, { descender: false });
+      for (const page of pdf.getPages()) {
+        const { width, height } = page.getSize();
+        const box = stampLayout(style, width, height, widthAt1, heightAt1);
+        if (style !== 'watermark') drawBackdrop(page, box);
+        page.drawText(clean, {
+          x: box.x,
+          y: box.y,
+          size: box.size,
+          font,
+          color: rgb(tint.r, tint.g, tint.b),
+          opacity,
+          rotate: degrees(box.angle),
+        });
+      }
+    } else {
+      const picture = renderTextPng(clean, TEXT_IMAGE_PX, tint.hex);
+      const image = await pdf.embedPng(picture.png);
+      // The picture's size at "font size 1", so the same layout rules apply.
+      const widthAt1 = picture.width / TEXT_IMAGE_PX;
+      const heightAt1 = picture.height / TEXT_IMAGE_PX;
+      for (const page of pdf.getPages()) {
+        const { width, height } = page.getSize();
+        const box = stampLayout(style, width, height, widthAt1, heightAt1);
+        if (style !== 'watermark') drawBackdrop(page, box);
+        page.drawImage(image, {
+          x: box.x,
+          y: box.y,
+          width: box.width,
+          height: box.height,
+          opacity,
+          rotate: degrees(box.angle),
+        });
+      }
+    }
+    return writeExport(doc.title, await pdf.save(), style === 'watermark' ? ' (watermark)' : ' (text)');
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }

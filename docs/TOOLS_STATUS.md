@@ -20,6 +20,7 @@ own EAS build (native modules).
 | Shrink size | Working | Expo Go + full app | `services/pdfTools.ts` (`shrinkDocument`) | Scans re-encoded; imported PDFs only re-saved (small gains) |
 | Split / extract pages | Working | Expo Go + full app | `services/pdfTools.ts` (`extractPages`, `parsePageRanges`) | Pages like "1-3, 5, 8-"; result is a new PDF document |
 | Arrange pages | Working | Expo Go + full app | `services/pagePlan.ts`, `services/pdfTools.ts` (`arrangePages`), `components/tools/PageArranger.tsx` | Reorder, turn (90° steps) and leave out pages of a scan or imported PDF; makes a new PDF, the original stays. Imported PDFs show page numbers instead of previews |
+| Watermark & text | Working | Expo Go + full app (not web) | `services/pdfTools.ts` (`stampText`), `services/textImage.ts` | Large diagonal watermark or a small top / bottom line on every page, as a copy. Latin text is real PDF text; other scripts are a sharp picture made with the phone's fonts (Skia). Pages of imported PDFs that are already turned get the text in page coordinates |
 | Page numbers | Working | Expo Go + full app | `services/pdfTools.ts` (`addPageNumbers`) | "n / N" at the bottom centre; share or keep |
 | Extract / reorder / rotate / delete PDF pages | Partly | | `screens/document/DocumentScreen.tsx` | Scans: reorder and delete pages work; imported PDFs: not yet |
 | Sign, redact, annotate PDF | Not yet | | | Phase 3 (scans: pen/text markup already works in the page editor) |

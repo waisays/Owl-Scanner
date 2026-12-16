@@ -219,6 +219,10 @@
       "arrange": {
         "title": "Arrange pages",
         "desc": "Reorder, turn or remove pages"
+      },
+      "stamp": {
+        "title": "Watermark & text",
+        "desc": "Stamp text on every page"
       }
     },
     "imagesSaved_one": "{{count}} picture saved to your photos",
@@ -618,6 +622,25 @@
       "reset": "Reset",
       "suffix": "arranged",
       "done": "Arranged PDF added to your library"
+    },
+    "stamp": {
+      "title": "Watermark & text",
+      "intro": "Put your text on every page: a large light watermark across the page, or a small line at the top or bottom. You get a copy; the original stays as it is.",
+      "action": "Add text",
+      "label": "Text",
+      "placeholder": "e.g. CONFIDENTIAL or COPY",
+      "note": "Works with every language. The text becomes part of the copy and cannot be removed from it.",
+      "ready": "Copy with your text ready",
+      "style": {
+        "watermark": "Watermark",
+        "header": "Top line",
+        "footer": "Bottom line"
+      },
+      "suffix": {
+        "watermark": "watermark",
+        "header": "with text",
+        "footer": "with text"
+      }
     }
   },
   "office": {

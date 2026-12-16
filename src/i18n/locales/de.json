@@ -215,6 +215,10 @@
       "longImage": {
         "title": "Langes Bild",
         "desc": "Alle Seiten in einem hohen Bild"
+      },
+      "arrange": {
+        "title": "Seiten ordnen",
+        "desc": "Seiten umsortieren, drehen oder entfernen"
       }
     },
     "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
@@ -603,6 +607,17 @@
       "action": "Zahlen hinzufügen",
       "suffix": "nummeriert",
       "ready": "Nummerierte Kopie fertig"
+    },
+    "arrange": {
+      "title": "Seiten ordnen",
+      "intro": "Seitenreihenfolge ändern, Seiten drehen oder weglassen. Du bekommst ein neues PDF, das Original bleibt unverändert.",
+      "action": "Neues PDF erstellen",
+      "turn": "Drehen",
+      "pageFrom": "{{current}}. (Seite {{source}})",
+      "willMake": "Seiten im neuen PDF: {{count}}",
+      "reset": "Zurücksetzen",
+      "suffix": "geordnet",
+      "done": "Geordnetes PDF zur Bibliothek hinzugefügt"
     }
   },
   "office": {

@@ -182,6 +182,13 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [ ] QR/barcode; PDF create/merge/split/extract/reorder/rotate/delete; compress,
       password, sign, watermark, text, annotate, redact, page numbers; PDF to images /
       long image; images to PDF; Word/Excel/PPT best effort
+  - [x] Done: QR/barcode, create (scan -> PDF), merge, split/extract, compress, password,
+        page numbers, pages as images / long image, Word/Excel/PPT, images to PDF (Toolbox
+        "From photos" -> document -> Share PDF / any PDF tool)
+  - [x] Arrange pages: reorder / turn / leave out pages of any document (scans and imported
+        PDFs) -> new PDF (`services/pagePlan.ts`, `pdfTools.arrangePages`,
+        `components/tools/PageArranger.tsx`, PdfTool 'arrange')
+  - [ ] PDF watermark + add text, sign, annotate, redact for whole PDFs
 - [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
       share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
 
@@ -266,6 +273,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 3 PDF page tools: "Arrange pages" (Toolbox > Edit): pick a document, reorder / turn /
+  leave out pages (scan previews, page numbers for imported PDFs) -> new PDF in the library;
+  original untouched. Images to PDF already covered by From photos. 11 languages;
+  __tests__/arrangePages.test.ts (real pdf-lib output). Next: PDF watermark + add text.
 - Phase 6 ads switch: src/config/ads.ts (free plan only, placements home/library/toolbox, master
   switch EXPO_PUBLIC_ADS_ENABLED, no test ads in release, empty unit placeholder), services/ads.ts
   (UMP consent then SDK start, lazily, so Pro never sees a form), components/AdBanner.tsx, hooks/

@@ -215,6 +215,10 @@
       "longImage": {
         "title": "Long image",
         "desc": "All pages in one tall picture"
+      },
+      "arrange": {
+        "title": "Arrange pages",
+        "desc": "Reorder, turn or remove pages"
       }
     },
     "imagesSaved_one": "{{count}} picture saved to your photos",
@@ -603,6 +607,17 @@
       "action": "Add numbers",
       "suffix": "numbered",
       "ready": "Numbered copy ready"
+    },
+    "arrange": {
+      "title": "Arrange pages",
+      "intro": "Change the page order, turn pages or leave some out. You get a new PDF; the original stays as it is.",
+      "action": "Make new PDF",
+      "turn": "Turn",
+      "pageFrom": "{{current}}. (page {{source}})",
+      "willMake": "Pages in the new PDF: {{count}}",
+      "reset": "Reset",
+      "suffix": "arranged",
+      "done": "Arranged PDF added to your library"
     }
   },
   "office": {

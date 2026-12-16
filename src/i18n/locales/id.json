@@ -208,6 +208,10 @@
       "longImage": {
         "title": "Gambar panjang",
         "desc": "Semua halaman dalam satu gambar tinggi"
+      },
+      "arrange": {
+        "title": "Atur halaman",
+        "desc": "Ubah urutan, putar atau hapus halaman"
       }
     },
     "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
@@ -593,6 +597,17 @@
       "action": "Tambah nomor",
       "suffix": "bernomor",
       "ready": "Salinan bernomor siap"
+    },
+    "arrange": {
+      "title": "Atur halaman",
+      "intro": "Ubah urutan, putar halaman atau buang beberapa. Kamu mendapat PDF baru; dokumen asli tidak berubah.",
+      "action": "Buat PDF baru",
+      "turn": "Putar",
+      "pageFrom": "{{current}}. (halaman {{source}})",
+      "willMake": "Halaman di PDF baru: {{count}}",
+      "reset": "Atur ulang",
+      "suffix": "diatur",
+      "done": "PDF yang diatur ditambahkan ke pustakamu"
     }
   },
   "office": {

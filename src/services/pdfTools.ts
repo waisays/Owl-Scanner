@@ -4,16 +4,18 @@
 //   protectDocument  lock a document's PDF with a password (AES-256)
 //   extractPages     copy chosen pages ("1-3, 5") into a new PDF (split / extract)
 //   addPageNumbers   stamp "n / N" at the bottom of every page
+//   arrangePages     new PDF with pages reordered, turned and/or left out (pagePlan.ts)
 //   shrinkDocument   smaller PDF: scans are re-encoded at a lower resolution/quality,
 //                    imported PDFs are re-saved with compressed object streams
 // Results are written to <cache>/owl-tmp/export/; callers share them or import them.
 import { File } from 'expo-file-system';
-import { PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
+import { degrees, PDFDocument, rgb, StandardFonts } from '@cantoo/pdf-lib';
 import * as pagesRepo from '../db/pages';
 import type { DocumentRecord } from '../types/models';
 import { AppError } from '../utils/errors';
 import { ensureDir } from '../utils/paths';
 import { buildPdfFromPages, exportDir, pdfForDocument, safeFileName } from './pdf';
+import type { PlanItem } from './pagePlan';
 
 export type Progress = (done: number, total: number) => void;
 
@@ -189,6 +191,35 @@ export async function addPageNumbers(doc: DocumentRecord, onProgress?: Progress)
       page.drawText(label, { x, y, size, font, color: rgb(0.1, 0.12, 0.16) });
     });
     return writeExport(doc.title, await pdf.save(), ' (numbered)');
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+/**
+ * A new PDF that follows `plan`: pages in the plan's order, each turned by its extra
+ * rotation (added to any rotation the page already has). Returns its file URI.
+ */
+export async function arrangePages(doc: DocumentRecord, plan: PlanItem[], title: string, onProgress?: Progress): Promise<string> {
+  if (plan.length === 0) throw new AppError('errors.pdfExport');
+  try {
+    const source = await loadEditable(await pdfForDocument(doc, { onProgress }));
+    const count = source.getPageCount();
+    if (plan.some((item) => item.source < 0 || item.source >= count)) throw new AppError('errors.pdfExport');
+    const out = await PDFDocument.create();
+    out.setTitle(title);
+    out.setCreator('Owl Scanner');
+    out.setProducer('Owl Scanner');
+    const copied = await out.copyPages(
+      source,
+      plan.map((item) => item.source),
+    );
+    copied.forEach((page, i) => {
+      const extra = plan[i].rotation;
+      if (extra !== 0) page.setRotation(degrees((page.getRotation().angle + extra) % 360));
+      out.addPage(page);
+    });
+    return writeExport(title, await out.save());
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }

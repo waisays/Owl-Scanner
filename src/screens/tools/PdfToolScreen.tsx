@@ -4,6 +4,7 @@
 //   split     choose one document and pages ("1-3, 5") -> a new PDF document with them
 //   numbers   choose one document -> copy with "n / N" page numbers, share or keep
 //   compress  choose one document and a level -> smaller PDF, sizes compared, share or keep
+//   arrange   choose one document, reorder / turn / leave out pages -> a new PDF document
 // Everything runs on the phone; nothing is uploaded.
 import { useCallback, useLayoutEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
@@ -20,12 +21,15 @@ import type { IconName } from '../../components/Icon';
 import { PromptModal } from '../../components/PromptModal';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
+import { PageArranger } from '../../components/tools/PageArranger';
 import { DocumentCard } from '../../components/ui/DocumentCard';
 import * as documentsRepo from '../../db/documents';
 import type { PdfToolKind, RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
+import { initialPlan, isUnchanged, type PlanItem } from '../../services/pagePlan';
 import {
   addPageNumbers,
+  arrangePages,
   extractPages,
   fileSize,
   mergeDocuments,
@@ -56,6 +60,7 @@ const TOOL_ICON: Record<PdfToolKind, IconName> = {
   protect: 'lock',
   numbers: 'list',
   compress: 'compress',
+  arrange: 'sort',
 };
 
 export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTool'>) {
@@ -73,6 +78,8 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const [level, setLevel] = useState<ShrinkLevel>('balanced');
   const [result, setResult] = useState<Result | null>(null);
   const [ranges, setRanges] = useState('');
+  /** Arrange: the new page order (reset whenever another document is chosen). */
+  const [plan, setPlan] = useState<PlanItem[]>([]);
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: t(`pdfTool.${tool}.title`) });
@@ -106,6 +113,8 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       if (cur.includes(id)) return cur.filter((x) => x !== id);
       return multi ? [...cur, id] : [id];
     });
+    const doc = docs?.find((d) => d.id === id);
+    setPlan(doc && !selected.includes(id) ? initialPlan(doc.pageCount) : []);
   };
 
   /**
@@ -199,6 +208,19 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       });
     });
 
+  const doArrange = () =>
+    run('pdfTool.arrange', async () => {
+      const doc = chosen[0];
+      if (plan.length === 0) return false;
+      const title = `${doc.title} (${t('pdfTool.arrange.suffix')})`;
+      const uri = await arrangePages(doc, plan, title, progress);
+      const id = await importPdf(uri, title, doc.folderId);
+      successFeedback();
+      showToast(t('pdfTool.arrange.done'), 'success');
+      void useLibraryStore.getState().refresh();
+      navigation.replace('Document', { documentId: id });
+    });
+
   const keepResult = () =>
     run('pdfTool.keep', async () => {
       if (!result) return;
@@ -228,7 +250,9 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         ? chosen.length === 1 && passwordOk
         : tool === 'split'
           ? pickedIndices !== null
-          : chosen.length === 1;
+          : tool === 'arrange'
+            ? chosen.length === 1 && plan.length > 0 && !isUnchanged(plan, chosen[0].pageCount)
+            : chosen.length === 1;
 
   return (
     <Screen edges={['bottom']}>
@@ -317,6 +341,23 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         </View>
       ) : null}
 
+      {tool === 'arrange' && chosen.length === 1 && plan.length > 0 ? (
+        <>
+          <View style={styles.chips}>
+            <AppText variant="caption" color="textFaint" style={styles.flex}>
+              {t('pdfTool.arrange.willMake', { count: plan.length })}
+            </AppText>
+            <Chip
+              label={t('pdfTool.arrange.reset')}
+              icon="undo"
+              disabled={isUnchanged(plan, chosen[0].pageCount)}
+              onPress={() => setPlan(initialPlan(chosen[0].pageCount))}
+            />
+          </View>
+          <PageArranger document={chosen[0]} plan={plan} onChange={setPlan} />
+        </>
+      ) : null}
+
       {result ? (
         <Animated.View entering={FadeInDown.duration(300)}>
           <Card glow style={styles.result}>
@@ -347,6 +388,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
             else if (tool === 'protect') void doProtect();
             else if (tool === 'split') void doSplit();
             else if (tool === 'numbers') void doNumbers();
+            else if (tool === 'arrange') void doArrange();
             else void doShrink();
           }}
         />

@@ -56,7 +56,7 @@ export type AuthStackParamList = {
 
 export type AuthScreenProps<T extends keyof AuthStackParamList> = NativeStackScreenProps<AuthStackParamList, T>;
 
-export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress';
+export type PdfToolKind = 'merge' | 'split' | 'protect' | 'numbers' | 'compress' | 'arrange';
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> = NativeStackScreenProps<
   RootStackParamList,

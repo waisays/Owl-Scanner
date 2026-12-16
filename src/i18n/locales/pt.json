@@ -222,6 +222,10 @@
       "longImage": {
         "title": "Imagem longa",
         "desc": "Todas as páginas em uma imagem alta"
+      },
+      "arrange": {
+        "title": "Organizar páginas",
+        "desc": "Reordene, gire ou remova páginas"
       }
     },
     "imagesSaved_one": "{{count}} imagem salva nas suas fotos",
@@ -613,6 +617,17 @@
       "action": "Adicionar números",
       "suffix": "numerado",
       "ready": "Cópia numerada pronta"
+    },
+    "arrange": {
+      "title": "Organizar páginas",
+      "intro": "Mude a ordem, gire páginas ou deixe algumas de fora. Você recebe um PDF novo; o original não muda.",
+      "action": "Criar PDF novo",
+      "turn": "Girar",
+      "pageFrom": "{{current}}. (página {{source}})",
+      "willMake": "Páginas no PDF novo: {{count}}",
+      "reset": "Redefinir",
+      "suffix": "organizado",
+      "done": "PDF organizado adicionado à sua biblioteca"
     }
   },
   "office": {

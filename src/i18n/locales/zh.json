@@ -208,6 +208,10 @@
       "longImage": {
         "title": "长图",
         "desc": "所有页面拼成一张长图"
+      },
+      "arrange": {
+        "title": "整理页面",
+        "desc": "重新排序、旋转或删除页面"
       }
     },
     "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
@@ -593,6 +597,17 @@
       "action": "添加页码",
       "suffix": "带页码",
       "ready": "带页码的副本已就绪"
+    },
+    "arrange": {
+      "title": "整理页面",
+      "intro": "调整页面顺序、旋转页面或删去部分页面。会生成新的 PDF，原文档不变。",
+      "action": "生成新 PDF",
+      "turn": "旋转",
+      "pageFrom": "{{current}}.（第 {{source}} 页）",
+      "willMake": "新 PDF 页数：{{count}}",
+      "reset": "重置",
+      "suffix": "已整理",
+      "done": "整理后的 PDF 已添加到文档库"
     }
   },
   "office": {

@@ -195,7 +195,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Daily task limit in the app (usage store + task gate on every processing tool)
 - [x] src/services/billing/ (RevenueCat for Google Play, Stripe placeholder), paywall buy +
       restore, DEV simulate Pro
-- [ ] Server: RevenueCat webhook -> entitlements (pb_hook, secret from server env)
+- [x] Server: RevenueCat webhook -> entitlements (backend/pb_hooks/revenuecat.pb.js, secret
+      REVENUECAT_WEBHOOK_SECRET from server env; backend/SETUP.md step 4)
 - [ ] OWNER: Play Console product `owl_pro_monthly`, RevenueCat project + Android key in EAS
       env (EXPO_PUBLIC_REVENUECAT_ANDROID_KEY), webhook secret on the server
 - [ ] Ads switch (free plan only, never in the scan flow)
@@ -260,6 +261,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 6 webhook: backend/pb_hooks/revenuecat.pb.js (POST /api/owl/revenuecat, secret from
+  server env REVENUECAT_WEBHOOK_SECRET, sandbox only with OWL_ACCEPT_SANDBOX=1). Events ->
+  entitlements (purchase/renewal active, refund canceled, billing issue grace, expiration
+  expired; late/repeated events ignored) -> users.plan mirror. __tests__/revenuecatHook.test.ts
+  (8). Needs the user: secret on the server + webhook in RevenueCat. Next: ads switch.
 - Phase 3 scanning: automatic page edges + perspective crop for our camera, gallery and file
   imports (services/pageDetect.ts pure TS detector, services/autoCrop.ts: Skia pixels, crop from
   the kept original, never blocks a capture). Review: badge per page (edges found / check the

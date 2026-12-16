@@ -1,13 +1,16 @@
 // owl_lib.js - Shared logic for Owl Scanner's PocketBase hooks (loaded with require() from
-// usage.pb.js; files without ".pb.js" are not registered as hooks by PocketBase).
+// usage.pb.js and revenuecat.pb.js; files without ".pb.js" are not registered as hooks by PocketBase).
 // PocketBase runs each hook handler in an isolated context, so handlers cannot see
 // top-level variables of usage.pb.js. That is why this module exists: every handler calls
-// require(`${__hooks}/owl_lib.js`). Upload BOTH files to pb_hooks/.
+// require(`${__hooks}/owl_lib.js`). Upload ALL THREE files to pb_hooks/.
 //
 // FREE_DAILY_TASKS must equal src/config/plans.ts and backend/fallback_rules.json; the
 // jest test __tests__/backendLimit.test.ts checks all three.
 
 const FREE_DAILY_TASKS = 20;
+// Must equal PRO_PRODUCT_ID in src/config/plans.ts (checked by __tests__/revenuecatHook.test.ts).
+// Google Play product ids from RevenueCat can carry the base plan ("owl_pro_monthly:monthly").
+const PRO_PRODUCT_ID = 'owl_pro_monthly';
 
 /** Today's date (UTC) as YYYY-MM-DD, the key of usage_daily rows. */
 function today() {
@@ -57,4 +60,103 @@ function syncPlan(app, userId) {
   app.save(user);
 }
 
-module.exports = { FREE_DAILY_TASKS, today, activeEntitlement, usageRow, syncPlan };
+// ---------------------------------------------------------------------------------------
+// RevenueCat webhook (revenuecat.pb.js)
+// ---------------------------------------------------------------------------------------
+
+/** Compares two strings in constant time (the webhook secret must not leak by timing). */
+function safeEqual(a, b) {
+  a = String(a || '');
+  b = String(b || '');
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
+/** RevenueCat sends the configured Authorization value as-is; "Bearer <secret>" also works. */
+function webhookAuthorized(header, secret) {
+  if (!secret) return false;
+  const value = String(header || '').trim();
+  return safeEqual(value, secret) || safeEqual(value, 'Bearer ' + secret);
+}
+
+const STORES = { PLAY_STORE: 'play', APP_STORE: 'appstore', MAC_APP_STORE: 'appstore' };
+const ACTIVE_EVENTS = [
+  'INITIAL_PURCHASE',
+  'RENEWAL',
+  'PRODUCT_CHANGE',
+  'UNCANCELLATION',
+  'NON_RENEWING_PURCHASE',
+  'SUBSCRIPTION_EXTENDED',
+  'TEMPORARY_ENTITLEMENT_GRANT',
+];
+
+const isoFromMs = (ms) => (typeof ms === 'number' && ms > 0 ? new Date(ms).toISOString() : '');
+
+/**
+ * Turns one RevenueCat event into the entitlement change it means, or { ignore: reason }.
+ *   purchase / renewal / extension -> active until expiration_at_ms
+ *   CANCELLATION (auto-renew turned off) -> still active until the paid period ends;
+ *     a refund (cancel_reason CUSTOMER_SUPPORT) ends Pro now -> canceled
+ *   BILLING_ISSUE -> grace (Pro stays) until the store's grace period ends
+ *   EXPIRATION -> expired
+ * Other events (TEST, TRANSFER, SUBSCRIPTION_PAUSED, ...) change nothing.
+ */
+function entitlementFromEvent(event, acceptSandbox) {
+  if (!event || typeof event !== 'object') return { ignore: 'no_event' };
+  const type = String(event.type || '');
+  if (type === 'TEST') return { ignore: 'test' };
+  if (event.environment === 'SANDBOX' && !acceptSandbox) return { ignore: 'sandbox' };
+  const product = String(event.product_id || '');
+  if (product !== PRO_PRODUCT_ID && product.indexOf(PRO_PRODUCT_ID + ':') !== 0) return { ignore: 'other_product' };
+  const source = STORES[String(event.store || '')];
+  if (!source) return { ignore: 'other_store' };
+  const userId = String(event.app_user_id || '');
+  // Anonymous RevenueCat ids are never our accounts (the app always logs in with the user id).
+  if (!userId || userId.indexOf('$RCAnonymousID') === 0) return { ignore: 'anonymous' };
+  const expires = isoFromMs(event.expiration_at_ms);
+  const base = { user: userId, product: PRO_PRODUCT_ID, source: source, eventId: String(event.id || '') };
+  if (ACTIVE_EVENTS.indexOf(type) >= 0) return Object.assign(base, { status: 'active', expires: expires });
+  if (type === 'CANCELLATION') {
+    if (event.cancel_reason === 'CUSTOMER_SUPPORT') return Object.assign(base, { status: 'canceled', expires: expires });
+    return Object.assign(base, { status: 'active', expires: expires });
+  }
+  if (type === 'BILLING_ISSUE') {
+    const grace = isoFromMs(event.grace_period_expiration_at_ms) || expires;
+    return Object.assign(base, { status: 'grace', expires: grace });
+  }
+  if (type === 'EXPIRATION') return Object.assign(base, { status: 'expired', expires: expires });
+  return { ignore: 'unhandled_' + type.toLowerCase() };
+}
+
+/**
+ * Should a change replace the stored row? Webhooks can arrive late or twice: an older
+ * "expired" must not end a renewal that already moved the end date further out, and an
+ * active row is never shortened by a replayed older purchase event.
+ */
+function shouldApply(stored, change) {
+  if (!stored) return true;
+  const storedExpires = stored.expires || '';
+  // Only an "active" row is protected: a grace row stores the grace end (later than the
+  // paid period end that EXPIRATION carries), and an EXPIRATION after a billing issue is
+  // exactly the event that must end it.
+  if (change.status === 'expired' && stored.status === 'active' && storedExpires && change.expires && storedExpires > change.expires) {
+    return false;
+  }
+  if (change.status === 'active' && stored.status === 'active' && storedExpires && change.expires && storedExpires > change.expires) {
+    return false;
+  }
+  return true;
+}
+
+module.exports = {
+  FREE_DAILY_TASKS,
+  PRO_PRODUCT_ID,
+  today,
+  activeEntitlement,
+  usageRow,
+  syncPlan,
+  webhookAuthorized,
+  entitlementFromEvent,
+  shouldApply,
+};

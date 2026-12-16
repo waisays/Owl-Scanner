@@ -36,11 +36,12 @@ On first start PocketBase prints a link to create the first superuser. Alternati
 
 Keep these credentials in a password manager. Never put them in a file in the repository.
 
-## 4. Upload the daily limit hook
+## 4. Upload the hooks (daily limit + Owl Pro webhook)
 
 1. Create the folder `/opt/owl-pb/pb_hooks/` (next to the `pocketbase` binary).
-2. Upload **both** files from this repository:
+2. Upload **all three** files from this repository:
    - `backend/pb_hooks/usage.pb.js`
+   - `backend/pb_hooks/revenuecat.pb.js`
    - `backend/pb_hooks/owl_lib.js`
 3. Restart PocketBase (`systemctl restart owl-pb` or stop and start it again).
 4. Check: opening `https://owl.pdfsimpler.com/api/owl/usage` in a browser should answer
@@ -49,6 +50,22 @@ Keep these credentials in a password manager. Never put them in a file in the re
 The limit (20) lives in `src/config/plans.ts` and is copied into `owl_lib.js` and
 `fallback_rules.json`. A jest test fails if the copies differ. After changing the limit,
 re-upload `owl_lib.js` and run step 5 again.
+
+### Owl Pro webhook (RevenueCat)
+
+`revenuecat.pb.js` answers `POST /api/owl/revenuecat` and turns RevenueCat subscription
+events into `entitlements` rows (which make the user Pro). It needs one secret, set only
+as a server environment variable (never in the repository or the app):
+
+1. Make up a long random value, e.g. `openssl rand -hex 32`.
+2. Add it to the PocketBase service environment, e.g. in the systemd unit:
+   `Environment=REVENUECAT_WEBHOOK_SECRET=<the value>` (optional for testers:
+   `Environment=OWL_ACCEPT_SANDBOX=1` also counts sandbox / license-tester purchases).
+   Then `systemctl daemon-reload` and `systemctl restart owl-pb`.
+3. RevenueCat dashboard > Project > Integrations > Webhooks > Add: URL
+   `https://owl.pdfsimpler.com/api/owl/revenuecat`, Authorization header value = the same
+   secret. Press "Send test event": the answer should be 200 `{"ok":true,"ignored":"test"}`.
+   503 means the secret is not set on the server, 401 means the two values differ.
 
 ## 5. Run the setup script (from your PC, PowerShell)
 

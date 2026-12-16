@@ -805,5 +805,11 @@
     "setting": "Cari tepi halaman",
     "settingHint": "Luruskan foto dan impor secara otomatis. Sudut selalu bisa Anda atur.",
     "missing": "Halaman ini tidak lagi menjadi bagian dari pindaian."
+  },
+  "ads": {
+    "label": "Iklan",
+    "remove": "Hapus iklan",
+    "privacy": "Privasi iklan",
+    "privacyHint": "Ubah cara iklan boleh memakai data Anda"
   }
 }

@@ -9,6 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { AdBanner } from '../../components/AdBanner';
 import { BusyOverlay } from '../../components/BusyOverlay';
 import { DocumentPickerSheet } from '../../components/DocumentPickerSheet';
 import type { IconName } from '../../components/Icon';
@@ -264,6 +265,9 @@ export function ToolboxScreen() {
           </Grid>
         </Animated.View>
       ))}
+
+      {/* Free plan only; the ads switch (src/config/ads.ts) decides. */}
+      <AdBanner placement="toolbox" onRemoveAds={() => navigation.navigate('Paywall')} />
 
       <DocumentPickerSheet
         visible={picking !== null}

@@ -21,8 +21,11 @@ import {
 } from '../../i18n';
 import { directionNeedsRestart, useLayoutDirection } from '../../i18n/direction';
 import type { RootStackScreenProps } from '../../navigation/types';
+import { useIsPro } from '../../hooks/useIsPro';
+import { showAdPrivacyOptions } from '../../services/ads';
 import { authenticate, canAuthenticate } from '../../services/biometrics';
 import { successFeedback } from '../../services/haptics';
+import { useAdsStore } from '../../store/adsStore';
 import { useSettingsStore, type ThemeMode } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
 import { colors } from '../../theme';
@@ -46,6 +49,9 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
   const appLock = useSettingsStore((s) => s.appLock);
   const devSimulatePro = useSettingsStore((s) => s.devSimulatePro);
   const setAppLock = useSettingsStore((s) => s.setAppLock);
+  // Google's consent rules: users who saw the ad consent form can change their choice here.
+  const adPrivacy = useAdsStore((s) => s.privacyOptions);
+  const isPro = useIsPro();
 
   /** Turning the lock on (or off) needs a successful check, so nobody locks you out. */
   const toggleAppLock = async (next: boolean) => {
@@ -202,6 +208,25 @@ export function SettingsScreen({ navigation }: RootStackScreenProps<'Settings'>)
             />
           }
         />
+        {adPrivacy && !isPro ? (
+          <ListItem
+            icon="eye"
+            iconColor="secondary"
+            title={t('ads.privacy')}
+            subtitle={t('ads.privacyHint')}
+            showChevron
+            onPress={() => {
+              showAdPrivacyOptions()
+                .then((shown) => {
+                  if (!shown) showToast(t('errors.fullAppOnly'), 'error');
+                })
+                .catch((e: unknown) => {
+                  logError('settings.adPrivacy', e);
+                  showToast(userMessage(e), 'error');
+                });
+            }}
+          />
+        ) : null}
       </Card>
 
       {/* Development builds only: test Pro behaviour (no limit) without a real purchase. */}

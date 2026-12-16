@@ -819,5 +819,11 @@
     "setting": "Find page edges",
     "settingHint": "Straighten photos and imports automatically. You can always adjust the corners.",
     "missing": "This page is no longer part of the scan."
+  },
+  "ads": {
+    "label": "Ad",
+    "remove": "Remove ads",
+    "privacy": "Ad privacy choices",
+    "privacyHint": "Change how ads may use your data"
   }
 }

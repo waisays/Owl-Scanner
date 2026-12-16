@@ -819,5 +819,11 @@
     "setting": "Seitenkanten finden",
     "settingHint": "Fotos und Importe automatisch begradigen. Die Ecken kannst du jederzeit anpassen.",
     "missing": "Diese Seite gehört nicht mehr zum Scan."
+  },
+  "ads": {
+    "label": "Anzeige",
+    "remove": "Werbung entfernen",
+    "privacy": "Datenschutz bei Werbung",
+    "privacyHint": "Ändern, wie Werbung deine Daten nutzen darf"
   }
 }

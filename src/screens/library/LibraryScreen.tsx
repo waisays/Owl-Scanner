@@ -9,6 +9,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { AdBanner } from '../../components/AdBanner';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ChoiceSheet, type Choice } from '../../components/ChoiceSheet';
@@ -327,6 +328,9 @@ export function LibraryScreen({ navigation, route }: TabScreenProps<'Library'>) 
           )}
         </Animated.View>
       ) : null}
+
+      {/* Free plan only; hidden while picking documents so it never sits under the action bar. */}
+      {!selection.active ? <AdBanner placement="library" onRemoveAds={() => navigation.navigate('Paywall')} /> : null}
 
       <PromptModal
         visible={prompt !== null}

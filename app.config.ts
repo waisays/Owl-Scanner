@@ -167,6 +167,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     googleWebClientId: env('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'),
     admobBannerAndroid: env('EXPO_PUBLIC_ADMOB_BANNER_ANDROID'),
     admobInterstitialAndroid: env('EXPO_PUBLIC_ADMOB_INTERSTITIAL_ANDROID'),
+    // Ads switch: '0' / 'false' / 'off' turns every ad off (free plan included).
+    adsEnabled: env('EXPO_PUBLIC_ADS_ENABLED'),
     solverApiUrl: env('EXPO_PUBLIC_SOLVER_API_URL'),
     solverApiKey: env('EXPO_PUBLIC_SOLVER_API_KEY'),
     solverModel: env('EXPO_PUBLIC_SOLVER_MODEL'),

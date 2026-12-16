@@ -833,5 +833,11 @@
     "setting": "Trouver les bords de page",
     "settingHint": "Redresser automatiquement les photos et les imports. Vous pouvez toujours ajuster les coins.",
     "missing": "Cette page ne fait plus partie du scan."
+  },
+  "ads": {
+    "label": "Annonce",
+    "remove": "Retirer les pubs",
+    "privacy": "Confidentialité des annonces",
+    "privacyHint": "Choisir comment les annonces utilisent vos données"
   }
 }

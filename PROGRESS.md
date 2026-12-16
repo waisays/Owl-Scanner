@@ -201,7 +201,10 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       REVENUECAT_WEBHOOK_SECRET from server env; backend/SETUP.md step 4)
 - [ ] OWNER: Play Console product `owl_pro_monthly`, RevenueCat project + Android key in EAS
       env (EXPO_PUBLIC_REVENUECAT_ANDROID_KEY), webhook secret on the server
-- [ ] Ads switch (free plan only, never in the scan flow)
+- [x] Ads switch (free plan only, never in the scan flow): src/config/ads.ts rules, consent
+      first (UMP), banner on Home / Library / Toolbox, Settings "Ad privacy choices"
+- [ ] OWNER: AdMob account, app id (ADMOB_ANDROID_APP_ID) + banner unit
+      (EXPO_PUBLIC_ADMOB_BANNER_ANDROID) in EAS env, consent message in AdMob Privacy & messaging
 
 ## Phase 7 - Quality: jest-expo tests, docs/TESTING.md, expo-doctor, web export, dead
 ##           code, secrets check, .env.example, README (npx.cmd / npm.cmd on Windows)
@@ -263,6 +266,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Phase 6 ads switch: src/config/ads.ts (free plan only, placements home/library/toolbox, master
+  switch EXPO_PUBLIC_ADS_ENABLED, no test ads in release, empty unit placeholder), services/ads.ts
+  (UMP consent then SDK start, lazily, so Pro never sees a form), components/AdBanner.tsx, hooks/
+  useIsPro.ts, Settings "Ad privacy choices". Expo Go/web: no ads. 11 languages; __tests__/ads.test.ts.
 - Auto-crop close-out: flow checked (camera / gallery / files / retake -> detect -> crop ->
   badges -> Adjust corners; no page or errors keep the whole photo; detection on a 480 px copy,
   yields between steps). Gap fixed: saving now keeps the uncropped photo as the page original,

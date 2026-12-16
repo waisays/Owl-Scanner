@@ -833,5 +833,11 @@
     "setting": "Encontrar bordas da página",
     "settingHint": "Endireita fotos e importações automaticamente. Você sempre pode ajustar os cantos.",
     "missing": "Esta página não faz mais parte da digitalização."
+  },
+  "ads": {
+    "label": "Anúncio",
+    "remove": "Remover anúncios",
+    "privacy": "Privacidade dos anúncios",
+    "privacyHint": "Altere como os anúncios podem usar seus dados"
   }
 }

@@ -833,5 +833,11 @@
     "setting": "Buscar bordes de página",
     "settingHint": "Endereza fotos e importaciones automáticamente. Siempre puedes ajustar las esquinas.",
     "missing": "Esta página ya no forma parte del escaneo."
+  },
+  "ads": {
+    "label": "Anuncio",
+    "remove": "Quitar anuncios",
+    "privacy": "Privacidad de anuncios",
+    "privacyHint": "Cambia cómo los anuncios pueden usar tus datos"
   }
 }

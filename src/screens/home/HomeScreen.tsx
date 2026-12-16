@@ -8,6 +8,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
+import { AdBanner } from '../../components/AdBanner';
 import { EmptyState } from '../../components/EmptyState';
 import { Icon, type IconName } from '../../components/Icon';
 import { OwlLogo } from '../../components/OwlLogo';
@@ -154,6 +155,9 @@ export function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           ) : null}
         </>
       )}
+
+      {/* Free plan only; the ads switch (src/config/ads.ts) decides. */}
+      <AdBanner placement="home" onRemoveAds={() => navigation.navigate('Paywall')} />
     </Screen>
   );
 }

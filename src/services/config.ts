@@ -12,6 +12,7 @@ type Extra = {
   googleWebClientId?: string;
   admobBannerAndroid?: string;
   admobInterstitialAndroid?: string;
+  adsEnabled?: string;
   solverApiUrl?: string;
   solverApiKey?: string;
   solverModel?: string;
@@ -31,6 +32,8 @@ export const appConfig = {
   googleWebClientId: read(extra.googleWebClientId),
   admobBannerAndroid: read(extra.admobBannerAndroid),
   admobInterstitialAndroid: read(extra.admobInterstitialAndroid),
+  /** Raw ads switch value; read it through adsSwitchOn() in src/config/ads.ts. */
+  adsEnabled: read(extra.adsEnabled),
   solverApiUrl: read(extra.solverApiUrl),
   solverApiKey: read(extra.solverApiKey),
   solverModel: read(extra.solverModel),

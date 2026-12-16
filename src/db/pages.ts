@@ -43,6 +43,8 @@ const toPage = (r: PageRow): Page => ({
 export type NewPage = {
   id: string;
   imageUri: string;
+  /** The untouched photo when the page was auto-cropped; defaults to imageUri. */
+  originalUri?: string;
   width: number;
   height: number;
 };
@@ -73,7 +75,7 @@ async function insertPagesTx(
       documentId,
       startPosition + i,
       p.imageUri,
-      p.imageUri, // the untouched capture; editors in phase c write image_uri only
+      p.originalUri ?? p.imageUri, // the untouched capture; editors write image_uri only
       p.width,
       p.height,
       now,

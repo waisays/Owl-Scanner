@@ -79,14 +79,30 @@ async function makeThumbnail(documentId: string, imageUri: string): Promise<stri
   return dest.uri;
 }
 
-/** Copies draft images into the document folder; returns the rows to insert. */
+/**
+ * Copies draft images into the document folder; returns the rows to insert. A page that
+ * was auto-cropped also brings its whole original photo, stored as the page's original,
+ * so the page editor's "Start over" (and Find edges) can still reach the uncropped photo.
+ */
 function copyDraftIntoDocument(documentId: string, draft: DraftPage[]): pagesRepo.NewPage[] {
   const dir = ensureDir(documentDir(documentId));
   return draft.map((p) => {
     const id = createId();
     const dest = new File(dir, `${id}.jpg`);
     new File(p.uri).copySync(dest);
-    return { id, imageUri: dest.uri, width: p.width, height: p.height };
+    const original = p.crop?.original.uri;
+    let originalUri: string | undefined;
+    if (original && original !== p.uri) {
+      try {
+        const keep = new File(dir, `${id}-original.jpg`);
+        new File(original).copySync(keep);
+        originalUri = keep.uri;
+      } catch {
+        // Losing the original only removes "Start over" to the uncropped photo; the page is safe.
+        originalUri = undefined;
+      }
+    }
+    return { id, imageUri: dest.uri, originalUri, width: p.width, height: p.height };
   });
 }
 
@@ -126,7 +142,10 @@ export async function appendDraftToDocument(documentId: string, draft: DraftPage
     discardDraftFiles(draft);
     await refreshThumbnail(documentId);
   } catch (e) {
-    copied.forEach((p) => deleteFileQuietly(p.imageUri));
+    copied.forEach((p) => {
+      deleteFileQuietly(p.imageUri);
+      if (p.originalUri) deleteFileQuietly(p.originalUri);
+    });
     throw e instanceof AppError ? e : new AppError('errors.storage', e);
   }
 }

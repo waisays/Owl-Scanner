@@ -65,7 +65,8 @@ expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-nat
         spot, repeated diagonal watermark (`src/components/editor/MarkupOverlay.tsx`)
   - [x] Undo through every applied step, "Start over" from the original capture (original_uri
         is never overwritten), discard prompt, thumbnail refresh when page 1 changes
-- [ ] Still open in the editor: automatic edge re-detection in the crop tool, a true
+- [x] Automatic edge re-detection in the crop tool ("Find edges", services/autoCrop.ts)
+- [ ] Still open in the editor: a true
       pixel eraser (removing ink from the photo itself), pinch-zoom while drawing, moving or
       resizing placed text, a separate saved-signature library
 
@@ -173,7 +174,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       Document More menu: Move to / Remove from Vault. Note: trashed Vault documents are
       listed by title in the Trash.
 - [x] Edge detect + auto perspective crop on capture/import, manual corner adjust fallback
-      (pageDetect.ts, autoCrop.ts, DraftCropScreen) - needs a check on real photos
+      (pageDetect.ts, autoCrop.ts, DraftCropScreen) - needs a check on real photos.
+      Saved pages keep the whole photo as their original (editor "Start over" un-crops)
 - [ ] Scanning modes (batch, book, ID, passport, business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)
@@ -261,6 +263,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Auto-crop close-out: flow checked (camera / gallery / files / retake -> detect -> crop ->
+  badges -> Adjust corners; no page or errors keep the whole photo; detection on a 480 px copy,
+  yields between steps). Gap fixed: saving now keeps the uncropped photo as the page original,
+  so the page editor's Start over + Find edges can re-crop later. __tests__/draftSave.test.ts.
 - Phase 6 webhook: backend/pb_hooks/revenuecat.pb.js (POST /api/owl/revenuecat, secret from
   server env REVENUECAT_WEBHOOK_SECRET, sandbox only with OWL_ACCEPT_SANDBOX=1). Events ->
   entitlements (purchase/renewal active, refund canceled, billing issue grace, expiration

@@ -3,6 +3,26 @@
 Minimum version: **PocketBase 0.23.0** (`_superusers`, the `fields` array, the JSVM hook API).
 `setup.mjs` stops with a clear message if the server is older.
 
+## Current server (checked 2026-12-26)
+
+`owl.pdfsimpler.com` is a **managed PocketBase of Hostinger web hosting** (version 0.40.4), not a
+VPS. Steps 1, 2 and 4 below are for a VPS only. PocketBase answers under `/api` and `/_`; every
+other path is the normal website folder (`public_html`, PHP works there).
+
+| Part | State |
+|---|---|
+| Server, email + password login | running |
+| Collections users, documents, usage_daily, entitlements | exist |
+| New sign-up rule (nobody can register as Pro) | **run step 5 again** |
+| Daily limit hook `/api/owl/usage` | missing (404); the app counts on the phone only |
+| RevenueCat webhook `/api/owl/revenuecat` | missing; purchases would not activate Pro |
+| Google sign-in | off (optional) |
+| Email (SMTP, step 7) | not checked; needed to confirm new accounts |
+| Legal pages (step 11: upload to `public_html`) | missing |
+
+There is no known way to upload `pb_hooks` to the managed PocketBase. Plan: offer the two hook
+routes as small PHP files in `public_html` that use PocketBase's REST API, before selling Owl Pro.
+
 What you get: user accounts (email + password, optional Google), document metadata sync,
 the server-side 6 tasks/day limit, and Pro entitlements that only the server can write.
 The data model and API rules are described in `backend/schema.md`.

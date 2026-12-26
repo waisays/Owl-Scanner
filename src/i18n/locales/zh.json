@@ -101,7 +101,6 @@
     "modeFileHint": "导入 PDF 和图片",
     "modeCode": "扫码器",
     "modeCodeHint": "二维码和条形码",
-    "notReady": "此拍摄模式将在下次更新中推出。",
     "working": "正在准备页面…",
     "progress": "正在准备第 {{done}} 页，共 {{total}} 页",
     "pdfImported_other": "已将 {{count}} 个 PDF 添加到文档库",
@@ -114,7 +113,10 @@
     "modeBook": "书本",
     "modeBookHint": "把跨页拆成两页",
     "addingTo": "正在向“{{name}}”添加页面",
-    "savingIn": "正在保存到“{{name}}”文件夹"
+    "savingIn": "正在保存到“{{name}}”文件夹",
+    "idCardSteps": "先拍正面，再拍背面。",
+    "idCardBack": "现在扫描背面。",
+    "bookSteps": "把书摊平，将两页一起拍下。"
   },
   "toolbox": {
     "title": "工具箱",

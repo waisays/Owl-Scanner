@@ -113,7 +113,6 @@
     "modeFileHint": "Importa PDF e imágenes",
     "modeCode": "Lector de códigos",
     "modeCodeHint": "Códigos QR y de barras",
-    "notReady": "Este modo de captura llega en la próxima actualización.",
     "working": "Preparando páginas…",
     "progress": "Preparando la página {{done}} de {{total}}",
     "pdfImported_one": "PDF añadido a tu biblioteca",
@@ -128,7 +127,10 @@
     "modeBook": "Libro",
     "modeBookHint": "Dos páginas enfrentadas, separadas",
     "addingTo": "Añadiendo páginas a «{{name}}»",
-    "savingIn": "Guardando en la carpeta «{{name}}»"
+    "savingIn": "Guardando en la carpeta «{{name}}»",
+    "idCardSteps": "Primero el anverso, luego el reverso.",
+    "idCardBack": "Ahora escanea el reverso.",
+    "bookSteps": "Pon el libro plano y fotografía las dos páginas juntas."
   },
   "toolbox": {
     "title": "Herramientas",

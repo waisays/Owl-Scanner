@@ -131,7 +131,6 @@
     "modeFileHint": "استيراد ملفات PDF والصور",
     "modeCode": "قارئ الرموز",
     "modeCodeHint": "رموز QR والباركود",
-    "notReady": "يصل وضع الالتقاط هذا في التحديث القادم.",
     "working": "جارٍ تجهيز الصفحات…",
     "progress": "جارٍ تجهيز الصفحة {{done}} من {{total}}",
     "pdfImported_zero": "لم يُضف أي ملف PDF",
@@ -149,7 +148,10 @@
     "modeBook": "كتاب",
     "modeBookHint": "يفصل صفحتين متقابلتين",
     "addingTo": "إضافة صفحات إلى «{{name}}»",
-    "savingIn": "الحفظ في مجلد «{{name}}»"
+    "savingIn": "الحفظ في مجلد «{{name}}»",
+    "idCardSteps": "الوجه الأمامي أولًا ثم الخلفي.",
+    "idCardBack": "امسح الوجه الخلفي الآن.",
+    "bookSteps": "ضع الكتاب مسطحًا وصوّر الصفحتين معًا."
   },
   "toolbox": {
     "title": "الأدوات",

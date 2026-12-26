@@ -1,7 +1,8 @@
 // ScanScreen.tsx - Opened by the owl-eye button (or "scan into this folder/document").
 // A large hero card starts the smart document scan (ML Kit scanner, or our own camera
 // screen where ML Kit is missing); below it, cards for gallery photos, files, and the
-// capture modes that arrive later (they say so when tapped). When the scan goes into a
+// special modes: ID card (both sides on one sheet) and book (a spread becomes two pages),
+// which first ask whether to use the camera or existing photos. When the scan goes into a
 // folder or an existing document, a chip at the top names the destination.
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
@@ -9,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { AppText } from '../../components/AppText';
 import { BusyOverlay } from '../../components/BusyOverlay';
+import { ChoiceSheet } from '../../components/ChoiceSheet';
 import { Icon, type IconName } from '../../components/Icon';
 import { OwlLogo } from '../../components/OwlLogo';
 import { PressableScale } from '../../components/PressableScale';
@@ -20,7 +22,6 @@ import { useCaptureFlow, type CaptureTarget } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { isScannerAvailable } from '../../native/scanner';
 import { useLibraryStore } from '../../store/libraryStore';
-import { showToast } from '../../store/toastStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../../theme';
 import { logError } from '../../utils/errors';
 
@@ -32,15 +33,14 @@ type Mode = {
   hint: 'scan.modeImportHint' | 'scan.modeFileHint' | 'scan.modeCodeHint' | 'scan.modeIdCardHint' | 'scan.modeBookHint';
   icon: IconName;
   tint: ToolTint;
-  soon?: boolean;
 };
 
 const MODES: Mode[] = [
   { key: 'gallery', title: 'scan.modeImport', hint: 'scan.modeImportHint', icon: 'image', tint: 'teal' },
   { key: 'files', title: 'scan.modeFile', hint: 'scan.modeFileHint', icon: 'file', tint: 'blue' },
   { key: 'code', title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr', tint: 'violet' },
-  { key: 'idCard', title: 'scan.modeIdCard', hint: 'scan.modeIdCardHint', icon: 'lock', tint: 'amber', soon: true },
-  { key: 'book', title: 'scan.modeBook', hint: 'scan.modeBookHint', icon: 'split', tint: 'teal', soon: true },
+  { key: 'idCard', title: 'scan.modeIdCard', hint: 'scan.modeIdCardHint', icon: 'profile', tint: 'amber' },
+  { key: 'book', title: 'scan.modeBook', hint: 'scan.modeBookHint', icon: 'split', tint: 'teal' },
 ];
 
 export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) {
@@ -52,6 +52,8 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
     folderId: route.params?.folderId ?? null,
     documentId: route.params?.documentId ?? null,
   };
+  /** Special mode waiting for "camera or gallery?". */
+  const [asking, setAsking] = useState<'idCard' | 'book' | null>(null);
   const [documentTitle, setDocumentTitle] = useState<string | null>(null);
 
   // Name of the document we append to (for the destination chip).
@@ -80,10 +82,10 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
   const scannerReady = isScannerAvailable();
 
   const onMode = (mode: Mode) => {
-    if (mode.soon) return showToast(t('scan.notReady'));
     if (mode.key === 'gallery') return void gallery(target);
     if (mode.key === 'files') return void files(target);
     if (mode.key === 'code') return navigation.replace('CodeScanner');
+    setAsking(mode.key);
   };
 
   return (
@@ -149,13 +151,32 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
               tint={mode.tint}
               title={t(mode.title)}
               description={t(mode.hint)}
-              badge={mode.soon ? t('common.soon') : undefined}
               onPress={() => onMode(mode)}
             />
           ))}
         </Grid>
       </Animated.View>
 
+      <ChoiceSheet
+        visible={asking !== null}
+        title={asking ? t(asking === 'idCard' ? 'scan.modeIdCard' : 'scan.modeBook') : ''}
+        choices={[
+          {
+            key: 'camera',
+            label: t('scan.start'),
+            subtitle: t(asking === 'book' ? 'scan.bookSteps' : 'scan.idCardSteps'),
+            icon: 'scanFrame',
+          },
+          { key: 'gallery', label: t('scan.modeImport'), icon: 'image' },
+        ]}
+        onSelect={(key) => {
+          if (!asking) return;
+          const withMode: CaptureTarget = { ...target, mode: asking };
+          setAsking(null);
+          void (key === 'camera' ? scan(withMode) : gallery(withMode));
+        }}
+        onClose={() => setAsking(null)}
+      />
       <BusyOverlay visible={busyMessage !== null} message={busyMessage ?? ''} />
     </Screen>
   );

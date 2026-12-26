@@ -16,7 +16,8 @@ import { Icon } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { strongFeedback } from '../../services/haptics';
-import { prepareDraftPages } from '../../services/autoCrop';
+import { prepareModePages } from '../../services/scanModes';
+import i18n, { isRtlLanguage } from '../../i18n';
 import { useScanDraftStore } from '../../store/scanDraftStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { showToast } from '../../store/toastStore';
@@ -29,6 +30,7 @@ type PermissionState = 'checking' | 'granted' | 'denied';
 export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<'CameraCapture'>) {
   const styles = useStyles();
   const { t } = useTranslation();
+  const mode = route.params?.mode ?? 'document';
   const camera = useRef<CameraView>(null);
   const [permission, setPermission] = useState<PermissionState>('checking');
   const [ready, setReady] = useState(false);
@@ -68,7 +70,7 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
       draft.begin({ folderId: route.params?.folderId ?? null, documentId: route.params?.documentId ?? null });
       setBusyMessage(t('scan.working'));
       const autoCrop = useSettingsStore.getState().autoCrop;
-      const pages = await prepareDraftPages(shots, autoCrop, (done, total) =>
+      const pages = await prepareModePages(shots, mode, isRtlLanguage(i18n.language), autoCrop, (done, total) =>
         setBusyMessage(t(autoCrop ? 'autocrop.progress' : 'scan.progress', { done, total })),
       );
       useScanDraftStore.getState().add(pages);
@@ -102,7 +104,7 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
 
       <SafeAreaView edges={['bottom']} style={styles.controls}>
         <AppText variant="caption" color="white" align="center">
-          {t('camera.hint')}
+          {t(mode === 'idCard' ? 'scan.idCardSteps' : mode === 'book' ? 'scan.bookSteps' : 'camera.hint')}
         </AppText>
         {shots.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.strip}>

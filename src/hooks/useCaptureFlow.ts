@@ -1,6 +1,7 @@
 // useCaptureFlow.ts - One place for "get pages in, then review them". Used by the Scan
 // sheet, the review screen (scan more / add photos), folders and documents.
 //   - scan / gallery: images are normalized into the scan draft, then ScanReview opens
+//   - target.mode (ID card, book) turns the photos into finished pages (services/scanModes)
 //   - files: images go to the draft as well; PDFs are imported directly as documents
 // Photos that did not come from the ML Kit scanner (gallery, files, system camera) get
 // automatic page detection + perspective crop when the setting is on (services/autoCrop).
@@ -17,16 +18,18 @@ import {
   titleFromFileName,
 } from '../services/scanner';
 import { prepareDraftPages } from '../services/autoCrop';
+import { prepareModePages } from '../services/scanModes';
+import i18n, { isRtlLanguage } from '../i18n';
 import { importPdf } from '../services/storage';
 import { successFeedback } from '../services/haptics';
 import { useLibraryStore } from '../store/libraryStore';
 import { useScanDraftStore } from '../store/scanDraftStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { showToast } from '../store/toastStore';
-import type { DraftPage } from '../types/models';
+import type { DraftPage, ScanMode } from '../types/models';
 import { logError, userMessage } from '../utils/errors';
 
-export type CaptureTarget = { folderId?: string | null; documentId?: string | null };
+export type CaptureTarget = { folderId?: string | null; documentId?: string | null; mode?: ScanMode };
 
 type Options = {
   /** true = add to the current draft (review screen); false = start a new draft. */
@@ -46,7 +49,7 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
       setBusyMessage(t('scan.working'));
       // ML Kit already found and straightened the page; everything else gets our detection.
       const autoCrop = !fromScanner && useSettingsStore.getState().autoCrop;
-      const pages = await prepareDraftPages(uris, autoCrop, (done, total) =>
+      const pages = await prepareModePages(uris, target.mode ?? 'document', isRtlLanguage(i18n.language), autoCrop, (done, total) =>
         setBusyMessage(t(autoCrop ? 'autocrop.progress' : 'scan.progress', { done, total })),
       );
       useScanDraftStore.getState().add(pages);
@@ -75,11 +78,19 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
           navigation.navigate('CameraCapture', {
             folderId: target.folderId ?? null,
             documentId: target.documentId ?? null,
+            mode: target.mode,
           });
           return;
         }
-        const uris = await scanWithCamera();
-        if (uris) await addToDraft(uris, target, true);
+        const card = target.mode === 'idCard';
+        const uris = await scanWithCamera(card ? 2 : undefined);
+        if (!uris) return;
+        if (card && uris.length === 1) {
+          // Only the front so far: open the scanner again for the back. Cancel = front only.
+          showToast(t('scan.idCardBack'), 'info');
+          uris.push(...((await scanWithCamera(1)) ?? []));
+        }
+        await addToDraft(uris, target, true);
       }),
     [addToDraft, navigation, run],
   );

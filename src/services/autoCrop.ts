@@ -25,7 +25,7 @@ export async function detectPageInImage(image: WorkingImage): Promise<PageDetect
 }
 
 /** Moves an editor result into the draft folder (the editor folder is cleared often). */
-function moveIntoDraft(uri: string): string {
+export function takeIntoDraft(uri: string): string {
   const dest = new File(ensureDir(draftDir()), `${createId()}.jpg`);
   new File(uri).moveSync(dest);
   return dest.uri;
@@ -54,7 +54,7 @@ export async function applyDraftCrop(
   }
   if (!isValidQuad(quad)) throw new Error('applyDraftCrop: corners do not form a page');
   const result = await straightenImage(original, quad);
-  const uri = moveIntoDraft(result.uri);
+  const uri = takeIntoDraft(result.uri);
   return { ...page, uri, width: result.width, height: result.height, crop: { original, quad, source, confidence } };
 }
 

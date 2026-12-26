@@ -101,7 +101,6 @@
     "modeFileHint": "Impor PDF dan gambar",
     "modeCode": "Pembaca kode",
     "modeCodeHint": "Kode QR dan barcode",
-    "notReady": "Mode tangkap ini hadir di pembaruan berikutnya.",
     "working": "Menyiapkan halaman…",
     "progress": "Menyiapkan halaman {{done}} dari {{total}}",
     "pdfImported_other": "{{count}} PDF ditambahkan ke pustakamu",
@@ -114,7 +113,10 @@
     "modeBook": "Buku",
     "modeBookHint": "Dua halaman berhadapan dipisah",
     "addingTo": "Menambahkan halaman ke \"{{name}}\"",
-    "savingIn": "Menyimpan ke folder \"{{name}}\""
+    "savingIn": "Menyimpan ke folder \"{{name}}\"",
+    "idCardSteps": "Sisi depan dulu, lalu belakang.",
+    "idCardBack": "Sekarang pindai sisi belakang.",
+    "bookSteps": "Letakkan buku mendatar dan foto kedua halaman sekaligus."
   },
   "toolbox": {
     "title": "Alat",

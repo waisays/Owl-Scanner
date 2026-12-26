@@ -4,6 +4,7 @@
 //   - straightenImage: perspective crop with Skia (corner quad -> flat rectangle)
 //   - filterImage / filterPreview: Skia colour matrix (full size, or a small data-URI preview)
 //   - drawMarkup: pen and eraser strokes, text and a repeated diagonal watermark with Skia
+//   - drawOnSheet: several images at given places on one white sheet (ID card mode)
 //   - savePageEdit: copies the final image into the document folder and updates the page
 //   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
 // Skia renders on a CPU raster surface, which works the same on every device.
@@ -176,6 +177,34 @@ export const straightenImage = (src: WorkingImage, quad: Quad): Promise<WorkingI
       return { uri: writeEditFile(bytes), width, height };
     } finally {
       image.dispose();
+    }
+  });
+
+/** Draws images into boxes on a white sheet of the given pixel size. */
+export const drawOnSheet = (
+  items: { uri: string; box: { x: number; y: number; width: number; height: number } }[],
+  sheet: { width: number; height: number },
+): Promise<WorkingImage> =>
+  step(async () => {
+    const images: SkImage[] = [];
+    try {
+      for (const item of items) images.push(await loadSkImage(item.uri));
+      const bytes = renderJpeg(sheet.width, sheet.height, (canvas) => {
+        images.forEach((image, i) => {
+          const { x, y, width, height } = items[i].box;
+          canvas.drawImageRectOptions(
+            image,
+            Skia.XYWHRect(0, 0, image.width(), image.height()),
+            Skia.XYWHRect(x, y, width, height),
+            FilterMode.Linear,
+            MipmapMode.Linear,
+            Skia.Paint(),
+          );
+        });
+      });
+      return { uri: writeEditFile(bytes), width: sheet.width, height: sheet.height };
+    } finally {
+      images.forEach((image) => image.dispose());
     }
   });
 

@@ -107,7 +107,6 @@
     "modeFileHint": "Bring in PDFs and images",
     "modeCode": "Code reader",
     "modeCodeHint": "QR codes and barcodes",
-    "notReady": "This capture mode arrives in the next update.",
     "working": "Preparing pages…",
     "progress": "Preparing page {{done}} of {{total}}",
     "pdfImported_one": "PDF added to your library",
@@ -121,7 +120,10 @@
     "modeBook": "Book",
     "modeBookHint": "Two facing pages split apart",
     "addingTo": "Adding pages to \"{{name}}\"",
-    "savingIn": "Saving in folder \"{{name}}\""
+    "savingIn": "Saving in folder \"{{name}}\"",
+    "idCardSteps": "Front first, then the back.",
+    "idCardBack": "Now scan the back.",
+    "bookSteps": "Lay the book flat and photograph both pages together."
   },
   "toolbox": {
     "title": "Toolbox",

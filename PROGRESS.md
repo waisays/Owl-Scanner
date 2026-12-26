@@ -176,7 +176,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
 - [x] Edge detect + auto perspective crop on capture/import, manual corner adjust fallback
       (pageDetect.ts, autoCrop.ts, DraftCropScreen) - needs a check on real photos.
       Saved pages keep the whole photo as their original (editor "Start over" un-crops)
-- [ ] Scanning modes (batch, book, ID, passport, business
+- [x] ID card / passport and book modes (`services/scanModes.ts`); device check still open
+- [ ] Scanning modes (business
       card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)
 - [ ] QR/barcode; PDF create/merge/split/extract/reorder/rotate/delete; compress,
@@ -284,6 +285,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- ID card and book capture modes (services/scanModes.ts): front + back at real size on one A4 sheet;
+  a book photo is cut at the fold (right page first in Urdu / Arabic). Camera or gallery; a failed
+  step keeps the photos as normal pages. 11 languages; __tests__/scanModes.test.ts uses real Skia.
+- docs/FEATURE_GAP.md: feature comparison from public sources + build order. Next: signatures.
 - Earnings: PRO_PLANS in plans.ts (year / month / lifetime), paywall plan picker with trial and renewal
   text, billing getOffers()/purchase(period), webhook accepts all three products (lifetime = no end
   date, outlasts a subscription), free limit 20 -> 6 tasks/day, terms updated, 11 languages, tests.

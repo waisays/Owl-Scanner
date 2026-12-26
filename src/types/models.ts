@@ -75,6 +75,9 @@ export type DraftCrop = {
   confidence: number;
 };
 
+/** How the captured photos become pages (services/scanModes.ts). */
+export type ScanMode = 'document' | 'idCard' | 'book';
+
 /** A page that is captured but not saved yet (lives in the scan draft). */
 export type DraftPage = {
   id: string;
@@ -83,4 +86,6 @@ export type DraftPage = {
   height: number;
   /** Only for photos taken with our camera or imported from the gallery / files. */
   crop?: DraftCrop;
+  /** Set when the page was made by a special capture mode (it cannot be retaken as one photo). */
+  mode?: ScanMode;
 };

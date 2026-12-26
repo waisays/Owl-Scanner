@@ -107,7 +107,6 @@
     "modeFileHint": "PDFs und Bilder importieren",
     "modeCode": "Code-Leser",
     "modeCodeHint": "QR-Codes und Barcodes",
-    "notReady": "Dieser Aufnahmemodus kommt mit dem nächsten Update.",
     "working": "Seiten werden vorbereitet…",
     "progress": "Seite {{done}} von {{total}} wird vorbereitet",
     "pdfImported_one": "PDF zur Bibliothek hinzugefügt",
@@ -121,7 +120,10 @@
     "modeBook": "Buch",
     "modeBookHint": "Zwei Buchseiten getrennt",
     "addingTo": "Seiten zu „{{name}}“ hinzufügen",
-    "savingIn": "Speichern im Ordner „{{name}}“"
+    "savingIn": "Speichern im Ordner „{{name}}“",
+    "idCardSteps": "Erst die Vorderseite, dann die Rückseite.",
+    "idCardBack": "Jetzt die Rückseite scannen.",
+    "bookSteps": "Lege das Buch flach hin und fotografiere beide Seiten zusammen."
   },
   "toolbox": {
     "title": "Werkzeuge",

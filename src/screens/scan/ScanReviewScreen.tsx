@@ -191,7 +191,9 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
                   color={badge === 'check' || badge === 'none' ? 'accent' : 'text'}
                   onPress={() => navigation.navigate('DraftCrop', { pageId: page.id })}
                 />
-                <Chip label={t('review.retake')} icon="scanFrame" color="accent" onPress={() => void retake(page)} />
+                {page.mode ? null : (
+                  <Chip label={t('review.retake')} icon="scanFrame" color="accent" onPress={() => void retake(page)} />
+                )}
                 <Chip
                   label={t('review.remove')}
                   icon="trash"

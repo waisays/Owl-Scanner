@@ -17,7 +17,7 @@ own EAS build (native modules).
 | Share as PDF (fit / A4) | Working | Expo Go + full app | `services/pdf.ts`, `services/share.ts` | |
 | Join PDFs | Working | Expo Go + full app | `services/pdfTools.ts` (`mergeDocuments`) | Result is a new PDF document in the library |
 | Password lock | Working | Expo Go + full app | `services/pdfTools.ts` (`protectDocument`) | AES-256, shared copy only |
-| Shrink size | Working | Expo Go + full app | `services/pdfTools.ts` (`shrinkDocument`) | Scans re-encoded; imported PDFs only re-saved (small gains) |
+| Shrink size | Working | Expo Go + full app | `services/pdfTools.ts` (`shrinkDocument`, `shrinkToTarget`), `services/targetSize.ts` | Two levels, or a size limit (100 / 200 / 500 / 1000 KB or typed). Scans re-encoded; imported PDFs only re-saved (small gains) |
 | Split / extract pages | Working | Expo Go + full app | `services/pdfTools.ts` (`extractPages`, `parsePageRanges`) | Pages like "1-3, 5, 8-"; result is a new PDF document |
 | Arrange pages | Working | Expo Go + full app | `services/pagePlan.ts`, `services/pdfTools.ts` (`arrangePages`), `components/tools/PageArranger.tsx` | Reorder, turn (90° steps) and leave out pages of a scan or imported PDF; makes a new PDF, the original stays. Imported PDFs show page numbers instead of previews |
 | Watermark & text | Working | Expo Go + full app (not web) | `services/pdfTools.ts` (`stampText`), `services/textImage.ts` | Large diagonal watermark or a small top / bottom line on every page, as a copy. Latin text is real PDF text; other scripts are a sharp picture made with the phone's fonts (Skia). Pages of imported PDFs that are already turned get the text in page coordinates |

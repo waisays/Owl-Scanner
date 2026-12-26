@@ -3,7 +3,8 @@
 //   protect   choose one document, enter a password twice -> locked PDF to share
 //   split     choose one document and pages ("1-3, 5") -> a new PDF document with them
 //   numbers   choose one document -> copy with "n / N" page numbers, share or keep
-//   compress  choose one document and a level -> smaller PDF, sizes compared, share or keep
+//   compress  choose one document and a level or a size limit ("200 KB") -> smaller PDF,
+//             sizes compared, share or keep
 //   arrange   choose one document, reorder / turn / leave out pages -> a new PDF document
 //   stamp     choose one document, type text, pick watermark / top / bottom -> share or keep
 // Everything runs on the phone; nothing is uploaded.
@@ -37,11 +38,13 @@ import {
   parsePageRanges,
   protectDocument,
   shrinkDocument,
+  shrinkToTarget,
   stampText,
   type ShrinkLevel,
   type StampStyle,
 } from '../../services/pdfTools';
 import { MIME, shareFile } from '../../services/share';
+import { kbToBytes, MAX_TARGET_KB, MIN_TARGET_KB, parseTargetKb, TARGET_PRESETS_KB } from '../../services/targetSize';
 import { importPdf } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
@@ -49,7 +52,7 @@ import type { DocumentRecord } from '../../types/models';
 import { colors, makeStyles, radii, spacing, typography } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
-import { formatBytes, formatPercentValue } from '../../utils/format';
+import { formatBytes, formatNumber, formatPercentValue } from '../../utils/format';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
 const MIN_PASSWORD = 4;
@@ -67,6 +70,12 @@ const TOOL_ICON: Record<PdfToolKind, IconName> = {
   stamp: 'text',
 };
 
+/** Shrink choices: a general level, a preset limit in KB, or a limit the user types. */
+type ShrinkChoice = ShrinkLevel | number | 'custom';
+const SHRINK_CHOICES: ShrinkChoice[] = ['balanced', 'smallest', ...TARGET_PRESETS_KB, 'custom'];
+/** "200 KB" in the active language (a limit is shown as typed, never turned into MB). */
+const kbLabel = (kb: number) => formatBytes(1024).replace(formatNumber(1), formatNumber(kb));
+
 const STAMP_STYLES: StampStyle[] = ['watermark', 'header', 'footer'];
 /** Long enough for "CONFIDENTIAL - Company name - 2026", short enough for one line. */
 const STAMP_MAX = 60;
@@ -83,7 +92,8 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
   const [naming, setNaming] = useState(false);
   const [password, setPassword] = useState('');
   const [repeat, setRepeat] = useState('');
-  const [level, setLevel] = useState<ShrinkLevel>('balanced');
+  const [level, setLevel] = useState<ShrinkChoice>('balanced');
+  const [customKb, setCustomKb] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [ranges, setRanges] = useState('');
   /** Arrange: the new page order (reset whenever another document is chosen). */
@@ -131,7 +141,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
    * Runs a tool step with the busy overlay and error toast. `counts`: the step is a daily
    * task (it builds a new PDF); a task that returns false produced nothing and costs nothing.
    */
-  const run = async (label: string, task: () => Promise<void | false>, counts = true) => {
+  const run = async (label: string, task: () => Promise<void | boolean>, counts = true) => {
     if (counts && !ensureTask()) return;
     try {
       setBusy(t('pdfTool.working'));
@@ -174,9 +184,28 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       await shareFile(uri, MIME.pdf, doc.title);
     });
 
+  /** The size limit in KB: undefined = a general level, null = typed size not valid yet. */
+  const targetKb = level === 'custom' ? parseTargetKb(customKb) : typeof level === 'number' ? level : undefined;
+
   const doShrink = () =>
     run('pdfTool.compress', async () => {
       const doc = chosen[0];
+      if (targetKb === null) return false;
+      if (targetKb !== undefined) {
+        const target = await shrinkToTarget(doc, kbToBytes(targetKb), progress);
+        const size = kbLabel(targetKb);
+        if (target.fits) successFeedback();
+        setResult({
+          uri: target.uri,
+          title: `${doc.title} (${t('pdfTool.compress.smallSuffix')})`,
+          headline: `${formatBytes(target.before)} → ${formatBytes(target.after)}`,
+          caption: target.fits
+            ? t('pdfTool.compress.fits', { size })
+            : t(doc.kind === 'pdf' ? 'pdfTool.compress.tooBigPdf' : 'pdfTool.compress.tooBig', { size }),
+        });
+        return target.fits; // a missed limit does not use up a daily task
+      }
+      if (level !== 'balanced' && level !== 'smallest') return false;
       const r = await shrinkDocument(doc, level, progress);
       successFeedback();
       setResult({
@@ -188,6 +217,7 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
             ? t('pdfTool.compress.saved', { percent: formatPercentValue(1 - r.after / Math.max(r.before, 1)) })
             : t('pdfTool.compress.noGain'),
       });
+      return undefined;
     });
 
   const pickedIndices = chosen.length === 1 ? parsePageRanges(ranges, chosen[0].pageCount) : null;
@@ -273,7 +303,9 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
         ? chosen.length === 1 && passwordOk
         : tool === 'split'
           ? pickedIndices !== null
-          : tool === 'stamp'
+          : tool === 'compress'
+            ? chosen.length === 1 && targetKb !== null
+            : tool === 'stamp'
             ? chosen.length === 1 && stamp.trim().length > 0
             : tool === 'arrange'
             ? chosen.length === 1 && plan.length > 0 && !isUnchanged(plan, chosen[0].pageCount)
@@ -350,20 +382,44 @@ export function PdfToolScreen({ navigation, route }: RootStackScreenProps<'PdfTo
       ) : null}
 
       {tool === 'compress' && chosen.length === 1 ? (
-        <View style={styles.chips}>
-          {(['balanced', 'smallest'] as const).map((l) => (
-            <Chip
-              key={l}
-              label={t(`pdfTool.compress.${l}`)}
-              icon={l === level ? 'check' : undefined}
-              color={l === level ? 'accent' : 'text'}
-              onPress={() => {
-                setLevel(l);
+        <Card style={styles.form}>
+          <View style={styles.chips}>
+            {SHRINK_CHOICES.map((c) => (
+              <Chip
+                key={c}
+                label={typeof c === 'number' ? kbLabel(c) : t(`pdfTool.compress.${c}`)}
+                icon={c === level ? 'check' : undefined}
+                color={c === level ? 'accent' : 'text'}
+                onPress={() => {
+                  setLevel(c);
+                  setResult(null);
+                }}
+              />
+            ))}
+          </View>
+          {level === 'custom' ? (
+            <TextInput
+              value={customKb}
+              onChangeText={(v) => {
+                setCustomKb(v);
                 setResult(null);
               }}
+              placeholder={t('pdfTool.compress.customPlaceholder')}
+              placeholderTextColor={colors.textFaint}
+              keyboardType="number-pad"
+              maxLength={6}
+              style={[styles.input, customKb.length > 0 && targetKb === null ? styles.inputError : null]}
+              accessibilityLabel={t('pdfTool.compress.customPlaceholder')}
             />
-          ))}
-        </View>
+          ) : null}
+          {targetKb !== undefined ? (
+            <AppText variant="caption" color={customKb.length > 0 && targetKb === null ? 'danger' : 'textFaint'}>
+              {targetKb === null
+                ? t('pdfTool.compress.customRange', { min: formatNumber(MIN_TARGET_KB), max: formatNumber(MAX_TARGET_KB) })
+                : t('pdfTool.compress.targetHint', { size: kbLabel(targetKb) })}
+            </AppText>
+          ) : null}
+        </Card>
       ) : null}
 
       {tool === 'stamp' && chosen.length === 1 ? (

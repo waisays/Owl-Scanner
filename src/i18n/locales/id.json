@@ -175,7 +175,7 @@
       },
       "compress": {
         "title": "Perkecil ukuran",
-        "desc": "File lebih kecil untuk email dan unggahan"
+        "desc": "Di bawah 100, 200, atau 500 KB"
       },
       "readText": {
         "title": "Baca teks",
@@ -579,7 +579,14 @@
       "smallest": "Terkecil",
       "saved": "{{percent}}% lebih kecil",
       "noGain": "File ini sudah sekecil mungkin.",
-      "smallSuffix": "kecil"
+      "smallSuffix": "kecil",
+      "custom": "Ukuran sendiri",
+      "customPlaceholder": "Ukuran dalam KB, mis. 300",
+      "customRange": "Masukkan ukuran {{min}} sampai {{max}} KB.",
+      "targetHint": "Halaman tetap setajam mungkin di bawah {{size}}.",
+      "fits": "Di bawah {{size}}. Siap diunggah.",
+      "tooBig": "Di bawah {{size}} halaman ini tidak terbaca. Coba lebih sedikit halaman.",
+      "tooBigPdf": "PDF impor ini tidak bisa di bawah {{size}}. Pindai halamannya saja."
     },
     "kept": "Salinan ditambahkan ke pustakamu",
     "keep": "Simpan di pustaka",

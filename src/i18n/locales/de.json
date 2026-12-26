@@ -182,7 +182,7 @@
       },
       "compress": {
         "title": "Verkleinern",
-        "desc": "Kleinere Dateien für Mail und Upload"
+        "desc": "Unter 100, 200 oder 500 KB"
       },
       "readText": {
         "title": "Text lesen",
@@ -588,7 +588,14 @@
       "smallest": "Am kleinsten",
       "saved": "{{percent}} % kleiner",
       "noGain": "Diese Datei ist schon so klein wie möglich.",
-      "smallSuffix": "klein"
+      "smallSuffix": "klein",
+      "custom": "Eigene Größe",
+      "customPlaceholder": "Größe in KB, z. B. 300",
+      "customRange": "Gib eine Größe von {{min}} bis {{max}} KB ein.",
+      "targetHint": "Die Seiten bleiben so scharf wie möglich, unter {{size}}.",
+      "fits": "Unter {{size}}. Bereit zum Hochladen.",
+      "tooBig": "Unter {{size}} wären diese Seiten nicht mehr lesbar. Versuche es mit weniger Seiten.",
+      "tooBigPdf": "Diese importierte PDF lässt sich nicht unter {{size}} bringen. Scanne die Seiten stattdessen."
     },
     "kept": "Kopie zur Bibliothek hinzugefügt",
     "keep": "In Bibliothek behalten",

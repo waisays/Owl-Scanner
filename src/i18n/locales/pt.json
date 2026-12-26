@@ -189,7 +189,7 @@
       },
       "compress": {
         "title": "Reduzir tamanho",
-        "desc": "Arquivos menores para e-mail e envio"
+        "desc": "Abaixo de 100, 200 ou 500 KB"
       },
       "readText": {
         "title": "Ler texto",
@@ -597,7 +597,14 @@
       "smallest": "Menor possível",
       "saved": "{{percent}}% menor",
       "noGain": "Este arquivo já está o menor possível.",
-      "smallSuffix": "pequeno"
+      "smallSuffix": "pequeno",
+      "custom": "Tamanho próprio",
+      "customPlaceholder": "Tamanho em KB, ex.: 300",
+      "customRange": "Digite um tamanho de {{min}} a {{max}} KB.",
+      "targetHint": "As páginas ficam o mais nítidas possível abaixo de {{size}}.",
+      "fits": "Menos de {{size}}. Pronto para enviar.",
+      "tooBig": "Abaixo de {{size}} estas páginas não seriam legíveis. Tente com menos páginas.",
+      "tooBigPdf": "Este PDF importado não pode ficar abaixo de {{size}}. Digitalize as páginas."
     },
     "kept": "Cópia adicionada à sua biblioteca",
     "keep": "Manter na biblioteca",

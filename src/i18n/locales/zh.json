@@ -175,7 +175,7 @@
       },
       "compress": {
         "title": "缩小体积",
-        "desc": "更小的文件，便于邮件和上传"
+        "desc": "压缩到 100、200 或 500 KB 以内"
       },
       "readText": {
         "title": "识别文字",
@@ -579,7 +579,14 @@
       "smallest": "最小",
       "saved": "缩小了 {{percent}}%",
       "noGain": "此文件已经是最小体积。",
-      "smallSuffix": "精简版"
+      "smallSuffix": "精简版",
+      "custom": "自定义大小",
+      "customPlaceholder": "大小（KB），例如 300",
+      "customRange": "请输入 {{min}} 到 {{max}} KB 之间的大小。",
+      "targetHint": "在 {{size}} 以内尽量保持页面清晰。",
+      "fits": "小于 {{size}}，可以上传。",
+      "tooBig": "小于 {{size}} 时这些页面将无法看清。请减少页数。",
+      "tooBigPdf": "此导入的 PDF 无法缩小到 {{size}} 以内。请改为扫描页面。"
     },
     "kept": "副本已添加到文档库",
     "keep": "保存到文档库",

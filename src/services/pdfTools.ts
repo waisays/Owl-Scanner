@@ -8,6 +8,7 @@
 //   stampText        a diagonal watermark or a header / footer line on every page
 //   shrinkDocument   smaller PDF: scans are re-encoded at a lower resolution/quality,
 //                    imported PDFs are re-saved with compressed object streams
+//   shrinkToTarget   the sharpest PDF that stays under a size limit ("200 KB")
 // Results are written to <cache>/owl-tmp/export/; callers share them or import them.
 import { File } from 'expo-file-system';
 import { degrees, PDFDocument, rgb, StandardFonts, type PDFPage } from '@cantoo/pdf-lib';
@@ -17,6 +18,7 @@ import { AppError } from '../utils/errors';
 import { ensureDir } from '../utils/paths';
 import { buildPdfFromPages, exportDir, pdfForDocument, safeFileName } from './pdf';
 import type { PlanItem } from './pagePlan';
+import { fitToSize } from './targetSize';
 import { renderTextPng } from './textImage';
 
 export type Progress = (done: number, total: number) => void;
@@ -113,6 +115,39 @@ export async function shrinkDocument(doc: DocumentRecord, level: ShrinkLevel, on
     const before = fileSize(await buildPdfFromPages(doc.title, pages));
     const small = await buildPdfFromPages(`${doc.title} (small)`, pages, { ...SHRINK[level], onProgress });
     return { uri: small, before, after: fileSize(small) };
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+export type TargetResult = ShrinkResult & { fits: boolean };
+
+/**
+ * A PDF of the document that is not larger than `limit` bytes, as sharp as possible.
+ * `fits: false` = even the smallest readable version is larger (its file is returned).
+ * Imported PDFs can only be re-saved, their pictures are not re-encoded.
+ */
+export async function shrinkToTarget(doc: DocumentRecord, limit: number, onProgress?: Progress): Promise<TargetResult> {
+  try {
+    if (doc.kind === 'pdf') {
+      if (!doc.sourceUri) throw new AppError('errors.notFound');
+      const before = fileSize(doc.sourceUri);
+      if (before > 0 && before <= limit) return { uri: doc.sourceUri, before, after: before, fits: true };
+      const r = await shrinkDocument(doc, 'smallest', onProgress);
+      return { ...r, fits: r.after > 0 && r.after <= limit };
+    }
+    const pages = await pagesRepo.listPages(doc.id);
+    const original = await buildPdfFromPages(doc.title, pages);
+    const before = fileSize(original);
+    if (before > 0 && before <= limit) return { uri: original, before, after: before, fits: true };
+    const best = await fitToSize(limit, async (step) => {
+      const uri = await buildPdfFromPages(`${doc.title} (small)`, pages, { ...step, onProgress });
+      const size = fileSize(uri);
+      // An unknown size must never be reported as "fits".
+      if (size === 0) throw new AppError('errors.storage');
+      return { size, output: uri };
+    });
+    return { uri: best.output, before, after: best.size, fits: best.fits };
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }

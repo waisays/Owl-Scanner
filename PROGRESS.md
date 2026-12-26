@@ -191,6 +191,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
   - [x] Watermark & text: diagonal watermark or top / bottom line on every page of any
         document (`pdfTools.stampText`; Latin as PDF text, other scripts as a Skia text
         picture via `services/textImage.ts`) - device check: Urdu/Arabic/Hindi rendering
+  - [x] Shrink to a size limit: 100 / 200 / 500 / 1000 KB or a typed size (`services/targetSize.ts`,
+        `pdfTools.shrinkToTarget`) - device check: readability of small limits on real scans
+  - [ ] Shrink to a size limit for imported PDFs (re-encode the pictures inside the PDF)
   - [ ] Sign, annotate, redact for whole PDFs
 - [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
       share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
@@ -276,6 +279,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Shrink size > size limit ("under 200 KB" for visa / job forms): presets + own size in KB; binary
+  search over 15 quality steps keeps the sharpest version that fits, says so when impossible (costs
+  no task). 1 KB = 1000 bytes so both website conventions pass. Imported PDFs: only re-saved so far.
+  11 languages; __tests__/targetSize.test.ts. Next: imported PDFs, then a phone test build.
 - Phase 3 Watermark & text (Toolbox > Edit, PdfTool 'stamp'): text + Watermark / Top line /
   Bottom line -> copy to share or keep. Latin = real PDF text; other scripts drawn with the
   phone's fonts (Skia paragraph -> PNG) since pdf-lib's built-in font drops them silently.

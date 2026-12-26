@@ -182,7 +182,7 @@
       },
       "compress": {
         "title": "Shrink size",
-        "desc": "Smaller files for mail and upload"
+        "desc": "Get under 100, 200 or 500 KB"
       },
       "readText": {
         "title": "Read text",
@@ -588,7 +588,14 @@
       "smallest": "Smallest",
       "saved": "{{percent}} % smaller",
       "noGain": "This file is already as small as it gets.",
-      "smallSuffix": "small"
+      "smallSuffix": "small",
+      "custom": "Own size",
+      "customPlaceholder": "Size in KB, e.g. 300",
+      "customRange": "Enter a size from {{min}} to {{max}} KB.",
+      "targetHint": "The pages stay as sharp as possible under {{size}}.",
+      "fits": "Under {{size}}. Ready to upload.",
+      "tooBig": "These pages stay readable only above {{size}}. Try fewer pages.",
+      "tooBigPdf": "This imported PDF cannot get under {{size}}. Scan the pages instead."
     },
     "kept": "Copy added to your library",
     "keep": "Keep in library",

@@ -11,7 +11,7 @@ import { PDFDocument } from '@cantoo/pdf-lib';
 import * as documentsRepo from '../db/documents';
 import * as pagesRepo from '../db/pages';
 import type { DraftPage, Page } from '../types/models';
-import { AppError } from '../utils/errors';
+import { AppError, logError } from '../utils/errors';
 import { createId } from '../utils/ids';
 import {
   deleteDocumentFiles,
@@ -45,16 +45,27 @@ export async function normalizeImage(sourceUri: string): Promise<DraftPage> {
   }
 }
 
-/** Normalizes several images in order; `onProgress` reports how many are done. */
+/**
+ * Normalizes several images in order; `onProgress` reports how many are done. An image that
+ * cannot be read is skipped, so one bad picture never loses the others; only when none can
+ * be read the error is thrown.
+ */
 export async function normalizeImages(
   uris: string[],
   onProgress?: (done: number, total: number) => void,
 ): Promise<DraftPage[]> {
   const pages: DraftPage[] = [];
-  for (const uri of uris) {
-    pages.push(await normalizeImage(uri));
-    onProgress?.(pages.length, uris.length);
+  let failure: unknown = null;
+  for (const [index, uri] of uris.entries()) {
+    try {
+      pages.push(await normalizeImage(uri));
+    } catch (e) {
+      logError('storage.normalize', e);
+      failure = e;
+    }
+    onProgress?.(index + 1, uris.length);
   }
+  if (pages.length === 0 && failure) throw failure;
   return pages;
 }
 
@@ -139,14 +150,19 @@ export async function appendDraftToDocument(documentId: string, draft: DraftPage
   try {
     copied = copyDraftIntoDocument(documentId, draft);
     await pagesRepo.appendPages(documentId, copied);
-    discardDraftFiles(draft);
-    await refreshThumbnail(documentId);
   } catch (e) {
     copied.forEach((p) => {
       deleteFileQuietly(p.imageUri);
       if (p.originalUri) deleteFileQuietly(p.originalUri);
     });
     throw e instanceof AppError ? e : new AppError('errors.storage', e);
+  }
+  // The pages are saved from here on: nothing below may undo them.
+  discardDraftFiles(draft);
+  try {
+    await refreshThumbnail(documentId);
+  } catch (e) {
+    logError('storage.thumbnail', e); // only the preview picture is old
   }
 }
 

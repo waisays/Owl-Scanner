@@ -130,7 +130,6 @@
     "subtitle": "Everything the owl can do with your pages.",
     "sectionConvert": "Convert",
     "sectionSmart": "Smart tools",
-    "notReady": "This tool arrives in an upcoming update.",
     "sectionImport": "Import",
     "sectionEdit": "Edit",
     "search": "Search tools",
@@ -198,14 +197,6 @@
         "title": "Codes",
         "desc": "Read QR codes and barcodes"
       },
-      "count": {
-        "title": "Count Cam",
-        "desc": "Count similar objects in a photo"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Step-by-step help with a task"
-      },
       "numbers": {
         "title": "Page numbers",
         "desc": "Number every page of a PDF"
@@ -225,6 +216,26 @@
       "stamp": {
         "title": "Watermark & text",
         "desc": "Stamp text on every page"
+      },
+      "sign": {
+        "title": "Sign",
+        "desc": "Put your signature on any PDF"
+      },
+      "print": {
+        "title": "Print",
+        "desc": "Send a document to a printer"
+      },
+      "textFile": {
+        "title": "To text file",
+        "desc": "Recognized text as a .txt file"
+      },
+      "idCard": {
+        "title": "ID card",
+        "desc": "Both sides on one page"
+      },
+      "book": {
+        "title": "Book",
+        "desc": "Two facing pages split apart"
       }
     },
     "imagesSaved_one": "{{count}} picture saved to your photos",
@@ -886,5 +897,51 @@
     "remove": "Remove ads",
     "privacy": "Ad privacy choices",
     "privacyHint": "Change how ads may use your data"
+  },
+  "sign": {
+    "drawTitle": "Draw your signature with your finger",
+    "empty": "Draw your signature first.",
+    "removeTitle": "Delete this signature?",
+    "saved": "Saved signature",
+    "holdToDelete": "Hold a signature to delete it.",
+    "new": "New signature",
+    "privacy": "Your signature stays on this phone and is never uploaded.",
+    "dragHint": "Drag the signature to the right place.",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "action": "Sign document",
+    "legal": "This adds a picture of your signature. Some contracts need a certified digital signature instead.",
+    "done": "Signed copy added to your library",
+    "suffix": "signed"
+  },
+  "guide": {
+    "title": "How it works",
+    "hint": "Every feature, step by step",
+    "intro": "Tap a feature to see its steps.",
+    "tryIt": "Try it",
+    "searchTitle": "Find documents",
+    "searchAbout": "Search names and the text inside pages",
+    "selectTitle": "Several documents at once",
+    "selectAbout": "Select, move or delete together",
+    "step": {
+      "eye": "Tap the owl eye at the bottom, then \"{{item}}\".",
+      "edges": "Check the page edges and adjust the corners if needed.",
+      "save": "Give it a name and tap \"{{item}}\".",
+      "toolbox": "Open the Toolbox and tap \"{{item}}\".",
+      "pickOne": "Choose a document.",
+      "pickMany": "Choose two or more documents in the order you want.",
+      "pickFile": "Choose a PDF or picture on your phone.",
+      "set": "Choose what you need, then tap \"{{item}}\".",
+      "tap": "Tap \"{{item}}\".",
+      "finish": "Share the file or keep it in your library.",
+      "share": "Choose the app that should receive the file.",
+      "printer": "Choose your printer and start printing.",
+      "holdPage": "Open a document, hold a page and tap \"{{item}}\".",
+      "holdDocument": "In the Library, hold a document, then tap the others you want.",
+      "search": "Open the Library and type a word in the search field.",
+      "readFirst": "Words inside pages are found once you used \"{{item}}\" on the document.",
+      "profile": "Open the Profile tab and tap \"{{item}}\".",
+      "switchOn": "Switch on \"{{item}}\"."
+    }
   }
 }

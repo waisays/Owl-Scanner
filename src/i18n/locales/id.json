@@ -123,7 +123,6 @@
     "subtitle": "Semua yang bisa dilakukan burung hantu dengan halamanmu.",
     "sectionConvert": "Konversi",
     "sectionSmart": "Alat pintar",
-    "notReady": "Alat ini hadir di pembaruan mendatang.",
     "sectionImport": "Impor",
     "sectionEdit": "Edit",
     "search": "Cari alat",
@@ -191,14 +190,6 @@
         "title": "Kode",
         "desc": "Baca kode QR dan barcode"
       },
-      "count": {
-        "title": "Kamera penghitung",
-        "desc": "Hitung benda serupa di foto"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Bantuan langkah demi langkah untuk soal"
-      },
       "numbers": {
         "title": "Nomor halaman",
         "desc": "Beri nomor setiap halaman PDF"
@@ -218,6 +209,26 @@
       "stamp": {
         "title": "Watermark & teks",
         "desc": "Cap teks di setiap halaman"
+      },
+      "sign": {
+        "title": "Tanda tangan",
+        "desc": "Bubuhkan tanda tangan di PDF mana pun"
+      },
+      "print": {
+        "title": "Cetak",
+        "desc": "Kirim dokumen ke printer"
+      },
+      "textFile": {
+        "title": "Ke file teks",
+        "desc": "Teks yang dikenali sebagai file .txt"
+      },
+      "idCard": {
+        "title": "Kartu identitas",
+        "desc": "Kedua sisi dalam satu halaman"
+      },
+      "book": {
+        "title": "Buku",
+        "desc": "Dua halaman berhadapan dipisah"
       }
     },
     "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
@@ -870,5 +881,51 @@
     "remove": "Hapus iklan",
     "privacy": "Privasi iklan",
     "privacyHint": "Ubah cara iklan boleh memakai data Anda"
+  },
+  "sign": {
+    "drawTitle": "Gambar tanda tanganmu dengan jari",
+    "empty": "Gambar tanda tanganmu dulu.",
+    "removeTitle": "Hapus tanda tangan ini?",
+    "saved": "Tanda tangan tersimpan",
+    "holdToDelete": "Tahan tanda tangan untuk menghapusnya.",
+    "new": "Tanda tangan baru",
+    "privacy": "Tanda tanganmu tetap di ponsel ini dan tidak pernah diunggah.",
+    "dragHint": "Geser tanda tangan ke tempat yang tepat.",
+    "previousPage": "Halaman sebelumnya",
+    "nextPage": "Halaman berikutnya",
+    "action": "Tanda tangani dokumen",
+    "legal": "Ini menambahkan gambar tanda tanganmu. Beberapa kontrak memerlukan tanda tangan digital bersertifikat.",
+    "done": "Salinan bertanda tangan ditambahkan ke pustaka",
+    "suffix": "ditandatangani"
+  },
+  "guide": {
+    "title": "Cara pakai",
+    "hint": "Setiap fitur, langkah demi langkah",
+    "intro": "Ketuk fitur untuk melihat langkahnya.",
+    "tryIt": "Coba",
+    "searchTitle": "Temukan dokumen",
+    "searchAbout": "Cari nama dan teks di dalam halaman",
+    "selectTitle": "Beberapa dokumen sekaligus",
+    "selectAbout": "Pilih, pindahkan, atau hapus bersama",
+    "step": {
+      "eye": "Ketuk mata burung hantu di bawah, lalu \"{{item}}\".",
+      "edges": "Periksa tepi halaman dan atur sudutnya bila perlu.",
+      "save": "Beri nama lalu ketuk \"{{item}}\".",
+      "toolbox": "Buka tab Alat dan ketuk \"{{item}}\".",
+      "pickOne": "Pilih dokumen.",
+      "pickMany": "Pilih dua dokumen atau lebih sesuai urutan yang kamu mau.",
+      "pickFile": "Pilih PDF atau gambar di ponselmu.",
+      "set": "Pilih yang kamu perlukan, lalu ketuk \"{{item}}\".",
+      "tap": "Ketuk \"{{item}}\".",
+      "finish": "Bagikan file atau simpan di pustaka.",
+      "share": "Pilih aplikasi yang akan menerima file.",
+      "printer": "Pilih printer dan mulai mencetak.",
+      "holdPage": "Buka dokumen, tahan halaman, lalu ketuk \"{{item}}\".",
+      "holdDocument": "Di pustaka, tahan satu dokumen, lalu ketuk yang lain.",
+      "search": "Buka pustaka dan ketik kata di kolom pencarian.",
+      "readFirst": "Kata di dalam halaman ditemukan setelah kamu memakai \"{{item}}\" pada dokumen.",
+      "profile": "Buka tab Profil dan ketuk \"{{item}}\".",
+      "switchOn": "Aktifkan \"{{item}}\"."
+    }
   }
 }

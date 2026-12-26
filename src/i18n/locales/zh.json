@@ -123,7 +123,6 @@
     "subtitle": "猫头鹰能为你的页面做的一切。",
     "sectionConvert": "转换",
     "sectionSmart": "智能工具",
-    "notReady": "此工具将在后续更新中推出。",
     "sectionImport": "导入",
     "sectionEdit": "编辑",
     "search": "搜索工具",
@@ -191,14 +190,6 @@
         "title": "扫码",
         "desc": "读取二维码和条形码"
       },
-      "count": {
-        "title": "计数相机",
-        "desc": "数出照片中相似的物品"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "逐步帮你完成题目"
-      },
       "numbers": {
         "title": "页码",
         "desc": "为 PDF 每页添加页码"
@@ -218,6 +209,26 @@
       "stamp": {
         "title": "水印和文字",
         "desc": "在每页加上文字"
+      },
+      "sign": {
+        "title": "签名",
+        "desc": "在任何 PDF 上签名"
+      },
+      "print": {
+        "title": "打印",
+        "desc": "将文档发送到打印机"
+      },
+      "textFile": {
+        "title": "转为文本文件",
+        "desc": "把识别的文字存为 .txt 文件"
+      },
+      "idCard": {
+        "title": "证件",
+        "desc": "正反两面合在一页"
+      },
+      "book": {
+        "title": "书本",
+        "desc": "把跨页拆成两页"
       }
     },
     "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
@@ -870,5 +881,51 @@
     "remove": "去除广告",
     "privacy": "广告隐私选项",
     "privacyHint": "更改广告使用您数据的方式"
+  },
+  "sign": {
+    "drawTitle": "用手指画出你的签名",
+    "empty": "请先画出签名。",
+    "removeTitle": "删除此签名？",
+    "saved": "已保存的签名",
+    "holdToDelete": "长按签名即可删除。",
+    "new": "新签名",
+    "privacy": "你的签名只保存在本手机，绝不上传。",
+    "dragHint": "把签名拖到正确的位置。",
+    "previousPage": "上一页",
+    "nextPage": "下一页",
+    "action": "签署文档",
+    "legal": "这会添加你的签名图片。有些合同需要经认证的数字签名。",
+    "done": "已签名的副本已加入文档库",
+    "suffix": "已签名"
+  },
+  "guide": {
+    "title": "使用方法",
+    "hint": "每个功能，一步一步",
+    "intro": "点按功能查看步骤。",
+    "tryIt": "试一试",
+    "searchTitle": "查找文档",
+    "searchAbout": "搜索名称和页面中的文字",
+    "selectTitle": "同时处理多个文档",
+    "selectAbout": "一起选择、移动或删除",
+    "step": {
+      "eye": "点按底部的猫头鹰眼睛，再点“{{item}}”。",
+      "edges": "检查页面边缘，需要时调整四角。",
+      "save": "输入名称并点按“{{item}}”。",
+      "toolbox": "打开工具箱并点按“{{item}}”。",
+      "pickOne": "选择一个文档。",
+      "pickMany": "按你想要的顺序选择两个或更多文档。",
+      "pickFile": "从手机中选择 PDF 或图片。",
+      "set": "选择所需选项，然后点按“{{item}}”。",
+      "tap": "点按“{{item}}”。",
+      "finish": "分享文件或保存到文档库。",
+      "share": "选择接收文件的应用。",
+      "printer": "选择打印机并开始打印。",
+      "holdPage": "打开文档，长按页面，再点“{{item}}”。",
+      "holdDocument": "在文档库中长按一个文档，再点按其他文档。",
+      "search": "打开文档库，在搜索框中输入词语。",
+      "readFirst": "对文档使用“{{item}}”后，才能搜到页面中的文字。",
+      "profile": "打开“我的”标签并点按“{{item}}”。",
+      "switchOn": "打开“{{item}}”。"
+    }
   }
 }

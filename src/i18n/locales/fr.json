@@ -137,7 +137,6 @@
     "subtitle": "Tout ce que la chouette sait faire avec tes pages.",
     "sectionConvert": "Convertir",
     "sectionSmart": "Outils intelligents",
-    "notReady": "Cet outil arrive dans une prochaine mise à jour.",
     "sectionImport": "Importer",
     "sectionEdit": "Modifier",
     "search": "Rechercher un outil",
@@ -205,14 +204,6 @@
         "title": "Codes",
         "desc": "Lire des codes QR et des codes-barres"
       },
-      "count": {
-        "title": "Caméra compteuse",
-        "desc": "Compte des objets semblables sur une photo"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Aide pas à pas pour une tâche"
-      },
       "numbers": {
         "title": "Numéros de page",
         "desc": "Numérote chaque page d'un PDF"
@@ -232,6 +223,26 @@
       "stamp": {
         "title": "Filigrane et texte",
         "desc": "Apposer du texte sur chaque page"
+      },
+      "sign": {
+        "title": "Signer",
+        "desc": "Appose ta signature sur n'importe quel PDF"
+      },
+      "print": {
+        "title": "Imprimer",
+        "desc": "Envoie un document à l'imprimante"
+      },
+      "textFile": {
+        "title": "En fichier texte",
+        "desc": "Texte reconnu en fichier .txt"
+      },
+      "idCard": {
+        "title": "Carte d'identité",
+        "desc": "Les deux faces sur une page"
+      },
+      "book": {
+        "title": "Livre",
+        "desc": "Deux pages en vis-à-vis séparées"
       }
     },
     "imagesSaved_one": "{{count}} image enregistrée dans tes photos",
@@ -902,5 +913,51 @@
     "remove": "Retirer les pubs",
     "privacy": "Confidentialité des annonces",
     "privacyHint": "Choisir comment les annonces utilisent vos données"
+  },
+  "sign": {
+    "drawTitle": "Dessine ta signature avec le doigt",
+    "empty": "Dessine d'abord ta signature.",
+    "removeTitle": "Supprimer cette signature ?",
+    "saved": "Signature enregistrée",
+    "holdToDelete": "Appuie longuement sur une signature pour la supprimer.",
+    "new": "Nouvelle signature",
+    "privacy": "Ta signature reste sur ce téléphone et n'est jamais envoyée.",
+    "dragHint": "Fais glisser la signature au bon endroit.",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "action": "Signer le document",
+    "legal": "Cela ajoute une image de ta signature. Certains contrats exigent une signature numérique certifiée.",
+    "done": "Copie signée ajoutée à ta bibliothèque",
+    "suffix": "signé"
+  },
+  "guide": {
+    "title": "Mode d'emploi",
+    "hint": "Chaque fonction, étape par étape",
+    "intro": "Touche une fonction pour voir ses étapes.",
+    "tryIt": "Essayer",
+    "searchTitle": "Trouver des documents",
+    "searchAbout": "Cherche les noms et le texte des pages",
+    "selectTitle": "Plusieurs documents à la fois",
+    "selectAbout": "Sélectionner, déplacer ou supprimer ensemble",
+    "step": {
+      "eye": "Touche l'œil du hibou en bas, puis « {{item}} ».",
+      "edges": "Vérifie les bords de la page et ajuste les coins si besoin.",
+      "save": "Donne un nom et touche « {{item}} ».",
+      "toolbox": "Ouvre l'onglet Outils et touche « {{item}} ».",
+      "pickOne": "Choisis un document.",
+      "pickMany": "Choisis deux documents ou plus dans l'ordre voulu.",
+      "pickFile": "Choisis un PDF ou une image sur ton téléphone.",
+      "set": "Choisis ce qu'il te faut, puis touche « {{item}} ».",
+      "tap": "Touche « {{item}} ».",
+      "finish": "Partage le fichier ou garde-le dans ta bibliothèque.",
+      "share": "Choisis l'application qui doit recevoir le fichier.",
+      "printer": "Choisis ton imprimante et lance l'impression.",
+      "holdPage": "Ouvre un document, appuie longuement sur une page et touche « {{item}} ».",
+      "holdDocument": "Dans la bibliothèque, appuie longuement sur un document, puis touche les autres.",
+      "search": "Ouvre la bibliothèque et tape un mot dans la recherche.",
+      "readFirst": "Les mots des pages sont trouvés après avoir utilisé « {{item}} » sur le document.",
+      "profile": "Ouvre l'onglet Profil et touche « {{item}} ».",
+      "switchOn": "Active « {{item}} »."
+    }
   }
 }

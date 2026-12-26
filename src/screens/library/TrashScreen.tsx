@@ -94,7 +94,7 @@ export function TrashScreen(_props: RootStackScreenProps<'Trash'>) {
       <Animated.View entering={FadeInDown.duration(300)}>
         <Card>
           {(docs ?? []).map((doc) => (
-            <DocumentCard key={doc.id} variant="list" document={doc} onPress={() => setCurrent(doc)} />
+            <DocumentCard key={doc.id} variant="list" document={doc.isLocked ? { ...doc, thumbnailUri: null } : doc} onPress={() => setCurrent(doc)} />
           ))}
         </Card>
       </Animated.View>

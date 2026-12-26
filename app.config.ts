@@ -60,10 +60,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       'android.permission.CAMERA',
       'android.permission.USE_BIOMETRIC',
       'android.permission.USE_FINGERPRINT',
-      'android.permission.POST_NOTIFICATIONS',
-      'android.permission.SCHEDULE_EXACT_ALARM',
       'android.permission.INTERNET',
     ],
+    // Added by libraries but not needed: pictures are chosen with the system photo picker
+    // and saving our own pictures needs no permission since Android 10. Google Play
+    // restricts the media permissions to apps that cannot work without them.
+    blockedPermissions: [
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_AUDIO',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+      'android.permission.SCHEDULE_EXACT_ALARM',
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      'android.permission.RECORD_AUDIO',
+    ],
+    // Documents stay on the phone: no copy (Vault included) in the Google account backup.
+    allowBackup: false,
   },
   web: {
     favicon: './assets/favicon.png',
@@ -123,6 +136,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         photosPermission: 'Owl Scanner needs access to your photos to import images as documents.',
         savePhotosPermission: 'Owl Scanner saves exported scans and images to your photo library.',
         isAccessMediaLocationEnabled: false,
+        granularPermissions: [],
       },
     ],
     [

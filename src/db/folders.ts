@@ -2,7 +2,7 @@
 import type { Folder, FolderWithCount } from '../types/models';
 import { nowIso } from '../utils/dates';
 import { createId } from '../utils/ids';
-import { getDb } from './database';
+import { getDb, runTransaction } from './database';
 import { guard } from './guard';
 
 type FolderRow = {
@@ -88,7 +88,7 @@ export const deleteFolder = (id: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync(
         'UPDATE documents SET folder_id = NULL, updated_at = ? WHERE folder_id = ?',
         now,

@@ -27,7 +27,7 @@ jest.mock('expo-file-system', () => {
     create() {
       mockFiles.set(this.uri, new Uint8Array());
     }
-    write(b: Uint8Array) {
+    writeSync(b: Uint8Array) {
       mockFiles.set(this.uri, b);
     }
     delete() {

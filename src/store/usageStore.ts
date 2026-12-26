@@ -19,6 +19,7 @@ import {
   utcDay,
   type UsageState,
 } from '../services/usage';
+import { isPlanPro } from '../services/session';
 import { logError } from '../utils/errors';
 import { useAuthStore } from './authStore';
 import { useSettingsStore } from './settingsStore';
@@ -36,7 +37,7 @@ type UsageStore = UsageState & {
 /** Current account and token (null when signed out). */
 const account = () => {
   const session = useAuthStore.getState().session;
-  return { userId: session?.user.id ?? null, token: session?.token ?? null, planPro: session?.user.plan === 'pro' };
+  return { userId: session?.user.id ?? null, token: session?.token ?? null, planPro: isPlanPro(session?.user) };
 };
 
 let flushing = false;

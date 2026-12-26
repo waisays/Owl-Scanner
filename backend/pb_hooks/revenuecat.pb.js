@@ -29,6 +29,27 @@ routerAdd('POST', '/api/owl/revenuecat', (e) => {
   } catch (_) {
     return e.json(400, { ok: false, code: 'bad_body' });
   }
+  const move = lib.transferFromEvent(body && body.event, $os.getenv('OWL_ACCEPT_SANDBOX') === '1');
+  if (move) {
+    try {
+      $app.findRecordById('users', move.to);
+    } catch (_) {
+      return e.json(200, { ok: true, ignored: 'unknown_user' });
+    }
+    let moved = 0;
+    $app.runInTransaction((txApp) => {
+      for (const from of move.from) {
+        const rows = txApp.findRecordsByFilter('entitlements', 'user = {:user}', '', 50, 0, { user: from });
+        for (const row of rows) {
+          row.set('user', move.to);
+          txApp.save(row);
+          moved++;
+        }
+      }
+    });
+    for (const id of move.from.concat([move.to])) lib.syncPlan($app, id);
+    return e.json(200, { ok: true, moved: moved });
+  }
   const change = lib.entitlementFromEvent(body && body.event, $os.getenv('OWL_ACCEPT_SANDBOX') === '1');
   if (change.ignore) return e.json(200, { ok: true, ignored: change.ignore });
 

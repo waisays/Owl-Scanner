@@ -207,6 +207,15 @@ describe('RevenueCat webhook', () => {
     expect(s.user().plan).toBe('free');
   });
 
+  test('a restored purchase moves Pro to the new account', () => {
+    const s = setup();
+    s.tables.users.push(new FakeRecord('users', { id: 'u2', plan: 'free', plan_until: '' }));
+    s.post(event('NON_RENEWING_PURCHASE', { product_id: PRO_PLANS.lifetime.productId, expiration_at_ms: null }));
+    const res = s.post({ type: 'TRANSFER', store: 'PLAY_STORE', transferred_from: ['u1', '$RCAnonymousID:x'], transferred_to: ['u2'] });
+    expect(res.body).toEqual({ ok: true, moved: 1 });
+    expect(s.tables.users.map((u) => u.data.plan)).toEqual(['free', 'pro']);
+  });
+
   test('sandbox purchases count when OWL_ACCEPT_SANDBOX=1', () => {
     const s = setup({ REVENUECAT_WEBHOOK_SECRET: 'hook-secret', OWL_ACCEPT_SANDBOX: '1' });
     expect(s.post(event('INITIAL_PURCHASE', { environment: 'SANDBOX' })).body.applied).toBe('active');

@@ -217,6 +217,7 @@ const ICONS = {
   // Rotate counter-clockwise: `rotate` drawn mirrored. Physical meaning, never mirrored.
   rotateLeft: <Path d="M5 12 A7 7 0 1 0 8.5 5.9 M8.5 2.5 V6.5 H4.5" />,
   // A hook arrow pointing back.
+  print: <Path d="M7 9 V4 H17 V9 M7 17 H5 A1.5 1.5 0 0 1 3.5 15.5 V10.5 A1.5 1.5 0 0 1 5 9 H19 A1.5 1.5 0 0 1 20.5 10.5 V15.5 A1.5 1.5 0 0 1 19 17 H17 M7 14 H17 V20 H7 Z" />,
   undo: <Path d="M9 7 L4.5 11.5 L9 16 M4.5 11.5 H15 A4.5 4.5 0 0 1 15 20.5 H12" />,
   // A lightning bolt: flashlight / torch.
   flash: <Path d="M13 2.5 L5 13.5 H11.5 L10.5 21.5 L19 10 H12.5 Z" />,

@@ -91,7 +91,7 @@ export async function buildLongImage(doc: DocumentRecord, onProgress?: ImageProg
     const out = new File(ensureDir(exportDir()), safeFileName(doc.title, 'jpg'));
     if (out.exists) out.delete();
     out.create();
-    out.write(bytes);
+    out.writeSync(bytes);
     return out.uri;
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.imageExport', e);

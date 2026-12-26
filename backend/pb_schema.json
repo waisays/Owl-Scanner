@@ -4,7 +4,7 @@
     "type": "auth",
     "listRule": "id = @request.auth.id",
     "viewRule": "id = @request.auth.id",
-    "createRule": "",
+    "createRule": "@request.body.plan:isset = false && @request.body.plan_until:isset = false",
     "updateRule": "id = @request.auth.id && @request.body.plan:isset = false && @request.body.plan_until:isset = false && @request.body.verified:isset = false",
     "deleteRule": "id = @request.auth.id",
     "fields": [

@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AppState, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { authenticate } from '../services/biometrics';
+import { authenticate, canAuthenticate } from '../services/biometrics';
+import { showToast } from '../store/toastStore';
 import { useSettingsStore } from '../store/settingsStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../theme';
 import { AppText } from './AppText';
@@ -32,6 +33,11 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     if (prompting.current) return;
     prompting.current = true;
     try {
+      // The phone's screen lock was removed: nobody could ever unlock, so say what to do.
+      if (!(await canAuthenticate())) {
+        showToast(t('lock.noScreenLock'), 'error');
+        return;
+      }
       if (await authenticate(t('lock.reason'))) {
         unlockedThisSession = true;
         setLocked(false);

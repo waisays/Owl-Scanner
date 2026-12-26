@@ -19,7 +19,7 @@ const mockSdk = {
     ),
   ),
   purchaseStoreProduct: jest.fn(() => Promise.resolve({})),
-  restorePurchases: jest.fn(() => Promise.resolve({ entitlements: { active: {} } })),
+  restorePurchases: jest.fn(() => Promise.resolve({ activeSubscriptions: [] as string[], nonSubscriptionTransactions: [] as { productIdentifier: string }[] })),
 };
 let mockModule: unknown = null;
 let mockKey: string | undefined;
@@ -76,6 +76,14 @@ it('buys with the account id as store user id, switching accounts with logIn', a
   mockSdk.purchaseStoreProduct.mockImplementationOnce(() => Promise.reject({ userCancelled: true }));
   expect(await revenueCatProvider.purchase('year')).toEqual({ kind: 'cancelled' });
   expect(await revenueCatProvider.restore()).toEqual({ kind: 'nothing' });
+  mockSdk.restorePurchases.mockResolvedValueOnce({ activeSubscriptions: ['owl_pro_yearly:yearly'], nonSubscriptionTransactions: [] });
+  expect(await revenueCatProvider.restore()).toEqual({ kind: 'restored' });
+  mockSdk.restorePurchases.mockResolvedValueOnce({ activeSubscriptions: [], nonSubscriptionTransactions: [{ productIdentifier: 'owl_pro_lifetime' }] });
+  expect(await revenueCatProvider.restore()).toEqual({ kind: 'restored' });
+  // A failed account switch must not sell to the previous account.
+  mockSdk.logIn.mockRejectedValueOnce(new Error('offline'));
+  await revenueCatProvider.identify('user-2');
+  expect(await revenueCatProvider.purchase('month')).toEqual({ kind: 'failed' });
   await revenueCatProvider.identify('user-2');
   expect(mockSdk.logIn).toHaveBeenCalledWith('user-2');
   expect(mockSdk.configure).toHaveBeenCalledTimes(1);

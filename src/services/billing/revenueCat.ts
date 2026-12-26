@@ -14,17 +14,23 @@ const apiKey = (): string | undefined =>
   Platform.OS === 'ios' ? appConfig.revenueCatIosKey : appConfig.revenueCatAndroidKey;
 
 let configuredFor: string | null = null;
+/** False while (or after) a failed switch to another account. */
+let accountReady = false;
 
 /** Configures the SDK once per account (logIn when the account changes). */
 async function ensureConfigured(userId: string): Promise<void> {
   const Purchases = getPurchases()?.default;
   const key = apiKey();
   if (!Purchases || !key) return;
+  if (configuredFor === userId) return;
   if (configuredFor === null) {
     Purchases.configure({ apiKey: key, appUserID: userId });
-  } else if (configuredFor !== userId) {
+  } else {
+    // Until the switch worked nothing may be sold: it would go to the previous account.
+    accountReady = false;
     await Purchases.logIn(userId);
   }
+  accountReady = true;
   configuredFor = userId;
 }
 
@@ -85,7 +91,7 @@ export const revenueCatProvider: BillingProvider = {
 
   getOffers: async () => {
     const mod = getPurchases();
-    if (!mod || configuredFor === null) return {};
+    if (!mod || !accountReady) return {};
     try {
       const products = await loadProducts(mod, PRO_PERIODS);
       const offers: BillingOffers = {};
@@ -108,7 +114,7 @@ export const revenueCatProvider: BillingProvider = {
 
   purchase: async (period) => {
     const mod = getPurchases();
-    if (!mod || configuredFor === null) return { kind: 'failed' };
+    if (!mod || !accountReady) return { kind: 'failed' };
     try {
       const product = (await loadProducts(mod, [period]))[period];
       if (!product) return { kind: 'failed' };
@@ -123,10 +129,16 @@ export const revenueCatProvider: BillingProvider = {
 
   restore: async () => {
     const mod = getPurchases();
-    if (!mod || configuredFor === null) return { kind: 'failed' };
+    if (!mod || !accountReady) return { kind: 'failed' };
     try {
       const info = await mod.default.restorePurchases();
-      return Object.keys(info.entitlements.active).length > 0 ? { kind: 'restored' } : { kind: 'nothing' };
+      // Compare product ids, so this also works without an "entitlement" in RevenueCat.
+      const ids = PRO_PERIODS.map((p) => PRO_PLANS[p].productId);
+      const owned = [
+        ...info.activeSubscriptions,
+        ...info.nonSubscriptionTransactions.map((x) => x.productIdentifier),
+      ];
+      return owned.some((o) => ids.includes(o.split(':')[0])) ? { kind: 'restored' } : { kind: 'nothing' };
     } catch (e) {
       logError('billing.restore', e);
       return { kind: 'failed' };

@@ -90,7 +90,9 @@ export function useCloudSync(): void {
     if (!userId) return;
     const tick = () => {
       void syncNow();
-      void useUsageStore.getState().flush();
+      // Free users also re-read their plan: a purchase may have reached the server meanwhile.
+      const usage = useUsageStore.getState();
+      void (usage.isPro() ? usage.flush() : usage.refresh());
     };
     void syncNow();
     void useUsageStore.getState().refresh();

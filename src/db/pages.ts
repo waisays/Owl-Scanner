@@ -4,7 +4,7 @@
 import type * as SQLite from 'expo-sqlite';
 import type { DocumentKind, Page, PageFilter } from '../types/models';
 import { nowIso } from '../utils/dates';
-import { getDb } from './database';
+import { getDb, runTransaction } from './database';
 import { guard } from './guard';
 
 type PageRow = {
@@ -111,7 +111,7 @@ export const insertDocumentWithPages = (doc: NewDocument, pages: NewPage[]): Pro
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync(
         `INSERT INTO documents (id, folder_id, title, kind, source_uri, page_count, thumbnail_uri, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -134,7 +134,7 @@ export const appendPages = (documentId: string, pages: NewPage[]): Promise<void>
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       const row = await db.getFirstAsync<{ next: number }>(
         'SELECT COALESCE(MAX(position) + 1, 0) AS next FROM pages WHERE document_id = ? AND deleted_at IS NULL',
         documentId,
@@ -149,7 +149,7 @@ export const reorderPages = (documentId: string, orderedIds: string[]): Promise<
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       for (let i = 0; i < orderedIds.length; i++) {
         await db.runAsync(
           'UPDATE pages SET position = ?, updated_at = ? WHERE id = ? AND document_id = ?',
@@ -169,7 +169,7 @@ export const deletePage = (page: Page): Promise<void> =>
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync('UPDATE pages SET deleted_at = ?, updated_at = ? WHERE id = ?', now, now, page.id);
       await db.runAsync(
         'UPDATE pages SET position = position - 1, updated_at = ? WHERE document_id = ? AND position > ? AND deleted_at IS NULL',
@@ -201,7 +201,7 @@ export const updatePageImage = (
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       const row = await db.getFirstAsync<{ document_id: string }>(
         'SELECT document_id FROM pages WHERE id = ?',
         pageId,
@@ -236,7 +236,7 @@ export const getPage = (pageId: string): Promise<Page | null> =>
 export const setPageText = (pageId: string, text: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync('UPDATE pages SET ocr_text = ?, updated_at = ? WHERE id = ?', text, nowIso(), pageId);
       // The text is part of the document's cloud copy (searchable there too).
       await db.runAsync(

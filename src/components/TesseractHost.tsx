@@ -32,7 +32,7 @@ async function workerFor(langs) {
 }
 window.owlRecognize = async function (job) {
   try {
-    if (typeof Tesseract === 'undefined') throw new Error('engine not loaded (offline?)');
+    if (typeof Tesseract === 'undefined') { post({ missing: true }); throw new Error('engine not loaded (offline?)'); }
     var worker = await workerFor(job.langs);
     var out = await worker.recognize(job.image);
     post({ id: job.id, text: out.data.text || '' });
@@ -44,7 +44,7 @@ window.owlRecognize = async function (job) {
 post({ ready: true });
 </script></body></html>`;
 
-type Message = { ready?: boolean; id?: number; text?: string; error?: string };
+type Message = { ready?: boolean; missing?: boolean; id?: number; text?: string; error?: string };
 
 export function TesseractHost() {
   const styles = useStyles();
@@ -67,6 +67,10 @@ export function TesseractHost() {
       attachTesseractSender((job: TesseractJob) => {
         webview.current?.injectJavaScript(`window.owlRecognize(${JSON.stringify(job)}); true;`);
       });
+    } else if (msg.missing) {
+      // The phone was offline when the page loaded: load it again for the next try.
+      attachTesseractSender(null);
+      webview.current?.reload();
     } else if (typeof msg.id === 'number') {
       settleTesseractJob(msg.id, msg.text ?? null, msg.error ?? null);
     }

@@ -137,7 +137,6 @@
     "subtitle": "Todo lo que el búho puede hacer con tus páginas.",
     "sectionConvert": "Convertir",
     "sectionSmart": "Herramientas inteligentes",
-    "notReady": "Esta herramienta llega en una próxima actualización.",
     "sectionImport": "Importar",
     "sectionEdit": "Editar",
     "search": "Buscar herramientas",
@@ -205,14 +204,6 @@
         "title": "Códigos",
         "desc": "Lee códigos QR y de barras"
       },
-      "count": {
-        "title": "Cámara contadora",
-        "desc": "Cuenta objetos parecidos en una foto"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Ayuda paso a paso con una tarea"
-      },
       "numbers": {
         "title": "Números de página",
         "desc": "Numera cada página de un PDF"
@@ -232,6 +223,26 @@
       "stamp": {
         "title": "Marca de agua y texto",
         "desc": "Estampa texto en cada página"
+      },
+      "sign": {
+        "title": "Firmar",
+        "desc": "Pon tu firma en cualquier PDF"
+      },
+      "print": {
+        "title": "Imprimir",
+        "desc": "Envía un documento a la impresora"
+      },
+      "textFile": {
+        "title": "A archivo de texto",
+        "desc": "Texto reconocido como archivo .txt"
+      },
+      "idCard": {
+        "title": "Documento de identidad",
+        "desc": "Ambas caras en una página"
+      },
+      "book": {
+        "title": "Libro",
+        "desc": "Dos páginas enfrentadas, separadas"
       }
     },
     "imagesSaved_one": "{{count}} imagen guardada en tus fotos",
@@ -902,5 +913,51 @@
     "remove": "Quitar anuncios",
     "privacy": "Privacidad de anuncios",
     "privacyHint": "Cambia cómo los anuncios pueden usar tus datos"
+  },
+  "sign": {
+    "drawTitle": "Dibuja tu firma con el dedo",
+    "empty": "Primero dibuja tu firma.",
+    "removeTitle": "¿Eliminar esta firma?",
+    "saved": "Firma guardada",
+    "holdToDelete": "Mantén pulsada una firma para eliminarla.",
+    "new": "Nueva firma",
+    "privacy": "Tu firma se queda en este teléfono y nunca se sube.",
+    "dragHint": "Arrastra la firma al lugar correcto.",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "action": "Firmar documento",
+    "legal": "Esto añade una imagen de tu firma. Algunos contratos exigen una firma digital certificada.",
+    "done": "Copia firmada añadida a tu biblioteca",
+    "suffix": "firmado"
+  },
+  "guide": {
+    "title": "Cómo funciona",
+    "hint": "Cada función, paso a paso",
+    "intro": "Toca una función para ver sus pasos.",
+    "tryIt": "Probar",
+    "searchTitle": "Encontrar documentos",
+    "searchAbout": "Busca nombres y el texto dentro de las páginas",
+    "selectTitle": "Varios documentos a la vez",
+    "selectAbout": "Seleccionar, mover o eliminar juntos",
+    "step": {
+      "eye": "Toca el ojo del búho abajo y luego «{{item}}».",
+      "edges": "Revisa los bordes de la página y ajusta las esquinas si hace falta.",
+      "save": "Ponle un nombre y toca «{{item}}».",
+      "toolbox": "Abre las herramientas y toca «{{item}}».",
+      "pickOne": "Elige un documento.",
+      "pickMany": "Elige dos o más documentos en el orden que quieras.",
+      "pickFile": "Elige un PDF o una imagen de tu teléfono.",
+      "set": "Elige lo que necesitas y toca «{{item}}».",
+      "tap": "Toca «{{item}}».",
+      "finish": "Comparte el archivo o guárdalo en tu biblioteca.",
+      "share": "Elige la app que debe recibir el archivo.",
+      "printer": "Elige tu impresora y empieza a imprimir.",
+      "holdPage": "Abre un documento, mantén pulsada una página y toca «{{item}}».",
+      "holdDocument": "En la biblioteca, mantén pulsado un documento y toca los demás.",
+      "search": "Abre la biblioteca y escribe una palabra en el buscador.",
+      "readFirst": "Las palabras de las páginas se encuentran después de usar «{{item}}» en el documento.",
+      "profile": "Abre la pestaña Perfil y toca «{{item}}».",
+      "switchOn": "Activa «{{item}}»."
+    }
   }
 }

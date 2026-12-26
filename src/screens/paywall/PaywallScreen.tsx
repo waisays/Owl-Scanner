@@ -100,9 +100,7 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
       }
       successFeedback();
       showToast(t('paywall.billing.activated'), 'success');
-      // Pro comes from the server; re-read plan and counter (the webhook may need a moment).
-      await useAuthStore.getState().refresh(true);
-      await useUsageStore.getState().refresh();
+      void waitForPro();
       navigation.goBack();
     } finally {
       setBuying(false);
@@ -117,8 +115,7 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
       const outcome = await billing.restore();
       if (outcome.kind === 'restored') {
         showToast(t('paywall.billing.restored'), 'success');
-        await useAuthStore.getState().refresh(true);
-        await useUsageStore.getState().refresh();
+        void waitForPro();
       } else {
         showToast(t(outcome.kind === 'nothing' ? 'paywall.billing.nothingToRestore' : 'paywall.billing.failed'), 'info');
       }
@@ -255,6 +252,19 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
       ) : null}
     </Screen>
   );
+}
+
+/**
+ * Pro is granted by the server once the store's message arrives, usually within seconds.
+ * Asks again for about a minute; afterwards the regular check (services/sync) goes on.
+ */
+async function waitForPro(): Promise<void> {
+  for (const pause of [0, 3, 5, 10, 15, 30]) {
+    await new Promise((resolve) => setTimeout(resolve, pause * 1000));
+    await useAuthStore.getState().refresh(true);
+    await useUsageStore.getState().refresh();
+    if (useUsageStore.getState().isPro()) return;
+  }
 }
 
 /** Local clock time of the next UTC midnight, when free tasks come back. */

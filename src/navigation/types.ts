@@ -16,7 +16,7 @@ export type TabParamList = {
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
   /** Optional target: scan straight into a folder or append to a document. */
-  Scan: { folderId?: string | null; documentId?: string | null } | undefined;
+  Scan: { folderId?: string | null; documentId?: string | null; mode?: 'idCard' | 'book' } | undefined;
   ScanReview: undefined;
   /** expo-camera multi-shot capture (fallback when the ML Kit scanner is missing). */
   CameraCapture: { folderId?: string | null; documentId?: string | null; mode?: ScanMode } | undefined;
@@ -37,6 +37,10 @@ export type RootStackParamList = {
   Paywall: { reason?: 'limit' } | undefined;
   /** Document-level PDF tools (src/services/pdfTools). */
   PdfTool: { tool: PdfToolKind };
+  /** Put a hand-drawn signature on a document. */
+  Sign: { documentId: string };
+  /** How every feature works (src/config/guide.ts). */
+  Guide: undefined;
   /** QR / barcode reader (expo-camera). */
   CodeScanner: undefined;
   /** Trashed documents: restore or delete for good. */

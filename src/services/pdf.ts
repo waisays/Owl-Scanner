@@ -43,7 +43,7 @@ const isPng = (bytes: Uint8Array): boolean =>
   bytes.length > 4 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
 
 /** JPEG bytes of an image scaled down to `maxEdge` (never up). The temp file is removed. */
-async function reencode(uri: string, maxEdge: number, quality: number): Promise<Uint8Array> {
+export async function reencode(uri: string, maxEdge: number, quality: number): Promise<Uint8Array> {
   const context = ImageManipulator.manipulate(uri);
   let ref = await context.renderAsync();
   if (Math.max(ref.width, ref.height) > maxEdge) {
@@ -102,7 +102,8 @@ export async function buildPdfFromPages(
     const out = new File(ensureDir(exportDir()), safeFileName(title, 'pdf'));
     if (out.exists) out.delete();
     out.create();
-    out.write(await pdf.save());
+    // writeSync: File.write() is asynchronous and would hand out an unfinished file.
+    out.writeSync(await pdf.save());
     return out.uri;
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);

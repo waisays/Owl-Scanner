@@ -285,6 +285,10 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Review of the whole app (docs/REVIEW.md): 32 findings, the critical one and most high / medium
+  ones fixed with tests (__tests__/safety.test.ts); open points and owner tasks are listed there.
+- New: sign any document, print, text file, photo shrinking inside imported PDFs, in-app guide for
+  every feature (Profile > How it works). "Soon" cards removed from the Toolbox. 11 languages, tests.
 - ID card and book capture modes (services/scanModes.ts): front + back at real size on one A4 sheet;
   a book photo is cut at the fold (right page first in Urdu / Arabic). Camera or gallery; a failed
   step keeps the photos as normal pages. 11 languages; __tests__/scanModes.test.ts uses real Skia.

@@ -7,18 +7,32 @@
 //   arrangePages     new PDF with pages reordered, turned and/or left out (pagePlan.ts)
 //   stampText        a diagonal watermark or a header / footer line on every page
 //   shrinkDocument   smaller PDF: scans are re-encoded at a lower resolution/quality,
-//                    imported PDFs are re-saved with compressed object streams
+//                    imported PDFs keep their text, only the photos inside are re-encoded
+//   signDocument     a copy with a hand-drawn signature on one page (signature.ts)
 //   shrinkToTarget   the sharpest PDF that stays under a size limit ("200 KB")
 // Results are written to <cache>/owl-tmp/export/; callers share them or import them.
 import { File } from 'expo-file-system';
-import { degrees, PDFDocument, rgb, StandardFonts, type PDFPage } from '@cantoo/pdf-lib';
+import {
+  degrees,
+  LineCapStyle,
+  PDFArray,
+  PDFDocument,
+  PDFName,
+  PDFNumber,
+  PDFRawStream,
+  rgb,
+  StandardFonts,
+  type PDFPage,
+} from '@cantoo/pdf-lib';
 import * as pagesRepo from '../db/pages';
 import type { DocumentRecord } from '../types/models';
 import { AppError } from '../utils/errors';
 import { ensureDir } from '../utils/paths';
-import { buildPdfFromPages, exportDir, pdfForDocument, safeFileName } from './pdf';
+import { createId } from '../utils/ids';
+import { buildPdfFromPages, exportDir, pdfForDocument, reencode, safeFileName } from './pdf';
 import type { PlanItem } from './pagePlan';
-import { fitToSize } from './targetSize';
+import { signaturePath, type PageBox, type Placement, type Signature } from './signature';
+import { fitToSize, type SizeStep } from './targetSize';
 import { renderTextPng } from './textImage';
 
 export type Progress = (done: number, total: number) => void;
@@ -42,7 +56,7 @@ function writeExport(title: string, bytes: Uint8Array, suffix = ''): string {
     const out = new File(ensureDir(exportDir()), safeFileName(`${title}${suffix}`, 'pdf'));
     if (out.exists) out.delete();
     out.create();
-    out.write(bytes);
+    out.writeSync(bytes);
     return out.uri;
   } catch (e) {
     throw new AppError('errors.storage', e);
@@ -99,6 +113,83 @@ const SHRINK: Record<ShrinkLevel, { maxEdge: number; quality: number }> = {
   smallest: { maxEdge: 1100, quality: 0.42 },
 };
 
+/** Pixel size and colour channels from a JPEG's frame header. */
+export function readJpegHeader(bytes: Uint8Array): { width: number; height: number; channels: number } {
+  let i = 2; // after the start marker FF D8
+  while (i + 9 < bytes.length) {
+    if (bytes[i] !== 0xff) throw new Error('not a JPEG');
+    const marker = bytes[i + 1];
+    if (marker === 0xff) {
+      i++; // fill byte
+      continue;
+    }
+    // C0..CF are frame headers, except C4 (Huffman), C8 (reserved) and CC (arithmetic).
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { height: (bytes[i + 5] << 8) | bytes[i + 6], width: (bytes[i + 7] << 8) | bytes[i + 8], channels: bytes[i + 9] };
+    }
+    i += 2 + ((bytes[i + 2] << 8) | bytes[i + 3]);
+  }
+  throw new Error('no JPEG frame');
+}
+
+/**
+ * Re-encodes the photos (plain RGB / grey JPEGs) inside a PDF; text, vector graphics and
+ * special images (CMYK, masks with matte, other formats) stay untouched. A picture is only
+ * replaced when it gets smaller, and a picture that cannot be read is left as it is.
+ */
+async function shrinkPicturesInPdf(pdf: PDFDocument, step: SizeStep, onProgress?: Progress): Promise<void> {
+  const { context } = pdf;
+  const name = (s: string) => PDFName.of(s);
+  const pictures = context.enumerateIndirectObjects().filter(([, object]) => {
+    if (!(object instanceof PDFRawStream)) return false;
+    const { dict } = object;
+    if (dict.lookup(name('Subtype')) !== name('Image') || dict.has(name('Decode')) || dict.has(name('ImageMask'))) return false;
+    const filter = dict.lookup(name('Filter'));
+    const jpeg = filter === name('DCTDecode') || (filter instanceof PDFArray && filter.size() === 1 && filter.lookup(0) === name('DCTDecode'));
+    if (!jpeg) return false;
+    let space = dict.lookup(name('ColorSpace'));
+    if (space instanceof PDFArray && space.lookup(0) === name('ICCBased')) {
+      const profile = space.lookup(1);
+      const channels = profile instanceof PDFRawStream ? profile.dict.lookup(name('N')) : undefined;
+      space = channels instanceof PDFNumber && channels.asNumber() !== 4 ? name('DeviceRGB') : undefined;
+    }
+    return space === name('DeviceRGB') || space === name('DeviceGray');
+  });
+  for (const [index, [ref, object]] of pictures.entries()) {
+    const stream = object as PDFRawStream;
+    const source = new File(ensureDir(exportDir()), `picture-${createId()}.jpg`);
+    try {
+      source.create();
+      source.writeSync(stream.contents);
+      const bytes = await reencode(source.uri, step.maxEdge, step.quality);
+      if (bytes.length < stream.contents.length) {
+        const { width, height, channels } = readJpegHeader(bytes);
+        const dict = stream.dict.clone(context);
+        dict.set(name('Width'), PDFNumber.of(width));
+        dict.set(name('Height'), PDFNumber.of(height));
+        dict.set(name('ColorSpace'), name(channels === 1 ? 'DeviceGray' : 'DeviceRGB'));
+        dict.set(name('BitsPerComponent'), PDFNumber.of(8));
+        dict.set(name('Filter'), name('DCTDecode'));
+        dict.delete(name('DecodeParms'));
+        dict.set(name('Length'), PDFNumber.of(bytes.length));
+        context.assign(ref, PDFRawStream.of(dict, bytes));
+      }
+    } catch {
+      // Unusual picture: keep the original.
+    } finally {
+      if (source.exists) source.delete();
+    }
+    onProgress?.(index + 1, pictures.length);
+  }
+}
+
+/** Smaller copy of an imported PDF at one quality step. */
+async function shrinkImportedPdf(doc: DocumentRecord, sourceUri: string, step: SizeStep, onProgress?: Progress): Promise<string> {
+  const pdf = await loadEditable(sourceUri);
+  await shrinkPicturesInPdf(pdf, step, onProgress);
+  return writeExport(doc.title, await pdf.save({ useObjectStreams: true }), ' (small)');
+}
+
 export type ShrinkResult = { uri: string; before: number; after: number };
 
 /** Smaller PDF of the document. `before` is the size of its normal PDF, for comparison. */
@@ -106,9 +197,7 @@ export async function shrinkDocument(doc: DocumentRecord, level: ShrinkLevel, on
   try {
     if (doc.kind === 'pdf') {
       if (!doc.sourceUri) throw new AppError('errors.notFound');
-      const pdf = await loadEditable(doc.sourceUri);
-      const uri = writeExport(doc.title, await pdf.save({ useObjectStreams: true }), ' (small)');
-      onProgress?.(1, 1);
+      const uri = await shrinkImportedPdf(doc, doc.sourceUri, SHRINK[level], onProgress);
       return { uri, before: fileSize(doc.sourceUri), after: fileSize(uri) };
     }
     const pages = await pagesRepo.listPages(doc.id);
@@ -125,7 +214,7 @@ export type TargetResult = ShrinkResult & { fits: boolean };
 /**
  * A PDF of the document that is not larger than `limit` bytes, as sharp as possible.
  * `fits: false` = even the smallest readable version is larger (its file is returned).
- * Imported PDFs can only be re-saved, their pictures are not re-encoded.
+ * In imported PDFs only the photos get smaller, so a PDF of pure text may not reach it.
  */
 export async function shrinkToTarget(doc: DocumentRecord, limit: number, onProgress?: Progress): Promise<TargetResult> {
   try {
@@ -133,8 +222,14 @@ export async function shrinkToTarget(doc: DocumentRecord, limit: number, onProgr
       if (!doc.sourceUri) throw new AppError('errors.notFound');
       const before = fileSize(doc.sourceUri);
       if (before > 0 && before <= limit) return { uri: doc.sourceUri, before, after: before, fits: true };
-      const r = await shrinkDocument(doc, 'smallest', onProgress);
-      return { ...r, fits: r.after > 0 && r.after <= limit };
+      const source = doc.sourceUri;
+      const best = await fitToSize(limit, async (step) => {
+        const uri = await shrinkImportedPdf(doc, source, step, onProgress);
+        const size = fileSize(uri);
+        if (size === 0) throw new AppError('errors.storage');
+        return { size, output: uri };
+      });
+      return { uri: best.output, before, after: best.size, fits: best.fits };
     }
     const pages = await pagesRepo.listPages(doc.id);
     const original = await buildPdfFromPages(doc.title, pages);
@@ -257,6 +352,45 @@ export async function arrangePages(doc: DocumentRecord, plan: PlanItem[], title:
       out.addPage(page);
     });
     return writeExport(title, await out.save());
+  } catch (e) {
+    throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
+  }
+}
+
+/** Visible area and rotation of every page of a PDF file. */
+export async function pdfPageBoxes(uri: string): Promise<PageBox[]> {
+  return (await loadEditable(uri)).getPages().map((page) => ({ ...page.getCropBox(), rotation: page.getRotation().angle }));
+}
+
+export type SignOptions = {
+  signature: Signature;
+  placement: Placement;
+  /** Zero-based page. */
+  pageIndex: number;
+  /** Ink as #RRGGBB. */
+  color: string;
+  title: string;
+};
+
+/** A copy of the document's PDF with the signature drawn on one page. Returns its file URI. */
+export async function signDocument(doc: DocumentRecord, options: SignOptions, onProgress?: Progress): Promise<string> {
+  try {
+    const pdf = await loadEditable(await pdfForDocument(doc, { onProgress }));
+    const page = pdf.getPages()[options.pageIndex];
+    if (!page) throw new AppError('errors.pdfExport');
+    const { path, lineWidth } = signaturePath(options.signature, options.placement, {
+      ...page.getCropBox(),
+      rotation: page.getRotation().angle,
+    });
+    const part = (from: number) => parseInt(options.color.slice(from, from + 2), 16) / 255;
+    page.drawSvgPath(path, {
+      x: 0,
+      y: 0,
+      borderColor: rgb(part(1), part(3), part(5)),
+      borderWidth: lineWidth,
+      borderLineCap: LineCapStyle.Round,
+    });
+    return writeExport(options.title, await pdf.save());
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }

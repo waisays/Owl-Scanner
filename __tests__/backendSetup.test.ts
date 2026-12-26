@@ -157,6 +157,8 @@ describe('backend/setup.mjs', () => {
       expect([ent.createRule, ent.updateRule, ent.deleteRule]).toEqual([null, null, null]);
       expect(ent.listRule).toBe('user = @request.auth.id');
       expect(pb.collections.get('usage_daily')!.createRule).toBeNull();
+      // Nobody may sign up as Pro.
+      expect(pb.collections.get('users')!.createRule).toContain('@request.body.plan:isset = false');
       expect(pb.getSettings().meta).toEqual({ appName: 'Owl Scanner', appURL: url });
 
       // Second run: everything "updated", no duplicated fields or indexes.

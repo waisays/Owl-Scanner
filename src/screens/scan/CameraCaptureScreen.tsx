@@ -4,7 +4,8 @@
 // opens the review screen. Page edges are found and straightened automatically (setting
 // "Find page edges"); corners can be adjusted on the review screen.
 import { useEffect, useRef, useState } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import { Alert, Image, ScrollView, View } from 'react-native';
+import { usePreventRemove } from '@react-navigation/native';
 import { CameraView } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -35,6 +36,8 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
   const [permission, setPermission] = useState<PermissionState>('checking');
   const [ready, setReady] = useState(false);
   const [shooting, setShooting] = useState(false);
+  /** Pages are in the draft: leaving is safe, the effect below opens the review. */
+  const [finished, setFinished] = useState(false);
   const [shots, setShots] = useState<string[]>([]);
   const [busyMessage, setBusyMessage] = useState<string | null>(null);
 
@@ -47,6 +50,17 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
       active = false;
     };
   }, []);
+
+  // Going back would lose the photos: ask first (not while they are being prepared).
+  usePreventRemove(shots.length > 0 && !finished, ({ data }) => {
+    Alert.alert(t('review.discardTitle'), t('review.discardBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('review.discard'), style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+    ]);
+  });
+  useEffect(() => {
+    if (finished) navigation.replace('ScanReview');
+  }, [finished, navigation]);
 
   const shoot = async () => {
     if (!camera.current || !ready || shooting) return;
@@ -74,7 +88,7 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
         setBusyMessage(t(autoCrop ? 'autocrop.progress' : 'scan.progress', { done, total })),
       );
       useScanDraftStore.getState().add(pages);
-      navigation.replace('ScanReview');
+      setFinished(true);
     } catch (e) {
       logError('camera.finish', e);
       showToast(userMessage(e), 'error');

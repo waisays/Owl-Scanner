@@ -3,7 +3,7 @@
 //   2. can still ask   -> explain why (rationale), then show the system prompt
 //   3. denied forever  -> explain and offer an "Open settings" button
 // Concrete helpers for camera, photos and notifications use this flow.
-import { Alert, Linking } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 import i18n from '../i18n';
@@ -78,13 +78,16 @@ export const ensureCameraPermission = (): Promise<boolean> =>
     rationale: i18n.t('permissions.cameraRationale'),
   });
 
-export const ensureMediaPermission = (): Promise<boolean> =>
-  ensurePermission({
-    get: () => MediaLibrary.getPermissionsAsync(),
-    request: () => MediaLibrary.requestPermissionsAsync(),
+/** Saving our own pictures needs no permission from Android 10 (API 29) on. */
+export const ensureMediaPermission = async (): Promise<boolean> => {
+  if (Platform.OS === 'android' && Number(Platform.Version) >= 29) return true;
+  return ensurePermission({
+    get: () => MediaLibrary.getPermissionsAsync(true),
+    request: () => MediaLibrary.requestPermissionsAsync(true),
     title: i18n.t('permissions.mediaTitle'),
     rationale: i18n.t('permissions.mediaRationale'),
   });
+};
 
 /** false without asking when notifications are unavailable (Expo Go, web preview). */
 export const ensureNotificationPermission = async (): Promise<boolean> => {

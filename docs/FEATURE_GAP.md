@@ -20,28 +20,28 @@ every tool, so this list can miss some; add a row when you find one.
 | Scan | ID photo maker | Missing |
 | Text | Read text (OCR), search inside documents | Done |
 | Text | Translate | Done (on the phone) |
-| Text | Text file (TXT) export | Missing (copy / share text works) |
+| Text | Text file (TXT) export | Done (2026-12-26) |
 | Convert | PDF, JPG, long image, Word, Excel, slides | Done (best effort for Office) |
 | Convert | Word file or website to PDF | Missing |
 | PDF | Join, split, reorder, turn, page numbers, watermark, password | Done |
-| PDF | Shrink, also under a size limit (200 KB) | Done for scans; imported PDFs only re-saved |
-| PDF | Sign, with a saved signature | Partly: pen on scanned pages only |
+| PDF | Shrink, also under a size limit (200 KB) | Done, also photos inside imported PDFs |
+| PDF | Sign, with a saved signature | Done (2026-12-26), any PDF |
 | PDF | Notes / highlight on imported PDFs | Missing |
 | Organise | Folders, favourites, search, trash, app lock, Vault | Done |
 | Organise | Tags | Missing |
 | Share | Share files | Done |
-| Share | Print | Missing |
+| Share | Print | Done (2026-12-26) |
 | Share | Download link with password, shared folders | Missing (needs paid storage) |
 | Share | Fax | Not planned (needs a paid service) |
 | Cloud | Sync of pages between devices, web app | Partly: only titles and text are copied |
+| Help | How to use every feature, inside the app | Done (Profile > How it works), 11 languages |
 | AI | Assistant, summary, solver | Missing (needs a free or own AI endpoint) |
 
 ## Build order
 
-1. Signature library + sign any PDF
-2. Shrink imported PDFs (re-encode their pictures)
-3. Print, TXT export, tags
-4. Real smart erase
-5. ID photo maker, count objects, receipt / whiteboard looks
-6. Notes on imported PDFs, Word to PDF
-7. Cloud files, share links and AI: only when Owl Pro income pays for storage and AI
+1. Open points in docs/REVIEW.md
+2. Tags
+3. Real smart erase
+4. ID photo maker, count objects, receipt / whiteboard looks
+5. Notes on imported PDFs, Word to PDF
+6. Cloud files, share links and AI: only when Owl Pro income pays for storage and AI

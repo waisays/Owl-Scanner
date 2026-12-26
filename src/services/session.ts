@@ -20,6 +20,13 @@ export type AuthUser = {
   planUntil: string | null;
 };
 
+/** Pro as stored in the account; an end date in the past counts as free (empty = no end). */
+export function isPlanPro(user: Pick<AuthUser, 'plan' | 'planUntil'> | undefined | null, now = Date.now()): boolean {
+  if (user?.plan !== 'pro') return false;
+  const end = user.planUntil ? Date.parse(user.planUntil.replace(' ', 'T')) : NaN;
+  return Number.isNaN(end) || end > now;
+}
+
 export type Session = { token: string; user: AuthUser };
 
 // Two keys: SecureStore values should stay small (about 2 KB per value on some devices).

@@ -26,7 +26,7 @@ import type { RootStackScreenProps } from '../../navigation/types';
 import { canAuthenticate } from '../../services/biometrics';
 import { successFeedback, tapFeedback } from '../../services/haptics';
 import { buildPdfFromPages, type PdfPageSize } from '../../services/pdf';
-import { MIME, shareFile } from '../../services/share';
+import { MIME, printPdf, shareFile } from '../../services/share';
 import { deletePageAndFile, reorderDocumentPages } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
 import { showToast } from '../../store/toastStore';
@@ -36,7 +36,7 @@ import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
-type DocAction = 'pdf' | 'pdfA4' | 'text' | 'rename' | 'move' | 'vault' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
@@ -125,7 +125,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   };
 
   /** Builds a PDF of all pages (imported PDFs are shared as they are) and opens the share sheet. */
-  const sharePdf = async (current: DocumentRecord, pageSize: PdfPageSize) => {
+  const sharePdf = async (current: DocumentRecord, pageSize: PdfPageSize, print = false) => {
     // Building a PDF from scans is a task; an imported PDF is shared as it is.
     const builds = current.kind === 'scan';
     if (builds && !ensureTask()) return;
@@ -141,7 +141,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       }
       setBusyMessage(null);
       if (!uri) throw new Error('document has no file');
-      await shareFile(uri, MIME.pdf, current.title);
+      await (print ? printPdf(uri) : shareFile(uri, MIME.pdf, current.title));
     } catch (e) {
       logError('document.sharePdf', e);
       showToast(userMessage(e), 'error');
@@ -170,6 +170,8 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       void sharePdf(doc, action === 'pdfA4' ? 'a4' : 'fit');
       return;
     }
+    if (action === 'sign') return navigation.navigate('Sign', { documentId: doc.id });
+    if (action === 'print') return void sharePdf(doc, 'a4', true);
     if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
     else if (action === 'rename') setRenaming(true);
     else if (action === 'move') setMoveSheet(true);
@@ -232,6 +234,12 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
             { key: 'pdfA4' as const, label: t('document.sharePdfA4'), icon: 'file' as const },
           ]
         : []),
+    ...(isPdf || pages.length > 0
+      ? [
+          { key: 'sign' as const, label: t('toolbox.tool.sign.title'), icon: 'pen' as const },
+          { key: 'print' as const, label: t('toolbox.tool.print.title'), icon: 'print' as const },
+        ]
+      : []),
     // Text reading needs page images, so imported PDFs do not get it (yet).
     ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },

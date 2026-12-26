@@ -1,8 +1,7 @@
 // ToolboxScreen.tsx - Toolbox tab: every tool as a card, grouped into Import, Convert,
 // Edit and Smart (AI) sections, with a search field that filters tools by name and
 // description. Working tools run right here (capture flow, PDF export) or ask for a
-// document first (DocumentPickerSheet) and then open the matching screen. Tools that
-// arrive in a later update show a "Soon" pill and explain that when tapped.
+// document first (DocumentPickerSheet) and then open the matching screen.
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -24,7 +23,7 @@ import { successFeedback } from '../../services/haptics';
 import { buildLongImage, savePagesToGallery } from '../../services/imageExport';
 import { exportOffice, OFFICE_MIME, type OfficeFormat } from '../../services/office';
 import { pdfForDocument } from '../../services/pdf';
-import { MIME, shareFile } from '../../services/share';
+import { MIME, printPdf, shareFile } from '../../services/share';
 import { showToast } from '../../store/toastStore';
 import type { DocumentRecord } from '../../types/models';
 import { makeStyles, spacing } from '../../theme';
@@ -32,19 +31,19 @@ import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
 /** Tools that need a document chosen first. */
-type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | OfficeFormat;
+type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | 'sign' | 'print' | OfficeFormat;
 /** Tools that run straight away. */
-type DirectTool = 'scan' | 'photos' | 'files' | 'codes';
+type DirectTool = 'scan' | 'idCard' | 'book' | 'photos' | 'files' | 'codes';
 /** Tools with their own screen (PdfToolScreen). */
 type ScreenTool = PdfToolKind;
-type ToolId = DocTool | DirectTool | ScreenTool | 'soon';
+type ToolId = DocTool | DirectTool | ScreenTool;
 
 /** i18n base of each tool: toolbox.tool.<key>.title / .desc */
 type ToolKey =
-  | 'scan' | 'photos' | 'files'
-  | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides'
-  | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
-  | 'readText' | 'translate' | 'codes' | 'count' | 'solver';
+  | 'scan' | 'idCard' | 'book' | 'photos' | 'files'
+  | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides' | 'textFile' | 'print'
+  | 'sign' | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
+  | 'readText' | 'translate' | 'codes';
 
 type Tool = { id: ToolId; key: ToolKey; icon: IconName };
 
@@ -60,6 +59,8 @@ const SECTIONS: Section[] = [
     tint: 'amber',
     tools: [
       { id: 'scan', key: 'scan', icon: 'scanFrame' },
+      { id: 'idCard', key: 'idCard', icon: 'profile' },
+      { id: 'book', key: 'book', icon: 'split' },
       { id: 'photos', key: 'photos', icon: 'image' },
       { id: 'files', key: 'files', icon: 'file' },
     ],
@@ -74,12 +75,15 @@ const SECTIONS: Section[] = [
       { id: 'word', key: 'word', icon: 'word' },
       { id: 'excel', key: 'excel', icon: 'sheet' },
       { id: 'slides', key: 'slides', icon: 'slides' },
+      { id: 'textFile', key: 'textFile', icon: 'text' },
+      { id: 'print', key: 'print', icon: 'print' },
     ],
   },
   {
     title: 'toolbox.sectionEdit',
     tint: 'violet',
     tools: [
+      { id: 'sign', key: 'sign', icon: 'pen' },
       { id: 'editPages', key: 'editPages', icon: 'edit' },
       { id: 'arrange', key: 'arrange', icon: 'sort' },
       { id: 'stamp', key: 'stamp', icon: 'text' },
@@ -97,17 +101,18 @@ const SECTIONS: Section[] = [
       { id: 'readText', key: 'readText', icon: 'text' },
       { id: 'translate', key: 'translate', icon: 'translate' },
       { id: 'codes', key: 'codes', icon: 'qr' },
-      { id: 'soon', key: 'count', icon: 'count' },
-      { id: 'soon', key: 'solver', icon: 'sparkle' },
     ],
   },
 ];
 
 const DOC_TOOLS: readonly ToolId[] = [
-  'sharePdf', 'editPages', 'readText', 'translate', 'images', 'longImage', 'word', 'excel', 'slides',
+  'sharePdf', 'editPages', 'readText', 'translate', 'images', 'longImage', 'word', 'excel', 'slides', 'textFile',
+  'sign', 'print',
 ];
 const isDocTool = (id: ToolId): id is DocTool => DOC_TOOLS.includes(id);
-const isOffice = (id: DocTool): id is OfficeFormat => id === 'word' || id === 'excel' || id === 'slides';
+const isOffice = (id: DocTool): id is OfficeFormat => id === 'word' || id === 'excel' || id === 'slides' || id === 'textFile';
+/** Tools that work with any document; the others need the page photos of a scan. */
+const ANY_KIND: readonly ToolId[] = ['sharePdf', 'sign', 'print'];
 
 export function ToolboxScreen() {
   const styles = useStyles();
@@ -133,7 +138,7 @@ export function ToolboxScreen() {
     // title/desc only depend on the language, which re-renders the screen anyway.
   }, [query, t]);
 
-  const sharePdf = async (doc: DocumentRecord) => {
+  const sharePdf = async (doc: DocumentRecord, print = false) => {
     // Building a PDF from scans is a task; an imported PDF is shared as it is.
     const builds = doc.kind === 'scan';
     if (builds && !ensureTask()) return;
@@ -144,7 +149,7 @@ export function ToolboxScreen() {
       });
       setExporting(null);
       if (builds) taskDone();
-      await shareFile(uri, MIME.pdf, doc.title);
+      await (print ? printPdf(uri) : shareFile(uri, MIME.pdf, doc.title));
     } catch (e) {
       logError('toolbox.sharePdf', e);
       showToast(userMessage(e), 'error');
@@ -208,14 +213,15 @@ export function ToolboxScreen() {
   const runDocTool = (tool: DocTool, doc: DocumentRecord) => {
     if (isOffice(tool)) void shareOffice(doc, tool);
     else if (tool === 'images' || tool === 'longImage') void exportImages(doc, tool === 'longImage');
-    else if (tool === 'sharePdf') void sharePdf(doc);
+    else if (tool === 'sharePdf' || tool === 'print') void sharePdf(doc, tool === 'print');
+    else if (tool === 'sign') navigation.navigate('Sign', { documentId: doc.id });
     else if (tool === 'editPages') navigation.navigate('Document', { documentId: doc.id });
     else navigation.navigate('ReadText', { documentId: doc.id });
   };
 
   const onTool = (tool: Tool) => {
-    if (tool.id === 'soon') return showToast(t('toolbox.notReady'));
     if (tool.id === 'scan') return void capture.scan();
+    if (tool.id === 'idCard' || tool.id === 'book') return navigation.navigate('Scan', { mode: tool.id });
     if (tool.id === 'photos') return void capture.gallery();
     if (tool.id === 'files') return void capture.files();
     if (tool.id === 'codes') return navigation.navigate('CodeScanner');
@@ -262,7 +268,6 @@ export function ToolboxScreen() {
                 tint={section.tint}
                 title={title(tool)}
                 description={desc(tool)}
-                badge={tool.id === 'soon' ? t('common.soon') : undefined}
                 onPress={() => onTool(tool)}
               />
             ))}
@@ -276,8 +281,7 @@ export function ToolboxScreen() {
       <DocumentPickerSheet
         visible={picking !== null}
         title={picking?.title ?? ''}
-        // Text tools and page editing need page images; PDF sharing works with any document.
-        kind={picking?.tool === 'sharePdf' ? undefined : 'scan'}
+        kind={picking && ANY_KIND.includes(picking.tool) ? undefined : 'scan'}
         onPick={(doc) => {
           if (picking) runDocTool(picking.tool, doc);
         }}

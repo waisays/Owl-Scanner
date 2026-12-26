@@ -53,7 +53,7 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
     documentId: route.params?.documentId ?? null,
   };
   /** Special mode waiting for "camera or gallery?". */
-  const [asking, setAsking] = useState<'idCard' | 'book' | null>(null);
+  const [asking, setAsking] = useState<'idCard' | 'book' | null>(route.params?.mode ?? null);
   const [documentTitle, setDocumentTitle] = useState<string | null>(null);
 
   // Name of the document we append to (for the destination chip).

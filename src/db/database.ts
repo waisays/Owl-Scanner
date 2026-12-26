@@ -56,3 +56,14 @@ export function getDb(): Promise<SQLite.SQLiteDatabase> {
   }
   return dbPromise;
 }
+
+// All transactions share one connection, where SQLite allows only one at a time. A second
+// BEGIN would fail and its ROLLBACK would cancel the first one, so they run one after another.
+let transactions: Promise<unknown> = Promise.resolve();
+
+/** Runs `task` in a transaction, after every earlier one has finished. Do not nest. */
+export function runTransaction(db: SQLite.SQLiteDatabase, task: () => Promise<void>): Promise<void> {
+  const run = transactions.then(() => db.withTransactionAsync(task));
+  transactions = run.catch(() => undefined); // a failed one must not block the next
+  return run;
+}

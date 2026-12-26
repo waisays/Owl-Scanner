@@ -3,7 +3,7 @@
 import type { DocumentRecord, LibraryStats } from '../types/models';
 import { nowIso } from '../utils/dates';
 import { clearLibraryDir, deleteDocumentFiles } from '../utils/paths';
-import { getDb } from './database';
+import { getDb, runTransaction } from './database';
 import { guard } from './guard';
 
 export type DocumentRow = {
@@ -188,7 +188,7 @@ export const trashDocuments = (ids: readonly string[]): Promise<void> =>
     if (ids.length === 0) return;
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       for (const id of ids) {
         await db.runAsync('UPDATE documents SET trashed_at = ?, sync_rev = sync_rev + 1 WHERE id = ? AND deleted_at IS NULL', now, id);
       }
@@ -201,7 +201,7 @@ export const restoreDocuments = (ids: readonly string[]): Promise<void> =>
     if (ids.length === 0) return;
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       for (const id of ids) {
         // Its folder may have been deleted meanwhile: then it returns to the library root.
         await db.runAsync(
@@ -242,7 +242,7 @@ export const deleteDocument = (id: string): Promise<void> =>
   guard(async () => {
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync('UPDATE pages SET deleted_at = ? WHERE document_id = ?', now, id);
       await db.runAsync(
         'UPDATE documents SET deleted_at = ?, updated_at = ?, sync_rev = sync_rev + 1 WHERE id = ?',
@@ -278,7 +278,7 @@ export const moveDocuments = (ids: readonly string[], folderId: string | null): 
     if (ids.length === 0) return;
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       for (const id of ids) {
         await db.runAsync(
           'UPDATE documents SET folder_id = ?, updated_at = ? WHERE id = ?',
@@ -296,7 +296,7 @@ export const deleteDocuments = (ids: readonly string[]): Promise<void> =>
     if (ids.length === 0) return;
     const db = await getDb();
     const now = nowIso();
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       for (const id of ids) {
         await db.runAsync('UPDATE pages SET deleted_at = ? WHERE document_id = ?', now, id);
         await db.runAsync(
@@ -341,7 +341,7 @@ export const wipeLibrary = (): Promise<void> =>
   guard(async () => {
     const db = await getDb();
     const rows = await db.getAllAsync<{ id: string }>('SELECT id FROM documents');
-    await db.withTransactionAsync(async () => {
+    await runTransaction(db, async () => {
       await db.runAsync('DELETE FROM pages');
       await db.runAsync('DELETE FROM documents');
       await db.runAsync('DELETE FROM folders');

@@ -130,7 +130,6 @@
     "subtitle": "Alles, was die Eule mit deinen Seiten kann.",
     "sectionConvert": "Umwandeln",
     "sectionSmart": "Smarte Werkzeuge",
-    "notReady": "Dieses Werkzeug kommt mit einem der nächsten Updates.",
     "sectionImport": "Importieren",
     "sectionEdit": "Bearbeiten",
     "search": "Werkzeuge suchen",
@@ -198,14 +197,6 @@
         "title": "Codes",
         "desc": "QR-Codes und Barcodes lesen"
       },
-      "count": {
-        "title": "Zählkamera",
-        "desc": "Gleiche Objekte auf einem Foto zählen"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Schritt-für-Schritt-Hilfe bei einer Aufgabe"
-      },
       "numbers": {
         "title": "Seitenzahlen",
         "desc": "Jede Seite einer PDF nummerieren"
@@ -225,6 +216,26 @@
       "stamp": {
         "title": "Wasserzeichen & Text",
         "desc": "Text auf jede Seite stempeln"
+      },
+      "sign": {
+        "title": "Unterschreiben",
+        "desc": "Deine Unterschrift auf jede PDF setzen"
+      },
+      "print": {
+        "title": "Drucken",
+        "desc": "Ein Dokument an den Drucker senden"
+      },
+      "textFile": {
+        "title": "Als Textdatei",
+        "desc": "Erkannter Text als .txt-Datei"
+      },
+      "idCard": {
+        "title": "Ausweis",
+        "desc": "Beide Seiten auf einer Seite"
+      },
+      "book": {
+        "title": "Buch",
+        "desc": "Zwei Buchseiten getrennt"
       }
     },
     "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
@@ -886,5 +897,51 @@
     "remove": "Werbung entfernen",
     "privacy": "Datenschutz bei Werbung",
     "privacyHint": "Ändern, wie Werbung deine Daten nutzen darf"
+  },
+  "sign": {
+    "drawTitle": "Zeichne deine Unterschrift mit dem Finger",
+    "empty": "Zeichne zuerst deine Unterschrift.",
+    "removeTitle": "Diese Unterschrift löschen?",
+    "saved": "Gespeicherte Unterschrift",
+    "holdToDelete": "Zum Löschen eine Unterschrift gedrückt halten.",
+    "new": "Neue Unterschrift",
+    "privacy": "Deine Unterschrift bleibt auf diesem Handy und wird nie hochgeladen.",
+    "dragHint": "Ziehe die Unterschrift an die richtige Stelle.",
+    "previousPage": "Vorherige Seite",
+    "nextPage": "Nächste Seite",
+    "action": "Dokument unterschreiben",
+    "legal": "Das fügt ein Bild deiner Unterschrift ein. Manche Verträge brauchen stattdessen eine zertifizierte digitale Signatur.",
+    "done": "Unterschriebene Kopie liegt in deiner Bibliothek",
+    "suffix": "unterschrieben"
+  },
+  "guide": {
+    "title": "So funktioniert's",
+    "hint": "Jede Funktion, Schritt für Schritt",
+    "intro": "Tippe auf eine Funktion, um die Schritte zu sehen.",
+    "tryIt": "Ausprobieren",
+    "searchTitle": "Dokumente finden",
+    "searchAbout": "Namen und Text in Seiten durchsuchen",
+    "selectTitle": "Mehrere Dokumente auf einmal",
+    "selectAbout": "Zusammen auswählen, verschieben oder löschen",
+    "step": {
+      "eye": "Tippe unten auf das Eulenauge, dann auf „{{item}}“.",
+      "edges": "Prüfe die Seitenränder und passe die Ecken bei Bedarf an.",
+      "save": "Gib einen Namen ein und tippe auf „{{item}}“.",
+      "toolbox": "Öffne unten „Werkzeuge“ und tippe auf „{{item}}“.",
+      "pickOne": "Wähle ein Dokument.",
+      "pickMany": "Wähle zwei oder mehr Dokumente in der gewünschten Reihenfolge.",
+      "pickFile": "Wähle eine PDF oder ein Bild auf deinem Handy.",
+      "set": "Wähle, was du brauchst, und tippe auf „{{item}}“.",
+      "tap": "Tippe auf „{{item}}“.",
+      "finish": "Teile die Datei oder behalte sie in deiner Bibliothek.",
+      "share": "Wähle die App, die die Datei bekommen soll.",
+      "printer": "Wähle deinen Drucker und starte den Druck.",
+      "holdPage": "Öffne ein Dokument, halte eine Seite gedrückt und tippe auf „{{item}}“.",
+      "holdDocument": "Halte in der Bibliothek ein Dokument gedrückt und tippe dann die anderen an.",
+      "search": "Öffne die Bibliothek und gib ein Wort ins Suchfeld ein.",
+      "readFirst": "Wörter in Seiten werden gefunden, sobald du „{{item}}“ für das Dokument benutzt hast.",
+      "profile": "Öffne den Tab Profil und tippe auf „{{item}}“.",
+      "switchOn": "Schalte „{{item}}“ ein."
+    }
   }
 }

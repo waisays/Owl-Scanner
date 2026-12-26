@@ -8,7 +8,6 @@
 //   - savePageEdit: copies the final image into the document folder and updates the page
 //   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
 // Skia renders on a CPU raster surface, which works the same on every device.
-import { Platform } from 'react-native';
 import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import {
@@ -16,7 +15,7 @@ import {
   ColorType,
   FilterMode,
   ImageFormat,
-  matchFont,
+  FontWeight,
   MipmapMode,
   PaintStyle,
   Skia,
@@ -252,13 +251,23 @@ export const filterPreview = (src: WorkingImage, filter: PageFilter): Promise<st
     }
   });
 
-/** System sans-serif font at the given size (Skia needs an explicit typeface). */
-const markupFont = (size: number) =>
-  matchFont({
-    fontFamily: Platform.select({ ios: 'Helvetica', default: 'sans-serif' }),
-    fontSize: size,
-    fontWeight: 'bold',
-  });
+/**
+ * One line of bold text as a Skia paragraph: it shapes every script (Urdu, Arabic, Hindi,
+ * Chinese ...) with the phone's fonts, which plain drawText cannot do. `x`, `y` = start of
+ * the baseline, the same as SVG text in the on-screen preview.
+ */
+function textLine(text: string, size: number, color: Float32Array) {
+  const builder = Skia.ParagraphBuilder.Make();
+  builder.pushStyle({ color, fontSize: size, fontStyle: { weight: FontWeight.Bold } });
+  builder.addText(text);
+  const paragraph = builder.build();
+  paragraph.layout(100000); // one line: never wrap
+  const baseline = paragraph.getLineMetrics()[0]?.baseline ?? size;
+  return {
+    width: paragraph.getLongestLine(),
+    draw: (canvas: SkCanvas, x: number, y: number) => paragraph.paint(canvas, x, y - baseline),
+  };
+}
 
 /** Size of watermark text relative to the page. Shared with the on-screen preview. */
 export const watermarkFontSize = (width: number, height: number) => Math.round(Math.min(width, height) * 0.08);
@@ -299,29 +308,23 @@ export const drawMarkup = (src: WorkingImage, markup: Markup): Promise<WorkingIm
         }
 
         for (const mark of markup.texts) {
-          const paint = Skia.Paint();
-          paint.setAntiAlias(true);
-          paint.setColor(Skia.Color(colors[mark.color]));
-          canvas.drawText(mark.text, mark.x, mark.y, paint, markupFont(mark.size));
+          textLine(mark.text, mark.size, Skia.Color(colors[mark.color])).draw(canvas, mark.x, mark.y);
         }
 
         if (markup.watermark) {
           const size = watermarkFontSize(width, height);
-          const font = markupFont(size);
-          const paint = Skia.Paint();
-          paint.setAntiAlias(true);
-          paint.setColor(Skia.Color(colors.inkWatermark));
-          paint.setAlphaf(WATERMARK_OPACITY);
-          const textWidth = font.getTextWidth(markup.watermark, paint);
+          const ink = Float32Array.from(Skia.Color(colors.inkWatermark));
+          ink[3] = WATERMARK_OPACITY;
+          const line = textLine(markup.watermark, size, ink);
           // Rotate around the page centre and tile rows so the whole page is covered.
           canvas.save();
           canvas.rotate(WATERMARK_ANGLE, width / 2, height / 2);
           const diagonal = Math.hypot(width, height);
           const stepY = size * 4;
-          const stepX = textWidth + size * 2;
+          const stepX = line.width + size * 2;
           for (let y = height / 2 - diagonal / 2; y < height / 2 + diagonal / 2; y += stepY) {
             for (let x = width / 2 - diagonal / 2; x < width / 2 + diagonal / 2; x += stepX) {
-              canvas.drawText(markup.watermark, x, y, paint, font);
+              line.draw(canvas, x, y);
             }
           }
           canvas.restore();

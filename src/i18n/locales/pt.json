@@ -137,7 +137,6 @@
     "subtitle": "Tudo o que a coruja sabe fazer com suas páginas.",
     "sectionConvert": "Converter",
     "sectionSmart": "Ferramentas inteligentes",
-    "notReady": "Esta ferramenta chega em uma próxima atualização.",
     "sectionImport": "Importar",
     "sectionEdit": "Editar",
     "search": "Pesquisar ferramentas",
@@ -205,14 +204,6 @@
         "title": "Códigos",
         "desc": "Leia QR codes e códigos de barras"
       },
-      "count": {
-        "title": "Câmera contadora",
-        "desc": "Conte objetos parecidos em uma foto"
-      },
-      "solver": {
-        "title": "Owl Solver",
-        "desc": "Ajuda passo a passo com uma tarefa"
-      },
       "numbers": {
         "title": "Números de página",
         "desc": "Numere cada página de um PDF"
@@ -232,6 +223,26 @@
       "stamp": {
         "title": "Marca d'água e texto",
         "desc": "Carimbe texto em cada página"
+      },
+      "sign": {
+        "title": "Assinar",
+        "desc": "Coloque sua assinatura em qualquer PDF"
+      },
+      "print": {
+        "title": "Imprimir",
+        "desc": "Envie um documento para a impressora"
+      },
+      "textFile": {
+        "title": "Para arquivo de texto",
+        "desc": "Texto reconhecido em arquivo .txt"
+      },
+      "idCard": {
+        "title": "Documento de identidade",
+        "desc": "Os dois lados em uma página"
+      },
+      "book": {
+        "title": "Livro",
+        "desc": "Duas páginas lado a lado, separadas"
       }
     },
     "imagesSaved_one": "{{count}} imagem salva nas suas fotos",
@@ -902,5 +913,51 @@
     "remove": "Remover anúncios",
     "privacy": "Privacidade dos anúncios",
     "privacyHint": "Altere como os anúncios podem usar seus dados"
+  },
+  "sign": {
+    "drawTitle": "Desenhe sua assinatura com o dedo",
+    "empty": "Desenhe sua assinatura primeiro.",
+    "removeTitle": "Excluir esta assinatura?",
+    "saved": "Assinatura salva",
+    "holdToDelete": "Segure uma assinatura para excluí-la.",
+    "new": "Nova assinatura",
+    "privacy": "Sua assinatura fica neste celular e nunca é enviada.",
+    "dragHint": "Arraste a assinatura para o lugar certo.",
+    "previousPage": "Página anterior",
+    "nextPage": "Próxima página",
+    "action": "Assinar documento",
+    "legal": "Isto adiciona uma imagem da sua assinatura. Alguns contratos exigem uma assinatura digital certificada.",
+    "done": "Cópia assinada adicionada à sua biblioteca",
+    "suffix": "assinado"
+  },
+  "guide": {
+    "title": "Como funciona",
+    "hint": "Cada recurso, passo a passo",
+    "intro": "Toque em um recurso para ver os passos.",
+    "tryIt": "Experimentar",
+    "searchTitle": "Encontrar documentos",
+    "searchAbout": "Busque nomes e o texto dentro das páginas",
+    "selectTitle": "Vários documentos de uma vez",
+    "selectAbout": "Selecionar, mover ou excluir juntos",
+    "step": {
+      "eye": "Toque no olho da coruja embaixo e depois em \"{{item}}\".",
+      "edges": "Confira as bordas da página e ajuste os cantos se precisar.",
+      "save": "Dê um nome e toque em \"{{item}}\".",
+      "toolbox": "Abra as ferramentas e toque em \"{{item}}\".",
+      "pickOne": "Escolha um documento.",
+      "pickMany": "Escolha dois ou mais documentos na ordem desejada.",
+      "pickFile": "Escolha um PDF ou uma imagem no celular.",
+      "set": "Escolha o que precisa e toque em \"{{item}}\".",
+      "tap": "Toque em \"{{item}}\".",
+      "finish": "Compartilhe o arquivo ou guarde na sua biblioteca.",
+      "share": "Escolha o app que deve receber o arquivo.",
+      "printer": "Escolha sua impressora e comece a imprimir.",
+      "holdPage": "Abra um documento, segure uma página e toque em \"{{item}}\".",
+      "holdDocument": "Na biblioteca, segure um documento e toque nos outros.",
+      "search": "Abra a biblioteca e digite uma palavra na busca.",
+      "readFirst": "As palavras das páginas são encontradas depois de usar \"{{item}}\" no documento.",
+      "profile": "Abra a aba Perfil e toque em \"{{item}}\".",
+      "switchOn": "Ative \"{{item}}\"."
+    }
   }
 }

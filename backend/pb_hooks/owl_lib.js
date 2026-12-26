@@ -153,7 +153,21 @@ function shouldApply(stored, change) {
   return true;
 }
 
+/**
+ * TRANSFER: a store account restored its purchase under another Owl account (for example
+ * after deleting and re-creating the account). Pro moves with it, so the entitlement rows
+ * change their owner. Returns { from, to } account ids, or null for any other event.
+ */
+function transferFromEvent(event, acceptSandbox) {
+  if (!event || event.type !== 'TRANSFER') return null;
+  if (event.environment === 'SANDBOX' && !acceptSandbox) return null;
+  const real = (ids) => (Array.isArray(ids) ? ids : []).map(String).filter((id) => id && id.indexOf('$RCAnonymousID') !== 0);
+  const to = real(event.transferred_to)[0];
+  return to ? { from: real(event.transferred_from), to: to } : null;
+}
+
 module.exports = {
+  transferFromEvent,
   FREE_DAILY_TASKS,
   PRO_PRODUCT_IDS,
   today,

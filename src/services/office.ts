@@ -2,6 +2,7 @@
 //   Word (.docx, `docx`)        the recognized text of every page, one heading per page
 //   Excel (.xlsx, SheetJS)      one sheet per page; lines become rows, and runs of 2+
 //                               spaces or tabs split a line into cells (simple tables)
+//   Text (.txt)                 the recognized text of every page
 //   PowerPoint (.pptx, pptxgenjs) every page image as its own slide
 // Text comes from the stored OCR result; pages without text are read first (src/services/ocr).
 // Only scanned documents have page images, so imported PDFs are not supported here.
@@ -13,15 +14,16 @@ import { ensureDir } from '../utils/paths';
 import { recognizeText } from './ocr';
 import { exportDir, safeFileName } from './pdf';
 
-export type OfficeFormat = 'word' | 'excel' | 'slides';
+export type OfficeFormat = 'word' | 'excel' | 'slides' | 'textFile';
 
 export const OFFICE_MIME: Record<OfficeFormat, string> = {
   word: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   excel: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  textFile: 'text/plain',
   slides: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
 
-const EXTENSION: Record<OfficeFormat, string> = { word: 'docx', excel: 'xlsx', slides: 'pptx' };
+const EXTENSION: Record<OfficeFormat, string> = { word: 'docx', excel: 'xlsx', slides: 'pptx', textFile: 'txt' };
 
 export type OfficeProgress = (step: 'reading' | 'building', done: number, total: number) => void;
 
@@ -40,13 +42,14 @@ async function pagesWithText(doc: DocumentRecord, onProgress?: OfficeProgress): 
   return pages;
 }
 
-/** Writes base64 content to the export folder; returns the file URI. */
-function writeBase64(title: string, format: OfficeFormat, base64: string): string {
+/** Writes the file (plain text, or base64 for Office formats) to the export folder. */
+function writeOffice(title: string, format: OfficeFormat, content: string): string {
   try {
     const out = new File(ensureDir(exportDir()), safeFileName(title, EXTENSION[format]));
     if (out.exists) out.delete();
     out.create();
-    out.write(base64, { encoding: 'base64' });
+    if (format === 'textFile') out.writeSync(content);
+    else out.writeSync(content, { encoding: 'base64' });
     return out.uri;
   } catch (e) {
     throw new AppError('errors.storage', e);
@@ -119,13 +122,17 @@ export async function exportOffice(doc: DocumentRecord, format: OfficeFormat, on
     if (format === 'slides') {
       const pages = await pagesRepo.listPages(doc.id);
       if (pages.length === 0) throw new AppError('errors.officeExport');
-      return writeBase64(doc.title, format, await buildSlides(doc, pages, onProgress));
+      return writeOffice(doc.title, format, await buildSlides(doc, pages, onProgress));
     }
     const pages = await pagesWithText(doc, onProgress);
     if (pages.length === 0) throw new AppError('errors.officeExport');
     onProgress?.('building', 0, 1);
+    if (format === 'textFile') {
+      // The byte order mark makes Windows programs read Urdu, Arabic or Chinese correctly.
+      return writeOffice(doc.title, format, `\uFEFF${pages.map((p) => p.ocrText ?? '').join('\n\n')}\n`);
+    }
     const base64 = format === 'word' ? await buildWord(doc, pages) : await buildExcel(pages);
-    return writeBase64(doc.title, format, base64);
+    return writeOffice(doc.title, format, base64);
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.officeExport', e);
   }

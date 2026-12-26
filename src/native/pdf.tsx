@@ -17,6 +17,8 @@ export type PdfViewerProps = {
   /** file:// (phone) or http(s)/blob (web) URI of the PDF. */
   uri: string;
   style?: StyleProp<ViewStyle>;
+  /** Show only this page (1-based), without scrolling. */
+  page?: number;
   /** Called when the file cannot be opened or rendered. */
   onError?: (error: unknown) => void;
 };
@@ -49,8 +51,10 @@ function ExternalPdfFallback({ uri }: { uri: string }) {
   );
 }
 
-export function PdfViewer({ uri, style, onError }: PdfViewerProps) {
+export function PdfViewer({ uri, style, page, onError }: PdfViewerProps) {
   const Pdf = getPdf();
-  if (!Pdf) return <ExternalPdfFallback uri={uri} />;
+  // A page preview without the native viewer stays blank paper; the caller still works.
+  if (!Pdf) return page ? null : <ExternalPdfFallback uri={uri} />;
+  if (page) return <Pdf source={{ uri, cache: false }} style={style} page={page} singlePage scrollEnabled={false} onError={(e) => onError?.(e)} />;
   return <Pdf source={{ uri, cache: false }} style={style} onError={(e) => onError?.(e)} />;
 }

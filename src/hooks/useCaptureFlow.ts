@@ -73,22 +73,37 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
   const scan = useCallback(
     (target: CaptureTarget = {}) =>
       run('capture.scan', async () => {
-        // Without the ML Kit scanner (Expo Go, no Play services) use our own camera screen.
-        if (!isScannerAvailable()) {
+        const ownCamera = () =>
           navigation.navigate('CameraCapture', {
             folderId: target.folderId ?? null,
             documentId: target.documentId ?? null,
             mode: target.mode,
           });
+        // Without the ML Kit scanner (Expo Go, no Play services) use our own camera screen.
+        if (!isScannerAvailable()) {
+          ownCamera();
           return;
         }
         const card = target.mode === 'idCard';
-        const uris = await scanWithCamera(card ? 2 : undefined);
+        let uris: string[] | null;
+        try {
+          uris = await scanWithCamera(card ? 2 : undefined);
+        } catch (e) {
+          // No Google Play services, too little memory, or offline at first use: our own
+          // camera still works.
+          logError('capture.scanner', e);
+          ownCamera();
+          return;
+        }
         if (!uris) return;
         if (card && uris.length === 1) {
           // Only the front so far: open the scanner again for the back. Cancel = front only.
           showToast(t('scan.idCardBack'), 'info');
-          uris.push(...((await scanWithCamera(1)) ?? []));
+          try {
+            uris.push(...((await scanWithCamera(1)) ?? []));
+          } catch (e) {
+            logError('capture.cardBack', e); // keep the front that is already scanned
+          }
         }
         await addToDraft(uris, target, true);
       }),
@@ -113,13 +128,23 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
           showToast(t('scan.skippedFiles', { names: picked.skipped.join(', ') }), 'error');
         }
         let lastPdfId: string | null = null;
+        let imported = 0;
         if (picked.pdfs.length > 0) {
           setBusyMessage(t('scan.working'));
           for (const pdf of picked.pdfs) {
-            lastPdfId = await importPdf(pdf.uri, titleFromFileName(pdf.name), target.folderId ?? null);
+            try {
+              lastPdfId = await importPdf(pdf.uri, titleFromFileName(pdf.name), target.folderId ?? null);
+              imported++;
+            } catch (e) {
+              // One unreadable file must not stop the others.
+              logError('capture.importPdf', e);
+              showToast(`${pdf.name}: ${userMessage(e)}`, 'error');
+            }
           }
-          successFeedback();
-          showToast(t('scan.pdfImported', { count: picked.pdfs.length }), 'success');
+          if (imported > 0) {
+            successFeedback();
+            if (imported === picked.pdfs.length) showToast(t('scan.pdfImported', { count: imported }), 'success');
+          }
           void useLibraryStore.getState().refresh();
         }
         if (picked.images.length > 0) {

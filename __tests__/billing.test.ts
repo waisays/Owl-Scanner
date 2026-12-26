@@ -1,12 +1,23 @@
 // billing.test.ts - The billing layer never pretends to sell: without the store module or
 // a key it reports why; store errors map to cancelled / pending / failed; the web (Stripe)
 // provider is not available yet. A purchase flow against a mocked RevenueCat SDK.
-import { PRO_PRODUCT_ID } from '../src/config/plans';
+import { PRO_PLANS } from '../src/config/plans';
+
+const trialOption = { freePhase: { billingPeriod: { unit: 'WEEK', value: 1, iso8601: 'P1W' } } };
+const mockStore = [
+  { identifier: `${PRO_PLANS.year.productId}:yearly`, priceString: '29,99 €', defaultOption: trialOption },
+  { identifier: `${PRO_PLANS.month.productId}:monthly`, priceString: '4,99 €', defaultOption: { freePhase: null } },
+  { identifier: PRO_PLANS.lifetime.productId, priceString: '59,99 €', defaultOption: null },
+];
 
 const mockSdk = {
   configure: jest.fn(),
   logIn: jest.fn(() => Promise.resolve({})),
-  getProducts: jest.fn(() => Promise.resolve([{ identifier: `${PRO_PRODUCT_ID}:monthly`, priceString: '4,99 €' }])),
+  getProducts: jest.fn((ids: string[], category: string) =>
+    Promise.resolve(
+      mockStore.filter((p) => ids.includes(p.identifier.split(':')[0]) && p.identifier.includes(':') === (category === 'SUBSCRIPTION')),
+    ),
+  ),
   purchaseStoreProduct: jest.fn(() => Promise.resolve({})),
   restorePurchases: jest.fn(() => Promise.resolve({ entitlements: { active: {} } })),
 };
@@ -35,7 +46,7 @@ beforeEach(() => {
 
 it('says why it cannot sell', () => {
   expect(revenueCatProvider.unavailable()).toBe('notInBuild');
-  mockModule = { default: mockSdk, PRODUCT_CATEGORY: { SUBSCRIPTION: 'SUBSCRIPTION' } };
+  mockModule = { default: mockSdk, PRODUCT_CATEGORY: { SUBSCRIPTION: 'SUBSCRIPTION', NON_SUBSCRIPTION: 'NON_SUBSCRIPTION' } };
   expect(revenueCatProvider.unavailable()).toBe('noKey');
   mockKey = 'goog_test';
   expect(revenueCatProvider.unavailable()).toBeNull();
@@ -50,14 +61,20 @@ it('maps store errors', () => {
 });
 
 it('buys with the account id as store user id, switching accounts with logIn', async () => {
-  mockModule = { default: mockSdk, PRODUCT_CATEGORY: { SUBSCRIPTION: 'SUBSCRIPTION' } };
+  mockModule = { default: mockSdk, PRODUCT_CATEGORY: { SUBSCRIPTION: 'SUBSCRIPTION', NON_SUBSCRIPTION: 'NON_SUBSCRIPTION' } };
   mockKey = 'goog_test';
   await revenueCatProvider.identify('user-1');
   expect(mockSdk.configure).toHaveBeenCalledWith({ apiKey: 'goog_test', appUserID: 'user-1' });
-  expect(await revenueCatProvider.getOffer()).toEqual({ productId: `${PRO_PRODUCT_ID}:monthly`, priceString: '4,99 €' });
-  expect(await revenueCatProvider.purchase()).toEqual({ kind: 'purchased' });
+  expect(await revenueCatProvider.getOffers()).toEqual({
+    year: { productId: 'owl_pro_yearly:yearly', priceString: '29,99 €', trialDays: 7 },
+    month: { productId: 'owl_pro_monthly:monthly', priceString: '4,99 €', trialDays: null },
+    lifetime: { productId: 'owl_pro_lifetime', priceString: '59,99 €', trialDays: null },
+  });
+  expect(await revenueCatProvider.purchase('lifetime')).toEqual({ kind: 'purchased' });
+  expect(mockSdk.purchaseStoreProduct).toHaveBeenLastCalledWith(mockStore[2]);
+  expect(await revenueCatProvider.purchase('year')).toEqual({ kind: 'purchased' });
   mockSdk.purchaseStoreProduct.mockImplementationOnce(() => Promise.reject({ userCancelled: true }));
-  expect(await revenueCatProvider.purchase()).toEqual({ kind: 'cancelled' });
+  expect(await revenueCatProvider.purchase('year')).toEqual({ kind: 'cancelled' });
   expect(await revenueCatProvider.restore()).toEqual({ kind: 'nothing' });
   await revenueCatProvider.identify('user-2');
   expect(mockSdk.logIn).toHaveBeenCalledWith('user-2');

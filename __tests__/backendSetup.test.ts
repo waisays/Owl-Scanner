@@ -191,7 +191,7 @@ describe('backend/setup.mjs', () => {
         enabled: true,
         providers: [{ name: 'google', clientId: 'client-id-1', clientSecret: GOOGLE_SECRET }],
       });
-      expect(pb.collections.get('usage_daily')!.updateRule).toContain('@request.body.count <= 20');
+      expect(pb.collections.get('usage_daily')!.updateRule).toContain('@request.body.count <= 6');
       expect(result.out).toContain('Fallback mode');
     } finally {
       await pb.stop();

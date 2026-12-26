@@ -7,4 +7,4 @@ import type { BillingProvider } from './types';
 
 export const billing: BillingProvider = Platform.OS === 'web' ? stripeProvider : revenueCatProvider;
 
-export type { BillingOffer, BillingProvider, BillingUnavailable, PurchaseOutcome, RestoreOutcome } from './types';
+export type { BillingOffer, BillingOffers, BillingProvider, BillingUnavailable, PurchaseOutcome, RestoreOutcome } from './types';

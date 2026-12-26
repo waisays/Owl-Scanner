@@ -1,0 +1,61 @@
+# Builds an installable test APK on GitHub's servers: no Android SDK, PC or EAS account needed.
+# Runs by hand (Actions > Android test APK > Run workflow) and after app changes on main.
+# Download: Actions > newest run > Artifacts > owl-scanner-apk (a zip with the APK).
+# The APK is signed with the public Android debug key: for testing only, never for the store.
+# (Google sign-in, purchases and real ads need the store build from EAS.)
+name: Android test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'app.config.ts'
+      - 'app.json'
+      - 'index.ts'
+      - 'metro.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci --no-audit --no-fund
+      - name: Type check and tests
+        run: npx tsc --noEmit && npx jest --ci
+      - name: Create the Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
+      - name: Build the APK (64-bit phones)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+        env:
+          NODE_ENV: production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: owl-scanner-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

@@ -499,7 +499,6 @@
   },
   "paywall": {
     "subtitle": "The same owl, without limits.",
-    "monthly": "Monthly",
     "pricePerMonth": "{{price}} / month",
     "cancelAnytime": "Cancel anytime in your store subscriptions.",
     "subscribe": "Get Owl Pro for {{price}}",
@@ -535,7 +534,22 @@
       "restored": "Your Owl Pro subscription was restored.",
       "nothingToRestore": "No earlier Owl Pro purchase was found for this store account."
     },
-    "restore": "Restore purchase"
+    "restore": "Restore purchase",
+    "plan": {
+      "year": "Yearly",
+      "month": "Monthly",
+      "lifetime": "Lifetime"
+    },
+    "pricePerYear": "{{price}} / year",
+    "priceOnce": "{{price}} once",
+    "startTrial": "Start free trial",
+    "renews": "Renews at {{price}} until you cancel.",
+    "onceNote": "Pay once, keep Owl Pro. No subscription.",
+    "alreadyPro": "You already have Owl Pro. Thank you!",
+    "trial_one": "{{count}} day free",
+    "trialThen_one": "Free for {{count}} day, then {{price}}.",
+    "trial_other": "{{count}} days free",
+    "trialThen_other": "Free for {{count}} days, then {{price}}."
   },
   "onboarding": {
     "skip": "Skip",

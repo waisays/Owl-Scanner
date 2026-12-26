@@ -4,7 +4,7 @@ Minimum version: **PocketBase 0.23.0** (`_superusers`, the `fields` array, the J
 `setup.mjs` stops with a clear message if the server is older.
 
 What you get: user accounts (email + password, optional Google), document metadata sync,
-the server-side 20 tasks/day limit, and Pro entitlements that only the server can write.
+the server-side 6 tasks/day limit, and Pro entitlements that only the server can write.
 The data model and API rules are described in `backend/schema.md`.
 
 ## 1. Get a server that can run PocketBase
@@ -47,7 +47,7 @@ Keep these credentials in a password manager. Never put them in a file in the re
 4. Check: opening `https://owl.pdfsimpler.com/api/owl/usage` in a browser should answer
    **401** (sign-in required), not 404.
 
-The limit (20) lives in `src/config/plans.ts` and is copied into `owl_lib.js` and
+The limit (6) lives in `src/config/plans.ts` and is copied into `owl_lib.js` and
 `fallback_rules.json`. A jest test fails if the copies differ. After changing the limit,
 re-upload `owl_lib.js` and run step 5 again.
 
@@ -113,7 +113,7 @@ verify their email or reset their password.
 
 If you cannot upload `pb_hooks`, run step 5 with `PB_USAGE_MODE=rules`
 (PowerShell: `$env:PB_USAGE_MODE = "rules"`). Clients may then write their own
-`usage_daily` row, but the rules only let the count go up and cap it at 20 for free users.
+`usage_daily` row, but the rules only let the count go up and cap it at 6 for free users.
 This is **weaker**: a modified app could skip counting. Switch back to the hook as soon as
 you can (upload the files, then run setup again without `PB_USAGE_MODE`).
 

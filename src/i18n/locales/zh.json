@@ -490,7 +490,6 @@
   },
   "paywall": {
     "subtitle": "同一只猫头鹰，没有限制。",
-    "monthly": "按月",
     "pricePerMonth": "{{price}} / 月",
     "cancelAnytime": "可随时在应用商店的订阅中取消。",
     "subscribe": "以 {{price}} 开通 Owl Pro",
@@ -526,7 +525,20 @@
       "restored": "你的 Owl Pro 订阅已恢复。",
       "nothingToRestore": "未找到此商店账号之前的 Owl Pro 购买记录。"
     },
-    "restore": "恢复购买"
+    "restore": "恢复购买",
+    "plan": {
+      "year": "按年",
+      "month": "按月",
+      "lifetime": "永久"
+    },
+    "pricePerYear": "{{price}} / 年",
+    "priceOnce": "{{price}} 一次性",
+    "startTrial": "开始免费试用",
+    "renews": "以 {{price}} 自动续订，直到你取消。",
+    "onceNote": "一次付费，永久使用 Owl Pro。无需订阅。",
+    "alreadyPro": "你已拥有 Owl Pro。谢谢！",
+    "trial_other": "免费 {{count}} 天",
+    "trialThen_other": "免费 {{count}} 天，之后 {{price}}。"
   },
   "onboarding": {
     "skip": "跳过",

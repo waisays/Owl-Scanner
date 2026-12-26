@@ -499,7 +499,6 @@
   },
   "paywall": {
     "subtitle": "वही उल्लू, बिना सीमा के।",
-    "monthly": "मासिक",
     "pricePerMonth": "{{price}} / माह",
     "cancelAnytime": "अपने स्टोर की सदस्यताओं में कभी भी रद्द करें।",
     "subscribe": "{{price}} में Owl Pro लें",
@@ -535,7 +534,22 @@
       "restored": "आपकी Owl Pro सदस्यता वापस आ गई।",
       "nothingToRestore": "इस स्टोर खाते के लिए Owl Pro की कोई पुरानी खरीदारी नहीं मिली।"
     },
-    "restore": "खरीदारी वापस लाएँ"
+    "restore": "खरीदारी वापस लाएँ",
+    "plan": {
+      "year": "सालाना",
+      "month": "मासिक",
+      "lifetime": "हमेशा के लिए"
+    },
+    "pricePerYear": "{{price}} / वर्ष",
+    "priceOnce": "{{price}} एक बार",
+    "startTrial": "मुफ़्त ट्रायल शुरू करें",
+    "renews": "रद्द करने तक {{price}} पर अपने आप नवीनीकृत होगा।",
+    "onceNote": "एक बार भुगतान करें, Owl Pro हमेशा आपका। कोई सदस्यता नहीं।",
+    "alreadyPro": "आपके पास पहले से Owl Pro है। धन्यवाद!",
+    "trial_one": "{{count}} दिन मुफ़्त",
+    "trialThen_one": "{{count}} दिन मुफ़्त, फिर {{price}}।",
+    "trial_other": "{{count}} दिन मुफ़्त",
+    "trialThen_other": "{{count}} दिन मुफ़्त, फिर {{price}}।"
   },
   "onboarding": {
     "skip": "छोड़ें",

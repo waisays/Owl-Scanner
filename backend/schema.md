@@ -14,8 +14,8 @@ Minimum PocketBase version: **0.23.0**. That release introduced the `fields` arr
   see another account's data.
 - **Pro status is decided on the server.** It comes from `entitlements`. Clients cannot
   write `entitlements`, `users.plan` or `users.plan_until`.
-- The **20 tasks per day** limit is counted on the server by the `pb_hooks/usage.pb.js`
-  hook (see "Daily limit" below). The number 20 is defined in `src/config/plans.ts`
+- The **6 tasks per day** limit is counted on the server by the `pb_hooks/usage.pb.js`
+  hook (see "Daily limit" below). The number 6 is defined in `src/config/plans.ts`
   (`FREE_DAILY_TASKS`) and copied into `pb_hooks/owl_lib.js` and `fallback_rules.json`. A jest test
   (`__tests__/backendLimit.test.ts`) fails if those copies drift apart.
 - Deleting a user deletes their documents, usage and entitlements (`cascadeDelete`).
@@ -78,7 +78,7 @@ One row per user per UTC day. A unique index on `(user, date)` prevents duplicat
 |---|---|---|
 | list / view | `user = @request.auth.id` | same |
 | create | `null` (only the hook writes) | see `fallback_rules.json`: own row, `count = 1` |
-| update | `null` | own row, count may only go **up**, and at most 20 unless `@request.auth.plan = "pro"` and `plan_until` is in the future |
+| update | `null` | own row, count may only go **up**, and at most 6 unless `@request.auth.plan = "pro"` and `plan_until` is in the future |
 | delete | `null` | `null` |
 
 ## entitlements
@@ -89,7 +89,7 @@ admin UI. Clients can only read their own rows.
 | field | type | notes |
 |---|---|---|
 | user | relation -> users (required, cascade delete) | |
-| product | text | e.g. `owl_pro_monthly` (`PRO_PRODUCT_ID` in plans.ts) |
+| product | text | `owl_pro_yearly`, `owl_pro_monthly` or `owl_pro_lifetime` (`PRO_PLANS` in plans.ts; lifetime has no end date) |
 | status | select active / grace / canceled / expired | `active` and `grace` count as Pro |
 | expires | date | empty = no end date (e.g. a manual promo) |
 | source | select play / appstore / manual / promo | |
@@ -107,12 +107,12 @@ The hook keeps `users.plan` / `users.plan_until` in step whenever an entitlement
 
 - `GET  /api/owl/usage` returns `{ count, limit, remaining, pro, date }`
 - `POST /api/owl/usage/consume` books one task. It returns `200 { allowed: true, ... }`,
-  or `429 { allowed: false, code: "daily_limit", ... }` once a free user has used 20 tasks.
+  or `429 { allowed: false, code: "daily_limit", ... }` once a free user has used 6 tasks.
 
 Pro users (an `active` or `grace` entitlement that has not expired) are never limited.
 
 **Fallback mode.** Use this when the host cannot run hooks: run
 `PB_USAGE_MODE=rules node backend/setup.mjs`. The rules above keep the counter honest: it can
-only go up, it is capped at 20 for free users, and it cannot be reset or deleted. The weakness:
+only go up, it is capped at 6 for free users, and it cannot be reset or deleted. The weakness:
 without a hook the server cannot force the app to call it. A modified app could skip
 counting. So this mode is weaker than the hook and is documented as such.

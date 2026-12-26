@@ -517,7 +517,6 @@
   },
   "paywall": {
     "subtitle": "Та же сова, без ограничений.",
-    "monthly": "Ежемесячно",
     "pricePerMonth": "{{price}} / месяц",
     "cancelAnytime": "Отменить можно в любой момент в подписках магазина.",
     "subscribe": "Оформить Owl Pro за {{price}}",
@@ -553,7 +552,26 @@
       "restored": "Подписка Owl Pro восстановлена.",
       "nothingToRestore": "Для этой учётной записи магазина не найдено прежних покупок Owl Pro."
     },
-    "restore": "Восстановить покупку"
+    "restore": "Восстановить покупку",
+    "plan": {
+      "year": "Ежегодно",
+      "month": "Ежемесячно",
+      "lifetime": "Навсегда"
+    },
+    "pricePerYear": "{{price}} / год",
+    "priceOnce": "{{price}} один раз",
+    "startTrial": "Начать бесплатный период",
+    "renews": "Продлевается за {{price}}, пока вы не отмените.",
+    "onceNote": "Один платёж, и Owl Pro ваш. Без подписки.",
+    "alreadyPro": "У вас уже есть Owl Pro. Спасибо!",
+    "trial_one": "{{count}} день бесплатно",
+    "trialThen_one": "{{count}} день бесплатно, затем {{price}}.",
+    "trial_few": "{{count}} дня бесплатно",
+    "trialThen_few": "{{count}} дня бесплатно, затем {{price}}.",
+    "trial_many": "{{count}} дней бесплатно",
+    "trialThen_many": "{{count}} дней бесплатно, затем {{price}}.",
+    "trial_other": "{{count}} дня бесплатно",
+    "trialThen_other": "{{count}} дня бесплатно, затем {{price}}."
   },
   "onboarding": {
     "skip": "Пропустить",

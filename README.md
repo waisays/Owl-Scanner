@@ -27,7 +27,10 @@ deep navy, amber accent, teal secondary.
 
 ## Building (no local Android SDK needed)
 
-All builds run in the free EAS cloud tier:
+**Test APK without any PC:** GitHub > Actions > "Android test APK" > newest run > Artifacts >
+`owl-scanner-apk`. Builds after every app change on `main`, or start one with "Run workflow".
+
+Store and dev-client builds run in the free EAS cloud tier:
 
 ```powershell
 npm install -g eas-cli

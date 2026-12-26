@@ -499,7 +499,6 @@
   },
   "paywall": {
     "subtitle": "وہی اُلو، بغیر کسی حد کے۔",
-    "monthly": "ماہانہ",
     "pricePerMonth": "{{price}} / ماہ",
     "cancelAnytime": "اسٹور کی سبسکرپشنز میں کسی بھی وقت منسوخ کریں۔",
     "subscribe": "{{price}} میں Owl Pro لیں",
@@ -535,7 +534,22 @@
       "restored": "آپ کی Owl Pro رکنیت بحال ہو گئی۔",
       "nothingToRestore": "اس اسٹور اکاؤنٹ کے لیے Owl Pro کی کوئی پچھلی خریداری نہیں ملی۔"
     },
-    "restore": "خریداری بحال کریں"
+    "restore": "خریداری بحال کریں",
+    "plan": {
+      "year": "سالانہ",
+      "month": "ماہانہ",
+      "lifetime": "ہمیشہ کے لیے"
+    },
+    "pricePerYear": "{{price}} / سال",
+    "priceOnce": "{{price}} ایک بار",
+    "startTrial": "مفت آزمائش شروع کریں",
+    "renews": "منسوخ کرنے تک {{price}} پر تجدید ہوتی رہے گی۔",
+    "onceNote": "ایک بار ادائیگی کریں، Owl Pro ہمیشہ آپ کا۔ کوئی سبسکرپشن نہیں۔",
+    "alreadyPro": "آپ کے پاس پہلے ہی Owl Pro ہے۔ شکریہ!",
+    "trial_one": "{{count}} دن مفت",
+    "trialThen_one": "{{count}} دن مفت، پھر {{price}}۔",
+    "trial_other": "{{count}} دن مفت",
+    "trialThen_other": "{{count}} دن مفت، پھر {{price}}۔"
   },
   "onboarding": {
     "skip": "چھوڑیں",

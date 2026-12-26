@@ -8,7 +8,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
-import { PRO_PRODUCT_ID } from '../src/config/plans';
+import { PRO_PERIODS, PRO_PLANS } from '../src/config/plans';
+
+const PRO_PRODUCT_ID = PRO_PLANS.month.productId;
 
 const HOOKS = join(__dirname, '..', 'backend', 'pb_hooks');
 type Data = Record<string, string | number>;
@@ -124,8 +126,24 @@ const event = (type: string, extra: Record<string, unknown> = {}) => ({
 });
 
 describe('RevenueCat webhook', () => {
-  test('product id copy in owl_lib.js equals plans.ts', () => {
-    expect(readFileSync(join(HOOKS, 'owl_lib.js'), 'utf8')).toContain(`const PRO_PRODUCT_ID = '${PRO_PRODUCT_ID}';`);
+  test('product ids in owl_lib.js equal plans.ts', () => {
+    expect(readFileSync(join(HOOKS, 'owl_lib.js'), 'utf8')).toContain(
+      `const PRO_PRODUCT_IDS = [${PRO_PERIODS.map((p) => `'${PRO_PLANS[p].productId}'`).join(', ')}];`,
+    );
+  });
+
+  test('yearly plan and lifetime purchase make the user Pro; lifetime has no end and outlasts a subscription', () => {
+    const s = setup();
+    s.post(event('INITIAL_PURCHASE', { product_id: `${PRO_PLANS.year.productId}:yearly`, expiration_at_ms: NOW.getTime() + 365 * DAY }));
+    expect(s.user()).toMatchObject({ plan: 'pro', plan_until: new Date(NOW.getTime() + 365 * DAY).toISOString() });
+    s.post(event('NON_RENEWING_PURCHASE', { product_id: PRO_PLANS.lifetime.productId, expiration_at_ms: null }));
+    expect(s.tables.entitlements).toHaveLength(2);
+    expect(s.user()).toMatchObject({ plan: 'pro', plan_until: '' });
+    s.post(event('EXPIRATION', { product_id: `${PRO_PLANS.year.productId}:yearly`, expiration_at_ms: NOW.getTime() + 365 * DAY }));
+    expect(s.user().plan).toBe('pro');
+    // A refunded lifetime purchase ends Pro.
+    s.post(event('CANCELLATION', { product_id: PRO_PLANS.lifetime.productId, cancel_reason: 'CUSTOMER_SUPPORT', expiration_at_ms: null }));
+    expect(s.user().plan).toBe('free');
   });
 
   test('secret missing -> 503, wrong secret -> 401, nothing written', () => {

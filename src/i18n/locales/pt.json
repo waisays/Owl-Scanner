@@ -508,7 +508,6 @@
   },
   "paywall": {
     "subtitle": "A mesma coruja, sem limites.",
-    "monthly": "Mensal",
     "pricePerMonth": "{{price}} / mês",
     "cancelAnytime": "Cancele quando quiser nas assinaturas da sua loja.",
     "subscribe": "Assinar Owl Pro por {{price}}",
@@ -544,7 +543,24 @@
       "restored": "Sua assinatura do Owl Pro foi restaurada.",
       "nothingToRestore": "Nenhuma compra anterior do Owl Pro foi encontrada para esta conta da loja."
     },
-    "restore": "Restaurar compra"
+    "restore": "Restaurar compra",
+    "plan": {
+      "year": "Anual",
+      "month": "Mensal",
+      "lifetime": "Vitalício"
+    },
+    "pricePerYear": "{{price}} / ano",
+    "priceOnce": "{{price}} uma única vez",
+    "startTrial": "Começar teste grátis",
+    "renews": "Renova por {{price}} até você cancelar.",
+    "onceNote": "Pague uma vez e fique com o Owl Pro. Sem assinatura.",
+    "alreadyPro": "Você já tem o Owl Pro. Obrigado!",
+    "trial_one": "{{count}} dia grátis",
+    "trialThen_one": "{{count}} dia grátis, depois {{price}}.",
+    "trial_many": "{{count}} dias grátis",
+    "trialThen_many": "{{count}} dias grátis, depois {{price}}.",
+    "trial_other": "{{count}} dias grátis",
+    "trialThen_other": "{{count}} dias grátis, depois {{price}}."
   },
   "onboarding": {
     "skip": "Pular",

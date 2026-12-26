@@ -7,7 +7,7 @@ export const stripeProvider: BillingProvider = {
   id: 'stripe',
   unavailable: () => 'notSupported',
   identify: async () => undefined,
-  getOffer: async () => null,
+  getOffers: async () => ({}),
   purchase: async () => ({ kind: 'failed' }),
   restore: async () => ({ kind: 'failed' }),
 };

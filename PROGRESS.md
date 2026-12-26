@@ -107,9 +107,9 @@ assumed to be in the 0..1 range), text/watermark font rendering and positions in
 
 # MASTER PLAN (from the user; replaces all older open items). Work in order.
 
-Fixed decisions: all tools open to everyone; free plan = 20 tasks/day (a task = one
+Fixed decisions: all tools open to everyone; free plan = 6 tasks/day (was 20; a task = one
 processing action that produces a result; browsing/viewing/searching/organising are free);
-Owl Pro = 4.99 EUR/month, unlimited, no ads; price/limit/names ONLY in src/config/plans.ts.
+Owl Pro = 29.99 EUR/year, 4.99 EUR/month or 59.99 EUR lifetime, unlimited, no ads; price/limit/names ONLY in src/config/plans.ts.
 Languages and accounts: REPLACED by MASTER PLAN UPDATE 2 below (11 languages, mandatory
 account, no guest mode). Backend: PocketBase at https://owl.pdfsimpler.com (created by the
 user; EXPO_PUBLIC_API_URL; the app must not crash when it is unreachable).
@@ -212,7 +212,12 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       restore, DEV simulate Pro
 - [x] Server: RevenueCat webhook -> entitlements (backend/pb_hooks/revenuecat.pb.js, secret
       REVENUECAT_WEBHOOK_SECRET from server env; backend/SETUP.md step 4)
-- [ ] OWNER: Play Console product `owl_pro_monthly`, RevenueCat project + Android key in EAS
+- [x] Three plans (yearly first, monthly, lifetime) in the paywall, billing layer and server hook;
+      free trial shown only when the store offers it to this user; Pro users cannot buy twice
+- [ ] OWNER: upload the changed `backend/pb_hooks/owl_lib.js` to the server (limit 6, new plans);
+      if the fallback rules are in use, run `npm run backend:setup` again
+- [ ] OWNER: Play Console subscriptions `owl_pro_monthly` (4.99) and `owl_pro_yearly` (29.99, offer:
+      7-day free trial for new customers), one-time product `owl_pro_lifetime` (59.99), RevenueCat project + Android key in EAS
       env (EXPO_PUBLIC_REVENUECAT_ANDROID_KEY), webhook secret on the server
 - [x] Ads switch (free plan only, never in the scan flow): src/config/ads.ts rules, consent
       first (UMP), banner on Home / Library / Toolbox, Settings "Ad privacy choices"
@@ -279,6 +284,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Earnings: PRO_PLANS in plans.ts (year / month / lifetime), paywall plan picker with trial and renewal
+  text, billing getOffers()/purchase(period), webhook accepts all three products (lifetime = no end
+  date, outlasts a subscription), free limit 20 -> 6 tasks/day, terms updated, 11 languages, tests.
+- Test APK without a PC: .github/workflows/android-apk.yml (GitHub Actions, debug-signed, arm64).
+- Web preview works again: src/native/ads.web.ts keeps the ads package out of the web bundle.
 - Shrink size > size limit ("under 200 KB" for visa / job forms): presets + own size in KB; binary
   search over 15 quality steps keeps the sharpest version that fits, says so when impossible (costs
   no task). 1 KB = 1000 bytes so both website conventions pass. Imported PDFs: only re-saved so far.

@@ -88,11 +88,11 @@ describe('rules', () => {
 
 describe('usage store', () => {
   it('counts a task and reports it to the server', async () => {
-    consumeReplies = [[200, { allowed: true, count: 7, remaining: 13, pro: false }]];
+    consumeReplies = [[200, { allowed: true, count: 4, remaining: 13, pro: false }]];
     await useUsageStore.getState().record();
     expect(consumeCalls).toBe(1);
-    expect(useUsageStore.getState()).toMatchObject({ used: 7, unsent: 0 });
-    expect(useUsageStore.getState().remaining()).toBe(FREE_DAILY_TASKS - 7);
+    expect(useUsageStore.getState()).toMatchObject({ used: 4, unsent: 0 });
+    expect(useUsageStore.getState().remaining()).toBe(FREE_DAILY_TASKS - 4);
   });
 
   it('keeps offline tasks and reports them later, one request each', async () => {

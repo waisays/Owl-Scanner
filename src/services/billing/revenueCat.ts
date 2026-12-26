@@ -1,13 +1,14 @@
-// revenueCat.ts - Google Play (and App Store) subscriptions through RevenueCat's free tier
+// revenueCat.ts - Google Play (and App Store) purchases (monthly, yearly, lifetime) through RevenueCat's free tier
 // (react-native-purchases). The PocketBase user id is the RevenueCat app user id, so the
 // RevenueCat webhook can write the user's `entitlements` row on the server.
 // Missing native module (Expo Go, web) or missing key: unavailable() says which.
 import { Platform } from 'react-native';
-import { PRO_PRODUCT_ID } from '../../config/plans';
-import { getPurchases } from '../../native/iap';
+import type { PurchasesStoreProduct } from 'react-native-purchases';
+import { PRO_PERIODS, PRO_PLANS, type ProPeriod } from '../../config/plans';
+import { getPurchases, type PurchasesModule } from '../../native/iap';
 import { logError } from '../../utils/errors';
 import { appConfig } from '../config';
-import type { BillingProvider, PurchaseOutcome } from './types';
+import type { BillingOffers, BillingProvider, PurchaseOutcome } from './types';
 
 const apiKey = (): string | undefined =>
   Platform.OS === 'ios' ? appConfig.revenueCatIosKey : appConfig.revenueCatAndroidKey;
@@ -35,6 +36,36 @@ export function readError(e: unknown): PurchaseOutcome {
   return { kind: 'failed', message: err.message };
 }
 
+const DAYS = { DAY: 1, WEEK: 7, MONTH: 30, YEAR: 365 } as const;
+
+/** Free trial of the option Google would sell to this user (already used trials are gone). */
+export function trialDays(product: Pick<PurchasesStoreProduct, 'defaultOption'>): number | null {
+  const period = product.defaultOption?.freePhase?.billingPeriod;
+  const days = period && period.unit in DAYS ? DAYS[period.unit as keyof typeof DAYS] * period.value : 0;
+  return days > 0 ? days : null;
+}
+
+/** Loads the given plans; Google ids can carry the base plan ("owl_pro_yearly:yearly"). */
+async function loadProducts(
+  mod: PurchasesModule,
+  periods: readonly ProPeriod[],
+): Promise<Partial<Record<ProPeriod, PurchasesStoreProduct>>> {
+  const ids = (once: boolean) => periods.filter((p) => (p === 'lifetime') === once).map((p) => PRO_PLANS[p].productId);
+  const load = (list: string[], category: PurchasesModule['PRODUCT_CATEGORY'][keyof PurchasesModule['PRODUCT_CATEGORY']]) =>
+    list.length > 0 ? mod.default.getProducts(list, category) : Promise.resolve([]);
+  const products = [
+    ...(await load(ids(false), mod.PRODUCT_CATEGORY.SUBSCRIPTION)),
+    ...(await load(ids(true), mod.PRODUCT_CATEGORY.NON_SUBSCRIPTION)),
+  ];
+  const found: Partial<Record<ProPeriod, PurchasesStoreProduct>> = {};
+  for (const period of periods) {
+    const id = PRO_PLANS[period].productId;
+    const product = products.find((p) => p.identifier === id || p.identifier.startsWith(`${id}:`));
+    if (product) found[period] = product;
+  }
+  return found;
+}
+
 export const revenueCatProvider: BillingProvider = {
   id: 'revenuecat',
 
@@ -52,26 +83,36 @@ export const revenueCatProvider: BillingProvider = {
     }
   },
 
-  getOffer: async () => {
+  getOffers: async () => {
     const mod = getPurchases();
-    if (!mod || configuredFor === null) return null;
+    if (!mod || configuredFor === null) return {};
     try {
-      const products = await mod.default.getProducts([PRO_PRODUCT_ID], mod.PRODUCT_CATEGORY.SUBSCRIPTION);
-      const product = products[0];
-      return product ? { productId: product.identifier, priceString: product.priceString } : null;
+      const products = await loadProducts(mod, PRO_PERIODS);
+      const offers: BillingOffers = {};
+      for (const period of PRO_PERIODS) {
+        const product = products[period];
+        if (product) {
+          offers[period] = {
+            productId: product.identifier,
+            priceString: product.priceString,
+            trialDays: period === 'lifetime' ? null : trialDays(product),
+          };
+        }
+      }
+      return offers;
     } catch (e) {
-      logError('billing.offer', e);
-      return null;
+      logError('billing.offers', e);
+      return {};
     }
   },
 
-  purchase: async () => {
+  purchase: async (period) => {
     const mod = getPurchases();
     if (!mod || configuredFor === null) return { kind: 'failed' };
     try {
-      const products = await mod.default.getProducts([PRO_PRODUCT_ID], mod.PRODUCT_CATEGORY.SUBSCRIPTION);
-      if (!products[0]) return { kind: 'failed' };
-      await mod.default.purchaseStoreProduct(products[0]);
+      const product = (await loadProducts(mod, [period]))[period];
+      if (!product) return { kind: 'failed' };
+      await mod.default.purchaseStoreProduct(product);
       return { kind: 'purchased' };
     } catch (e) {
       const outcome = readError(e);

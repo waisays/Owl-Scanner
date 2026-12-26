@@ -490,7 +490,6 @@
   },
   "paywall": {
     "subtitle": "Burung hantu yang sama, tanpa batas.",
-    "monthly": "Bulanan",
     "pricePerMonth": "{{price}} / bulan",
     "cancelAnytime": "Batalkan kapan saja di langganan toko aplikasimu.",
     "subscribe": "Dapatkan Owl Pro seharga {{price}}",
@@ -526,7 +525,20 @@
       "restored": "Langganan Owl Pro kamu telah dipulihkan.",
       "nothingToRestore": "Tidak ada pembelian Owl Pro sebelumnya untuk akun toko ini."
     },
-    "restore": "Pulihkan pembelian"
+    "restore": "Pulihkan pembelian",
+    "plan": {
+      "year": "Tahunan",
+      "month": "Bulanan",
+      "lifetime": "Selamanya"
+    },
+    "pricePerYear": "{{price}} / tahun",
+    "priceOnce": "{{price}} sekali bayar",
+    "startTrial": "Mulai uji coba gratis",
+    "renews": "Diperpanjang seharga {{price}} sampai kamu batalkan.",
+    "onceNote": "Bayar sekali, Owl Pro jadi milikmu. Tanpa langganan.",
+    "alreadyPro": "Kamu sudah punya Owl Pro. Terima kasih!",
+    "trial_other": "Gratis {{count}} hari",
+    "trialThen_other": "Gratis {{count}} hari, lalu {{price}}."
   },
   "onboarding": {
     "skip": "Lewati",

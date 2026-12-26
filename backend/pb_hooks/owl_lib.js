@@ -7,27 +7,31 @@
 // FREE_DAILY_TASKS must equal src/config/plans.ts and backend/fallback_rules.json; the
 // jest test __tests__/backendLimit.test.ts checks all three.
 
-const FREE_DAILY_TASKS = 20;
-// Must equal PRO_PRODUCT_ID in src/config/plans.ts (checked by __tests__/revenuecatHook.test.ts).
+const FREE_DAILY_TASKS = 6;
+// Must equal the product ids of PRO_PLANS in src/config/plans.ts (checked by __tests__/revenuecatHook.test.ts).
 // Google Play product ids from RevenueCat can carry the base plan ("owl_pro_monthly:monthly").
-const PRO_PRODUCT_ID = 'owl_pro_monthly';
+const PRO_PRODUCT_IDS = ['owl_pro_yearly', 'owl_pro_monthly', 'owl_pro_lifetime'];
 
 /** Today's date (UTC) as YYYY-MM-DD, the key of usage_daily rows. */
 function today() {
   return new Date().toISOString().slice(0, 10);
 }
 
-/** The newest valid Pro entitlement of a user, or null. "grace" still counts as Pro. */
+/**
+ * The valid Pro entitlement that lasts longest, or null. "grace" still counts as Pro; an
+ * empty end date (lifetime) beats every date.
+ */
 function activeEntitlement(app, userId) {
   try {
     const rows = app.findRecordsByFilter(
       'entitlements',
       "user = {:user} && (status = 'active' || status = 'grace') && (expires = '' || expires > @now)",
       '-expires',
-      1,
+      20,
       0,
       { user: userId },
     );
+    for (let i = 0; i < rows.length; i++) if (!rows[i].getString('expires')) return rows[i];
     return rows.length > 0 ? rows[0] : null;
   } catch (_) {
     return null;
@@ -107,15 +111,15 @@ function entitlementFromEvent(event, acceptSandbox) {
   const type = String(event.type || '');
   if (type === 'TEST') return { ignore: 'test' };
   if (event.environment === 'SANDBOX' && !acceptSandbox) return { ignore: 'sandbox' };
-  const product = String(event.product_id || '');
-  if (product !== PRO_PRODUCT_ID && product.indexOf(PRO_PRODUCT_ID + ':') !== 0) return { ignore: 'other_product' };
+  const product = String(event.product_id || '').split(':')[0];
+  if (PRO_PRODUCT_IDS.indexOf(product) < 0) return { ignore: 'other_product' };
   const source = STORES[String(event.store || '')];
   if (!source) return { ignore: 'other_store' };
   const userId = String(event.app_user_id || '');
   // Anonymous RevenueCat ids are never our accounts (the app always logs in with the user id).
   if (!userId || userId.indexOf('$RCAnonymousID') === 0) return { ignore: 'anonymous' };
   const expires = isoFromMs(event.expiration_at_ms);
-  const base = { user: userId, product: PRO_PRODUCT_ID, source: source, eventId: String(event.id || '') };
+  const base = { user: userId, product: product, source: source, eventId: String(event.id || '') };
   if (ACTIVE_EVENTS.indexOf(type) >= 0) return Object.assign(base, { status: 'active', expires: expires });
   if (type === 'CANCELLATION') {
     if (event.cancel_reason === 'CUSTOMER_SUPPORT') return Object.assign(base, { status: 'canceled', expires: expires });
@@ -151,7 +155,7 @@ function shouldApply(stored, change) {
 
 module.exports = {
   FREE_DAILY_TASKS,
-  PRO_PRODUCT_ID,
+  PRO_PRODUCT_IDS,
   today,
   activeEntitlement,
   usageRow,

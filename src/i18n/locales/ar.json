@@ -535,7 +535,6 @@
   },
   "paywall": {
     "subtitle": "البومة نفسها، بلا حدود.",
-    "monthly": "شهري",
     "pricePerMonth": "{{price}} / شهر",
     "cancelAnytime": "يمكنك الإلغاء في أي وقت من اشتراكات متجرك.",
     "subscribe": "احصل على Owl Pro مقابل {{price}}",
@@ -571,7 +570,30 @@
       "restored": "تمت استعادة اشتراكك في Owl Pro.",
       "nothingToRestore": "لم يُعثر على شراء سابق لـ Owl Pro لحساب المتجر هذا."
     },
-    "restore": "استعادة الشراء"
+    "restore": "استعادة الشراء",
+    "plan": {
+      "year": "سنوي",
+      "month": "شهري",
+      "lifetime": "مدى الحياة"
+    },
+    "pricePerYear": "{{price}} / سنة",
+    "priceOnce": "{{price}} مرة واحدة",
+    "startTrial": "ابدأ التجربة المجانية",
+    "renews": "يتجدد بسعر {{price}} حتى تلغيه.",
+    "onceNote": "ادفع مرة واحدة واحتفظ بـ Owl Pro. بلا اشتراك.",
+    "alreadyPro": "لديك Owl Pro بالفعل. شكرًا لك!",
+    "trial_zero": "{{count}} يوم مجانًا",
+    "trialThen_zero": "{{count}} يوم مجانًا، ثم {{price}}.",
+    "trial_one": "يوم واحد مجانًا",
+    "trialThen_one": "يوم واحد مجانًا، ثم {{price}}.",
+    "trial_two": "يومان مجانًا",
+    "trialThen_two": "يومان مجانًا، ثم {{price}}.",
+    "trial_few": "{{count}} أيام مجانًا",
+    "trialThen_few": "{{count}} أيام مجانًا، ثم {{price}}.",
+    "trial_many": "{{count}} يومًا مجانًا",
+    "trialThen_many": "{{count}} يومًا مجانًا، ثم {{price}}.",
+    "trial_other": "{{count}} يوم مجانًا",
+    "trialThen_other": "{{count}} يوم مجانًا، ثم {{price}}."
   },
   "onboarding": {
     "skip": "تخطٍّ",

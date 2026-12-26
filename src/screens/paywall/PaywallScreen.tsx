@@ -1,5 +1,5 @@
 // PaywallScreen.tsx - Presents Owl Pro: what changes compared with the free plan, the
-// monthly price (from src/config/plans.ts) and the subscribe button. Every tool stays open
+// plans (yearly, monthly, lifetime; src/config/plans.ts) and the buy button. Every tool stays open
 // on the free plan; Pro only removes the daily task limit and the ads.
 // Buying runs through src/services/billing (Google Play via RevenueCat). When the build
 // cannot sell (Expo Go, no store key, web) the button says why instead of pretending.
@@ -18,9 +18,11 @@ import { Icon, type IconName } from '../../components/Icon';
 import { OwlLogo } from '../../components/OwlLogo';
 import { Screen } from '../../components/Screen';
 import { BRAND, COMPANY, LEGAL_URLS } from '../../config/brand';
-import { FREE_DAILY_TASKS, formatProPrice, PRO_PLAN_NAME } from '../../config/plans';
+import { FREE_DAILY_TASKS, formatProPrice, PRO_PERIODS, PRO_PLAN_NAME, type ProPeriod } from '../../config/plans';
 import type { RootStackScreenProps } from '../../navigation/types';
-import { billing, type BillingOffer } from '../../services/billing';
+import { PressableScale } from '../../components/PressableScale';
+import { useIsPro } from '../../hooks/useIsPro';
+import { billing, type BillingOffers } from '../../services/billing';
 import { successFeedback } from '../../services/haptics';
 import { openWebPage } from '../../services/links';
 import { useAuthStore } from '../../store/authStore';
@@ -41,10 +43,24 @@ const BENEFITS: Benefit[] = [
 export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywall'>) {
   const styles = useStyles();
   const { t, i18n } = useTranslation();
-  const [offer, setOffer] = useState<BillingOffer | null>(null);
+  const [offers, setOffers] = useState<BillingOffers>({});
+  const [period, setPeriod] = useState<ProPeriod>('year');
+  const isPro = useIsPro();
   const [buying, setBuying] = useState(false);
   // The store's own price (local currency) once known; plans.ts price until then.
-  const price = offer?.priceString ?? formatProPrice(i18n.language);
+  const priceOf = (p: ProPeriod) => offers[p]?.priceString ?? formatProPrice(i18n.language, p);
+  // Once the store answered, only plans it really sells are shown.
+  const sold = PRO_PERIODS.filter((p) => offers[p]);
+  const periods = sold.length > 0 ? sold : PRO_PERIODS;
+  const chosen = periods.includes(period) ? period : periods[0];
+  const price = priceOf(chosen);
+  const trial = offers[chosen]?.trialDays ?? null;
+  const priceLine = (p: ProPeriod) =>
+    p === 'month'
+      ? t('paywall.pricePerMonth', { price: priceOf(p) })
+      : p === 'year'
+        ? t('paywall.pricePerYear', { price: priceOf(p) })
+        : t('paywall.priceOnce', { price: priceOf(p) });
   const userId = useAuthStore((s) => s.session?.user.id ?? null);
 
   useEffect(() => {
@@ -52,8 +68,8 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
     let active = true;
     void (async () => {
       await billing.identify(userId);
-      const next = await billing.getOffer();
-      if (active) setOffer(next);
+      const next = await billing.getOffers();
+      if (active) setOffers(next);
     })();
     return () => {
       active = false;
@@ -72,7 +88,7 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
     setBuying(true);
     try {
       await billing.identify(userId);
-      const outcome = await billing.purchase();
+      const outcome = await billing.purchase(chosen);
       if (outcome.kind === 'cancelled') return;
       if (outcome.kind === 'pending') {
         showToast(t('paywall.billing.pending'), 'info');
@@ -161,24 +177,60 @@ export function PaywallScreen({ navigation, route }: RootStackScreenProps<'Paywa
         </Card>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(160).duration(350)}>
+      {isPro ? (
+        // Never sell twice: a second purchase would not end a running subscription.
         <Card glow style={styles.priceCard}>
-          <AppText variant="label" color="accent">
-            {t('paywall.monthly').toUpperCase()}
-          </AppText>
-          <AppText variant="title">{t('paywall.pricePerMonth', { price })}</AppText>
-          <AppText variant="caption" color="textMuted" align="center">
-            {t('paywall.cancelAnytime')}
+          <AppText variant="bodyStrong" align="center">
+            {t('paywall.alreadyPro')}
           </AppText>
         </Card>
-      </Animated.View>
-
-      <Button
-        title={t('paywall.subscribe', { price })}
-        icon="star"
-        loading={buying}
-        onPress={() => void subscribe()}
-      />
+      ) : (
+        <>
+          <Animated.View entering={FadeInDown.delay(160).duration(350)} style={styles.plans} accessibilityRole="radiogroup">
+            {periods.map((p) => {
+              const active = p === chosen;
+              const days = offers[p]?.trialDays ?? null;
+              return (
+                <PressableScale
+                  key={p}
+                  onPress={() => setPeriod(p)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: active }}
+                  accessibilityLabel={`${t(`paywall.plan.${p}`)}, ${priceLine(p)}`}
+                  style={[styles.plan, active ? styles.planActive : null]}
+                >
+                  <View style={styles.flex}>
+                    <AppText variant="bodyStrong">{t(`paywall.plan.${p}`)}</AppText>
+                    <AppText variant="caption" color="textMuted">
+                      {priceLine(p)}
+                    </AppText>
+                    {days ? (
+                      <AppText variant="caption" color="secondary">
+                        {t('paywall.trial', { count: days })}
+                      </AppText>
+                    ) : null}
+                  </View>
+                  {active ? <Icon name="check" size={22} color={colors.accent} /> : null}
+                </PressableScale>
+              );
+            })}
+          </Animated.View>
+          <Button
+            title={trial ? t('paywall.startTrial') : t('paywall.subscribe', { price })}
+            icon="star"
+            loading={buying}
+            onPress={() => void subscribe()}
+          />
+          {/* What is charged and when, right at the button (store rule and fair play). */}
+          <AppText variant="caption" color="textMuted" align="center">
+            {chosen === 'lifetime'
+              ? t('paywall.onceNote')
+              : trial
+                ? `${t('paywall.trialThen', { count: trial, price: priceLine(chosen) })} ${t('paywall.cancelAnytime')}`
+                : `${t('paywall.renews', { price: priceLine(chosen) })} ${t('paywall.cancelAnytime')}`}
+          </AppText>
+        </>
+      )}
       <Button title={t('paywall.restore')} variant="ghost" onPress={() => void restore()} />
       <Button title={t('paywall.stayFree')} variant="ghost" onPress={() => navigation.goBack()} />
       <AppText variant="caption" color="textFaint" align="center">
@@ -229,6 +281,18 @@ const useStyles = makeStyles(() => ({
   },
   flex: { flex: 1 },
   limitCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  plans: { gap: spacing.sm },
+  plan: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.lg,
+    borderRadius: radii.card,
+    borderWidth: 2,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  planActive: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   priceCard: { alignItems: 'center', gap: spacing.xs },
   legal: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.sm },
 }));

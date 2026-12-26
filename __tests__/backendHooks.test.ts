@@ -4,7 +4,7 @@
 // backendHooks.test.ts - Runs the real PocketBase hook files (backend/pb_hooks/usage.pb.js
 // and owl_lib.js) inside a Node `vm` sandbox that imitates the parts of PocketBase's JSVM
 // they use ($app, Record, routerAdd, record events, require). Checks the server side of the
-// plan: the daily task counter (20 free tasks, then 429 "daily_limit"), unlimited Pro from
+// plan: the daily task counter (the free tasks, then 429 "daily_limit"), unlimited Pro from
 // entitlements (also in "grace"; never when expired or cancelled), and the users.plan mirror.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

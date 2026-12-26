@@ -3,7 +3,7 @@
 // (price and daily limit) that are defined in src/config/plans.ts.
 import { readFileSync } from 'fs';
 import { join } from 'path';
-import { FREE_DAILY_TASKS, PRO_PRICE } from '../src/config/plans';
+import { FREE_DAILY_TASKS, PRO_CURRENCY, PRO_PERIODS, PRO_PLANS } from '../src/config/plans';
 
 const PAGES = ['privacy.html', 'terms.html', 'delete-account.html'] as const;
 const read = (name: string) => readFileSync(join(__dirname, '..', 'docs', 'web', name), 'utf8');
@@ -27,11 +27,13 @@ describe.each(PAGES)('%s', (page) => {
 });
 
 describe('terms.html', () => {
-  it('repeats the price and daily limit of src/config/plans.ts', () => {
+  it('repeats every price and daily limit of src/config/plans.ts', () => {
     const html = read('terms.html');
-    const [whole, cents] = PRO_PRICE.amount.toFixed(2).split('.');
-    expect(html).toContain(`${whole}.${cents} ${PRO_PRICE.currency}`); // English
-    expect(html).toContain(`${whole},${cents} ${PRO_PRICE.currency}`); // German
+    for (const period of PRO_PERIODS) {
+      const [whole, cents] = PRO_PLANS[period].amount.toFixed(2).split('.');
+      expect(html).toContain(`${whole}.${cents} ${PRO_CURRENCY}`); // English
+      expect(html).toContain(`${whole},${cents} ${PRO_CURRENCY}`); // German
+    }
     expect(html).toContain(`up to ${FREE_DAILY_TASKS} processing tasks`);
     expect(html).toContain(`bis zu ${FREE_DAILY_TASKS} Verarbeitungsaufgaben`);
   });

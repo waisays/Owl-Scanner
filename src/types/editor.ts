@@ -12,11 +12,11 @@ export type WorkingImage = { uri: string; width: number; height: number };
 
 export type InkColor = 'inkDark' | 'inkBlue' | 'inkRed';
 
-/** A freehand line. Eraser strokes paint with paper white. */
+/** A freehand line. Eraser strokes paint with paper white; fill strokes mark what smart erase removes. */
 export type Stroke = {
   id: string;
-  tool: 'pen' | 'eraser';
-  color: InkColor | 'inkPaper';
+  tool: 'pen' | 'eraser' | 'fill';
+  color: InkColor | 'inkPaper' | 'accent';
   width: number;
   points: Point[];
 };

@@ -18,6 +18,7 @@ export type ErrorKey =
   | 'errors.pdfExport'
   | 'errors.pdfLocked'
   | 'errors.pdfRender'
+  | 'errors.eraseTooLarge'
   | 'errors.officeExport'
   | 'errors.officeNeedsScan'
   | 'errors.codeRead'

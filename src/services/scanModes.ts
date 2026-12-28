@@ -11,8 +11,7 @@ import type { DraftPage, ScanMode } from '../types/models';
 import type { Quad } from '../types/editor';
 import { logError } from '../utils/errors';
 import { originalOf, prepareDraftPages, takeIntoDraft } from './autoCrop';
-import type { EvenLook } from './evenLight';
-import { drawOnSheet, evenLightImage, readSmallRgba, straightenImage } from './imageEditor';
+import { drawOnSheet, filterImage, readSmallRgba, straightenImage } from './imageEditor';
 import { discardDraftFiles } from './storage';
 import { createId } from '../utils/ids';
 
@@ -117,14 +116,15 @@ async function toBookPages(page: DraftPage, rtl: boolean): Promise<DraftPage[]> 
 const ONE_PHOTO: readonly ScanMode[] = ['passport', 'receipt', 'whiteboard', 'businessCard'];
 export const canRetake = (page: DraftPage): boolean => !page.mode || ONE_PHOTO.includes(page.mode);
 
-const isLook = (mode: ScanMode | undefined): mode is EvenLook => mode === 'receipt' || mode === 'whiteboard';
+type ModeLook = 'receipt' | 'whiteboard';
+const isLook = (mode: ScanMode | undefined): mode is ModeLook => mode === 'receipt' || mode === 'whiteboard';
 
 /**
  * Gives a page its receipt / whiteboard look. The untouched photo stays as the page's
  * original, so corners can still be changed and the page editor can start over from it.
  */
-async function toLook(page: DraftPage, look: EvenLook): Promise<DraftPage> {
-  const result = await evenLightImage(page, look);
+async function toLook(page: DraftPage, look: ModeLook): Promise<DraftPage> {
+  const result = await filterImage(page, look);
   const original = originalOf(page);
   const next: DraftPage = {
     ...page,

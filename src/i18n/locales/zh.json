@@ -160,7 +160,7 @@
       },
       "editPages": {
         "title": "编辑页面",
-        "desc": "裁剪、拉直、样式和标注"
+        "desc": "裁剪、拉直、改善、擦除和标注"
       },
       "merge": {
         "title": "合并 PDF",
@@ -342,7 +342,8 @@
       "rateLimit": "尝试次数过多，请稍后再试。",
       "server": "服务器暂时出现问题，请稍后再试。"
     },
-    "pdfRender": "此手机无法绘制该 PDF，因此未做任何更改。"
+    "pdfRender": "此手机无法绘制该 PDF，因此未做任何更改。",
+    "eraseTooLarge": "标记的范围太大。请在该处周围留出一些纸面，然后重试。"
   },
   "review": {
     "title": "检查页面",
@@ -425,13 +426,13 @@
     "filterBlackWhite": "墨迹",
     "filterVivid": "鲜艳",
     "pen": "画笔",
-    "eraser": "橡皮擦",
+    "eraser": "涂白",
     "text": "文字",
     "watermark": "水印",
     "colorDark": "深色墨水",
     "colorBlue": "蓝色墨水",
     "colorRed": "红色墨水",
-    "markupHint": "用手指绘画或签名。橡皮擦会涂成纸张白色。",
+    "markupHint": "用手指绘画或签名。涂白会用纯白色覆盖。",
     "textHint": "点按页面上文字开始的位置。",
     "addText": "添加文字",
     "textLabel": "文字",
@@ -448,7 +449,21 @@
     "working": "正在应用…",
     "discardTitle": "放弃编辑？",
     "discardBody": "此页面的更改尚未保存。",
-    "discard": "放弃"
+    "discard": "放弃",
+    "toolErase": "擦除",
+    "smartErase": "擦除污渍",
+    "erase": "擦除",
+    "eraseHint": "用画笔涂过污渍、手写内容或手指。该处会用周围纸张的颜色填充；下面的线条或文字不会恢复。原始照片会保留，因此隐私内容请使用“涂黑”。",
+    "filterAuto": "改善",
+    "filterEvenLight": "均匀光线",
+    "lookAll": "应用到所有页面",
+    "lookAllTitle": "将此样式应用到所有页面？",
+    "lookAllBody": "此文档的每一页都会更改，已识别的文字会被移除。已使用此样式的页面保持不变。在页面编辑器中点“重新开始”可恢复某页的原始照片，但不保留其编辑。",
+    "lookDone": "所有页面已更新",
+    "lookFailed": "未能更改的页数：{{number}}",
+    "improveAll": "改善所有页面",
+    "improveAbout": "去除阴影、增强对比、稍微锐化",
+    "improveMenu": "或打开文档，点按“{{menu}}”，再点按“{{item}}”。"
   },
   "ocr": {
     "title": "页面文字",

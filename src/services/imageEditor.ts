@@ -2,10 +2,12 @@
 // in the editor temp folder (so every step can be undone):
 //   - rotateImage / resizeImage: expo-image-manipulator
 //   - straightenImage: perspective crop with Skia (corner quad -> flat rectangle)
-//   - filterImage / filterPreview: Skia colour matrix (full size, or a small data-URI preview)
+//   - filterImage / filterPreview: a page look (full size, or a small data-URI preview): colour
+//     matrix, and for some looks even light and sharpening (evenLight.ts)
+//   - applyLookToPages: the same look for several stored pages
+//   - eraseMarks: fills brushed areas from the paper around them (smartErase.ts)
 //   - drawMarkup: pen and eraser strokes, text and a repeated diagonal watermark with Skia
 //   - drawOnSheet: several images at given places on one white sheet (ID card mode)
-//   - evenLightImage: removes shadows and adds the receipt or whiteboard look (evenLight.ts)
 //   - coverImage: paints solid boxes into the pixels (Redact tool)
 //   - savePageEdit: copies the final image into the document folder and updates the page
 //   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
@@ -15,6 +17,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import {
   AlphaType,
   BlendMode,
+  BlurStyle,
   ColorType,
   FilterMode,
   ImageFormat,
@@ -24,23 +27,29 @@ import {
   Skia,
   StrokeCap,
   StrokeJoin,
+  TileMode,
   type SkCanvas,
   type SkImage,
+  type SkPaint,
 } from '@shopify/react-native-skia';
 import * as pagesRepo from '../db/pages';
 import { colors } from '../theme';
-import type { Markup, Quad, WorkingImage } from '../types/editor';
+import type { Markup, Quad, Stroke, WorkingImage } from '../types/editor';
 import type { Page, PageFilter } from '../types/models';
-import { AppError } from '../utils/errors';
+import { AppError, logError } from '../utils/errors';
 import { createId } from '../utils/ids';
 import { deleteFileQuietly, documentDir, editDir, ensureDir, toFileUri } from '../utils/paths';
+import { pause } from '../utils/pause';
 import { refreshThumbnail } from './storage';
-import { EVEN_MATRICES, paperMap, type EvenLook } from './evenLight';
+import { autoPlan, EVEN_MATRICES, paperMap, type LookPlan } from './evenLight';
 import { FILTER_MATRICES, fullQuad, homography, isValidQuad, quadOutputSize } from './imageFilters';
+import { ERASE_EDGE, fillBrushed } from './smartErase';
 
 const JPEG_QUALITY = 90; // Skia quality, 0-100
 const MANIPULATOR_QUALITY = 0.9; // expo-image-manipulator quality, 0-1
 const PREVIEW_EDGE = 900;
+/** Long edge of the copy that looks are measured on. */
+const MEASURE_EDGE = 480;
 
 /** Wraps an editing step so callers always get an AppError('errors.editor'). */
 async function step<T>(task: () => Promise<T>): Promise<T> {
@@ -96,10 +105,51 @@ export const measureImage = (uri: string): Promise<WorkingImage> =>
     return { uri, width: ref.width, height: ref.height };
   });
 
-/**
- * Decodes an image and returns a downscaled RGBA copy (long edge <= maxEdge) for page
- * edge detection. Skia draws the scaled copy on a CPU surface and reads its pixels back.
- */
+/** A downscaled RGBA copy (long edge <= maxEdge), drawn on a CPU surface and read back. */
+function smallRgba(image: SkImage, maxEdge: number): { data: Uint8Array; width: number; height: number } {
+  const scale = Math.min(1, maxEdge / Math.max(image.width(), image.height()));
+  const width = Math.max(1, Math.round(image.width() * scale));
+  const height = Math.max(1, Math.round(image.height() * scale));
+  const surface = Skia.Surface.Make(width, height);
+  if (!surface) throw new AppError('errors.editor');
+  try {
+    surface.getCanvas().drawImageRectOptions(
+      image,
+      Skia.XYWHRect(0, 0, image.width(), image.height()),
+      Skia.XYWHRect(0, 0, width, height),
+      FilterMode.Linear,
+      MipmapMode.Linear,
+      Skia.Paint(),
+    );
+    surface.flush();
+    const snapshot = surface.makeImageSnapshot();
+    const pixels = snapshot.readPixels(0, 0, {
+      width,
+      height,
+      colorType: ColorType.RGBA_8888,
+      alphaType: AlphaType.Unpremul,
+    });
+    snapshot.dispose();
+    // RGBA_8888 always comes back as bytes; a float array would mean an unexpected format.
+    if (!(pixels instanceof Uint8Array)) throw new AppError('errors.editor');
+    return { data: pixels, width, height };
+  } finally {
+    surface.dispose();
+  }
+}
+
+/** A Skia image from RGBA bytes. */
+function imageFromRgba(data: Uint8Array, width: number, height: number): SkImage {
+  const image = Skia.Image.MakeImage(
+    { width, height, colorType: ColorType.RGBA_8888, alphaType: AlphaType.Opaque },
+    Skia.Data.fromBytes(data),
+    width * 4,
+  );
+  if (!image) throw new AppError('errors.editor');
+  return image;
+}
+
+/** Small RGBA copy of an image file, with the size of the file's picture. */
 export const readSmallRgba = (
   uri: string,
   maxEdge: number,
@@ -107,38 +157,7 @@ export const readSmallRgba = (
   step(async () => {
     const image = await loadSkImage(uri);
     try {
-      const sourceWidth = image.width();
-      const sourceHeight = image.height();
-      const scale = Math.min(1, maxEdge / Math.max(sourceWidth, sourceHeight));
-      const width = Math.max(1, Math.round(sourceWidth * scale));
-      const height = Math.max(1, Math.round(sourceHeight * scale));
-      const surface = Skia.Surface.Make(width, height);
-      if (!surface) throw new AppError('errors.editor');
-      try {
-        const canvas = surface.getCanvas();
-        canvas.drawImageRectOptions(
-          image,
-          Skia.XYWHRect(0, 0, sourceWidth, sourceHeight),
-          Skia.XYWHRect(0, 0, width, height),
-          FilterMode.Linear,
-          MipmapMode.Linear,
-          Skia.Paint(),
-        );
-        surface.flush();
-        const snapshot = surface.makeImageSnapshot();
-        const pixels = snapshot.readPixels(0, 0, {
-          width,
-          height,
-          colorType: ColorType.RGBA_8888,
-          alphaType: AlphaType.Unpremul,
-        });
-        snapshot.dispose();
-        // RGBA_8888 always comes back as bytes; a float array would mean an unexpected format.
-        if (!(pixels instanceof Uint8Array)) throw new AppError('errors.editor');
-        return { data: pixels, width, height, sourceWidth, sourceHeight };
-      } finally {
-        surface.dispose();
-      }
+      return { ...smallRgba(image, maxEdge), sourceWidth: image.width(), sourceHeight: image.height() };
     } finally {
       image.dispose();
     }
@@ -236,57 +255,73 @@ export const coverImage = (src: WorkingImage, boxes: { x: number; y: number; wid
     }
   });
 
-/**
- * Evens out the light and applies the receipt or whiteboard look. The background map is
- * drawn inverted with "colour dodge", which is a division: photo / (1 - (1 - background)).
- */
-export const evenLightImage = (src: WorkingImage, look: EvenLook): Promise<WorkingImage> =>
-  step(async () => {
-    const small = await readSmallRgba(src.uri, 480);
-    const map = paperMap(small.data, small.width, small.height);
-    const inverted = map.data.map((value, i) => (i % 4 === 3 ? 255 : 255 - value));
-    const image = await loadSkImage(src.uri);
-    const light = Skia.Image.MakeImage(
-      { width: map.width, height: map.height, colorType: ColorType.RGBA_8888, alphaType: AlphaType.Opaque },
-      Skia.Data.fromBytes(inverted),
-      map.width * 4,
-    );
-    try {
-      if (!light) throw new AppError('errors.editor');
-      const width = image.width();
-      const height = image.height();
-      const bytes = renderJpeg(width, height, (canvas) => {
-        // Both drawings go into one layer; its colour matrix runs on the finished division.
-        const layer = Skia.Paint();
-        layer.setColorFilter(Skia.ColorFilter.MakeMatrix(EVEN_MATRICES[look]));
-        canvas.saveLayer(layer);
-        canvas.drawImage(image, 0, 0);
-        const divide = Skia.Paint();
-        divide.setBlendMode(BlendMode.ColorDodge);
-        canvas.drawImageRectOptions(
-          light,
-          Skia.XYWHRect(0, 0, map.width, map.height),
-          Skia.XYWHRect(0, 0, width, height),
-          FilterMode.Linear,
-          MipmapMode.None,
-          divide,
-        );
-        canvas.restore();
-      });
-      return { uri: writeEditFile(bytes), width, height };
-    } finally {
-      image.dispose();
-      light?.dispose();
+/** Measures the page when the look needs it. */
+function planLook(image: SkImage, filter: PageFilter): LookPlan {
+  switch (filter) {
+    case 'auto': {
+      const small = smallRgba(image, MEASURE_EDGE);
+      return autoPlan(small.data, small.width, small.height);
     }
+    case 'evenLight':
+    case 'receipt':
+    case 'whiteboard': {
+      const small = smallRgba(image, MEASURE_EDGE);
+      return { light: paperMap(small.data, small.width, small.height), sharpen: 0, matrix: EVEN_MATRICES[filter] };
+    }
+    default:
+      return { light: null, sharpen: 0, matrix: FILTER_MATRICES[filter] };
+  }
+}
+
+/** The colour matrix `m` after every channel was changed to gain * value + shift. */
+const afterGain = (m: number[], gain: number, shift: number): number[] =>
+  m.map((v, i) => {
+    if (i >= 15) return v; // alpha row
+    const column = i % 5;
+    if (column < 3) return v * gain;
+    return column === 4 ? v + (m[i - 4] + m[i - 3] + m[i - 2]) * shift : v;
   });
 
-/** Draws `image` at `scale` with the colour matrix of `filter`. */
-function drawFiltered(canvas: SkCanvas, image: SkImage, filter: PageFilter, scale: number) {
-  const paint = Skia.Paint();
-  paint.setColorFilter(Skia.ColorFilter.MakeMatrix(FILTER_MATRICES[filter]));
-  const src = Skia.XYWHRect(0, 0, image.width(), image.height());
-  const dst = Skia.XYWHRect(0, 0, image.width() * scale, image.height() * scale);
-  canvas.drawImageRectOptions(image, src, dst, FilterMode.Linear, MipmapMode.None, paint);
+const INVERT = [-1, 0, 0, 0, 1, 0, -1, 0, 0, 1, 0, 0, -1, 0, 1, 0, 0, 0, 1, 0];
+
+/**
+ * Draws the page with a look into width x height.
+ * Even light: the background map is drawn inverted with "colour dodge", which is a
+ * division: photo / (1 - (1 - background)).
+ * Sharpening adds a * (page - blurred page). Skia has no such blend mode, so the inverted
+ * blurred page is mixed in and the colour matrix scales the mix back.
+ */
+function drawLook(canvas: SkCanvas, image: SkImage, plan: LookPlan, width: number, height: number) {
+  const { light: map, sharpen: a } = plan;
+  const light = map ? imageFromRgba(map.data.map((v, i) => (i % 4 === 3 ? 255 : 255 - v)), map.width, map.height) : null;
+  const whole = Skia.XYWHRect(0, 0, width, height);
+  const page = (blur: number) => {
+    const paint = Skia.Paint();
+    if (blur > 0) paint.setImageFilter(Skia.ImageFilter.MakeBlur(blur, blur, TileMode.Clamp));
+    canvas.drawImageRectOptions(image, Skia.XYWHRect(0, 0, image.width(), image.height()), whole, FilterMode.Linear, MipmapMode.None, paint);
+    if (!light) return;
+    const divide = Skia.Paint();
+    divide.setBlendMode(BlendMode.ColorDodge);
+    canvas.drawImageRectOptions(light, Skia.XYWHRect(0, 0, light.width(), light.height()), whole, FilterMode.Linear, MipmapMode.None, divide);
+  };
+  try {
+    // Everything goes into one layer; its colour matrix runs on the finished picture.
+    const layer = Skia.Paint();
+    layer.setColorFilter(Skia.ColorFilter.MakeMatrix(a > 0 ? afterGain(plan.matrix, 1 + 2 * a, -a) : plan.matrix));
+    canvas.saveLayer(layer);
+    page(0);
+    if (a > 0) {
+      const inverse = Skia.Paint();
+      inverse.setColorFilter(Skia.ColorFilter.MakeMatrix(INVERT));
+      inverse.setAlphaf(a / (1 + 2 * a));
+      canvas.saveLayer(inverse);
+      page(Math.max(0.7, Math.max(width, height) / 1600));
+      canvas.restore();
+    }
+    canvas.restore();
+  } finally {
+    light?.dispose();
+  }
 }
 
 /** Applies a page look at full size. */
@@ -295,10 +330,95 @@ export const filterImage = (src: WorkingImage, filter: PageFilter): Promise<Work
     if (filter === 'original') return src;
     const image = await loadSkImage(src.uri);
     try {
-      const bytes = renderJpeg(image.width(), image.height(), (canvas) => drawFiltered(canvas, image, filter, 1));
-      return { uri: writeEditFile(bytes), width: image.width(), height: image.height() };
+      await pause();
+      const plan = planLook(image, filter);
+      await pause();
+      const width = image.width();
+      const height = image.height();
+      const bytes = renderJpeg(width, height, (canvas) => drawLook(canvas, image, plan, width, height));
+      return { uri: writeEditFile(bytes), width, height };
     } finally {
       image.dispose();
+    }
+  });
+
+/**
+ * Gives stored pages the same look, one after another. Pages that already have it are left
+ * alone. A page that fails keeps its picture; the number of failed pages is returned.
+ */
+export async function applyLookToPages(
+  pages: Page[],
+  filter: PageFilter,
+  onProgress?: (done: number, total: number) => void,
+): Promise<number> {
+  const todo = pages.filter((p) => p.filter !== filter);
+  let failed = 0;
+  for (const [i, page] of todo.entries()) {
+    onProgress?.(i, todo.length);
+    await pause();
+    try {
+      const result = await filterImage({ uri: page.imageUri, width: page.width, height: page.height }, filter);
+      try {
+        await savePageEdit(page, result, filter);
+      } finally {
+        if (result.uri !== page.imageUri) deleteFileQuietly(result.uri);
+      }
+    } catch (e) {
+      logError('editor.applyLook', e);
+      failed++;
+    }
+  }
+  return failed;
+}
+
+/**
+ * Smart erase: what lies below the strokes is replaced by the paper around it. Only the
+ * brushed places are redrawn; the rest of the page keeps its full sharpness.
+ */
+export const eraseMarks = (src: WorkingImage, strokes: Stroke[]): Promise<WorkingImage> =>
+  step(async () => {
+    if (strokes.length === 0) return src;
+    const image = await loadSkImage(src.uri);
+    let patch: SkImage | null = null;
+    try {
+      await pause();
+      const width = image.width();
+      const height = image.height();
+      const small = smallRgba(image, ERASE_EDGE);
+      const sx = small.width / width;
+      const sy = small.height / height;
+      const soft = (s: Stroke) => Math.max(1, s.width * 0.04); // blur of the brush edge
+      const filled = await fillBrushed(
+        small,
+        strokes.map((s) => ({
+          // Wider than the visible brush, so its soft edge also lies on filled pixels.
+          width: (s.width + 6 * soft(s)) * sx + 4,
+          points: s.points.map((p) => ({ x: p.x * sx, y: p.y * sy })),
+        })),
+      );
+      if (!filled) throw new AppError('errors.eraseTooLarge');
+      patch = imageFromRgba(filled, small.width, small.height);
+      const shader = patch.makeShaderOptions(
+        TileMode.Clamp,
+        TileMode.Clamp,
+        FilterMode.Linear,
+        MipmapMode.None,
+        Skia.Matrix().scale(1 / sx, 1 / sy),
+      );
+      await pause();
+      const bytes = renderJpeg(width, height, (canvas) => {
+        canvas.drawImage(image, 0, 0);
+        for (const stroke of strokes) {
+          const paint = Skia.Paint();
+          paint.setShader(shader);
+          paint.setMaskFilter(Skia.MaskFilter.MakeBlur(BlurStyle.Normal, soft(stroke), true));
+          drawStroke(canvas, stroke, paint);
+        }
+      });
+      return { uri: writeEditFile(bytes), width, height };
+    } finally {
+      image.dispose();
+      patch?.dispose();
     }
   });
 
@@ -312,7 +432,7 @@ export const filterPreview = (src: WorkingImage, filter: PageFilter): Promise<st
       const h = Math.max(1, Math.round(image.height() * scale));
       const surface = Skia.Surface.Make(w, h);
       if (!surface) throw new AppError('errors.editor');
-      drawFiltered(surface.getCanvas(), image, filter, scale);
+      drawLook(surface.getCanvas(), image, planLook(image, filter), w, h);
       surface.flush();
       const snapshot = surface.makeImageSnapshot();
       const base64 = snapshot.encodeToBase64(ImageFormat.JPEG, 80);
@@ -342,6 +462,22 @@ function textLine(text: string, size: number, color: Float32Array) {
   };
 }
 
+/** Draws a freehand line with round ends; a single tap becomes a dot. */
+function drawStroke(canvas: SkCanvas, stroke: Stroke, paint: SkPaint) {
+  paint.setAntiAlias(true);
+  if (stroke.points.length === 1) {
+    const p = stroke.points[0];
+    paint.setStyle(PaintStyle.Fill);
+    canvas.drawCircle(p.x, p.y, stroke.width / 2, paint);
+    return;
+  }
+  paint.setStyle(PaintStyle.Stroke);
+  paint.setStrokeWidth(stroke.width);
+  paint.setStrokeCap(StrokeCap.Round);
+  paint.setStrokeJoin(StrokeJoin.Round);
+  canvas.drawPath(Skia.Path.Polygon(stroke.points.map((p) => Skia.Point(p.x, p.y)), false), paint);
+}
+
 /** Size of watermark text relative to the page. Shared with the on-screen preview. */
 export const watermarkFontSize = (width: number, height: number) => Math.round(Math.min(width, height) * 0.08);
 export const WATERMARK_OPACITY = 0.22;
@@ -363,21 +499,8 @@ export const drawMarkup = (src: WorkingImage, markup: Markup): Promise<WorkingIm
 
         for (const stroke of markup.strokes) {
           const paint = Skia.Paint();
-          paint.setAntiAlias(true);
-          paint.setStyle(PaintStyle.Stroke);
-          paint.setStrokeWidth(stroke.width);
-          paint.setStrokeCap(StrokeCap.Round);
-          paint.setStrokeJoin(StrokeJoin.Round);
           paint.setColor(Skia.Color(colors[stroke.color]));
-          if (stroke.points.length === 1) {
-            // A single tap is a dot.
-            const p = stroke.points[0];
-            paint.setStyle(PaintStyle.Fill);
-            canvas.drawCircle(p.x, p.y, stroke.width / 2, paint);
-          } else {
-            const points = stroke.points.map((p) => Skia.Point(p.x, p.y));
-            canvas.drawPath(Skia.Path.Polygon(points, false), paint);
-          }
+          drawStroke(canvas, stroke, paint);
         }
 
         for (const mark of markup.texts) {

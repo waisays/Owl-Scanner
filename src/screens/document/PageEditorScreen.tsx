@@ -1,9 +1,11 @@
-// PageEditorScreen.tsx - Edits one scanned page. Four tools:
+// PageEditorScreen.tsx - Edits one scanned page. Five tools:
 //   - Crop: drag four corners or let "Find edges" place them (pageDetect); tilted pages
 //     are straightened (Skia perspective warp)
 //   - Turn & size: rotate 90 degrees left/right, shrink to large/medium/small
-//   - Look: page filters (original, crisp, grey, ink, vivid) with a quick preview
-//   - Markup: pen (notes, signatures), eraser (paints paper white), text, watermark
+//   - Look: one-tap improvement, even light, crisp, grey ... with a quick preview; can be
+//     used for all pages of the document
+//   - Erase: brush over marks; they are filled from the paper around them (smartErase)
+//   - Markup: pen (notes, signatures), correction white, text, watermark
 // Each applied step writes a new temp image, so Undo can step back through them.
 // Changes of the current tool are applied when switching tools and on Save. Saving
 // stores the result as the page image; the original capture is kept for "Start over".
@@ -22,7 +24,7 @@ import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { CropOverlay } from '../../components/editor/CropOverlay';
 import { detectPageInImage } from '../../services/autoCrop';
-import { MarkupOverlay, textSize, type MarkTool } from '../../components/editor/MarkupOverlay';
+import { FILL_SIZES, MarkupOverlay, textSize, type MarkTool } from '../../components/editor/MarkupOverlay';
 import { EmptyState } from '../../components/EmptyState';
 import { Icon, type IconName } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
@@ -31,8 +33,10 @@ import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
 import {
+  applyLookToPages,
   clearEditFiles,
   drawMarkup,
+  eraseMarks,
   filterImage,
   filterPreview,
   hasMarkup,
@@ -51,26 +55,37 @@ import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { logError, userMessage } from '../../utils/errors';
 import { createId } from '../../utils/ids';
 
-type Tool = 'crop' | 'rotate' | 'filter' | 'markup';
+type Tool = 'crop' | 'rotate' | 'filter' | 'erase' | 'markup';
 
 const TOOLS: {
   key: Tool;
   icon: IconName;
-  label: 'editor.toolCrop' | 'editor.toolRotate' | 'editor.toolFilter' | 'editor.toolMarkup';
+  label: 'editor.toolCrop' | 'editor.toolRotate' | 'editor.toolFilter' | 'editor.toolErase' | 'editor.toolMarkup';
 }[] = [
   { key: 'crop', icon: 'crop', label: 'editor.toolCrop' },
   { key: 'rotate', icon: 'rotate', label: 'editor.toolRotate' },
   { key: 'filter', icon: 'filter', label: 'editor.toolFilter' },
+  { key: 'erase', icon: 'eraser', label: 'editor.toolErase' },
   { key: 'markup', icon: 'pen', label: 'editor.toolMarkup' },
 ];
 
-const FILTER_LABELS: Record<PageFilter, 'editor.filterOriginal' | 'editor.filterEnhance' | 'editor.filterGrayscale' | 'editor.filterBlackWhite' | 'editor.filterVivid'> = {
+const FILTER_LABELS = {
   original: 'editor.filterOriginal',
+  auto: 'editor.filterAuto',
+  evenLight: 'editor.filterEvenLight',
+  receipt: 'toolbox.tool.receipt.title',
+  whiteboard: 'toolbox.tool.whiteboard.title',
   enhance: 'editor.filterEnhance',
   grayscale: 'editor.filterGrayscale',
   blackWhite: 'editor.filterBlackWhite',
   vivid: 'editor.filterVivid',
-};
+} as const satisfies Record<PageFilter, string>;
+
+const BRUSHES: { key: keyof typeof FILL_SIZES; label: 'editor.sizeSmall' | 'editor.sizeMedium' | 'editor.sizeLarge' }[] = [
+  { key: 'small', label: 'editor.sizeSmall' },
+  { key: 'medium', label: 'editor.sizeMedium' },
+  { key: 'large', label: 'editor.sizeLarge' },
+];
 
 /** Long-edge sizes offered under "Image size". */
 const SIZES: { edge: number; label: 'editor.sizeLarge' | 'editor.sizeMedium' | 'editor.sizeSmall' }[] = [
@@ -108,11 +123,13 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
   const [page, setPage] = useState<Page | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [working, setWorking] = useState<WorkingImage | null>(null);
-  const [history, setHistory] = useState<WorkingImage[]>([]);
+  const [history, setHistory] = useState<{ image: WorkingImage; filter: PageFilter }[]>([]);
   const [appliedFilter, setAppliedFilter] = useState<PageFilter>('original');
   const [tool, setTool] = useState<Tool>('crop');
   const [box, setBox] = useState({ width: 0, height: 0 });
-  const [busy, setBusy] = useState(false);
+  /** Text of the busy overlay; null = not busy. */
+  const [busy, setBusy] = useState<string | null>(null);
+  const [siblings, setSiblings] = useState(0);
   const [done, setDone] = useState(false);
 
   // Pending (not yet applied) changes of each tool.
@@ -124,6 +141,8 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
   const [markOrder, setMarkOrder] = useState<('stroke' | 'text')[]>([]);
   const [markTool, setMarkTool] = useState<MarkTool>('pen');
   const [ink, setInk] = useState<InkColor>('inkDark');
+  const [erasing, setErasing] = useState<Stroke[]>([]);
+  const [brush, setBrush] = useState<keyof typeof FILL_SIZES>('medium');
   const [prompt, setPrompt] = useState<PromptState>(null);
 
   useLayoutEffect(() => {
@@ -138,6 +157,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
     previewRequest.current++;
     setMarkup(EMPTY_MARKUP);
     setMarkOrder([]);
+    setErasing([]);
   }, []);
 
   // Load the page and measure its current image.
@@ -151,7 +171,9 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
         setPage(p);
         if (p) {
           const image = await measureImage(p.imageUri);
+          const all = await pagesRepo.listPages(p.documentId);
           if (!active) return;
+          setSiblings(all.length - 1);
           setWorking(image);
           setAppliedFilter(p.filter);
           resetPending(image);
@@ -172,7 +194,8 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
   const pendingCrop = working !== null && !isFullQuad(quad, working.width, working.height);
   const pendingFilter = filter !== 'original';
   const pendingMarkup = hasMarkup(markup);
-  const dirty = history.length > 0 || pendingCrop || pendingFilter || pendingMarkup;
+  const pendingErase = erasing.length > 0;
+  const dirty = history.length > 0 || pendingCrop || pendingFilter || pendingErase || pendingMarkup;
 
   usePreventRemove(dirty && !done, ({ data }) => {
     Alert.alert(t('editor.discardTitle'), t('editor.discardBody'), [
@@ -189,14 +212,14 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
   /** Makes `next` the working image (the old one goes on the undo stack). */
   const pushWorking = (current: WorkingImage, next: WorkingImage) => {
     if (next.uri === current.uri) return;
-    setHistory((h) => [...h, current]);
+    setHistory((h) => [...h, { image: current, filter: appliedFilter }]);
     setWorking(next);
     resetPending(next);
   };
 
   /** Runs an editing step with the busy overlay and error toast. Returns success. */
   const runBusy = async (label: string, task: () => Promise<void>): Promise<boolean> => {
-    setBusy(true);
+    setBusy(t('editor.working'));
     try {
       await task();
       return true;
@@ -205,7 +228,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
       showToast(userMessage(e), 'error');
       return false;
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
@@ -229,6 +252,11 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
       pushWorking(working, image);
       setAppliedFilter(filter);
       return { image, filter };
+    }
+    if (tool === 'erase' && pendingErase) {
+      const image = await eraseMarks(working, erasing);
+      pushWorking(working, image);
+      return { image, filter: appliedFilter };
     }
     if (tool === 'markup' && pendingMarkup) {
       const image = await drawMarkup(working, markup);
@@ -261,7 +289,34 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
     });
   };
 
+  /** Saves this page with the chosen look, then gives the other pages the same look. */
+  const lookForAll = () => {
+    if (!page) return;
+    const look = filter;
+    const run = () =>
+      void runBusy('editor.lookForAll', async () => {
+        const result = await commitPending();
+        if (!result) return;
+        if (result.image.uri !== page.imageUri) await savePageEdit(page, result.image, result.filter);
+        const others = (await pagesRepo.listPages(page.documentId)).filter((p) => p.id !== page.id);
+        const failed = await applyLookToPages(others, look, (done, total) => setBusy(t('pdfTool.progress', { done, total })));
+        if (failed > 0) {
+          showToast(t('editor.lookFailed', { number: failed }), 'error');
+        } else {
+          successFeedback();
+          showToast(t('editor.lookDone'), 'success');
+        }
+        void useLibraryStore.getState().refresh();
+        setDone(true);
+      });
+    Alert.alert(t('editor.lookAllTitle'), t('editor.lookAllBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('editor.apply'), onPress: run },
+    ]);
+  };
+
   const undo = () => {
+    if (pendingErase) return setErasing((list) => list.slice(0, -1));
     if (pendingMarkup && markOrder.length > 0) {
       const last = markOrder[markOrder.length - 1];
       setMarkOrder((o) => o.slice(0, -1));
@@ -275,8 +330,9 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
     const previous = history[history.length - 1];
     if (!previous) return;
     setHistory((h) => h.slice(0, -1));
-    setWorking(previous);
-    resetPending(previous);
+    setWorking(previous.image);
+    setAppliedFilter(previous.filter);
+    resetPending(previous.image);
   };
 
   const startOver = () => {
@@ -419,17 +475,50 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
         );
       case 'filter':
         return (
-          <View style={styles.chips}>
-            {PAGE_FILTERS.map((f) => (
+          <>
+            <View style={styles.chips}>
+              {PAGE_FILTERS.map((f) => (
+                <Chip
+                  key={f}
+                  label={t(FILTER_LABELS[f])}
+                  icon={f === filter ? 'check' : f === 'auto' ? 'sparkle' : undefined}
+                  color={f === filter ? 'accent' : 'text'}
+                  onPress={() => selectFilter(f)}
+                />
+              ))}
+            </View>
+            {siblings > 0 && pendingFilter ? (
+              <View style={styles.chips}>
+                <Chip label={t('editor.lookAll')} icon="library" color="accent" onPress={lookForAll} />
+              </View>
+            ) : null}
+          </>
+        );
+      case 'erase':
+        return (
+          <>
+            <AppText variant="caption" color="textMuted">
+              {t('editor.eraseHint')}
+            </AppText>
+            <View style={styles.chips}>
+              {BRUSHES.map((b) => (
+                <Chip
+                  key={b.key}
+                  label={t(b.label)}
+                  icon={b.key === brush ? 'check' : undefined}
+                  color={b.key === brush ? 'accent' : 'text'}
+                  onPress={() => setBrush(b.key)}
+                />
+              ))}
               <Chip
-                key={f}
-                label={t(FILTER_LABELS[f])}
-                icon={f === filter ? 'check' : undefined}
-                color={f === filter ? 'accent' : 'text'}
-                onPress={() => selectFilter(f)}
+                label={t('editor.erase')}
+                icon="eraser"
+                color="accent"
+                disabled={!pendingErase}
+                onPress={() => void runBusy('editor.erase', async () => void (await commitPending()))}
               />
-            ))}
-          </View>
+            </View>
+          </>
         );
       case 'markup':
         return (
@@ -442,7 +531,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
                 <Chip
                   key={m}
                   label={t(m === 'pen' ? 'editor.pen' : m === 'eraser' ? 'editor.eraser' : 'editor.text')}
-                  icon={m === 'pen' ? 'pen' : m === 'eraser' ? 'trash' : 'text'}
+                  icon={m === 'pen' ? 'pen' : m === 'eraser' ? 'eraser' : 'text'}
                   color={m === markTool ? 'accent' : 'text'}
                   onPress={() => setMarkTool(m)}
                 />
@@ -481,7 +570,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
     }
   };
 
-  const canUndo = history.length > 0 || pendingCrop || pendingFilter || pendingMarkup;
+  const canUndo = dirty;
 
   return (
     <SafeAreaView style={styles.root} edges={['bottom']}>
@@ -497,6 +586,18 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
                 imageHeight={working.height}
                 scale={fit.scale}
                 onChange={setQuad}
+              />
+            ) : null}
+            {tool === 'erase' && fit ? (
+              <MarkupOverlay
+                markup={{ ...EMPTY_MARKUP, strokes: erasing }}
+                imageWidth={working.width}
+                imageHeight={working.height}
+                scale={fit.scale}
+                tool="fill"
+                ink={ink}
+                fillWidth={Math.max(6, Math.round(Math.min(working.width, working.height) * FILL_SIZES[brush]))}
+                onStroke={(stroke) => setErasing((list) => [...list, stroke])}
               />
             ) : null}
             {tool === 'markup' && fit ? (
@@ -575,7 +676,7 @@ function PageEditorContent({ navigation, route }: RootStackScreenProps<'PageEdit
         onConfirm={onPromptConfirm}
         onCancel={() => setPrompt(null)}
       />
-      <BusyOverlay visible={busy} message={t('editor.working')} />
+      <BusyOverlay visible={busy !== null} message={busy ?? ''} />
     </SafeAreaView>
   );
 }

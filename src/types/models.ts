@@ -14,7 +14,16 @@ export type Folder = {
 
 export type FolderWithCount = Folder & { documentCount: number };
 
-export type PageFilter = 'original' | 'enhance' | 'grayscale' | 'blackWhite' | 'vivid';
+export type PageFilter =
+  | 'original'
+  | 'auto'
+  | 'evenLight'
+  | 'receipt'
+  | 'whiteboard'
+  | 'enhance'
+  | 'grayscale'
+  | 'blackWhite'
+  | 'vivid';
 
 /** 'scan' = pages are images we own; 'pdf' = an imported PDF file kept as-is. */
 export type DocumentKind = 'scan' | 'pdf';

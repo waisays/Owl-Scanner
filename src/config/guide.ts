@@ -79,6 +79,8 @@ export function buildGuide(t: TFunction): GuideGroup[] {
         { id: 'sign', icon: 'pen', ...tool('sign'), steps: [fromToolbox('sign'), step('pickOne'), t('sign.drawTitle'), t('sign.dragHint'), step('tap', t('sign.action'))], open: 'toolbox' },
         { id: 'redact', icon: 'redact', ...tool('redact'), steps: [fromToolbox('redact'), step('pickOne'), t('redact.intro'), step('tap', t('redact.action')), t('redact.original')], open: 'toolbox' },
         { id: 'editPages', icon: 'edit', ...tool('editPages'), steps: [step('holdPage', t('document.editPage')), step('set', t('editor.save'))], open: 'library' },
+        { id: 'smartErase', icon: 'eraser', title: t('editor.smartErase'), about: t('editor.eraseHint'), steps: [step('holdPage', t('document.editPage')), step('tap', t('editor.toolErase')), step('set', t('editor.erase')), step('tap', t('editor.save'))], open: 'library' },
+        { id: 'improve', icon: 'sparkle', title: t('editor.improveAll'), about: t('editor.improveAbout'), steps: [step('holdPage', t('document.editPage')), step('tap', `${t('editor.toolFilter')} > ${t('editor.filterAuto')}`), step('tap', t('editor.lookAll')), t('editor.improveMenu', { menu: t('document.more'), item: t('editor.improveAll') })], open: 'library' },
         pdfTool('compress', 'compress'),
         { id: 'merge', icon: 'merge', ...tool('merge'), steps: [fromToolbox('merge'), step('pickMany'), step('tap', t('pdfTool.merge.action'))], open: 'merge' },
         { ...pdfTool('split', 'split'), steps: [fromToolbox('split'), step('pickOne'), step('set', t('pdfTool.split.action'))] },

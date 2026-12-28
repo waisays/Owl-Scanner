@@ -160,7 +160,7 @@
       },
       "editPages": {
         "title": "Edit halaman",
-        "desc": "Potong, luruskan, gaya, dan coretan"
+        "desc": "Potong, luruskan, perbaiki, hapus, dan coretan"
       },
       "merge": {
         "title": "Gabungkan PDF",
@@ -342,7 +342,8 @@
       "rateLimit": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
       "server": "Server sedang bermasalah. Silakan coba lagi nanti."
     },
-    "pdfRender": "PDF ini tidak dapat ditampilkan di ponsel ini, jadi tidak ada yang diubah."
+    "pdfRender": "PDF ini tidak dapat ditampilkan di ponsel ini, jadi tidak ada yang diubah.",
+    "eraseTooLarge": "Terlalu banyak yang ditandai. Sisakan sedikit kertas di sekitar bagian itu dan coba lagi."
   },
   "review": {
     "title": "Periksa halamanmu",
@@ -425,13 +426,13 @@
     "filterBlackWhite": "Tinta",
     "filterVivid": "Cerah",
     "pen": "Pena",
-    "eraser": "Penghapus",
+    "eraser": "Korektor putih",
     "text": "Teks",
     "watermark": "Tanda air",
     "colorDark": "Tinta gelap",
     "colorBlue": "Tinta biru",
     "colorRed": "Tinta merah",
-    "markupHint": "Gambar atau tanda tangan dengan jari. Penghapus mewarnai putih kertas.",
+    "markupHint": "Gambar atau tanda tangan dengan jari. Korektor menutup dengan putih polos.",
     "textHint": "Ketuk halaman di tempat teks harus dimulai.",
     "addText": "Tambah teks",
     "textLabel": "Teks",
@@ -448,7 +449,21 @@
     "working": "Menerapkan…",
     "discardTitle": "Buang perubahan?",
     "discardBody": "Perubahan pada halaman ini belum disimpan.",
-    "discard": "Buang"
+    "discard": "Buang",
+    "toolErase": "Hapus",
+    "smartErase": "Hapus noda",
+    "erase": "Hapus",
+    "eraseHint": "Sapukan kuas di atas noda, tulisan tangan, atau jari. Bagian itu diisi dengan warna kertas di sekitarnya; garis atau teks di bawahnya tidak kembali. Foto asli tetap disimpan, jadi gunakan \"Hitamkan\" untuk data pribadi.",
+    "filterAuto": "Perbaiki",
+    "filterEvenLight": "Cahaya merata",
+    "lookAll": "Pakai di semua halaman",
+    "lookAllTitle": "Pakai gaya ini di semua halaman?",
+    "lookAllBody": "Semua halaman dokumen ini diubah dan teks yang sudah dibaca dihapus. Halaman yang sudah memakai gaya ini tetap sama. \"Mulai ulang\" di editor halaman mengembalikan foto asli halaman, tanpa editannya.",
+    "lookDone": "Semua halaman diperbarui",
+    "lookFailed": "Halaman yang tidak dapat diubah: {{number}}",
+    "improveAll": "Perbaiki semua halaman",
+    "improveAbout": "Bayangan hilang, kontras lebih baik, sedikit lebih tajam",
+    "improveMenu": "Atau buka dokumen, ketuk \"{{menu}}\", lalu \"{{item}}\"."
   },
   "ocr": {
     "title": "Teks halaman",

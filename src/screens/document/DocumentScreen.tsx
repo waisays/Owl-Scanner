@@ -24,6 +24,7 @@ import * as documentsRepo from '../../db/documents';
 import * as pagesRepo from '../../db/pages';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { canAuthenticate } from '../../services/biometrics';
+import { applyLookToPages } from '../../services/imageEditor';
 import { successFeedback, tapFeedback } from '../../services/haptics';
 import { buildPdfFromPages, type PdfPageSize } from '../../services/pdf';
 import { MIME, printPdf, shareFile } from '../../services/share';
@@ -33,10 +34,11 @@ import { showToast } from '../../store/toastStore';
 import type { DocumentRecord, Page } from '../../types/models';
 import { colors, radii, shadows, spacing, makeStyles } from '../../theme';
 import { formatShortDate } from '../../utils/dates';
+import { isWeb } from '../../utils/runtime';
 import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
-type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'contact' | 'redact' | 'rename' | 'move' | 'vault' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'contact' | 'redact' | 'improve' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
@@ -169,6 +171,30 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     // Runs when the pages have arrived; sharePdf only uses values of this render.
   }, [shareNow, doc, pages.length]);
 
+  /** One-tap improvement of every page (the captures stay for "Start over"). */
+  const improvePages = () => {
+    const run = async () => {
+      setBusyMessage(t('editor.working'));
+      try {
+        const failed = await applyLookToPages(pages, 'auto', (done, total) => setBusyMessage(t('pdfTool.progress', { done, total })));
+        if (failed > 0) {
+          showToast(t('editor.lookFailed', { number: failed }), 'error');
+        } else {
+          successFeedback();
+          showToast(t('editor.lookDone'), 'success');
+        }
+      } finally {
+        setBusyMessage(null);
+        await load();
+        void useLibraryStore.getState().refresh();
+      }
+    };
+    Alert.alert(t('editor.improveAll'), t('editor.lookAllBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('editor.apply'), onPress: () => void run() },
+    ]);
+  };
+
   /** Moving into the Vault needs a working screen lock, otherwise it could never be opened. */
   const toggleVault = async (current: DocumentRecord) => {
     const locking = !current.isLocked;
@@ -189,6 +215,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       void sharePdf(doc, action === 'pdfA4' ? 'a4' : 'fit');
       return;
     }
+    if (action === 'improve') return improvePages();
     if (action === 'sign') return navigation.navigate('Sign', { documentId: doc.id });
     if (action === 'redact') return navigation.navigate('Redact', { documentId: doc.id });
     if (action === 'contact') return navigation.navigate('Contact', { documentId: doc.id });
@@ -266,6 +293,10 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
     ...(!isPdf && pages.length > 0
       ? [{ key: 'contact' as const, label: t('contact.make'), subtitle: t('toolbox.tool.businessCard.title'), icon: 'contactCard' as const }]
+      : []),
+    // The browser preview has no graphics engine (see PageEditorScreen).
+    ...(!isPdf && !isWeb && pages.length > 0
+      ? [{ key: 'improve' as const, label: t('editor.improveAll'), subtitle: t('editor.improveAbout'), icon: 'sparkle' as const }]
       : []),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },
     { key: 'move', label: t('document.move'), icon: 'library' },

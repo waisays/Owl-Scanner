@@ -1,13 +1,17 @@
 // imageFilters.ts - Pure math for the page editor (no native calls, easy to reason about):
-//   - FILTER_MATRICES: 4x5 colour matrices for the page looks (used by Skia ColorFilter)
+//   - FILTER_MATRICES: 4x5 colour matrices for the simple page looks (used by Skia ColorFilter);
+//     looks that measure the page first are in evenLight.ts
 //   - perspective helpers: the homography that maps a tilted page quad onto a flat
 //     rectangle, plus the size of that rectangle
 //   - fitContain: where an image lands when drawn "contain" inside a box
 import type { PageFilter } from '../types/models';
 import type { Point, Quad } from '../types/editor';
+import type { MeasuredLook } from './evenLight';
 
 /** Order in which the looks are offered in the editor. */
-export const PAGE_FILTERS: readonly PageFilter[] = ['original', 'enhance', 'grayscale', 'blackWhite', 'vivid'];
+export const PAGE_FILTERS: readonly PageFilter[] = [
+  'original', 'auto', 'evenLight', 'enhance', 'grayscale', 'blackWhite', 'vivid', 'receipt', 'whiteboard',
+];
 
 // Skia colour matrices are row-major 4x5: [R G B A translate] per output channel, with
 // the translate column in the 0..1 range.
@@ -45,7 +49,7 @@ function saturate(s: number, c: number): number[] {
   ];
 }
 
-export const FILTER_MATRICES: Record<PageFilter, number[]> = {
+export const FILTER_MATRICES: Record<Exclude<PageFilter, MeasuredLook>, number[]> = {
   original: IDENTITY,
   // Crisp: more contrast and a slight lift so paper turns whiter and text darker.
   enhance: contrast(1.35, 0.04),

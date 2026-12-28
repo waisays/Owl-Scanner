@@ -3,6 +3,7 @@
 // and documents.page_count is updated in the same transaction as the page change.
 import type * as SQLite from 'expo-sqlite';
 import type { DocumentKind, Page, PageFilter } from '../types/models';
+import { PAGE_FILTERS } from '../services/imageFilters';
 import { nowIso } from '../utils/dates';
 import { getDb, runTransaction } from './database';
 import { guard } from './guard';
@@ -22,8 +23,6 @@ type PageRow = {
   updated_at: string;
 };
 
-const FILTERS: readonly PageFilter[] = ['original', 'enhance', 'grayscale', 'blackWhite', 'vivid'];
-
 const toPage = (r: PageRow): Page => ({
   id: r.id,
   documentId: r.document_id,
@@ -32,7 +31,7 @@ const toPage = (r: PageRow): Page => ({
   originalUri: r.original_uri,
   width: r.width,
   height: r.height,
-  filter: (FILTERS as readonly string[]).includes(r.filter) ? (r.filter as PageFilter) : 'original',
+  filter: (PAGE_FILTERS as readonly string[]).includes(r.filter) ? (r.filter as PageFilter) : 'original',
   rotation: r.rotation,
   ocrText: r.ocr_text,
   createdAt: r.created_at,

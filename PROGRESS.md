@@ -66,8 +66,8 @@ expo-image-manipulator 58, react-native-document-scanner-plugin 2.0.4, react-nat
   - [x] Undo through every applied step, "Start over" from the original capture (original_uri
         is never overwritten), discard prompt, thumbnail refresh when page 1 changes
 - [x] Automatic edge re-detection in the crop tool ("Find edges", services/autoCrop.ts)
-- [ ] Still open in the editor: a true
-      pixel eraser (removing ink from the photo itself), pinch-zoom while drawing, moving or
+- [x] Smart erase (removes ink from the photo itself), one-tap improvement, looks for all pages
+- [ ] Still open in the editor: pinch-zoom while drawing, moving or
       resizing placed text, a separate saved-signature library
 
 Type check: `npx tsc --noEmit` is clean (0 errors) as of the library search/sort/select step,
@@ -287,6 +287,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Group 3, smart erase and enhance (2026-12-28): page editor > Erase fills brushed marks from the paper around them
+  (services/smartErase.ts, no AI). New looks "Improve" (one tap) and "Even light", receipt and whiteboard looks for
+  any page, a look for all pages, document > More > "Improve all pages". The old eraser is now called "White-out".
+  Fixed: Undo after a look also restores the remembered look. 11 languages; tests: pageEnhance (real pixels).
+  Next: Solver AI (group 4).
 - Group 2, PDF tools (2026-12-28): new "Black out" (services/redact.ts): all pages become pictures with the boxes
   painted in, in a new PDF; nothing of the source is copied. Imported PDFs are drawn by pdf.js in a hidden WebView
   (assets/pdf-engine.html, rebuild with `npm run pdf-engine`); files that cannot be drawn are refused. New tool

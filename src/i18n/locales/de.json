@@ -167,7 +167,7 @@
       },
       "editPages": {
         "title": "Seiten bearbeiten",
-        "desc": "Zuschneiden, begradigen, Looks und Markierungen"
+        "desc": "Zuschneiden, begradigen, verbessern, entfernen und markieren"
       },
       "merge": {
         "title": "PDFs verbinden",
@@ -350,7 +350,8 @@
       "rateLimit": "Zu viele Versuche. Bitte warte kurz und versuche es erneut.",
       "server": "Der Server hat gerade ein Problem. Bitte versuche es später erneut."
     },
-    "pdfRender": "Diese PDF lässt sich auf diesem Handy nicht darstellen, deshalb wurde nichts geändert."
+    "pdfRender": "Diese PDF lässt sich auf diesem Handy nicht darstellen, deshalb wurde nichts geändert.",
+    "eraseTooLarge": "Es ist zu viel markiert. Lass etwas Papier um die Stelle frei und versuche es noch einmal."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -433,13 +434,13 @@
     "filterBlackWhite": "Tinte",
     "filterVivid": "Lebhaft",
     "pen": "Stift",
-    "eraser": "Radierer",
+    "eraser": "Korrekturweiß",
     "text": "Text",
     "watermark": "Wasserzeichen",
     "colorDark": "Dunkle Tinte",
     "colorBlue": "Blaue Tinte",
     "colorRed": "Rote Tinte",
-    "markupHint": "Zeichne oder unterschreibe mit dem Finger. Der Radierer malt papierweiß.",
+    "markupHint": "Zeichne oder unterschreibe mit dem Finger. Korrekturweiß deckt mit reinem Weiß ab.",
     "textHint": "Tippe auf die Stelle, an der der Text beginnen soll.",
     "addText": "Text hinzufügen",
     "textLabel": "Text",
@@ -456,7 +457,21 @@
     "working": "Wird angewendet…",
     "discardTitle": "Änderungen verwerfen?",
     "discardBody": "Deine Änderungen an dieser Seite sind noch nicht gespeichert.",
-    "discard": "Verwerfen"
+    "discard": "Verwerfen",
+    "toolErase": "Entfernen",
+    "smartErase": "Flecken entfernen",
+    "erase": "Entfernen",
+    "eraseHint": "Streiche über Flecken, Handschrift oder einen Finger. Die Stelle wird mit der Papierfarbe der Umgebung gefüllt; Linien oder Text darunter kommen nicht zurück. Das Originalfoto bleibt erhalten, nimm für private Daten also „Schwärzen“.",
+    "filterAuto": "Verbessern",
+    "filterEvenLight": "Gleichmäßiges Licht",
+    "lookAll": "Für alle Seiten",
+    "lookAllTitle": "Diesen Look für alle Seiten verwenden?",
+    "lookAllBody": "Jede Seite dieses Dokuments wird geändert und schon gelesener Text entfernt. Seiten, die diesen Look schon haben, bleiben gleich. „Neu beginnen“ im Seiteneditor holt das Originalfoto einer Seite zurück, ohne ihre Bearbeitungen.",
+    "lookDone": "Alle Seiten aktualisiert",
+    "lookFailed": "Nicht geänderte Seiten: {{number}}",
+    "improveAll": "Alle Seiten verbessern",
+    "improveAbout": "Schatten weg, mehr Kontrast, etwas schärfer",
+    "improveMenu": "Oder öffne das Dokument, tippe auf „{{menu}}“ und dann auf „{{item}}“."
   },
   "ocr": {
     "title": "Seitentext",

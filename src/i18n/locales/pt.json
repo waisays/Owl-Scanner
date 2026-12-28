@@ -174,7 +174,7 @@
       },
       "editPages": {
         "title": "Editar páginas",
-        "desc": "Recortar, endireitar, estilos e anotações"
+        "desc": "Recortar, endireitar, melhorar, apagar e anotar"
       },
       "merge": {
         "title": "Juntar PDFs",
@@ -358,7 +358,8 @@
       "rateLimit": "Muitas tentativas. Aguarde um pouco e tente de novo.",
       "server": "O servidor está com um problema agora. Tente mais tarde."
     },
-    "pdfRender": "Este PDF não pode ser exibido neste celular, então nada foi alterado."
+    "pdfRender": "Este PDF não pode ser exibido neste celular, então nada foi alterado.",
+    "eraseTooLarge": "Há área demais marcada. Deixe um pouco de papel ao redor do local e tente de novo."
   },
   "review": {
     "title": "Revise suas páginas",
@@ -441,13 +442,13 @@
     "filterBlackWhite": "Tinta",
     "filterVivid": "Vívido",
     "pen": "Caneta",
-    "eraser": "Borracha",
+    "eraser": "Corretivo branco",
     "text": "Texto",
     "watermark": "Marca d'água",
     "colorDark": "Tinta escura",
     "colorBlue": "Tinta azul",
     "colorRed": "Tinta vermelha",
-    "markupHint": "Desenhe ou assine com o dedo. A borracha pinta de branco papel.",
+    "markupHint": "Desenhe ou assine com o dedo. O corretivo cobre com branco liso.",
     "textHint": "Toque na página onde o texto deve começar.",
     "addText": "Adicionar texto",
     "textLabel": "Texto",
@@ -464,7 +465,21 @@
     "working": "Aplicando…",
     "discardTitle": "Descartar edições?",
     "discardBody": "As alterações desta página não foram salvas.",
-    "discard": "Descartar"
+    "discard": "Descartar",
+    "toolErase": "Apagar",
+    "smartErase": "Apagar manchas",
+    "erase": "Apagar",
+    "eraseHint": "Passe o pincel sobre manchas, escrita à mão ou um dedo. O local é preenchido com a cor do papel ao redor; linhas ou texto por baixo não voltam. A foto original é mantida, então use \"Tarjar\" para dados privados.",
+    "filterAuto": "Melhorar",
+    "filterEvenLight": "Luz uniforme",
+    "lookAll": "Usar em todas as páginas",
+    "lookAllTitle": "Usar este estilo em todas as páginas?",
+    "lookAllBody": "Todas as páginas deste documento são alteradas e o texto já lido é removido. As páginas que já têm este estilo ficam como estão. \"Recomeçar\" no editor traz de volta a foto original de uma página, sem as edições.",
+    "lookDone": "Todas as páginas atualizadas",
+    "lookFailed": "Páginas que não puderam ser alteradas: {{number}}",
+    "improveAll": "Melhorar todas as páginas",
+    "improveAbout": "Sem sombras, mais contraste, um pouco mais nítido",
+    "improveMenu": "Ou abra o documento, toque em \"{{menu}}\" e depois em \"{{item}}\"."
   },
   "ocr": {
     "title": "Texto da página",

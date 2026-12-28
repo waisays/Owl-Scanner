@@ -248,6 +248,13 @@ const ICONS = {
       <Path d="M5.5 16 A3 3 0 0 1 11.5 16 M14 10 H18.5 M14 14 H18.5" />
     </>
   ),
+  // An eraser block lying on the paper line.
+  eraser: (
+    <>
+      <Path d="M8.5 19 L4 14.5 A1.8 1.8 0 0 1 4 12 L12.5 3.5 A1.8 1.8 0 0 1 15 3.5 L20 8.5 A1.8 1.8 0 0 1 20 11 L12 19 Z" />
+      <Path d="M8 8 L15.5 15.5 M6 19.5 H20" />
+    </>
+  ),
   // Lines of text, one of them blacked out.
   redact: (
     <>

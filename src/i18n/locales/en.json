@@ -167,7 +167,7 @@
       },
       "editPages": {
         "title": "Edit pages",
-        "desc": "Crop, straighten, looks and markup"
+        "desc": "Crop, straighten, improve, erase and mark up"
       },
       "merge": {
         "title": "Join PDFs",
@@ -350,7 +350,8 @@
       "rateLimit": "Too many attempts. Please wait a moment and try again.",
       "server": "The server has a problem right now. Please try again later."
     },
-    "pdfRender": "This PDF cannot be drawn on this phone, so nothing was changed."
+    "pdfRender": "This PDF cannot be drawn on this phone, so nothing was changed.",
+    "eraseTooLarge": "Too much is marked. Leave some paper around the spot and try again."
   },
   "review": {
     "title": "Check your pages",
@@ -433,13 +434,13 @@
     "filterBlackWhite": "Ink",
     "filterVivid": "Vivid",
     "pen": "Pen",
-    "eraser": "Eraser",
+    "eraser": "White-out",
     "text": "Text",
     "watermark": "Watermark",
     "colorDark": "Dark ink",
     "colorBlue": "Blue ink",
     "colorRed": "Red ink",
-    "markupHint": "Draw or sign with your finger. The eraser paints paper white.",
+    "markupHint": "Draw or sign with your finger. White-out covers with plain white.",
     "textHint": "Tap the page where the text should start.",
     "addText": "Add text",
     "textLabel": "Text",
@@ -456,7 +457,21 @@
     "working": "Applying…",
     "discardTitle": "Discard edits?",
     "discardBody": "Your changes to this page have not been saved.",
-    "discard": "Discard"
+    "discard": "Discard",
+    "toolErase": "Erase",
+    "smartErase": "Erase marks",
+    "erase": "Erase",
+    "eraseHint": "Brush over stains, handwriting or a finger. The spot is filled with the paper colour around it; lines or text underneath do not come back. The original photo is kept, so use \"Black out\" for private data.",
+    "filterAuto": "Improve",
+    "filterEvenLight": "Even light",
+    "lookAll": "Use on all pages",
+    "lookAllTitle": "Use this look on all pages?",
+    "lookAllBody": "Every page of this document is changed and text already read is removed. Pages that already have this look stay as they are. \"Start over\" in the page editor brings back the original photo of a page, without its edits.",
+    "lookDone": "All pages updated",
+    "lookFailed": "Pages that could not be changed: {{number}}",
+    "improveAll": "Improve all pages",
+    "improveAbout": "Shadows out, better contrast, a little sharper",
+    "improveMenu": "Or open the document, tap \"{{menu}}\" and then \"{{item}}\"."
   },
   "ocr": {
     "title": "Page text",

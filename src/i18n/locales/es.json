@@ -174,7 +174,7 @@
       },
       "editPages": {
         "title": "Editar páginas",
-        "desc": "Recortar, enderezar, estilos y anotaciones"
+        "desc": "Recortar, enderezar, mejorar, borrar y anotar"
       },
       "merge": {
         "title": "Unir PDF",
@@ -358,7 +358,8 @@
       "rateLimit": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
       "server": "El servidor tiene un problema ahora mismo. Inténtalo más tarde."
     },
-    "pdfRender": "Este PDF no se puede mostrar en este teléfono, así que no se cambió nada."
+    "pdfRender": "Este PDF no se puede mostrar en este teléfono, así que no se cambió nada.",
+    "eraseTooLarge": "Has marcado demasiado. Deja algo de papel alrededor de la zona e inténtalo de nuevo."
   },
   "review": {
     "title": "Revisa tus páginas",
@@ -441,13 +442,13 @@
     "filterBlackWhite": "Tinta",
     "filterVivid": "Vivo",
     "pen": "Bolígrafo",
-    "eraser": "Borrador",
+    "eraser": "Corrector blanco",
     "text": "Texto",
     "watermark": "Marca de agua",
     "colorDark": "Tinta oscura",
     "colorBlue": "Tinta azul",
     "colorRed": "Tinta roja",
-    "markupHint": "Dibuja o firma con el dedo. El borrador pinta de blanco papel.",
+    "markupHint": "Dibuja o firma con el dedo. El corrector cubre con blanco liso.",
     "textHint": "Toca la página donde debe empezar el texto.",
     "addText": "Añadir texto",
     "textLabel": "Texto",
@@ -464,7 +465,21 @@
     "working": "Aplicando…",
     "discardTitle": "¿Descartar ediciones?",
     "discardBody": "Los cambios de esta página no se han guardado.",
-    "discard": "Descartar"
+    "discard": "Descartar",
+    "toolErase": "Borrar",
+    "smartErase": "Borrar manchas",
+    "erase": "Borrar",
+    "eraseHint": "Pasa el pincel sobre manchas, escritura o un dedo. La zona se rellena con el color del papel de alrededor; las líneas o el texto de debajo no vuelven. La foto original se conserva, así que usa «Tachar datos» para datos privados.",
+    "filterAuto": "Mejorar",
+    "filterEvenLight": "Luz uniforme",
+    "lookAll": "Usar en todas las páginas",
+    "lookAllTitle": "¿Usar este estilo en todas las páginas?",
+    "lookAllBody": "Se cambian todas las páginas de este documento y se quita el texto ya leído. Las páginas que ya tienen este estilo quedan igual. «Empezar de nuevo» en el editor recupera la foto original de una página, sin sus ediciones.",
+    "lookDone": "Todas las páginas actualizadas",
+    "lookFailed": "Páginas que no se pudieron cambiar: {{number}}",
+    "improveAll": "Mejorar todas las páginas",
+    "improveAbout": "Sin sombras, más contraste, algo más nítido",
+    "improveMenu": "O abre el documento, toca «{{menu}}» y luego «{{item}}»."
   },
   "ocr": {
     "title": "Texto de la página",

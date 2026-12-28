@@ -1,6 +1,7 @@
 // MarkupOverlay.tsx - Shows the page markup (pen and eraser strokes, text, watermark)
 // over the preview with react-native-svg, and captures finger input:
 //   - pen / eraser: a drag draws a stroke, handed to `onStroke` when the finger lifts
+//   - fill: like the eraser, but shown see-through: marks what smart erase will remove
 //   - text: a tap reports the tapped point to `onTap` (the screen then asks for the text)
 // Everything is stored in IMAGE pixels; the SVG viewBox maps them onto the preview, so
 // the preview matches what imageEditor.drawMarkup later burns into the full-size page.
@@ -13,7 +14,7 @@ import { colors } from '../../theme';
 import type { InkColor, Markup, Point, Stroke } from '../../types/editor';
 import { createId } from '../../utils/ids';
 
-export type MarkTool = 'pen' | 'eraser' | 'text';
+export type MarkTool = 'pen' | 'eraser' | 'text' | 'fill';
 
 type Props = {
   markup: Markup;
@@ -22,8 +23,10 @@ type Props = {
   scale: number;
   tool: MarkTool;
   ink: InkColor;
+  /** Thickness for the fill brush, in image pixels. */
+  fillWidth?: number;
   onStroke: (stroke: Stroke) => void;
-  onTap: (point: Point) => void;
+  onTap?: (point: Point) => void;
 };
 
 const TAP_SLOP = 8; // points of movement still counted as a tap
@@ -31,21 +34,25 @@ const TAP_SLOP = 8; // points of movement still counted as a tap
 /** Stroke widths relative to the page so they look the same on any resolution. */
 export const penWidth = (imageWidth: number) => Math.max(2, Math.round(imageWidth * 0.004));
 export const eraserWidth = (imageWidth: number) => Math.max(8, Math.round(imageWidth * 0.03));
+/** Brush sizes of smart erase. */
+export const FILL_SIZES = { small: 0.015, medium: 0.035, large: 0.08 } as const;
 export const textSize = (imageWidth: number) => Math.max(16, Math.round(imageWidth * 0.035));
 
 const toPoints = (points: Point[]) => points.map((p) => `${p.x},${p.y}`).join(' ');
 
 function StrokeShape({ stroke }: { stroke: Stroke }) {
   const color = colors[stroke.color];
+  const opacity = stroke.tool === 'fill' ? 0.5 : 1;
   if (stroke.points.length === 1) {
     const p = stroke.points[0];
-    return <Circle cx={p.x} cy={p.y} r={stroke.width / 2} fill={color} />;
+    return <Circle cx={p.x} cy={p.y} r={stroke.width / 2} fill={color} opacity={opacity} />;
   }
   return (
     <Polyline
       points={toPoints(stroke.points)}
       fill="none"
       stroke={color}
+      opacity={opacity}
       strokeWidth={stroke.width}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -95,14 +102,14 @@ export function MarkupOverlay(props: Props) {
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
-        const { tool, ink, imageWidth: w } = latest.current;
+        const { tool, ink, imageWidth: w, fillWidth } = latest.current;
         start.current = toImage(e);
         if (tool === 'text') return;
         draft.current = {
           id: createId(),
           tool,
-          color: tool === 'eraser' ? 'inkPaper' : ink,
-          width: tool === 'eraser' ? eraserWidth(w) : penWidth(w),
+          color: tool === 'eraser' ? 'inkPaper' : tool === 'fill' ? 'accent' : ink,
+          width: tool === 'eraser' ? eraserWidth(w) : tool === 'fill' ? (fillWidth ?? eraserWidth(w)) : penWidth(w),
           points: [start.current],
         };
         setCurrent(draft.current);
@@ -122,7 +129,7 @@ export function MarkupOverlay(props: Props) {
       onPanResponderRelease: (_e, g) => {
         const { tool, onStroke, onTap } = latest.current;
         if (tool === 'text') {
-          if (Math.abs(g.dx) < TAP_SLOP && Math.abs(g.dy) < TAP_SLOP) onTap(start.current);
+          if (Math.abs(g.dx) < TAP_SLOP && Math.abs(g.dy) < TAP_SLOP) onTap?.(start.current);
           return;
         }
         if (draft.current) onStroke(draft.current);

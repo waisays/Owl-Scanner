@@ -174,7 +174,7 @@
       },
       "editPages": {
         "title": "Modifier les pages",
-        "desc": "Recadrer, redresser, styles et annotations"
+        "desc": "Recadrer, redresser, améliorer, effacer et annoter"
       },
       "merge": {
         "title": "Fusionner des PDF",
@@ -358,7 +358,8 @@
       "rateLimit": "Trop de tentatives. Patiente un instant et réessaie.",
       "server": "Le serveur rencontre un problème. Réessaie plus tard."
     },
-    "pdfRender": "Ce PDF ne peut pas être affiché sur ce téléphone, rien n'a donc été modifié."
+    "pdfRender": "Ce PDF ne peut pas être affiché sur ce téléphone, rien n'a donc été modifié.",
+    "eraseTooLarge": "La zone marquée est trop grande. Laisse un peu de papier autour de l'endroit et réessaie."
   },
   "review": {
     "title": "Vérifie tes pages",
@@ -441,13 +442,13 @@
     "filterBlackWhite": "Encre",
     "filterVivid": "Vif",
     "pen": "Stylo",
-    "eraser": "Gomme",
+    "eraser": "Correcteur blanc",
     "text": "Texte",
     "watermark": "Filigrane",
     "colorDark": "Encre foncée",
     "colorBlue": "Encre bleue",
     "colorRed": "Encre rouge",
-    "markupHint": "Dessine ou signe avec le doigt. La gomme peint en blanc papier.",
+    "markupHint": "Dessine ou signe avec le doigt. Le correcteur couvre de blanc uni.",
     "textHint": "Touche la page là où le texte doit commencer.",
     "addText": "Ajouter du texte",
     "textLabel": "Texte",
@@ -464,7 +465,21 @@
     "working": "Application…",
     "discardTitle": "Abandonner les modifications ?",
     "discardBody": "Les modifications de cette page ne sont pas enregistrées.",
-    "discard": "Abandonner"
+    "discard": "Abandonner",
+    "toolErase": "Effacer",
+    "smartErase": "Effacer les taches",
+    "erase": "Effacer",
+    "eraseHint": "Passe le pinceau sur des taches, de l'écriture ou un doigt. L'endroit est rempli avec la couleur du papier autour ; les lignes ou le texte dessous ne reviennent pas. La photo d'origine est conservée : pour des données privées, utilise « Noircir ».",
+    "filterAuto": "Améliorer",
+    "filterEvenLight": "Lumière uniforme",
+    "lookAll": "Pour toutes les pages",
+    "lookAllTitle": "Utiliser ce style pour toutes les pages ?",
+    "lookAllBody": "Toutes les pages de ce document sont modifiées et le texte déjà lu est supprimé. Les pages qui ont déjà ce style ne changent pas. « Recommencer » dans l'éditeur rétablit la photo d'origine d'une page, sans ses modifications.",
+    "lookDone": "Toutes les pages sont à jour",
+    "lookFailed": "Pages non modifiées à cause d'une erreur : {{number}}",
+    "improveAll": "Améliorer toutes les pages",
+    "improveAbout": "Sans ombres, plus de contraste, un peu plus net",
+    "improveMenu": "Ou ouvre le document, touche « {{menu}} » puis « {{item}} »."
   },
   "ocr": {
     "title": "Texte de la page",

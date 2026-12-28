@@ -17,7 +17,7 @@ every tool, so this list can miss some; add a row when you find one.
 | Scan | Book, two pages split | Done (2026-12-26) |
 | Scan | QR / barcode | Done |
 | Scan | Looks (filters), crop, rotate | Done |
-| Scan | Erase marks from a page (smart erase) | Partly: eraser paints white |
+| Scan | Erase marks from a page (smart erase), one-tap improvement | Done (2026-12-28) |
 | Scan | Count objects | Missing |
 | Scan | Whiteboard, receipt, business card to contact | Done (2026-12-28) |
 | Scan | ID photo maker | Missing |
@@ -45,7 +45,7 @@ every tool, so this list can miss some; add a row when you find one.
 
 1. Open points in docs/REVIEW.md
 2. Tags
-3. Real smart erase
+3. Real smart erase (done)
 4. ID photo maker, count objects
 5. Notes on imported PDFs, Word to PDF
 6. Cloud files, share links and AI: only when Owl Pro income pays for storage and AI

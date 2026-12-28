@@ -41,10 +41,11 @@ in code; most tools still need a check on a real phone.
 
 | Feature | Status | Screen or file | Note |
 |---|---|---|---|
-| Looks: crisp, grey, ink, vivid | Done | `src/services/imageFilters.ts` | Whole-page colour changes |
-| Shadow removal, even background | Half | `src/services/evenLight.ts` | Only in the receipt and whiteboard modes, not yet for any page |
-| Removing marks (smart erase) | Half | `src/components/editor/MarkupOverlay.tsx` | The eraser paints paper white; it does not rebuild the background |
-| Removing fingers, creases, bleed-through, screen patterns | Missing | | |
+| Looks: crisp, grey, ink, vivid, receipt, whiteboard | Done | `src/services/imageFilters.ts` | One page or all pages of a document |
+| One-tap improvement | Done | `src/services/evenLight.ts` | Light, contrast and sharpness, measured per page; no AI |
+| Shadow removal, even background | Done | `src/services/evenLight.ts` | Any page; coloured paper turns white |
+| Removing marks (smart erase) | Done | `src/services/smartErase.ts` | Brushed by hand, filled from the paper around; lines or text below the mark do not come back |
+| Removing fingers, creases, bleed-through, screen patterns | Half | `src/services/smartErase.ts` | Fingers and creases by hand with smart erase; nothing automatic, no screen patterns |
 | Crop, turn, resize | Done | `src/screens/document/PageEditorScreen.tsx` | |
 | Pen and text on a scanned page | Done | `src/components/editor/MarkupOverlay.tsx` | |
 | Changing printed text in a picture | Missing | | |

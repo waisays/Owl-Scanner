@@ -16,6 +16,7 @@
 // The work is split into steps (a generator) so detectPageAsync can let the UI breathe
 // between them; each step is only a few milliseconds on a 480 px image.
 import type { Point, Quad } from '../types/editor';
+import { pause } from '../utils/pause';
 import { fullQuad, isValidQuad, quadOutputSize } from './imageFilters';
 
 export type RgbaImage = { data: Uint8Array | Uint8ClampedArray; width: number; height: number };
@@ -630,7 +631,7 @@ export async function detectPageAsync(img: RgbaImage): Promise<PageDetection> {
   for (;;) {
     const r = steps.next();
     if (r.done) return r.value;
-    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    await pause();
   }
 }
 

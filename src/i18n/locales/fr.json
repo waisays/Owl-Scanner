@@ -259,6 +259,14 @@
       "businessCard": {
         "title": "Carte de visite",
         "desc": "Scanne-la et enregistre le contact"
+      },
+      "redact": {
+        "title": "Noircir",
+        "desc": "Supprime définitivement les parties privées"
+      },
+      "picturesPdf": {
+        "title": "Images en PDF",
+        "desc": "Choisis des images et envoie-les en un seul PDF"
       }
     },
     "imagesSaved_one": "{{count}} image enregistrée dans tes photos",
@@ -349,7 +357,8 @@
       "notFound": "Cet élément n'existe plus sur le serveur.",
       "rateLimit": "Trop de tentatives. Patiente un instant et réessaie.",
       "server": "Le serveur rencontre un problème. Réessaie plus tard."
-    }
+    },
+    "pdfRender": "Ce PDF ne peut pas être affiché sur ce téléphone, rien n'a donc été modifié."
   },
   "review": {
     "title": "Vérifie tes pages",
@@ -370,7 +379,8 @@
     "discardTitle": "Abandonner ces pages ?",
     "discardBody": "Les pages capturées ne sont pas encore enregistrées.",
     "discard": "Abandonner",
-    "empty": "Plus aucune page. Scanne ou ajoute des photos pour continuer."
+    "empty": "Plus aucune page. Scanne ou ajoute des photos pour continuer.",
+    "createPdf": "Créer le PDF"
   },
   "document": {
     "pages": "Pages",
@@ -973,7 +983,8 @@
       "search": "Ouvre la bibliothèque et tape un mot dans la recherche.",
       "readFirst": "Les mots des pages sont trouvés après avoir utilisé « {{item}} » sur le document.",
       "profile": "Ouvre l'onglet Profil et touche « {{item}} ».",
-      "switchOn": "Active « {{item}} »."
+      "switchOn": "Active « {{item}} ».",
+      "pickPictures": "Choisis une ou plusieurs images."
     }
   },
   "contact": {
@@ -993,5 +1004,18 @@
     "email": "E-mail",
     "website": "Site web",
     "address": "Adresse"
+  },
+  "redact": {
+    "intro": "Fais glisser ton doigt sur tout ce que personne ne doit voir. Touche un cadre noir pour l'enlever.",
+    "original": "Tu obtiens un nouveau PDF ; l'original dans ta bibliothèque reste tel quel et montre toujours tout.",
+    "action": "Noircir et enregistrer",
+    "confirmTitle": "Vérifie d'abord chaque page",
+    "confirmBody": "Les zones noires sont supprimées définitivement du nouveau PDF, tout comme le texte caché et les détails du fichier. Ses pages deviennent des images : le texte ne peut plus être sélectionné. L'original reste entièrement lisible dans ta bibliothèque : n'envoie que le nouveau PDF.",
+    "discardBody": "Les cadres noirs ne sont pas encore enregistrés.",
+    "defaultName": "Noirci {{date}}",
+    "done": "PDF noirci ajouté. L'original n'a pas changé.",
+    "wholePage": "Page entière",
+    "zoom": "Zoom",
+    "move": "Déplacer la page"
   }
 }

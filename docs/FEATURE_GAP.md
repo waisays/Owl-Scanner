@@ -29,6 +29,7 @@ every tool, so this list can miss some; add a row when you find one.
 | PDF | Join, split, reorder, turn, page numbers, watermark, password | Done |
 | PDF | Shrink, also under a size limit (200 KB) | Done, also photos inside imported PDFs |
 | PDF | Sign, with a saved signature | Done (2026-12-26), any PDF |
+| PDF | Black out private parts for good, pictures to PDF as one tool | Done (2026-12-28) |
 | PDF | Notes / highlight on imported PDFs | Missing |
 | Organise | Folders, favourites, search, trash, app lock, Vault | Done |
 | Organise | Tags | Missing |

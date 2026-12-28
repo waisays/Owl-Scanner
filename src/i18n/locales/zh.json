@@ -245,6 +245,14 @@
       "businessCard": {
         "title": "名片",
         "desc": "扫描并保存联系人"
+      },
+      "redact": {
+        "title": "涂黑",
+        "desc": "永久移除隐私内容"
+      },
+      "picturesPdf": {
+        "title": "图片转 PDF",
+        "desc": "选择图片，合成一个 PDF 发送"
       }
     },
     "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
@@ -333,7 +341,8 @@
       "notFound": "此项目在服务器上已不存在。",
       "rateLimit": "尝试次数过多，请稍后再试。",
       "server": "服务器暂时出现问题，请稍后再试。"
-    }
+    },
+    "pdfRender": "此手机无法绘制该 PDF，因此未做任何更改。"
   },
   "review": {
     "title": "检查页面",
@@ -354,7 +363,8 @@
     "discardTitle": "放弃这些页面？",
     "discardBody": "拍摄的页面尚未保存。",
     "discard": "放弃",
-    "empty": "没有剩余页面。扫描或添加照片以继续。"
+    "empty": "没有剩余页面。扫描或添加照片以继续。",
+    "createPdf": "创建 PDF"
   },
   "document": {
     "pages": "页面",
@@ -941,7 +951,8 @@
       "search": "打开文档库，在搜索框中输入词语。",
       "readFirst": "对文档使用“{{item}}”后，才能搜到页面中的文字。",
       "profile": "打开“我的”标签并点按“{{item}}”。",
-      "switchOn": "打开“{{item}}”。"
+      "switchOn": "打开“{{item}}”。",
+      "pickPictures": "选择一张或多张图片。"
     }
   },
   "contact": {
@@ -961,5 +972,18 @@
     "email": "电子邮件",
     "website": "网站",
     "address": "地址"
+  },
+  "redact": {
+    "intro": "在不想让人看到的内容上拖动。点按黑框可将其移除。",
+    "original": "你会得到一个新的 PDF；文档库中的原件保持不变，仍会显示全部内容。",
+    "action": "涂黑并保存",
+    "confirmTitle": "请先检查每一页",
+    "confirmBody": "新 PDF 中的黑色区域会被永久移除，隐藏文字和文件信息也会一并清除。页面会变成图片，因此无法再选择文字。原件仍保留在文档库中且内容完整可见：请只发送新的 PDF。",
+    "discardBody": "黑框尚未保存。",
+    "defaultName": "已涂黑 {{date}}",
+    "done": "已添加涂黑的 PDF，原件未更改。",
+    "wholePage": "整页",
+    "zoom": "缩放",
+    "move": "移动页面"
   }
 }

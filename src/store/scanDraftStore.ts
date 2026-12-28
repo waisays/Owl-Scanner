@@ -7,7 +7,13 @@ import { discardDraftFiles, draftPageFiles } from '../services/storage';
 import type { DraftPage, ScanMode } from '../types/models';
 
 /** `mode` = how the draft was started; "Scan more" on the review screen continues in it. */
-type DraftTarget = { folderId: string | null; documentId: string | null; mode: ScanMode };
+type DraftTarget = {
+  folderId: string | null;
+  documentId: string | null;
+  mode: ScanMode;
+  /** Started with "Pictures to PDF": after saving, the PDF is made and shared at once. */
+  toPdf: boolean;
+};
 
 type ScanDraftState = DraftTarget & {
   pages: DraftPage[];
@@ -33,10 +39,17 @@ export const useScanDraftStore = create<ScanDraftState>()((set, get) => ({
   folderId: null,
   documentId: null,
   mode: 'document',
+  toPdf: false,
 
   begin: (target) => {
     discardDraftFiles(get().pages);
-    set({ pages: [], folderId: target?.folderId ?? null, documentId: target?.documentId ?? null, mode: target?.mode ?? 'document' });
+    set({
+      pages: [],
+      folderId: target?.folderId ?? null,
+      documentId: target?.documentId ?? null,
+      mode: target?.mode ?? 'document',
+      toPdf: target?.toPdf ?? false,
+    });
   },
   add: (pages) => set({ pages: [...get().pages, ...pages] }),
   replace: (id, page) => {
@@ -69,6 +82,6 @@ export const useScanDraftStore = create<ScanDraftState>()((set, get) => ({
   setFolder: (folderId) => set({ folderId }),
   clear: (deleteFiles = true) => {
     if (deleteFiles) discardDraftFiles(get().pages);
-    set({ pages: [], folderId: null, documentId: null, mode: 'document' });
+    set({ pages: [], folderId: null, documentId: null, mode: 'document', toPdf: false });
   },
 }));

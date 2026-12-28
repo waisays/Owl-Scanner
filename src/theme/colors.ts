@@ -68,6 +68,7 @@ const darkPalette = {
   inkRed: '#C62828',
   inkPaper: '#FFFFFF', // the eraser paints with paper white
   inkWatermark: '#7C8494',
+  redaction: '#000000', // covered parts of a redacted page, always solid black
 };
 
 export type Palette = { [K in keyof typeof darkPalette]: string };

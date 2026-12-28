@@ -36,14 +36,14 @@ import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
-type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'contact' | 'rename' | 'move' | 'vault' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'contact' | 'redact' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
 
 export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Document'>) {
   const styles = useStyles();
-  const { documentId, offerContact } = route.params;
+  const { documentId, offerContact, sharePdf: shareNow } = route.params;
   const { t } = useTranslation();
   const { ensureTask, taskDone } = useTaskGate();
   const folders = useLibraryStore((s) => s.folders);
@@ -161,6 +161,14 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     }
   };
 
+  // "Pictures to PDF": the document is saved, now make its PDF and open the share sheet once.
+  useEffect(() => {
+    if (!shareNow || !doc || pages.length === 0) return;
+    navigation.setParams({ sharePdf: false });
+    void sharePdf(doc, 'fit');
+    // Runs when the pages have arrived; sharePdf only uses values of this render.
+  }, [shareNow, doc, pages.length]);
+
   /** Moving into the Vault needs a working screen lock, otherwise it could never be opened. */
   const toggleVault = async (current: DocumentRecord) => {
     const locking = !current.isLocked;
@@ -182,6 +190,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       return;
     }
     if (action === 'sign') return navigation.navigate('Sign', { documentId: doc.id });
+    if (action === 'redact') return navigation.navigate('Redact', { documentId: doc.id });
     if (action === 'contact') return navigation.navigate('Contact', { documentId: doc.id });
     if (action === 'print') return void sharePdf(doc, 'a4', true);
     if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
@@ -249,6 +258,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
     ...(isPdf || pages.length > 0
       ? [
           { key: 'sign' as const, label: t('toolbox.tool.sign.title'), icon: 'pen' as const },
+          { key: 'redact' as const, label: t('toolbox.tool.redact.title'), icon: 'redact' as const },
           { key: 'print' as const, label: t('toolbox.tool.print.title'), icon: 'print' as const },
         ]
       : []),

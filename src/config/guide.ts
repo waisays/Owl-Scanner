@@ -62,6 +62,7 @@ export function buildGuide(t: TFunction): GuideGroup[] {
     {
       title: t('toolbox.sectionConvert'),
       items: [
+        { ...oneTap('picturesPdf', 'image'), steps: [fromToolbox('picturesPdf'), step('pickPictures'), step('edges'), step('save', t('review.createPdf')), step('share')] },
         oneTap('sharePdf', 'share'),
         oneTap('images', 'image', null),
         oneTap('longImage', 'list'),
@@ -76,6 +77,7 @@ export function buildGuide(t: TFunction): GuideGroup[] {
       title: t('toolbox.sectionEdit'),
       items: [
         { id: 'sign', icon: 'pen', ...tool('sign'), steps: [fromToolbox('sign'), step('pickOne'), t('sign.drawTitle'), t('sign.dragHint'), step('tap', t('sign.action'))], open: 'toolbox' },
+        { id: 'redact', icon: 'redact', ...tool('redact'), steps: [fromToolbox('redact'), step('pickOne'), t('redact.intro'), step('tap', t('redact.action')), t('redact.original')], open: 'toolbox' },
         { id: 'editPages', icon: 'edit', ...tool('editPages'), steps: [step('holdPage', t('document.editPage')), step('set', t('editor.save'))], open: 'library' },
         pdfTool('compress', 'compress'),
         { id: 'merge', icon: 'merge', ...tool('merge'), steps: [fromToolbox('merge'), step('pickMany'), step('tap', t('pdfTool.merge.action'))], open: 'merge' },

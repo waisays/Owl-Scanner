@@ -1,8 +1,8 @@
 // arrangePages.test.ts - PDF page tools on real pdf-lib output (generated 3-page PDF):
 // "Arrange pages" (plan helpers, order, added rotation, pages left out) and
 // "Watermark & text" (layout maths, Latin text as PDF text, other scripts as a picture).
-import { degrees, PDFDocument } from '@cantoo/pdf-lib';
-import { arrangePages, canUseStandardFont, rotatedAnchor, stampLayout, stampText } from '../src/services/pdfTools';
+import { decodePDFRawStream, degrees, PDFDocument, PDFRawStream } from '@cantoo/pdf-lib';
+import { addPageNumbers, arrangePages, canUseStandardFont, extractPages, rotatedAnchor, stampLayout, stampText } from '../src/services/pdfTools';
 import { renderTextPng } from '../src/services/textImage';
 import { initialPlan, isUnchanged, movePlanItem, removePlanItem, rotatePlanItem } from '../src/services/pagePlan';
 import type { DocumentRecord } from '../src/types/models';
@@ -63,6 +63,60 @@ beforeAll(async () => {
   mockFiles.set('file:///source.pdf', await pdf.save());
 });
 
+/** Places a drawn thing gets in a page: [cos, sin, x, y] of every text matrix (1 0 0 1 x y Tm). */
+async function textPlaces(uri: string) {
+  const pdf = await PDFDocument.load(mockFiles.get(uri) as Uint8Array);
+  return pdf.context
+    .enumerateIndirectObjects()
+    .filter(([, o]) => o instanceof PDFRawStream)
+    .flatMap(([, o]) => {
+      const code = Buffer.from(decodePDFRawStream(o as PDFRawStream).decode()).toString('latin1');
+      return [...code.matchAll(/([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) Tm/g)];
+    })
+    .map((m) => ({ cos: Number(m[1]), sin: Number(m[2]), x: Number(m[5]), y: Number(m[6]) }));
+}
+
+describe('turned and cropped pages', () => {
+  // The sheet is 700 x 900, readers see only 600 x 800 of it, starting at (50, 50).
+  const source = async (angle: number) => {
+    const pdf = await PDFDocument.create();
+    const page = pdf.addPage([700, 900]);
+    page.setCropBox(50, 50, 600, 800);
+    page.setRotation(degrees(angle));
+    mockFiles.set('file:///source.pdf', await pdf.save());
+  };
+  let original: Uint8Array;
+  beforeAll(() => {
+    original = mockFiles.get('file:///source.pdf') as Uint8Array;
+  });
+  afterAll(() => {
+    mockFiles.set('file:///source.pdf', original);
+  });
+
+  /** Where a point of the sheet is on the page as displayed, from its bottom left. */
+  const shown = (angle: number, x: number, y: number) => {
+    const [dx, dy] = [x - 50, y - 50];
+    if (angle === 90) return { x: dy, y: 600 - dx, width: 800 };
+    if (angle === 180) return { x: 600 - dx, y: 800 - dy, width: 600 };
+    if (angle === 270) return { x: 800 - dy, y: dx, width: 800 };
+    return { x: dx, y: dy, width: 600 };
+  };
+
+  it.each([0, 90, 180, 270])('numbers and bottom lines are upright at the visible bottom (%i degrees)', async (angle) => {
+    await source(angle);
+    for (const uri of [await addPageNumbers(doc), await stampText(doc, 'COPY', 'footer')]) {
+      const [place] = await textPlaces(uri);
+      const at = shown(angle, place.x, place.y);
+      expect(at.y).toBeGreaterThan(5);
+      expect(at.y).toBeLessThan(60);
+      expect(at.x).toBeGreaterThan(at.width * 0.35);
+      expect(at.x).toBeLessThan(at.width * 0.5);
+      expect(place.cos).toBeCloseTo(Math.cos((angle * Math.PI) / 180));
+      expect(place.sin).toBeCloseTo(Math.sin((angle * Math.PI) / 180));
+    }
+  });
+});
+
 describe('page plan', () => {
   it('starts with every page in order and detects changes', () => {
     const plan = initialPlan(3);
@@ -104,6 +158,28 @@ describe('arrangePages', () => {
     expect(pages[0].getRotation().angle).toBe(180);
     expect(pages[1].getRotation().angle).toBe(180);
     expect(out.getTitle()).toBe('Doc (arranged)');
+  });
+
+  it('does not carry a left-out page along through a link that points to it', async () => {
+    const kept = mockFiles.get('file:///source.pdf') as Uint8Array;
+    const pdf = await PDFDocument.create();
+    const [first, second] = [pdf.addPage([100, 100]), pdf.addPage([100, 100])];
+    second.drawText('SECRET', { x: 5, y: 5, size: 9 });
+    const link = pdf.context.obj({ Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 50, 50], Dest: [second.ref, 'Fit'] });
+    first.node.addAnnot(pdf.context.register(link));
+    mockFiles.set('file:///source.pdf', await pdf.save());
+    try {
+      for (const uri of [await arrangePages(doc, [{ source: 0, rotation: 0 }], 'a'), await extractPages(doc, [0], 'b')]) {
+        const out = await PDFDocument.load(mockFiles.get(uri) as Uint8Array);
+        const code = out.context
+          .enumerateIndirectObjects()
+          .filter(([, o]) => o instanceof PDFRawStream)
+          .map(([, o]) => Buffer.from(decodePDFRawStream(o as PDFRawStream).decode()).toString('latin1'));
+        expect(code.join('\n')).not.toContain('Tj'); // the only text was on the left-out page
+      }
+    } finally {
+      mockFiles.set('file:///source.pdf', kept);
+    }
   });
 
   it('refuses an empty plan or pages that do not exist', async () => {

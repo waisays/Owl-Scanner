@@ -68,8 +68,8 @@ in code; most tools still need a check on a real phone.
 
 | Feature | Status | Screen or file | Note |
 |---|---|---|---|
-| Pictures to PDF | Done | `src/services/pdf.ts` | |
-| PDF to pictures | Half | `src/services/imageExport.ts` | Scans only; imported PDFs need a renderer |
+| Pictures to PDF | Done | `src/hooks/useCaptureFlow.ts`, `src/services/pdf.ts` | Own tool: choose, check, share as one PDF |
+| PDF to pictures | Half | `src/services/imageExport.ts` | Scans only; the page renderer of the black-out tool could be used for imported PDFs |
 | To Word, Excel, slides | Half | `src/services/office.ts` | From scans, text only, simple tables; not from imported PDFs |
 | Word, Excel, slides to PDF | Missing | | |
 | Website to PDF | Missing | | |
@@ -81,13 +81,13 @@ in code; most tools still need a check on a real phone.
 |---|---|---|---|
 | Join | Done | `src/services/pdfTools.ts` | |
 | Split, take pages out | Done | `src/services/pdfTools.ts` | |
-| Reorder, turn, delete pages | Done | `src/components/tools/PageArranger.tsx` | Makes a new PDF; imported PDFs show numbers, not previews |
-| Watermark, text line, page numbers | Done | `src/services/pdfTools.ts` | |
+| Reorder, turn, delete pages | Done | `src/components/tools/PageArranger.tsx` | Makes a new PDF; previews for the first 60 pages of imported PDFs |
+| Watermark, text line, page numbers | Done | `src/services/pdfTools.ts` | Also upright on turned and cropped pages |
 | Password | Done | `src/services/pdfTools.ts` | AES-256 |
 | Shrink, also under a size limit | Done | `src/services/targetSize.ts` | |
 | Sign | Done | `src/screens/tools/SignScreen.tsx` | Drawn signature, not a certified one |
 | Sending a document to others to sign | Missing | | Needs server work |
-| Blacking out private parts | Missing | | |
+| Blacking out private parts | Done | `src/screens/tools/RedactScreen.tsx`, `src/services/redact.ts` | Scans and imported PDFs; the new PDF holds only pictures of the pages, so nothing covered is left in it. Marked by hand, no automatic search |
 | Notes and highlights on imported PDFs | Missing | | Scanned pages have pen and text |
 | Editing text, looks and erasing inside imported PDFs | Missing | | |
 

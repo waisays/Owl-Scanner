@@ -259,6 +259,14 @@
       "businessCard": {
         "title": "Tarjeta de visita",
         "desc": "Escanéala y guarda el contacto"
+      },
+      "redact": {
+        "title": "Tachar datos",
+        "desc": "Elimina partes privadas para siempre"
+      },
+      "picturesPdf": {
+        "title": "Imágenes a PDF",
+        "desc": "Elige imágenes y envíalas en un solo PDF"
       }
     },
     "imagesSaved_one": "{{count}} imagen guardada en tus fotos",
@@ -349,7 +357,8 @@
       "notFound": "Este elemento ya no existe en el servidor.",
       "rateLimit": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
       "server": "El servidor tiene un problema ahora mismo. Inténtalo más tarde."
-    }
+    },
+    "pdfRender": "Este PDF no se puede mostrar en este teléfono, así que no se cambió nada."
   },
   "review": {
     "title": "Revisa tus páginas",
@@ -370,7 +379,8 @@
     "discardTitle": "¿Descartar estas páginas?",
     "discardBody": "Las páginas capturadas aún no se han guardado.",
     "discard": "Descartar",
-    "empty": "No quedan páginas. Escanea o añade fotos para continuar."
+    "empty": "No quedan páginas. Escanea o añade fotos para continuar.",
+    "createPdf": "Crear PDF"
   },
   "document": {
     "pages": "Páginas",
@@ -973,7 +983,8 @@
       "search": "Abre la biblioteca y escribe una palabra en el buscador.",
       "readFirst": "Las palabras de las páginas se encuentran después de usar «{{item}}» en el documento.",
       "profile": "Abre la pestaña Perfil y toca «{{item}}».",
-      "switchOn": "Activa «{{item}}»."
+      "switchOn": "Activa «{{item}}».",
+      "pickPictures": "Elige una o varias imágenes."
     }
   },
   "contact": {
@@ -993,5 +1004,18 @@
     "email": "Correo electrónico",
     "website": "Sitio web",
     "address": "Dirección"
+  },
+  "redact": {
+    "intro": "Arrastra sobre todo lo que nadie deba ver. Toca un recuadro negro para quitarlo.",
+    "original": "Obtienes un PDF nuevo; el original de tu biblioteca queda igual y sigue mostrando todo.",
+    "action": "Tachar y guardar",
+    "confirmTitle": "Revisa antes todas las páginas",
+    "confirmBody": "Las zonas negras se eliminan para siempre en el PDF nuevo, junto con el texto oculto y los detalles del archivo. Sus páginas pasan a ser imágenes, así que ya no se puede seleccionar texto. El original sigue en tu biblioteca con todo visible: envía solo el PDF nuevo.",
+    "discardBody": "Los recuadros negros aún no se han guardado.",
+    "defaultName": "Tachado {{date}}",
+    "done": "PDF tachado añadido. El original no ha cambiado.",
+    "wholePage": "Página entera",
+    "zoom": "Zoom",
+    "move": "Mover página"
   }
 }

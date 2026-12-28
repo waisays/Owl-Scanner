@@ -32,9 +32,9 @@ import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
 /** Tools that need a document chosen first. */
-type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | 'sign' | 'print' | OfficeFormat;
+type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | 'sign' | 'redact' | 'print' | OfficeFormat;
 /** Tools that run straight away. */
-type DirectTool = 'scan' | SpecialMode | 'photos' | 'files' | 'codes';
+type DirectTool = 'scan' | 'picturesPdf' | SpecialMode | 'photos' | 'files' | 'codes';
 /** Tools with their own screen (PdfToolScreen). */
 type ScreenTool = PdfToolKind;
 type ToolId = DocTool | DirectTool | ScreenTool;
@@ -42,8 +42,8 @@ type ToolId = DocTool | DirectTool | ScreenTool;
 /** i18n base of each tool: toolbox.tool.<key>.title / .desc */
 type ToolKey =
   | 'scan' | SpecialMode | 'photos' | 'files'
-  | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides' | 'textFile' | 'print'
-  | 'sign' | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
+  | 'picturesPdf' | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides' | 'textFile' | 'print'
+  | 'sign' | 'redact' | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
   | 'readText' | 'translate' | 'codes';
 
 type Tool = { id: ToolId; key: ToolKey; icon: IconName };
@@ -69,6 +69,7 @@ const SECTIONS: Section[] = [
     title: 'toolbox.sectionConvert',
     tint: 'teal',
     tools: [
+      { id: 'picturesPdf', key: 'picturesPdf', icon: 'image' },
       { id: 'sharePdf', key: 'sharePdf', icon: 'share' },
       { id: 'images', key: 'images', icon: 'image' },
       { id: 'longImage', key: 'longImage', icon: 'list' },
@@ -84,6 +85,7 @@ const SECTIONS: Section[] = [
     tint: 'violet',
     tools: [
       { id: 'sign', key: 'sign', icon: 'pen' },
+      { id: 'redact', key: 'redact', icon: 'redact' },
       { id: 'editPages', key: 'editPages', icon: 'edit' },
       { id: 'arrange', key: 'arrange', icon: 'sort' },
       { id: 'stamp', key: 'stamp', icon: 'text' },
@@ -107,12 +109,12 @@ const SECTIONS: Section[] = [
 
 const DOC_TOOLS: readonly ToolId[] = [
   'sharePdf', 'editPages', 'readText', 'translate', 'images', 'longImage', 'word', 'excel', 'slides', 'textFile',
-  'sign', 'print',
+  'sign', 'redact', 'print',
 ];
 const isDocTool = (id: ToolId): id is DocTool => DOC_TOOLS.includes(id);
 const isOffice = (id: DocTool): id is OfficeFormat => id === 'word' || id === 'excel' || id === 'slides' || id === 'textFile';
 /** Tools that work with any document; the others need the page photos of a scan. */
-const ANY_KIND: readonly ToolId[] = ['sharePdf', 'sign', 'print'];
+const ANY_KIND: readonly ToolId[] = ['sharePdf', 'sign', 'redact', 'print'];
 
 export function ToolboxScreen() {
   const styles = useStyles();
@@ -215,6 +217,7 @@ export function ToolboxScreen() {
     else if (tool === 'images' || tool === 'longImage') void exportImages(doc, tool === 'longImage');
     else if (tool === 'sharePdf' || tool === 'print') void sharePdf(doc, tool === 'print');
     else if (tool === 'sign') navigation.navigate('Sign', { documentId: doc.id });
+    else if (tool === 'redact') navigation.navigate('Redact', { documentId: doc.id });
     else if (tool === 'editPages') navigation.navigate('Document', { documentId: doc.id });
     else navigation.navigate('ReadText', { documentId: doc.id });
   };
@@ -223,6 +226,7 @@ export function ToolboxScreen() {
     if (tool.id === 'scan') return void capture.scan();
     if (isSpecialMode(tool.id)) return navigation.navigate('Scan', { mode: tool.id });
     if (tool.id === 'photos') return void capture.gallery();
+    if (tool.id === 'picturesPdf') return void capture.gallery({ toPdf: true });
     if (tool.id === 'files') return void capture.files();
     if (tool.id === 'codes') return navigation.navigate('CodeScanner');
     if (

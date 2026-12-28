@@ -27,7 +27,12 @@ export type RootStackParamList = {
   /** Manual corner adjust for one scan-draft page (fallback for automatic page detection). */
   DraftCrop: { pageId: string };
   /** offerContact: a business card was just saved, ask whether to make a contact from it. */
-  Document: { documentId: string; offerContact?: boolean };
+  Document: {
+    documentId: string;
+    offerContact?: boolean;
+    /** Made with "Pictures to PDF": build the PDF and open the share sheet right away. */
+    sharePdf?: boolean;
+  };
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };
   PageEditor: { pageId: string };
@@ -46,6 +51,8 @@ export type RootStackParamList = {
   Contact: { documentId: string };
   /** Put a hand-drawn signature on a document. */
   Sign: { documentId: string };
+  /** Remove private parts from a document for good (new PDF, services/redact). */
+  Redact: { documentId: string };
   /** How every feature works (src/config/guide.ts). */
   Guide: undefined;
   /** QR / barcode reader (expo-camera). */

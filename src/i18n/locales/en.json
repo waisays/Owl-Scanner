@@ -252,6 +252,14 @@
       "businessCard": {
         "title": "Business card",
         "desc": "Scan it and save the contact"
+      },
+      "redact": {
+        "title": "Black out",
+        "desc": "Remove private parts for good"
+      },
+      "picturesPdf": {
+        "title": "Pictures to PDF",
+        "desc": "Choose pictures and send them as one PDF"
       }
     },
     "imagesSaved_one": "{{count}} picture saved to your photos",
@@ -341,7 +349,8 @@
       "notFound": "This item no longer exists on the server.",
       "rateLimit": "Too many attempts. Please wait a moment and try again.",
       "server": "The server has a problem right now. Please try again later."
-    }
+    },
+    "pdfRender": "This PDF cannot be drawn on this phone, so nothing was changed."
   },
   "review": {
     "title": "Check your pages",
@@ -362,7 +371,8 @@
     "discardTitle": "Discard these pages?",
     "discardBody": "The captured pages have not been saved yet.",
     "discard": "Discard",
-    "empty": "No pages left. Scan or add photos to continue."
+    "empty": "No pages left. Scan or add photos to continue.",
+    "createPdf": "Create PDF"
   },
   "document": {
     "pages": "Pages",
@@ -957,7 +967,8 @@
       "search": "Open the Library and type a word in the search field.",
       "readFirst": "Words inside pages are found once you used \"{{item}}\" on the document.",
       "profile": "Open the Profile tab and tap \"{{item}}\".",
-      "switchOn": "Switch on \"{{item}}\"."
+      "switchOn": "Switch on \"{{item}}\".",
+      "pickPictures": "Choose one or more pictures."
     }
   },
   "contact": {
@@ -977,5 +988,18 @@
     "email": "Email",
     "website": "Website",
     "address": "Address"
+  },
+  "redact": {
+    "intro": "Drag over everything nobody should see. Tap a black box to remove it.",
+    "original": "You get a new PDF; the original in your library stays as it is and still shows everything.",
+    "action": "Black out and save",
+    "confirmTitle": "Check every page first",
+    "confirmBody": "The black areas are removed for good in the new PDF, along with all hidden text and file details. Its pages become pictures, so text can no longer be selected. The original stays in your library with everything visible: send only the new PDF.",
+    "discardBody": "The black boxes have not been saved yet.",
+    "defaultName": "Blacked out {{date}}",
+    "done": "Blacked-out PDF added. The original is unchanged.",
+    "wholePage": "Whole page",
+    "zoom": "Zoom",
+    "move": "Move page"
   }
 }

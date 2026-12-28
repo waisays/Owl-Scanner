@@ -196,7 +196,8 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
   - [x] Shrink to a size limit: 100 / 200 / 500 / 1000 KB or a typed size (`services/targetSize.ts`,
         `pdfTools.shrinkToTarget`) - device check: readability of small limits on real scans
   - [ ] Shrink to a size limit for imported PDFs (re-encode the pictures inside the PDF)
-  - [ ] Sign, annotate, redact for whole PDFs
+  - [x] Sign and redact ("Black out") for scans and imported PDFs
+  - [ ] Annotate imported PDFs
 - [ ] Folders, tags, favourites, trash, search incl. OCR; fingerprint lock + Vault;
       share/print/export; reminders + expiry; daily goal + streak; collage/ID photo; Count Cam
 
@@ -286,6 +287,12 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Group 2, PDF tools (2026-12-28): new "Black out" (services/redact.ts): all pages become pictures with the boxes
+  painted in, in a new PDF; nothing of the source is copied. Imported PDFs are drawn by pdf.js in a hidden WebView
+  (assets/pdf-engine.html, rebuild with `npm run pdf-engine`); files that cannot be drawn are refused. New tool
+  "Pictures to PDF". Fixed: watermark, text line and page numbers on turned / cropped pages; Split and Arrange could
+  keep a left-out page hidden in the file when a link pointed to it. Previews for imported PDFs in Arrange. New
+  package expo-asset. 11 languages; tests: redact, pdfRender, arrangePages. Next: smart erase and enhance (group 3).
 - Group 1, scan modes (2026-12-28): new passport, receipt (shadows out, faded print darker), whiteboard and
   business card (text -> contact fields -> phone's contact form or .vcf) modes; list in config/captureModes.ts.
   "Scan more", "Retake" and "Adjust corners" keep the mode. Fixed: with our own camera "Scan more" on the review

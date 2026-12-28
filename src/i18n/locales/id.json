@@ -245,6 +245,14 @@
       "businessCard": {
         "title": "Kartu nama",
         "desc": "Pindai dan simpan kontaknya"
+      },
+      "redact": {
+        "title": "Hitamkan",
+        "desc": "Hapus bagian pribadi secara permanen"
+      },
+      "picturesPdf": {
+        "title": "Gambar ke PDF",
+        "desc": "Pilih gambar dan kirim sebagai satu PDF"
       }
     },
     "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
@@ -333,7 +341,8 @@
       "notFound": "Item ini sudah tidak ada di server.",
       "rateLimit": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
       "server": "Server sedang bermasalah. Silakan coba lagi nanti."
-    }
+    },
+    "pdfRender": "PDF ini tidak dapat ditampilkan di ponsel ini, jadi tidak ada yang diubah."
   },
   "review": {
     "title": "Periksa halamanmu",
@@ -354,7 +363,8 @@
     "discardTitle": "Buang halaman ini?",
     "discardBody": "Halaman yang ditangkap belum disimpan.",
     "discard": "Buang",
-    "empty": "Tidak ada halaman tersisa. Pindai atau tambah foto untuk lanjut."
+    "empty": "Tidak ada halaman tersisa. Pindai atau tambah foto untuk lanjut.",
+    "createPdf": "Buat PDF"
   },
   "document": {
     "pages": "Halaman",
@@ -941,7 +951,8 @@
       "search": "Buka pustaka dan ketik kata di kolom pencarian.",
       "readFirst": "Kata di dalam halaman ditemukan setelah kamu memakai \"{{item}}\" pada dokumen.",
       "profile": "Buka tab Profil dan ketuk \"{{item}}\".",
-      "switchOn": "Aktifkan \"{{item}}\"."
+      "switchOn": "Aktifkan \"{{item}}\".",
+      "pickPictures": "Pilih satu atau beberapa gambar."
     }
   },
   "contact": {
@@ -961,5 +972,18 @@
     "email": "Email",
     "website": "Situs web",
     "address": "Alamat"
+  },
+  "redact": {
+    "intro": "Geser di atas semua yang tidak boleh dilihat orang. Ketuk kotak hitam untuk menghapusnya.",
+    "original": "Kamu mendapat PDF baru; dokumen asli di pustaka tetap sama dan masih menampilkan semuanya.",
+    "action": "Hitamkan dan simpan",
+    "confirmTitle": "Periksa setiap halaman dulu",
+    "confirmBody": "Area hitam dihapus permanen dari PDF baru, beserta semua teks tersembunyi dan detail file. Halamannya menjadi gambar, jadi teks tidak bisa dipilih lagi. Dokumen asli tetap ada di pustaka dan semuanya terlihat: kirim hanya PDF baru.",
+    "discardBody": "Kotak hitam belum disimpan.",
+    "defaultName": "Dihitamkan {{date}}",
+    "done": "PDF yang dihitamkan ditambahkan. Dokumen asli tidak berubah.",
+    "wholePage": "Seluruh halaman",
+    "zoom": "Zoom",
+    "move": "Geser halaman"
   }
 }

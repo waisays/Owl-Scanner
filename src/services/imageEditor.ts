@@ -6,6 +6,7 @@
 //   - drawMarkup: pen and eraser strokes, text and a repeated diagonal watermark with Skia
 //   - drawOnSheet: several images at given places on one white sheet (ID card mode)
 //   - evenLightImage: removes shadows and adds the receipt or whiteboard look (evenLight.ts)
+//   - coverImage: paints solid boxes into the pixels (Redact tool)
 //   - savePageEdit: copies the final image into the document folder and updates the page
 //   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
 // Skia renders on a CPU raster surface, which works the same on every device.
@@ -207,6 +208,31 @@ export const drawOnSheet = (
       return { uri: writeEditFile(bytes), width: sheet.width, height: sheet.height };
     } finally {
       images.forEach((image) => image.dispose());
+    }
+  });
+
+/**
+ * A new JPEG with solid black boxes (whole pixels). The picture is decoded, painted and
+ * encoded again, so the covered pixels and all details stored in the old file are gone.
+ */
+export const coverImage = (src: WorkingImage, boxes: { x: number; y: number; width: number; height: number }[]): Promise<WorkingImage> =>
+  step(async () => {
+    const image = await loadSkImage(src.uri);
+    try {
+      const width = image.width();
+      const height = image.height();
+      // The boxes were measured on this picture; another size would put them in the wrong place.
+      if (width !== src.width || height !== src.height) throw new AppError('errors.editor');
+      const bytes = renderJpeg(width, height, (canvas) => {
+        canvas.drawImage(image, 0, 0);
+        const paint = Skia.Paint();
+        paint.setAntiAlias(false);
+        paint.setColor(Skia.Color(colors.redaction));
+        for (const b of boxes) canvas.drawRect(Skia.XYWHRect(b.x, b.y, b.width, b.height), paint);
+      });
+      return { uri: writeEditFile(bytes), width, height };
+    } finally {
+      image.dispose();
     }
   });
 

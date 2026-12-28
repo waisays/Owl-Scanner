@@ -252,6 +252,14 @@
       "businessCard": {
         "title": "Visitenkarte",
         "desc": "Scannen und Kontakt speichern"
+      },
+      "redact": {
+        "title": "Schwärzen",
+        "desc": "Private Stellen endgültig entfernen"
+      },
+      "picturesPdf": {
+        "title": "Bilder zu PDF",
+        "desc": "Bilder auswählen und als eine PDF senden"
       }
     },
     "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
@@ -341,7 +349,8 @@
       "notFound": "Dieses Element gibt es auf dem Server nicht mehr.",
       "rateLimit": "Zu viele Versuche. Bitte warte kurz und versuche es erneut.",
       "server": "Der Server hat gerade ein Problem. Bitte versuche es später erneut."
-    }
+    },
+    "pdfRender": "Diese PDF lässt sich auf diesem Handy nicht darstellen, deshalb wurde nichts geändert."
   },
   "review": {
     "title": "Seiten prüfen",
@@ -362,7 +371,8 @@
     "discardTitle": "Diese Seiten verwerfen?",
     "discardBody": "Die aufgenommenen Seiten sind noch nicht gespeichert.",
     "discard": "Verwerfen",
-    "empty": "Keine Seiten mehr. Scanne oder füge Fotos hinzu, um fortzufahren."
+    "empty": "Keine Seiten mehr. Scanne oder füge Fotos hinzu, um fortzufahren.",
+    "createPdf": "PDF erstellen"
   },
   "document": {
     "pages": "Seiten",
@@ -957,7 +967,8 @@
       "search": "Öffne die Bibliothek und gib ein Wort ins Suchfeld ein.",
       "readFirst": "Wörter in Seiten werden gefunden, sobald du „{{item}}“ für das Dokument benutzt hast.",
       "profile": "Öffne den Tab Profil und tippe auf „{{item}}“.",
-      "switchOn": "Schalte „{{item}}“ ein."
+      "switchOn": "Schalte „{{item}}“ ein.",
+      "pickPictures": "Wähle ein oder mehrere Bilder aus."
     }
   },
   "contact": {
@@ -977,5 +988,18 @@
     "email": "E-Mail",
     "website": "Website",
     "address": "Adresse"
+  },
+  "redact": {
+    "intro": "Ziehe über alles, was niemand sehen soll. Tippe auf ein schwarzes Feld, um es zu entfernen.",
+    "original": "Du bekommst eine neue PDF; das Original in deiner Bibliothek bleibt, wie es ist, und zeigt weiterhin alles.",
+    "action": "Schwärzen und speichern",
+    "confirmTitle": "Prüfe zuerst jede Seite",
+    "confirmBody": "Die schwarzen Bereiche werden in der neuen PDF endgültig entfernt, ebenso versteckter Text und Dateidetails. Die Seiten werden zu Bildern, Text lässt sich also nicht mehr markieren. Das Original bleibt vollständig lesbar in deiner Bibliothek: Sende nur die neue PDF.",
+    "discardBody": "Die schwarzen Felder sind noch nicht gespeichert.",
+    "defaultName": "Geschwärzt {{date}}",
+    "done": "Geschwärzte PDF hinzugefügt. Das Original ist unverändert.",
+    "wholePage": "Ganze Seite",
+    "zoom": "Zoom",
+    "move": "Seite bewegen"
   }
 }

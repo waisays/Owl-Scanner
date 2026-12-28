@@ -31,7 +31,7 @@ import { ensureDir } from '../utils/paths';
 import { createId } from '../utils/ids';
 import { buildPdfFromPages, exportDir, pdfForDocument, reencode, safeFileName } from './pdf';
 import type { PlanItem } from './pagePlan';
-import { signaturePath, type PageBox, type Placement, type Signature } from './signature';
+import { displaySize, signaturePath, toPdfPoint, type PageBox, type Placement, type Signature } from './signature';
 import { fitToSize, type SizeStep } from './targetSize';
 import { renderTextPng } from './textImage';
 
@@ -280,6 +280,19 @@ export function parsePageRanges(input: string, pageCount: number): number[] | nu
   return out;
 }
 
+/**
+ * Copies pages into `out`. Copying follows references, so a link on a kept page would bring
+ * the page it points to along, invisible but readable in the file. The left-out pages are
+ * therefore emptied first (only in memory, the source file stays as it is).
+ */
+async function copyOnly(out: PDFDocument, source: PDFDocument, indices: number[]): Promise<PDFPage[]> {
+  source.getPages().forEach((page, i) => {
+    if (indices.includes(i)) return;
+    for (const key of page.node.keys()) if (key !== PDFName.Type && key !== PDFName.Parent) page.node.delete(key);
+  });
+  return out.copyPages(source, indices);
+}
+
 /** A new PDF with only the given pages (zero-based, in that order). Returns its file URI. */
 export async function extractPages(doc: DocumentRecord, indices: number[], title: string, onProgress?: Progress): Promise<string> {
   if (indices.length === 0) throw new AppError('errors.pdfExport');
@@ -289,12 +302,25 @@ export async function extractPages(doc: DocumentRecord, indices: number[], title
     out.setTitle(title);
     out.setCreator('Owl Scanner');
     out.setProducer('Owl Scanner');
-    (await out.copyPages(source, indices)).forEach((p) => out.addPage(p));
+    (await copyOnly(out, source, indices)).forEach((p) => out.addPage(p));
     return writeExport(title, await out.save());
   } catch (e) {
     throw e instanceof AppError ? e : new AppError('errors.pdfExport', e);
   }
 }
+
+/**
+ * The page as a reader sees it. Imported (and arranged) pages can be turned or show only a
+ * part of their sheet; text placed by plain page coordinates would end up on the side or
+ * outside the visible part. `at` maps a point of the visible page (from its bottom left) to
+ * page coordinates, `turn` is the angle that makes drawn things upright there.
+ */
+export function visibleFrame(page: PDFPage) {
+  const box: PageBox = { ...page.getCropBox(), rotation: page.getRotation().angle };
+  const { width, height } = displaySize(box);
+  return { width, height, turn: ((box.rotation % 360) + 360) % 360, at: (x: number, y: number) => toPdfPoint(box, x, height - y) };
+}
+type Frame = ReturnType<typeof visibleFrame>;
 
 /** A copy of the document's PDF with "n / N" centred at the bottom of every page. */
 export async function addPageNumbers(doc: DocumentRecord, onProgress?: Progress): Promise<string> {
@@ -303,7 +329,8 @@ export async function addPageNumbers(doc: DocumentRecord, onProgress?: Progress)
     const font = await pdf.embedFont(StandardFonts.Helvetica);
     const pages = pdf.getPages();
     pages.forEach((page, i) => {
-      const { width } = page.getSize();
+      const frame = visibleFrame(page);
+      const { width } = frame;
       const label = `${i + 1} / ${pages.length}`;
       // Scale with the page so numbers look the same on small and large sheets.
       const size = Math.max(8, Math.min(14, width / 50));
@@ -313,14 +340,14 @@ export async function addPageNumbers(doc: DocumentRecord, onProgress?: Progress)
       const y = size * 1.6;
       // A white label behind the number keeps it readable on dark scans.
       page.drawRectangle({
-        x: x - pad,
-        y: y - pad * 0.8,
+        ...frame.at(x - pad, y - pad * 0.8),
         width: textWidth + pad * 2,
         height: size + pad * 1.4,
         color: rgb(1, 1, 1),
         opacity: 0.85,
+        rotate: degrees(frame.turn),
       });
-      page.drawText(label, { x, y, size, font, color: rgb(0.1, 0.12, 0.16) });
+      page.drawText(label, { ...frame.at(x, y), size, font, color: rgb(0.1, 0.12, 0.16), rotate: degrees(frame.turn) });
     });
     return writeExport(doc.title, await pdf.save(), ' (numbered)');
   } catch (e) {
@@ -342,7 +369,8 @@ export async function arrangePages(doc: DocumentRecord, plan: PlanItem[], title:
     out.setTitle(title);
     out.setCreator('Owl Scanner');
     out.setProducer('Owl Scanner');
-    const copied = await out.copyPages(
+    const copied = await copyOnly(
+      out,
       source,
       plan.map((item) => item.source),
     );
@@ -461,15 +489,15 @@ export function stampLayout(
 }
 
 /** A white label behind a header / footer line keeps it readable on dark scans. */
-function drawBackdrop(page: PDFPage, box: { x: number; y: number; width: number; height: number; size: number }) {
+function drawBackdrop(page: PDFPage, frame: Frame, box: { x: number; y: number; width: number; height: number; size: number }) {
   const pad = box.size * 0.5;
   page.drawRectangle({
-    x: box.x - pad,
-    y: box.y - pad * 0.8,
+    ...frame.at(box.x - pad, box.y - pad * 0.8),
     width: box.width + pad * 2,
     height: box.height + pad * 1.2,
     color: rgb(1, 1, 1),
     opacity: 0.85,
+    rotate: degrees(frame.turn),
   });
 }
 
@@ -492,17 +520,16 @@ export async function stampText(doc: DocumentRecord, text: string, style: StampS
       const widthAt1 = font.widthOfTextAtSize(clean, 1);
       const heightAt1 = font.heightAtSize(1, { descender: false });
       for (const page of pdf.getPages()) {
-        const { width, height } = page.getSize();
-        const box = stampLayout(style, width, height, widthAt1, heightAt1);
-        if (style !== 'watermark') drawBackdrop(page, box);
+        const frame = visibleFrame(page);
+        const box = stampLayout(style, frame.width, frame.height, widthAt1, heightAt1);
+        if (style !== 'watermark') drawBackdrop(page, frame, box);
         page.drawText(clean, {
-          x: box.x,
-          y: box.y,
+          ...frame.at(box.x, box.y),
           size: box.size,
           font,
           color: rgb(tint.r, tint.g, tint.b),
           opacity,
-          rotate: degrees(box.angle),
+          rotate: degrees(box.angle + frame.turn),
         });
       }
     } else {
@@ -512,16 +539,15 @@ export async function stampText(doc: DocumentRecord, text: string, style: StampS
       const widthAt1 = picture.width / TEXT_IMAGE_PX;
       const heightAt1 = picture.height / TEXT_IMAGE_PX;
       for (const page of pdf.getPages()) {
-        const { width, height } = page.getSize();
-        const box = stampLayout(style, width, height, widthAt1, heightAt1);
-        if (style !== 'watermark') drawBackdrop(page, box);
+        const frame = visibleFrame(page);
+        const box = stampLayout(style, frame.width, frame.height, widthAt1, heightAt1);
+        if (style !== 'watermark') drawBackdrop(page, frame, box);
         page.drawImage(image, {
-          x: box.x,
-          y: box.y,
+          ...frame.at(box.x, box.y),
           width: box.width,
           height: box.height,
           opacity,
-          rotate: degrees(box.angle),
+          rotate: degrees(box.angle + frame.turn),
         });
       }
     }

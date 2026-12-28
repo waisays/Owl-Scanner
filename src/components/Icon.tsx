@@ -248,6 +248,15 @@ const ICONS = {
       <Path d="M5.5 16 A3 3 0 0 1 11.5 16 M14 10 H18.5 M14 14 H18.5" />
     </>
   ),
+  // Lines of text, one of them blacked out.
+  redact: (
+    <>
+      <Path d="M4 5 H20 M4 19 H14" />
+      <Path d="M5.5 12 H18.5" strokeWidth={6} />
+    </>
+  ),
+  // Arrows in four directions: "move the page".
+  move: <Path d="M12 3 V21 M3 12 H21 M9.5 5.5 L12 3 L14.5 5.5 M9.5 18.5 L12 21 L14.5 18.5 M5.5 9.5 L3 12 L5.5 14.5 M18.5 9.5 L21 12 L18.5 14.5" />,
   // A pen nib on a short stroke.
   pen: <Path d="M4 20 L5 15.5 L15.5 5 A2.1 2.1 0 0 1 18.5 8 L8 18.5 Z M13.5 7 L16.5 10" />,
   // A phone outline: "follow the phone's setting".

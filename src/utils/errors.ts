@@ -17,6 +17,7 @@ export type ErrorKey =
   | 'errors.translate'
   | 'errors.pdfExport'
   | 'errors.pdfLocked'
+  | 'errors.pdfRender'
   | 'errors.officeExport'
   | 'errors.officeNeedsScan'
   | 'errors.codeRead'

@@ -259,6 +259,14 @@
       "businessCard": {
         "title": "Cartão de visita",
         "desc": "Digitalize e salve o contato"
+      },
+      "redact": {
+        "title": "Tarjar",
+        "desc": "Remova partes privadas para sempre"
+      },
+      "picturesPdf": {
+        "title": "Imagens para PDF",
+        "desc": "Escolha imagens e envie em um só PDF"
       }
     },
     "imagesSaved_one": "{{count}} imagem salva nas suas fotos",
@@ -349,7 +357,8 @@
       "notFound": "Este item não existe mais no servidor.",
       "rateLimit": "Muitas tentativas. Aguarde um pouco e tente de novo.",
       "server": "O servidor está com um problema agora. Tente mais tarde."
-    }
+    },
+    "pdfRender": "Este PDF não pode ser exibido neste celular, então nada foi alterado."
   },
   "review": {
     "title": "Revise suas páginas",
@@ -370,7 +379,8 @@
     "discardTitle": "Descartar estas páginas?",
     "discardBody": "As páginas capturadas ainda não foram salvas.",
     "discard": "Descartar",
-    "empty": "Não restam páginas. Digitalize ou adicione fotos para continuar."
+    "empty": "Não restam páginas. Digitalize ou adicione fotos para continuar.",
+    "createPdf": "Criar PDF"
   },
   "document": {
     "pages": "Páginas",
@@ -973,7 +983,8 @@
       "search": "Abra a biblioteca e digite uma palavra na busca.",
       "readFirst": "As palavras das páginas são encontradas depois de usar \"{{item}}\" no documento.",
       "profile": "Abra a aba Perfil e toque em \"{{item}}\".",
-      "switchOn": "Ative \"{{item}}\"."
+      "switchOn": "Ative \"{{item}}\".",
+      "pickPictures": "Escolha uma ou mais imagens."
     }
   },
   "contact": {
@@ -993,5 +1004,18 @@
     "email": "E-mail",
     "website": "Site",
     "address": "Endereço"
+  },
+  "redact": {
+    "intro": "Arraste sobre tudo o que ninguém deve ver. Toque em uma tarja preta para removê-la.",
+    "original": "Você recebe um novo PDF; o original na sua biblioteca continua igual e ainda mostra tudo.",
+    "action": "Tarjar e salvar",
+    "confirmTitle": "Confira todas as páginas antes",
+    "confirmBody": "As áreas pretas são removidas para sempre do novo PDF, junto com textos ocultos e detalhes do arquivo. As páginas viram imagens, então não dá mais para selecionar texto. O original fica na sua biblioteca com tudo visível: envie só o novo PDF.",
+    "discardBody": "As tarjas pretas ainda não foram salvas.",
+    "defaultName": "Tarjado {{date}}",
+    "done": "PDF tarjado adicionado. O original não mudou.",
+    "wholePage": "Página inteira",
+    "zoom": "Zoom",
+    "move": "Mover página"
   }
 }

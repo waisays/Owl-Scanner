@@ -52,6 +52,7 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
   const pages = useScanDraftStore((s) => s.pages);
   const folderId = useScanDraftStore((s) => s.folderId);
   const targetDocumentId = useScanDraftStore((s) => s.documentId);
+  const toPdf = useScanDraftStore((s) => s.toPdf);
   const folders = useLibraryStore((s) => s.folders);
   const capture = useCaptureFlow({ appendToDraft: true });
 
@@ -64,7 +65,7 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
   const [folderSheet, setFolderSheet] = useState(false);
   // Where to go once the draft is saved. Navigation runs in an effect after the draft
   // was cleared, so the "discard?" guard below is already off by then.
-  const [done, setDone] = useState<{ documentId: string; appended: boolean; card: boolean } | null>(null);
+  const [done, setDone] = useState<{ documentId: string; appended: boolean; card: boolean; toPdf: boolean } | null>(null);
 
   // Folders are needed for the "Save to" picker.
   useEffect(() => {
@@ -93,7 +94,7 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
     } else {
       // Close the capture screens, then open the new document above the tabs.
       navigation.popToTop();
-      navigation.navigate('Document', { documentId: done.documentId, offerContact: done.card });
+      navigation.navigate('Document', { documentId: done.documentId, offerContact: done.card, sharePdf: done.toPdf });
     }
   }, [done, pages.length, navigation]);
 
@@ -111,13 +112,13 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
       if (targetDocumentId) {
         await appendDraftToDocument(targetDocumentId, pages);
         useScanDraftStore.getState().clear(false);
-        setDone({ documentId: targetDocumentId, appended: true, card });
+        setDone({ documentId: targetDocumentId, appended: true, card, toPdf: false });
         successFeedback();
         showToast(t('review.pagesAdded'), 'success');
       } else {
         const documentId = await saveDraftAsDocument(name, folderId, pages);
         useScanDraftStore.getState().clear(false);
-        setDone({ documentId, appended: false, card });
+        setDone({ documentId, appended: false, card, toPdf });
         successFeedback();
         showToast(t('review.saved'), 'success');
       }
@@ -255,8 +256,8 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
 
       {pages.length > 0 ? (
         <Button
-          title={targetDocumentId ? t('review.addToDocument') : t('review.save')}
-          icon="check"
+          title={t(targetDocumentId ? 'review.addToDocument' : toPdf ? 'review.createPdf' : 'review.save')}
+          icon={toPdf ? 'share' : 'check'}
           loading={saving}
           onPress={() => void save()}
         />

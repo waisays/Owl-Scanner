@@ -28,7 +28,7 @@ import { showToast } from '../store/toastStore';
 import type { DraftPage, ScanMode } from '../types/models';
 import { logError, userMessage } from '../utils/errors';
 
-export type CaptureTarget = { folderId?: string | null; documentId?: string | null; mode?: ScanMode };
+export type CaptureTarget = { folderId?: string | null; documentId?: string | null; mode?: ScanMode; toPdf?: boolean };
 
 type Options = {
   /** true = add to the current draft (review screen); false = start a new draft. */
@@ -50,7 +50,9 @@ export function useCaptureFlow({ appendToDraft = false }: Options = {}) {
     async (uris: string[], target: CaptureTarget, fromScanner: boolean) => {
       const draft = useScanDraftStore.getState();
       const mode = modeOf(target);
-      if (!appendToDraft) draft.begin({ folderId: target.folderId ?? null, documentId: target.documentId ?? null, mode });
+      if (!appendToDraft) {
+        draft.begin({ folderId: target.folderId ?? null, documentId: target.documentId ?? null, mode, toPdf: target.toPdf });
+      }
       setBusyMessage(t('scan.working'));
       // ML Kit already found and straightened the page; everything else gets our detection.
       const autoCrop = !fromScanner && useSettingsStore.getState().autoCrop;

@@ -18,6 +18,7 @@ import { AppLockGate } from './components/AppLockGate';
 import { AppText } from './components/AppText';
 import { Button } from './components/Button';
 import { OwlLogo } from './components/OwlLogo';
+import { PdfRenderHost } from './components/PdfRenderHost';
 import { TesseractHost } from './components/TesseractHost';
 import { ToastHost } from './components/ToastHost';
 import { getDb } from './db/database';
@@ -115,6 +116,7 @@ export default function App() {
             </AppLockGate>
             <ToastHost />
             <TesseractHost />
+            <PdfRenderHost />
           </Fragment>
         ) : state === 'loading' ? (
           <View style={styles.center}>

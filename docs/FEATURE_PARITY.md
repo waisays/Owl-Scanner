@@ -1,7 +1,7 @@
 # Feature parity
 
 One row per feature that a leading scanner app offers in public, and where Owl Scanner stands.
-Checked against our code on 2026-12-28 (commit 20b5bb3), not only against PROGRESS.md.
+Checked against our code on 2026-12-28, not only against PROGRESS.md; updated after each group of new features.
 Shorter overview with the build order: [FEATURE_GAP.md](FEATURE_GAP.md). Per-tool details:
 [TOOLS_STATUS.md](TOOLS_STATUS.md).
 
@@ -22,12 +22,12 @@ in code; most tools still need a check on a real phone.
 | Many pages in one scan | Done | `src/screens/scan/ScanReviewScreen.tsx` | Reorder, retake, remove before saving |
 | Pictures and PDFs from the phone | Done | `src/hooks/useCaptureFlow.ts` | Password-protected PDFs: see docs/REVIEW.md no. 15 |
 | ID card, both sides on one sheet | Done | `src/services/scanModes.ts` | Real size on A4 |
-| Passport | Half | `src/services/scanModes.ts` | Right size, but only inside the ID card mode, which asks for a back side |
+| Passport | Done | `src/services/scanModes.ts` | Photo page at real size, one sheet per passport |
 | ID templates for other card types | Missing | | Only bank-card and passport size |
 | Open book, two pages split | Done | `src/services/scanModes.ts` | Cut at the fold; right page first in Urdu / Arabic |
-| Receipt | Missing | | A normal scan works, without any clean-up |
-| Whiteboard | Missing | | A normal scan works, without any clean-up |
-| Business card to contact | Missing | | |
+| Receipt | Done | `src/services/evenLight.ts` | Shadows removed, faded print darker; amounts are not read out |
+| Whiteboard | Done | `src/services/evenLight.ts` | White background, stronger colours |
+| Business card to contact | Done | `src/screens/tools/ContactScreen.tsx` | Fields are a best guess the user corrects |
 | Projected slides | Half | `src/services/pageDetect.ts`, `src/services/office.ts` | A normal scan and "To slides" work; no own mode |
 | Test papers, removing handwriting, collecting questions | Missing | | |
 | QR codes and barcodes | Done | `src/screens/tools/CodeScannerScreen.tsx` | |
@@ -42,7 +42,7 @@ in code; most tools still need a check on a real phone.
 | Feature | Status | Screen or file | Note |
 |---|---|---|---|
 | Looks: crisp, grey, ink, vivid | Done | `src/services/imageFilters.ts` | Whole-page colour changes |
-| Shadow removal, even background | Missing | | |
+| Shadow removal, even background | Half | `src/services/evenLight.ts` | Only in the receipt and whiteboard modes, not yet for any page |
 | Removing marks (smart erase) | Half | `src/components/editor/MarkupOverlay.tsx` | The eraser paints paper white; it does not rebuild the background |
 | Removing fingers, creases, bleed-through, screen patterns | Missing | | |
 | Crop, turn, resize | Done | `src/screens/document/PageEditorScreen.tsx` | |

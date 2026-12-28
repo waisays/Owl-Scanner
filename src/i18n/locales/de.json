@@ -115,15 +115,15 @@
     "defaultTitle": "Scan {{date}}",
     "cameraFallbackHint": "Kamerafotos; Kanten später mit Zuschneiden begradigen",
     "start": "Scan starten",
-    "modeIdCard": "Ausweis",
-    "modeIdCardHint": "Beide Seiten auf einer Seite",
-    "modeBook": "Buch",
-    "modeBookHint": "Zwei Buchseiten getrennt",
     "addingTo": "Seiten zu „{{name}}“ hinzufügen",
     "savingIn": "Speichern im Ordner „{{name}}“",
     "idCardSteps": "Erst die Vorderseite, dann die Rückseite.",
     "idCardBack": "Jetzt die Rückseite scannen.",
-    "bookSteps": "Lege das Buch flach hin und fotografiere beide Seiten zusammen."
+    "bookSteps": "Lege das Buch flach hin und fotografiere beide Seiten zusammen.",
+    "passportSteps": "Öffne die Fotoseite und lege sie flach hin. Ein Foto pro Pass.",
+    "receiptSteps": "Streiche den Bon glatt. Ein Foto pro Bon.",
+    "whiteboardSteps": "Stell dich gerade vor die Tafel und vermeide Spiegelungen.",
+    "businessCardSteps": "Ein Foto pro Karte."
   },
   "toolbox": {
     "title": "Werkzeuge",
@@ -236,6 +236,22 @@
       "book": {
         "title": "Buch",
         "desc": "Zwei Buchseiten getrennt"
+      },
+      "passport": {
+        "title": "Reisepass",
+        "desc": "Fotoseite in Originalgröße"
+      },
+      "receipt": {
+        "title": "Kassenbon",
+        "desc": "Macht verblasste Bons lesbar"
+      },
+      "whiteboard": {
+        "title": "Whiteboard",
+        "desc": "Weißer Hintergrund, klare Farben"
+      },
+      "businessCard": {
+        "title": "Visitenkarte",
+        "desc": "Scannen und Kontakt speichern"
       }
     },
     "imagesSaved_one": "{{count}} Bild in deinen Fotos gespeichert",
@@ -943,5 +959,23 @@
       "profile": "Öffne den Tab Profil und tippe auf „{{item}}“.",
       "switchOn": "Schalte „{{item}}“ ein."
     }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "make": "Kontakt erstellen",
+    "askTitle": "Aus dieser Karte einen Kontakt erstellen?",
+    "askBody": "Die Eule liest die Karte und füllt die Felder aus.",
+    "hint": "Prüfe die Angaben und korrigiere sie, bevor du den Kontakt speicherst.",
+    "empty": "Gib zuerst einen Namen, eine Firma, eine Telefonnummer oder eine E-Mail ein.",
+    "add": "Zu Kontakten hinzufügen",
+    "share": "Kontakt teilen",
+    "name": "Name",
+    "jobTitle": "Position",
+    "company": "Firma",
+    "phone": "Telefon",
+    "phone2": "Zweites Telefon",
+    "email": "E-Mail",
+    "website": "Website",
+    "address": "Adresse"
   }
 }

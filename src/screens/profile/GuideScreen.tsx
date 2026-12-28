@@ -12,6 +12,7 @@ import { PressableScale } from '../../components/PressableScale';
 import { Screen } from '../../components/Screen';
 import { SectionHeader } from '../../components/SectionHeader';
 import { SearchPill } from '../../components/ui/SearchPill';
+import { isSpecialMode } from '../../config/captureModes';
 import { buildGuide, type GuideTarget } from '../../config/guide';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { colors, makeStyles, radii, spacing } from '../../theme';
@@ -33,12 +34,10 @@ export function GuideScreen({ navigation }: RootStackScreenProps<'Guide'>) {
   }, [query, t]);
 
   const go = (target: GuideTarget) => {
+    if (isSpecialMode(target)) return navigation.navigate('Scan', { mode: target });
     switch (target) {
       case 'scan':
         return navigation.navigate('Scan');
-      case 'idCard':
-      case 'book':
-        return navigation.navigate('Scan', { mode: target });
       case 'library':
         return navigation.navigate('Tabs', { screen: 'Library' });
       case 'toolbox':

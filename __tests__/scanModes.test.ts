@@ -1,11 +1,11 @@
 /**
  * @jest-environment node
  */
-// scanModes.test.ts - ID card and book capture modes. The layout and fold search are pure;
+// scanModes.test.ts - The special capture modes. The layout and fold search are pure;
 // applyScanMode runs against the REAL Skia engine (CanvasKit, as in the web preview) with
 // in-memory files, so the tests look at the pixels of the finished pages.
 import CanvasKitInit from 'canvaskit-wasm/bin/full/canvaskit';
-import { applyScanMode, findFold, idCardLayout, isSpread, SHEET } from '../src/services/scanModes';
+import { applyScanMode, canRetake, findFold, idCardLayout, isSpread, redoLook, SHEET } from '../src/services/scanModes';
 import type { DraftPage } from '../src/types/models';
 
 const mockFiles = new Map<string, Uint8Array>();
@@ -13,7 +13,8 @@ let mockSkia: Record<string, any> = {}; // eslint-disable-line @typescript-eslin
 let mockFail = false;
 
 jest.mock('@shopify/react-native-skia', () => ({
-  AlphaType: { Unpremul: 3 },
+  AlphaType: { Opaque: 1, Unpremul: 3 },
+  BlendMode: { ColorDodge: 18 },
   ColorType: { RGBA_8888: 4 },
   FilterMode: { Nearest: 0, Linear: 1 },
   MipmapMode: { None: 0, Nearest: 1, Linear: 2 },
@@ -147,6 +148,74 @@ describe('applyScanMode (real Skia)', () => {
     near(pixel(ltr[1], ltr[1].width - 100, 500), BLUE);
     const rtl = await applyScanMode([spread()], 'book', true);
     near(pixel(rtl[0], rtl[0].width - 100, 500), BLUE);
+  });
+
+  it('puts every passport on its own sheet at passport size', async () => {
+    // 16:9 photo: the ID card mode would take this shape for a bank card.
+    const pages = [photo('p1', 1600, 900, [[RED, 1]]), photo('p2', 1600, 900, [[BLUE, 1]])];
+    const out = await applyScanMode(pages, 'passport', false);
+    expect(out).toHaveLength(2);
+    expect(out[0]).toMatchObject({ ...SHEET, mode: 'passport' });
+    // 125 mm wide instead of 85.6 mm: still red 55 mm left of the centre.
+    near(pixel(out[0], SHEET.width / 2 - 550, SHEET.height / 4), RED);
+    near(pixel(out[1], SHEET.width / 2, SHEET.height / 4), BLUE);
+    expect(out.every(canRetake)).toBe(true);
+  });
+
+  it('makes a receipt in shadow white with dark print and keeps the photo as the original', async () => {
+    // Left part well lit, right part in shadow; print is only a little darker than the paper.
+    const paper: Rgb = [220, 214, 200];
+    const faded: Rgb = [135, 130, 124];
+    const shade: Rgb = [140, 136, 128];
+    const shadePrint: Rgb = [86, 83, 78];
+    const source = photo('receipt', 1200, 900, [[paper, 0.25], [faded, 0.01], [paper, 0.24], [shade, 0.25], [shadePrint, 0.01], [shade, 0.24]]);
+    const [page] = await applyScanMode([source], 'receipt', false);
+    expect(page).toMatchObject({ mode: 'receipt', crop: { original: { uri: source.uri }, source: 'scanner' } });
+    near(pixel(page, 100, 450), [255, 255, 255]);
+    near(pixel(page, 1100, 450), [255, 255, 255]);
+    for (const x of [306, 906]) {
+      const [r, g, b] = pixel(page, x, 450);
+      expect(r).toBeLessThan(100);
+      expect(Math.max(r, g, b) - Math.min(r, g, b)).toBeLessThan(12); // grey
+    }
+    expect([...mockFiles.keys()].sort()).toEqual([page.uri, source.uri].sort());
+  });
+
+  it('gives a whiteboard a white background and keeps the marker colours', async () => {
+    const board: Rgb = [170, 178, 190];
+    const [page] = await applyScanMode([photo('board', 1200, 900, [[board, 0.5], [[150, 40, 45], 0.01], [board, 0.49]])], 'whiteboard', false);
+    near(pixel(page, 200, 450), [255, 255, 255]);
+    const [r, g, b] = pixel(page, 606, 450);
+    expect(r).toBeGreaterThan(180);
+    expect(Math.max(g, b)).toBeLessThan(60);
+  });
+
+  it('redoes the look after new corners and drops only the picture in between', async () => {
+    const original = photo('whole', 1200, 900, [[[170, 170, 170], 1]]);
+    const cut = photo('cut', 600, 450, [[[170, 170, 170], 1]]);
+    const crop = { original: { uri: original.uri, width: 1200, height: 900 }, quad: null, source: 'manual' as const, confidence: 0 };
+    const page = await redoLook({ ...cut, crop, mode: 'receipt' });
+    near(pixel(page, 300, 200), [255, 255, 255]);
+    expect(page.crop).toEqual(crop);
+    expect([...mockFiles.keys()].sort()).toEqual([page.uri, original.uri].sort());
+    const plain = photo('plain', 600, 450, [[RED, 1]]);
+    expect(await redoLook(plain)).toBe(plain);
+  });
+
+  it('leaves a business card as it is and marks it', async () => {
+    const card = photo('card', 856, 540, [[BLUE, 1]]);
+    expect(await applyScanMode([card], 'businessCard', false)).toEqual([{ ...card, mode: 'businessCard' }]);
+  });
+
+  it('keeps the photo when a look fails, and it can still be retaken', async () => {
+    const source = photo('r', 800, 1200, [[RED, 1]]);
+    mockFail = true;
+    const [page] = await applyScanMode([source], 'receipt', false);
+    expect(page).toEqual({ ...source, mode: 'receipt' });
+    expect(await redoLook(page)).toBe(page);
+    expect(mockFiles.has(source.uri)).toBe(true);
+    expect(canRetake(page)).toBe(true);
+    expect(canRetake({ ...source, mode: 'idCard' })).toBe(false);
   });
 
   it('keeps single pages and never loses photos when drawing fails', async () => {

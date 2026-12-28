@@ -177,8 +177,9 @@ future web version; NO Stripe in the Android app); DEV-only "simulate Pro" switc
       (pageDetect.ts, autoCrop.ts, DraftCropScreen) - needs a check on real photos.
       Saved pages keep the whole photo as their original (editor "Start over" un-crops)
 - [x] ID card / passport and book modes (`services/scanModes.ts`); device check still open
-- [ ] Scanning modes (business
-      card, receipt, whiteboard), filters, import (images, PDF, Word), OCR in 8 languages,
+- [x] Passport, receipt, whiteboard and business card modes (`services/scanModes.ts`,
+      `services/evenLight.ts`, `services/contact.ts`); device check still open
+- [ ] Filters, import (images, PDF, Word), OCR in 8 languages,
       translate, smart erase, enhance, Solver AI (env provider, no client paid key)
 - [ ] QR/barcode; PDF create/merge/split/extract/reorder/rotate/delete; compress,
       password, sign, watermark, text, annotate, redact, page numbers; PDF to images /
@@ -285,6 +286,11 @@ the old language list. Status lines: newest group at the top of "Update 2 log".
       PROGRESS.md + docs/TOOLS_STATUS.md updated
 
 ## Update 2 log (3-line status per group, newest first)
+- Group 1, scan modes (2026-12-28): new passport, receipt (shadows out, faded print darker), whiteboard and
+  business card (text -> contact fields -> phone's contact form or .vcf) modes; list in config/captureModes.ts.
+  "Scan more", "Retake" and "Adjust corners" keep the mode. Fixed: with our own camera "Scan more" on the review
+  screen threw away the pages already captured. New package expo-intent-launcher: needs a new build. 11 languages;
+  tests: scanModes, evenLight, contact. Audit: docs/FEATURE_PARITY.md. Next: PDF tools (group 2).
 - Review of the whole app (docs/REVIEW.md): 32 findings, the critical one and most high / medium
   ones fixed with tests (__tests__/safety.test.ts); open points and owner tasks are listed there.
 - New: sign any document, print, text file, photo shrinking inside imported PDFs, in-app guide for

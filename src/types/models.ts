@@ -62,8 +62,9 @@ export type LibraryStats = {
  *   auto   = page edges were found and the photo was straightened automatically
  *   manual = the user placed the corners
  *   none   = no edges found (or detection turned off): the whole photo is used
+ *   scanner = already framed by the phone's document scanner; kept so a look can be undone
  */
-export type DraftCropSource = 'auto' | 'manual' | 'none';
+export type DraftCropSource = 'auto' | 'manual' | 'none' | 'scanner';
 
 export type DraftCrop = {
   /** The photo before cropping; kept until the draft is saved so corners can be changed. */
@@ -76,7 +77,7 @@ export type DraftCrop = {
 };
 
 /** How the captured photos become pages (services/scanModes.ts). */
-export type ScanMode = 'document' | 'idCard' | 'book';
+export type ScanMode = 'document' | 'idCard' | 'passport' | 'book' | 'receipt' | 'whiteboard' | 'businessCard';
 
 /** A page that is captured but not saved yet (lives in the scan draft). */
 export type DraftPage = {
@@ -86,6 +87,6 @@ export type DraftPage = {
   height: number;
   /** Only for photos taken with our camera or imported from the gallery / files. */
   crop?: DraftCrop;
-  /** Set when the page was made by a special capture mode (it cannot be retaken as one photo). */
+  /** Set when the page was captured in a special mode. */
   mode?: ScanMode;
 };

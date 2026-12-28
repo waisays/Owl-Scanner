@@ -10,7 +10,11 @@ export const MIME = {
   jpeg: 'image/jpeg',
   png: 'image/png',
   text: 'text/plain',
+  vcard: 'text/x-vcard',
 } as const;
+
+/** iOS type names; the other types are recognised by their file ending. */
+const UTI: Partial<Record<string, string>> = { [MIME.pdf]: 'com.adobe.pdf', [MIME.vcard]: 'public.vcard' };
 
 /** Opens the phone's print window for a PDF. */
 export async function printPdf(uri: string): Promise<void> {
@@ -36,7 +40,7 @@ export async function shareFile(uri: string, mimeType: string, dialogTitle?: str
     await Sharing.shareAsync(uri, {
       mimeType,
       dialogTitle,
-      UTI: mimeType === MIME.pdf ? 'com.adobe.pdf' : undefined,
+      UTI: UTI[mimeType],
     });
   } catch (e) {
     throw new AppError('errors.share', e);

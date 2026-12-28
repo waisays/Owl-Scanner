@@ -115,15 +115,15 @@
     "defaultTitle": "Scan {{date}}",
     "cameraFallbackHint": "Camera photos; straighten edges later with Crop",
     "start": "Start scanning",
-    "modeIdCard": "ID card",
-    "modeIdCardHint": "Both sides on one page",
-    "modeBook": "Book",
-    "modeBookHint": "Two facing pages split apart",
     "addingTo": "Adding pages to \"{{name}}\"",
     "savingIn": "Saving in folder \"{{name}}\"",
     "idCardSteps": "Front first, then the back.",
     "idCardBack": "Now scan the back.",
-    "bookSteps": "Lay the book flat and photograph both pages together."
+    "bookSteps": "Lay the book flat and photograph both pages together.",
+    "passportSteps": "Open the photo page and lay it flat. One photo per passport.",
+    "receiptSteps": "Smooth the receipt out. One photo per receipt.",
+    "whiteboardSteps": "Stand straight in front of the board and avoid reflections.",
+    "businessCardSteps": "One photo per card."
   },
   "toolbox": {
     "title": "Toolbox",
@@ -236,6 +236,22 @@
       "book": {
         "title": "Book",
         "desc": "Two facing pages split apart"
+      },
+      "passport": {
+        "title": "Passport",
+        "desc": "Photo page at real size"
+      },
+      "receipt": {
+        "title": "Receipt",
+        "desc": "Makes faded slips readable"
+      },
+      "whiteboard": {
+        "title": "Whiteboard",
+        "desc": "White background, clear colours"
+      },
+      "businessCard": {
+        "title": "Business card",
+        "desc": "Scan it and save the contact"
       }
     },
     "imagesSaved_one": "{{count}} picture saved to your photos",
@@ -943,5 +959,23 @@
       "profile": "Open the Profile tab and tap \"{{item}}\".",
       "switchOn": "Switch on \"{{item}}\"."
     }
+  },
+  "contact": {
+    "title": "Contact",
+    "make": "Make a contact",
+    "askTitle": "Make a contact from this card?",
+    "askBody": "The owl reads the card and fills in the fields.",
+    "hint": "Check the details and correct them before you save the contact.",
+    "empty": "Enter a name, company, phone number or email first.",
+    "add": "Add to contacts",
+    "share": "Share contact",
+    "name": "Name",
+    "jobTitle": "Job title",
+    "company": "Company",
+    "phone": "Phone",
+    "phone2": "Second phone",
+    "email": "Email",
+    "website": "Website",
+    "address": "Address"
   }
 }

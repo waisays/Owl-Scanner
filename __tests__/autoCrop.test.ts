@@ -168,3 +168,15 @@ describe('scanDraftStore.update', () => {
     expect(mockDeleted.sort()).toEqual([auto.uri, 'file:///draft/a.jpg'].sort());
   });
 });
+
+test('the draft remembers its capture mode until it is cleared, so "Scan more" continues in it', () => {
+  const store = useScanDraftStore.getState();
+  store.begin({ mode: 'receipt' });
+  store.add([photo()]);
+  expect(useScanDraftStore.getState().mode).toBe('receipt');
+  store.clear(false);
+  expect(useScanDraftStore.getState().mode).toBe('document');
+  store.begin({ mode: 'book' });
+  store.begin();
+  expect(useScanDraftStore.getState().mode).toBe('document');
+});

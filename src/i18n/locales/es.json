@@ -122,15 +122,15 @@
     "defaultTitle": "Escaneo {{date}}",
     "cameraFallbackHint": "Fotos de cámara; endereza los bordes después con Recortar",
     "start": "Empezar a escanear",
-    "modeIdCard": "Documento de identidad",
-    "modeIdCardHint": "Ambas caras en una página",
-    "modeBook": "Libro",
-    "modeBookHint": "Dos páginas enfrentadas, separadas",
     "addingTo": "Añadiendo páginas a «{{name}}»",
     "savingIn": "Guardando en la carpeta «{{name}}»",
     "idCardSteps": "Primero el anverso, luego el reverso.",
     "idCardBack": "Ahora escanea el reverso.",
-    "bookSteps": "Pon el libro plano y fotografía las dos páginas juntas."
+    "bookSteps": "Pon el libro plano y fotografía las dos páginas juntas.",
+    "passportSteps": "Abre la página de la foto y ponla plana. Una foto por pasaporte.",
+    "receiptSteps": "Alisa el recibo. Una foto por recibo.",
+    "whiteboardSteps": "Colócate justo delante de la pizarra y evita los reflejos.",
+    "businessCardSteps": "Una foto por tarjeta."
   },
   "toolbox": {
     "title": "Herramientas",
@@ -243,6 +243,22 @@
       "book": {
         "title": "Libro",
         "desc": "Dos páginas enfrentadas, separadas"
+      },
+      "passport": {
+        "title": "Pasaporte",
+        "desc": "Página de la foto a tamaño real"
+      },
+      "receipt": {
+        "title": "Recibo",
+        "desc": "Hace legibles los recibos borrosos"
+      },
+      "whiteboard": {
+        "title": "Pizarra",
+        "desc": "Fondo blanco, colores nítidos"
+      },
+      "businessCard": {
+        "title": "Tarjeta de visita",
+        "desc": "Escanéala y guarda el contacto"
       }
     },
     "imagesSaved_one": "{{count}} imagen guardada en tus fotos",
@@ -959,5 +975,23 @@
       "profile": "Abre la pestaña Perfil y toca «{{item}}».",
       "switchOn": "Activa «{{item}}»."
     }
+  },
+  "contact": {
+    "title": "Contacto",
+    "make": "Crear contacto",
+    "askTitle": "¿Crear un contacto con esta tarjeta?",
+    "askBody": "El búho lee la tarjeta y rellena los campos.",
+    "hint": "Revisa los datos y corrígelos antes de guardar el contacto.",
+    "empty": "Escribe primero un nombre, una empresa, un teléfono o un correo.",
+    "add": "Añadir a contactos",
+    "share": "Compartir contacto",
+    "name": "Nombre",
+    "jobTitle": "Cargo",
+    "company": "Empresa",
+    "phone": "Teléfono",
+    "phone2": "Segundo teléfono",
+    "email": "Correo electrónico",
+    "website": "Sitio web",
+    "address": "Dirección"
   }
 }

@@ -228,6 +228,26 @@ const ICONS = {
       <Path d="M12 7 V12 L15.5 14" />
     </>
   ),
+  // A paper slip with a torn lower edge.
+  receipt: <Path d="M6 3 H18 V21 L16 19.5 L14 21 L12 19.5 L10 21 L8 19.5 L6 21 Z M9 7.5 H15 M9 11 H15 M9 14.5 H12.5" />,
+  // A board on two legs with a drawn curve.
+  board: <Path d="M3 4 H21 M4.5 4 V15.5 H19.5 V4 M9 15.5 L7 21 M15 15.5 L17 21 M8 11.5 L11 8.5 L13 10.5 L16 7.5" />,
+  // A booklet with a globe on the cover.
+  passport: (
+    <>
+      <Rect x={5} y={2.5} width={14} height={19} rx={2.5} />
+      <Circle cx={12} cy={10} r={3.5} />
+      <Path d="M8.5 10 H15.5 M9.5 17.5 H14.5" />
+    </>
+  ),
+  // A card with a person and two lines.
+  contactCard: (
+    <>
+      <Rect x={2.5} y={5} width={19} height={14} rx={2.5} />
+      <Circle cx={8.5} cy={10.5} r={2} />
+      <Path d="M5.5 16 A3 3 0 0 1 11.5 16 M14 10 H18.5 M14 14 H18.5" />
+    </>
+  ),
   // A pen nib on a short stroke.
   pen: <Path d="M4 20 L5 15.5 L15.5 5 A2.1 2.1 0 0 1 18.5 8 L8 18.5 Z M13.5 7 L16.5 10" />,
   // A phone outline: "follow the phone's setting".

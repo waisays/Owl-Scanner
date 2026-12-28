@@ -3,7 +3,7 @@
 // PdfViewer (react-native-pdf on phones, the browser viewer on web). The action row adds
 // pages (scans) and opens a menu to share as PDF, rename, move to another folder or delete the document. Data reloads every time the screen gains
 // focus, so pages added through the scan flow appear right away.
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Alert, Image, StyleSheet, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
@@ -36,14 +36,14 @@ import { formatShortDate } from '../../utils/dates';
 import { logError, userMessage } from '../../utils/errors';
 import { useTaskGate } from '../../hooks/useTaskGate';
 
-type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'rename' | 'move' | 'vault' | 'delete';
+type DocAction = 'pdf' | 'pdfA4' | 'sign' | 'print' | 'text' | 'contact' | 'rename' | 'move' | 'vault' | 'delete';
 type PageAction = 'edit' | 'text' | 'earlier' | 'later' | 'delete';
 /** Folder picker key for the library root (folder ids are UUIDs, so no clash). */
 const ROOT_KEY = '__root__';
 
 export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Document'>) {
   const styles = useStyles();
-  const { documentId } = route.params;
+  const { documentId, offerContact } = route.params;
   const { t } = useTranslation();
   const { ensureTask, taskDone } = useTaskGate();
   const folders = useLibraryStore((s) => s.folders);
@@ -84,6 +84,17 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
   useLayoutEffect(() => {
     navigation.setOptions({ title: doc?.title ?? '' });
   }, [navigation, doc?.title]);
+
+  // Straight after a business card scan: offer the contact once. Reading the card is a
+  // task, so it only starts when the user says yes.
+  useEffect(() => {
+    if (!offerContact) return;
+    navigation.setParams({ offerContact: false });
+    Alert.alert(t('contact.askTitle'), t('contact.askBody'), [
+      { text: t('common.notNow'), style: 'cancel' },
+      { text: t('contact.make'), onPress: () => navigation.navigate('Contact', { documentId }) },
+    ]);
+  }, [documentId, navigation, offerContact, t]);
 
   /** Runs a change, reloads the document and the library, and reports errors. */
   const change = async (label: string, task: () => Promise<unknown>, successMessage?: string) => {
@@ -171,6 +182,7 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       return;
     }
     if (action === 'sign') return navigation.navigate('Sign', { documentId: doc.id });
+    if (action === 'contact') return navigation.navigate('Contact', { documentId: doc.id });
     if (action === 'print') return void sharePdf(doc, 'a4', true);
     if (action === 'text') navigation.navigate('ReadText', { documentId: doc.id });
     else if (action === 'rename') setRenaming(true);
@@ -242,6 +254,9 @@ export function DocumentScreen({ navigation, route }: RootStackScreenProps<'Docu
       : []),
     // Text reading needs page images, so imported PDFs do not get it (yet).
     ...(isPdf ? [] : [{ key: 'text' as const, label: t('document.readText'), icon: 'text' as const }]),
+    ...(!isPdf && pages.length > 0
+      ? [{ key: 'contact' as const, label: t('contact.make'), subtitle: t('toolbox.tool.businessCard.title'), icon: 'contactCard' as const }]
+      : []),
     { key: 'rename', label: t('document.rename'), icon: 'edit' },
     { key: 'move', label: t('document.move'), icon: 'library' },
     {

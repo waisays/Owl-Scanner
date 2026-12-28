@@ -28,7 +28,7 @@ const EXTENSION: Record<OfficeFormat, string> = { word: 'docx', excel: 'xlsx', s
 export type OfficeProgress = (step: 'reading' | 'building', done: number, total: number) => void;
 
 /** Pages of a scanned document with their text, reading (and storing) missing text. */
-async function pagesWithText(doc: DocumentRecord, onProgress?: OfficeProgress): Promise<Page[]> {
+export async function pagesWithText(doc: DocumentRecord, onProgress?: OfficeProgress): Promise<Page[]> {
   const pages = await pagesRepo.listPages(doc.id);
   const todo = pages.filter((p) => p.ocrText === null);
   let done = 0;

@@ -108,15 +108,15 @@
     "defaultTitle": "扫描 {{date}}",
     "cameraFallbackHint": "相机照片；之后可用“裁剪”拉直边缘",
     "start": "开始扫描",
-    "modeIdCard": "证件",
-    "modeIdCardHint": "正反两面合在一页",
-    "modeBook": "书本",
-    "modeBookHint": "把跨页拆成两页",
     "addingTo": "正在向“{{name}}”添加页面",
     "savingIn": "正在保存到“{{name}}”文件夹",
     "idCardSteps": "先拍正面，再拍背面。",
     "idCardBack": "现在扫描背面。",
-    "bookSteps": "把书摊平，将两页一起拍下。"
+    "bookSteps": "把书摊平，将两页一起拍下。",
+    "passportSteps": "翻到照片页并放平。每本护照拍一张。",
+    "receiptSteps": "把小票抚平。每张小票拍一张。",
+    "whiteboardSteps": "正对白板站立，避免反光。",
+    "businessCardSteps": "每张名片拍一张。"
   },
   "toolbox": {
     "title": "工具箱",
@@ -229,6 +229,22 @@
       "book": {
         "title": "书本",
         "desc": "把跨页拆成两页"
+      },
+      "passport": {
+        "title": "护照",
+        "desc": "照片页按实际大小"
+      },
+      "receipt": {
+        "title": "小票",
+        "desc": "让褪色的小票清晰可读"
+      },
+      "whiteboard": {
+        "title": "白板",
+        "desc": "白色背景，颜色清晰"
+      },
+      "businessCard": {
+        "title": "名片",
+        "desc": "扫描并保存联系人"
       }
     },
     "imagesSaved_other": "已将 {{count}} 张图片保存到相册"
@@ -927,5 +943,23 @@
       "profile": "打开“我的”标签并点按“{{item}}”。",
       "switchOn": "打开“{{item}}”。"
     }
+  },
+  "contact": {
+    "title": "联系人",
+    "make": "创建联系人",
+    "askTitle": "用这张名片创建联系人？",
+    "askBody": "猫头鹰会读取名片并填写各栏。",
+    "hint": "保存联系人之前，请检查并更正信息。",
+    "empty": "请先输入姓名、公司、电话或电子邮件。",
+    "add": "添加到通讯录",
+    "share": "分享联系人",
+    "name": "姓名",
+    "jobTitle": "职位",
+    "company": "公司",
+    "phone": "电话",
+    "phone2": "第二个电话",
+    "email": "电子邮件",
+    "website": "网站",
+    "address": "地址"
   }
 }

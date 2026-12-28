@@ -24,6 +24,7 @@ import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { cropBadge, type CropBadge } from '../../services/autoCrop';
 import { successFeedback } from '../../services/haptics';
+import { canRetake } from '../../services/scanModes';
 import { appendDraftToDocument, saveDraftAsDocument } from '../../services/storage';
 import { useLibraryStore } from '../../store/libraryStore';
 import { useScanDraftStore } from '../../store/scanDraftStore';
@@ -54,12 +55,16 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
   const folders = useLibraryStore((s) => s.folders);
   const capture = useCaptureFlow({ appendToDraft: true });
 
-  const [title, setTitle] = useState(() => t('scan.defaultTitle', { date: formatDateTime() }));
+  // "Receipt 28 Dec 2026, 14:05" for the special modes, "Scan ..." for everything else.
+  const mode = useScanDraftStore((s) => s.mode);
+  const defaultTitle = () =>
+    mode === 'document' ? t('scan.defaultTitle', { date: formatDateTime() }) : `${t(`toolbox.tool.${mode}.title`)} ${formatDateTime()}`;
+  const [title, setTitle] = useState(defaultTitle);
   const [saving, setSaving] = useState(false);
   const [folderSheet, setFolderSheet] = useState(false);
   // Where to go once the draft is saved. Navigation runs in an effect after the draft
   // was cleared, so the "discard?" guard below is already off by then.
-  const [done, setDone] = useState<{ documentId: string; appended: boolean } | null>(null);
+  const [done, setDone] = useState<{ documentId: string; appended: boolean; card: boolean } | null>(null);
 
   // Folders are needed for the "Save to" picker.
   useEffect(() => {
@@ -84,34 +89,35 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
     if (!done || pages.length > 0) return;
     if (done.appended) {
       // Back to the document we came from (it reloads on focus).
-      navigation.popTo('Document', { documentId: done.documentId });
+      navigation.popTo('Document', { documentId: done.documentId, offerContact: done.card });
     } else {
       // Close the capture screens, then open the new document above the tabs.
       navigation.popToTop();
-      navigation.navigate('Document', { documentId: done.documentId });
+      navigation.navigate('Document', { documentId: done.documentId, offerContact: done.card });
     }
   }, [done, pages.length, navigation]);
 
   const retake = async (page: DraftPage) => {
-    const next = await capture.retakeOne();
+    const next = await capture.retakeOne(page.mode);
     if (next) useScanDraftStore.getState().replace(page.id, next);
   };
 
   const save = async () => {
     if (pages.length === 0 || saving) return;
-    const name = title.trim() || t('scan.defaultTitle', { date: formatDateTime() });
+    const name = title.trim() || defaultTitle();
+    const card = pages.some((p) => p.mode === 'businessCard');
     setSaving(true);
     try {
       if (targetDocumentId) {
         await appendDraftToDocument(targetDocumentId, pages);
         useScanDraftStore.getState().clear(false);
-        setDone({ documentId: targetDocumentId, appended: true });
+        setDone({ documentId: targetDocumentId, appended: true, card });
         successFeedback();
         showToast(t('review.pagesAdded'), 'success');
       } else {
         const documentId = await saveDraftAsDocument(name, folderId, pages);
         useScanDraftStore.getState().clear(false);
-        setDone({ documentId, appended: false });
+        setDone({ documentId, appended: false, card });
         successFeedback();
         showToast(t('review.saved'), 'success');
       }
@@ -191,9 +197,9 @@ export function ScanReviewScreen({ navigation }: RootStackScreenProps<'ScanRevie
                   color={badge === 'check' || badge === 'none' ? 'accent' : 'text'}
                   onPress={() => navigation.navigate('DraftCrop', { pageId: page.id })}
                 />
-                {page.mode ? null : (
+                {canRetake(page) ? (
                   <Chip label={t('review.retake')} icon="scanFrame" color="accent" onPress={() => void retake(page)} />
-                )}
+                ) : null}
                 <Chip
                   label={t('review.remove')}
                   icon="trash"

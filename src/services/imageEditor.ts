@@ -5,6 +5,7 @@
 //   - filterImage / filterPreview: Skia colour matrix (full size, or a small data-URI preview)
 //   - drawMarkup: pen and eraser strokes, text and a repeated diagonal watermark with Skia
 //   - drawOnSheet: several images at given places on one white sheet (ID card mode)
+//   - evenLightImage: removes shadows and adds the receipt or whiteboard look (evenLight.ts)
 //   - savePageEdit: copies the final image into the document folder and updates the page
 //   - readSmallRgba: a small RGBA copy of an image for page edge detection (pageDetect.ts)
 // Skia renders on a CPU raster surface, which works the same on every device.
@@ -12,6 +13,7 @@ import { File } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import {
   AlphaType,
+  BlendMode,
   ColorType,
   FilterMode,
   ImageFormat,
@@ -32,6 +34,7 @@ import { AppError } from '../utils/errors';
 import { createId } from '../utils/ids';
 import { deleteFileQuietly, documentDir, editDir, ensureDir, toFileUri } from '../utils/paths';
 import { refreshThumbnail } from './storage';
+import { EVEN_MATRICES, paperMap, type EvenLook } from './evenLight';
 import { FILTER_MATRICES, fullQuad, homography, isValidQuad, quadOutputSize } from './imageFilters';
 
 const JPEG_QUALITY = 90; // Skia quality, 0-100
@@ -204,6 +207,50 @@ export const drawOnSheet = (
       return { uri: writeEditFile(bytes), width: sheet.width, height: sheet.height };
     } finally {
       images.forEach((image) => image.dispose());
+    }
+  });
+
+/**
+ * Evens out the light and applies the receipt or whiteboard look. The background map is
+ * drawn inverted with "colour dodge", which is a division: photo / (1 - (1 - background)).
+ */
+export const evenLightImage = (src: WorkingImage, look: EvenLook): Promise<WorkingImage> =>
+  step(async () => {
+    const small = await readSmallRgba(src.uri, 480);
+    const map = paperMap(small.data, small.width, small.height);
+    const inverted = map.data.map((value, i) => (i % 4 === 3 ? 255 : 255 - value));
+    const image = await loadSkImage(src.uri);
+    const light = Skia.Image.MakeImage(
+      { width: map.width, height: map.height, colorType: ColorType.RGBA_8888, alphaType: AlphaType.Opaque },
+      Skia.Data.fromBytes(inverted),
+      map.width * 4,
+    );
+    try {
+      if (!light) throw new AppError('errors.editor');
+      const width = image.width();
+      const height = image.height();
+      const bytes = renderJpeg(width, height, (canvas) => {
+        // Both drawings go into one layer; its colour matrix runs on the finished division.
+        const layer = Skia.Paint();
+        layer.setColorFilter(Skia.ColorFilter.MakeMatrix(EVEN_MATRICES[look]));
+        canvas.saveLayer(layer);
+        canvas.drawImage(image, 0, 0);
+        const divide = Skia.Paint();
+        divide.setBlendMode(BlendMode.ColorDodge);
+        canvas.drawImageRectOptions(
+          light,
+          Skia.XYWHRect(0, 0, map.width, map.height),
+          Skia.XYWHRect(0, 0, width, height),
+          FilterMode.Linear,
+          MipmapMode.None,
+          divide,
+        );
+        canvas.restore();
+      });
+      return { uri: writeEditFile(bytes), width, height };
+    } finally {
+      image.dispose();
+      light?.dispose();
     }
   });
 

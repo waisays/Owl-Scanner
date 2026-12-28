@@ -101,7 +101,7 @@ export type CropBadge = 'found' | 'check' | 'none' | 'manual';
 /** What the review screen says about a page's framing; null = nothing to say (ML Kit scan). */
 export function cropBadge(page: DraftPage): CropBadge | null {
   const crop = page.crop;
-  if (!crop) return null;
+  if (!crop || crop.source === 'scanner') return null;
   if (crop.source === 'manual') return 'manual';
   if (crop.source === 'none') return 'none';
   return crop.confidence >= LOW_CONFIDENCE ? 'found' : 'check';

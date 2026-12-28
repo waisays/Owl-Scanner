@@ -3,12 +3,13 @@
 // matches what the user sees, in every language. `open` is where "Try it" leads.
 import type { TFunction } from 'i18next';
 import type { IconName } from '../components/Icon';
+import { CAPTURE_MODES, SPECIAL_MODES, type SpecialMode } from './captureModes';
 import type en from '../i18n/locales/en.json';
 
 type ToolKey = keyof typeof en.toolbox.tool;
 
 export type GuideTarget =
-  | 'scan' | 'idCard' | 'book' | 'library' | 'toolbox' | 'settings' | 'vault' | 'trash' | 'codes'
+  | 'scan' | SpecialMode | 'library' | 'toolbox' | 'settings' | 'vault' | 'trash' | 'codes'
   | 'merge' | 'split' | 'protect' | 'numbers' | 'compress' | 'arrange' | 'stamp';
 
 export type GuideItem = { id: string; icon: IconName; title: string; about: string; steps: string[]; open: GuideTarget };
@@ -41,8 +42,18 @@ export function buildGuide(t: TFunction): GuideGroup[] {
       title: t('toolbox.sectionImport'),
       items: [
         { id: 'scan', icon: 'scanFrame', ...tool('scan'), steps: [step('eye', t('scan.start')), step('edges'), save], open: 'scan' },
-        { id: 'idCard', icon: 'profile', ...tool('idCard'), steps: [step('eye', t('scan.modeIdCard')), t('scan.idCardSteps'), save], open: 'idCard' },
-        { id: 'book', icon: 'split', ...tool('book'), steps: [step('eye', t('scan.modeBook')), t('scan.bookSteps'), save], open: 'book' },
+        ...SPECIAL_MODES.map((mode) => ({
+          id: mode,
+          icon: CAPTURE_MODES[mode].icon,
+          ...tool(mode),
+          steps: [
+            step('eye', tool(mode).title),
+            t(CAPTURE_MODES[mode].steps),
+            save,
+            ...(mode === 'businessCard' ? [step('tap', t('contact.make')), t('contact.hint')] : []),
+          ],
+          open: mode,
+        })),
         { id: 'photos', icon: 'image', ...tool('photos'), steps: [step('eye', t('scan.modeImport')), step('edges'), save], open: 'scan' },
         { id: 'files', icon: 'file', ...tool('files'), steps: [step('eye', t('scan.modeFile')), step('pickFile')], open: 'scan' },
         { id: 'codes', icon: 'qr', ...tool('codes'), steps: [fromToolbox('codes'), t('codes.hint')], open: 'codes' },

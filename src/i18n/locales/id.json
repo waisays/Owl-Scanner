@@ -108,15 +108,15 @@
     "defaultTitle": "Pindaian {{date}}",
     "cameraFallbackHint": "Foto kamera; luruskan tepinya nanti dengan Potong",
     "start": "Mulai memindai",
-    "modeIdCard": "Kartu identitas",
-    "modeIdCardHint": "Kedua sisi dalam satu halaman",
-    "modeBook": "Buku",
-    "modeBookHint": "Dua halaman berhadapan dipisah",
     "addingTo": "Menambahkan halaman ke \"{{name}}\"",
     "savingIn": "Menyimpan ke folder \"{{name}}\"",
     "idCardSteps": "Sisi depan dulu, lalu belakang.",
     "idCardBack": "Sekarang pindai sisi belakang.",
-    "bookSteps": "Letakkan buku mendatar dan foto kedua halaman sekaligus."
+    "bookSteps": "Letakkan buku mendatar dan foto kedua halaman sekaligus.",
+    "passportSteps": "Buka halaman foto dan letakkan mendatar. Satu foto per paspor.",
+    "receiptSteps": "Ratakan struknya. Satu foto per struk.",
+    "whiteboardSteps": "Berdirilah tepat di depan papan dan hindari pantulan cahaya.",
+    "businessCardSteps": "Satu foto per kartu."
   },
   "toolbox": {
     "title": "Alat",
@@ -229,6 +229,22 @@
       "book": {
         "title": "Buku",
         "desc": "Dua halaman berhadapan dipisah"
+      },
+      "passport": {
+        "title": "Paspor",
+        "desc": "Halaman foto dalam ukuran asli"
+      },
+      "receipt": {
+        "title": "Struk",
+        "desc": "Membuat struk pudar terbaca lagi"
+      },
+      "whiteboard": {
+        "title": "Papan tulis",
+        "desc": "Latar putih, warna jelas"
+      },
+      "businessCard": {
+        "title": "Kartu nama",
+        "desc": "Pindai dan simpan kontaknya"
       }
     },
     "imagesSaved_other": "{{count}} gambar disimpan ke foto kamu"
@@ -927,5 +943,23 @@
       "profile": "Buka tab Profil dan ketuk \"{{item}}\".",
       "switchOn": "Aktifkan \"{{item}}\"."
     }
+  },
+  "contact": {
+    "title": "Kontak",
+    "make": "Buat kontak",
+    "askTitle": "Buat kontak dari kartu ini?",
+    "askBody": "Burung hantu membaca kartu dan mengisi kolomnya.",
+    "hint": "Periksa dan perbaiki datanya sebelum menyimpan kontak.",
+    "empty": "Isi dulu nama, perusahaan, nomor telepon, atau email.",
+    "add": "Tambahkan ke kontak",
+    "share": "Bagikan kontak",
+    "name": "Nama",
+    "jobTitle": "Jabatan",
+    "company": "Perusahaan",
+    "phone": "Telepon",
+    "phone2": "Telepon kedua",
+    "email": "Email",
+    "website": "Situs web",
+    "address": "Alamat"
   }
 }

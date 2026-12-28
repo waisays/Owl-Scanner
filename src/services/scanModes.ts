@@ -1,13 +1,18 @@
 // scanModes.ts - Turns captured photos into finished pages for the special capture modes:
-//   idCard  front and back (photo 1 + 2, 3 + 4 ...) at real size on one A4 sheet
-//   book    a photo of an open book becomes two pages, cut at the fold
+//   idCard        front and back (photo 1 + 2, 3 + 4 ...) at real size on one A4 sheet
+//   passport      the photo page at real size, one A4 sheet per passport
+//   book          a photo of an open book becomes two pages, cut at the fold
+//   receipt       even light, grey, strong contrast (faded thermal print)
+//   whiteboard    even light, white background, stronger marker colours
+//   businessCard  the card as it is; its text becomes a contact (services/contact.ts)
 // Layout and fold search are pure functions (tested); drawing uses imageEditor (Skia).
 // applyScanMode never loses a capture: on any problem the photos stay as normal pages.
 import type { DraftPage, ScanMode } from '../types/models';
 import type { Quad } from '../types/editor';
 import { logError } from '../utils/errors';
 import { originalOf, prepareDraftPages, takeIntoDraft } from './autoCrop';
-import { drawOnSheet, readSmallRgba, straightenImage } from './imageEditor';
+import type { EvenLook } from './evenLight';
+import { drawOnSheet, evenLightImage, readSmallRgba, straightenImage } from './imageEditor';
 import { discardDraftFiles } from './storage';
 import { createId } from '../utils/ids';
 
@@ -23,15 +28,16 @@ const PASSPORT_MM: Size = { width: 125, height: 88 };
 
 /**
  * Where each photo goes on the sheet: stacked, every one centred in its own band and
- * scaled to the document's real size. Squarer shapes (below 1.5 : 1) are passport pages.
+ * scaled to the document's real size. Squarer shapes (below 1.5 : 1) are passport pages;
+ * `passport` forces that size when the mode already says so.
  */
-export function idCardLayout(photos: Size[]): Box[] {
+export function idCardLayout(photos: Size[], passport = false): Box[] {
   const band = SHEET.height / Math.max(2, photos.length);
   return photos.map((photo, i) => {
     const upright = photo.height > photo.width;
     const long = Math.max(photo.width, photo.height);
     const short = Math.max(1, Math.min(photo.width, photo.height));
-    const real = long / short < 1.5 ? PASSPORT_MM : CARD_MM;
+    const real = passport || long / short < 1.5 ? PASSPORT_MM : CARD_MM;
     const maxWidth = (upright ? real.height : real.width) * PX_PER_MM;
     const maxHeight = (upright ? real.width : real.height) * PX_PER_MM;
     const scale = Math.min(maxWidth / photo.width, maxHeight / photo.height);
@@ -83,10 +89,10 @@ const rect = (x0: number, x1: number, height: number): Quad => [
 ];
 
 /** Draws two photos (or a single one) on an A4 sheet and frees the photo files. */
-async function toCardSheet(photos: DraftPage[]): Promise<DraftPage> {
-  const boxes = idCardLayout(photos);
+async function toCardSheet(photos: DraftPage[], mode: 'idCard' | 'passport'): Promise<DraftPage> {
+  const boxes = idCardLayout(photos, mode === 'passport');
   const sheet = await drawOnSheet(photos.map((p, i) => ({ uri: p.uri, box: boxes[i] })), SHEET);
-  const page: DraftPage = { id: createId(), uri: takeIntoDraft(sheet.uri), width: sheet.width, height: sheet.height, mode: 'idCard' };
+  const page: DraftPage = { id: createId(), uri: takeIntoDraft(sheet.uri), width: sheet.width, height: sheet.height, mode };
   discardDraftFiles(photos);
   return page;
 }
@@ -107,6 +113,51 @@ async function toBookPages(page: DraftPage, rtl: boolean): Promise<DraftPage[]> 
   return rtl ? halves.reverse() : halves;
 }
 
+/** Modes where every photo becomes exactly one page, so a page can be taken again. */
+const ONE_PHOTO: readonly ScanMode[] = ['passport', 'receipt', 'whiteboard', 'businessCard'];
+export const canRetake = (page: DraftPage): boolean => !page.mode || ONE_PHOTO.includes(page.mode);
+
+const isLook = (mode: ScanMode | undefined): mode is EvenLook => mode === 'receipt' || mode === 'whiteboard';
+
+/**
+ * Gives a page its receipt / whiteboard look. The untouched photo stays as the page's
+ * original, so corners can still be changed and the page editor can start over from it.
+ */
+async function toLook(page: DraftPage, look: EvenLook): Promise<DraftPage> {
+  const result = await evenLightImage(page, look);
+  const original = originalOf(page);
+  const next: DraftPage = {
+    ...page,
+    uri: takeIntoDraft(result.uri),
+    width: result.width,
+    height: result.height,
+    mode: look,
+    crop: page.crop ?? { original, quad: null, source: 'scanner', confidence: 1 },
+  };
+  // The cropped picture without the look is not needed any more.
+  if (page.uri !== original.uri) discardDraftFiles([{ id: page.id, uri: page.uri, width: 0, height: 0 }]);
+  return next;
+}
+
+/** After new corners: the page was cut from the plain photo again, so its look is redone. */
+export async function redoLook(page: DraftPage): Promise<DraftPage> {
+  if (!isLook(page.mode)) return page;
+  try {
+    return await toLook(page, page.mode);
+  } catch (e) {
+    logError('scanMode.redoLook', e);
+    return page;
+  }
+}
+
+/** Turns one group of photos into the finished pages of a mode. */
+async function makePages(group: DraftPage[], mode: ScanMode, rtl: boolean): Promise<DraftPage[]> {
+  if (mode === 'idCard' || mode === 'passport') return [await toCardSheet(group, mode)];
+  if (mode === 'book') return toBookPages(group[0], rtl);
+  if (isLook(mode)) return [await toLook(group[0], mode)];
+  return [{ ...group[0], mode }];
+}
+
 /** Applies the capture mode to prepared draft pages. Failed groups stay normal pages. */
 export async function applyScanMode(pages: DraftPage[], mode: ScanMode, rtl: boolean): Promise<DraftPage[]> {
   if (mode === 'document') return pages;
@@ -115,10 +166,10 @@ export async function applyScanMode(pages: DraftPage[], mode: ScanMode, rtl: boo
   for (let i = 0; i < pages.length; i += step) {
     const group = pages.slice(i, i + step);
     try {
-      out.push(...(mode === 'idCard' ? [await toCardSheet(group)] : await toBookPages(group[0], rtl)));
+      out.push(...(await makePages(group, mode, rtl)));
     } catch (e) {
       logError(`scanMode.${mode}`, e);
-      out.push(...group);
+      out.push(...(ONE_PHOTO.includes(mode) ? group.map((page) => ({ ...page, mode })) : group));
     }
   }
   return out;

@@ -122,15 +122,15 @@
     "defaultTitle": "Digitalização {{date}}",
     "cameraFallbackHint": "Fotos da câmera; endireite as bordas depois com Recortar",
     "start": "Começar a digitalizar",
-    "modeIdCard": "Documento de identidade",
-    "modeIdCardHint": "Os dois lados em uma página",
-    "modeBook": "Livro",
-    "modeBookHint": "Duas páginas lado a lado, separadas",
     "addingTo": "Adicionando páginas a \"{{name}}\"",
     "savingIn": "Salvando na pasta \"{{name}}\"",
     "idCardSteps": "Primeiro a frente, depois o verso.",
     "idCardBack": "Agora digitalize o verso.",
-    "bookSteps": "Deixe o livro plano e fotografe as duas páginas juntas."
+    "bookSteps": "Deixe o livro plano e fotografe as duas páginas juntas.",
+    "passportSteps": "Abra a página da foto e deixe-a plana. Uma foto por passaporte.",
+    "receiptSteps": "Alise o recibo. Uma foto por recibo.",
+    "whiteboardSteps": "Fique bem em frente ao quadro e evite reflexos.",
+    "businessCardSteps": "Uma foto por cartão."
   },
   "toolbox": {
     "title": "Ferramentas",
@@ -243,6 +243,22 @@
       "book": {
         "title": "Livro",
         "desc": "Duas páginas lado a lado, separadas"
+      },
+      "passport": {
+        "title": "Passaporte",
+        "desc": "Página da foto em tamanho real"
+      },
+      "receipt": {
+        "title": "Recibo",
+        "desc": "Deixa legíveis os recibos apagados"
+      },
+      "whiteboard": {
+        "title": "Quadro branco",
+        "desc": "Fundo branco, cores nítidas"
+      },
+      "businessCard": {
+        "title": "Cartão de visita",
+        "desc": "Digitalize e salve o contato"
       }
     },
     "imagesSaved_one": "{{count}} imagem salva nas suas fotos",
@@ -959,5 +975,23 @@
       "profile": "Abra a aba Perfil e toque em \"{{item}}\".",
       "switchOn": "Ative \"{{item}}\"."
     }
+  },
+  "contact": {
+    "title": "Contato",
+    "make": "Criar contato",
+    "askTitle": "Criar um contato com este cartão?",
+    "askBody": "A coruja lê o cartão e preenche os campos.",
+    "hint": "Confira os dados e corrija-os antes de salvar o contato.",
+    "empty": "Digite primeiro um nome, empresa, telefone ou e-mail.",
+    "add": "Adicionar aos contatos",
+    "share": "Compartilhar contato",
+    "name": "Nome",
+    "jobTitle": "Cargo",
+    "company": "Empresa",
+    "phone": "Telefone",
+    "phone2": "Segundo telefone",
+    "email": "E-mail",
+    "website": "Site",
+    "address": "Endereço"
   }
 }

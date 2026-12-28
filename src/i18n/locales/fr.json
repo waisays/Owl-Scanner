@@ -122,15 +122,15 @@
     "defaultTitle": "Scan {{date}}",
     "cameraFallbackHint": "Photos de l'appareil ; redresse les bords ensuite avec Recadrer",
     "start": "Lancer le scan",
-    "modeIdCard": "Carte d'identité",
-    "modeIdCardHint": "Les deux faces sur une page",
-    "modeBook": "Livre",
-    "modeBookHint": "Deux pages en vis-à-vis séparées",
     "addingTo": "Ajout de pages à « {{name}} »",
     "savingIn": "Enregistrement dans le dossier « {{name}} »",
     "idCardSteps": "D'abord le recto, puis le verso.",
     "idCardBack": "Numérise maintenant le verso.",
-    "bookSteps": "Pose le livre à plat et photographie les deux pages ensemble."
+    "bookSteps": "Pose le livre à plat et photographie les deux pages ensemble.",
+    "passportSteps": "Ouvre la page photo et pose-la à plat. Une photo par passeport.",
+    "receiptSteps": "Lisse le ticket. Une photo par ticket.",
+    "whiteboardSteps": "Place-toi bien en face du tableau et évite les reflets.",
+    "businessCardSteps": "Une photo par carte."
   },
   "toolbox": {
     "title": "Outils",
@@ -243,6 +243,22 @@
       "book": {
         "title": "Livre",
         "desc": "Deux pages en vis-à-vis séparées"
+      },
+      "passport": {
+        "title": "Passeport",
+        "desc": "La page photo en taille réelle"
+      },
+      "receipt": {
+        "title": "Ticket de caisse",
+        "desc": "Rend lisibles les tickets effacés"
+      },
+      "whiteboard": {
+        "title": "Tableau blanc",
+        "desc": "Fond blanc, couleurs nettes"
+      },
+      "businessCard": {
+        "title": "Carte de visite",
+        "desc": "Scanne-la et enregistre le contact"
       }
     },
     "imagesSaved_one": "{{count}} image enregistrée dans tes photos",
@@ -959,5 +975,23 @@
       "profile": "Ouvre l'onglet Profil et touche « {{item}} ».",
       "switchOn": "Active « {{item}} »."
     }
+  },
+  "contact": {
+    "title": "Contact",
+    "make": "Créer un contact",
+    "askTitle": "Créer un contact à partir de cette carte ?",
+    "askBody": "Le hibou lit la carte et remplit les champs.",
+    "hint": "Vérifie les informations et corrige-les avant d'enregistrer le contact.",
+    "empty": "Saisis d'abord un nom, une entreprise, un téléphone ou un e-mail.",
+    "add": "Ajouter aux contacts",
+    "share": "Partager le contact",
+    "name": "Nom",
+    "jobTitle": "Fonction",
+    "company": "Entreprise",
+    "phone": "Téléphone",
+    "phone2": "Deuxième téléphone",
+    "email": "E-mail",
+    "website": "Site web",
+    "address": "Adresse"
   }
 }

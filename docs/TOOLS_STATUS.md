@@ -33,9 +33,12 @@ own EAS build (native modules).
 | QR / barcode reader | Working | Expo Go + full app (expo-camera) | `services/codes.ts`, `screens/tools/CodeScannerScreen.tsx` | Live or from a photo; links, Wi-Fi, e-mail, phone, SMS, map, contact, product numbers; on-device history (50) |
 | Count Cam | Not yet | | | Phase 3 |
 | Owl Solver (AI) | Not yet | | | Phase 3; optional env endpoint, no paid key in the app |
-| ID card / passport mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts` | Front + back at real size on one A4 sheet |
+| ID card mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts`, `config/captureModes.ts` | Front + back at real size on one A4 sheet |
+| Passport mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts` | Photo page at real size (125 x 88 mm), one A4 sheet per passport, no question about a back side |
 | Book mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts` | Two pages cut at the fold; right page first in ur / ar |
-| Receipt / whiteboard / business card modes | Not yet | | | See docs/FEATURE_GAP.md |
+| Receipt mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts`, `services/evenLight.ts` | Removes shadows, grey, strong contrast for faded print. The plain photo stays as the page's original (page editor > Start over) |
+| Whiteboard mode | Working (device check open) | Expo Go + full app | `services/scanModes.ts`, `services/evenLight.ts` | White background, stronger marker colours. Large filled areas (wider than about 8 % of the picture) get lighter in the middle; strong reflections stay |
+| Business card mode | Working (device check open) | Expo Go + full app (text needs OCR) | `services/contact.ts`, `services/contactShare.ts`, `screens/tools/ContactScreen.tsx` | Reads the card and fills in name, job, company, phones, email, website, address; the user corrects them. Android: opens the phone's own contact form, no contacts permission. Everywhere: shares a .vcf file. Also in a document's More menu. Front and back of one card are two separate contacts. "Add to contacts" needs a new build (expo-intent-launcher) |
 | Trash | Working | Expo Go + full app | `db/documents.ts` (`trashDocuments`, `restoreDocuments`), `screens/library/TrashScreen.tsx` | Deleting moves to trash (files kept); restore or delete for good; auto-removed after 30 days at app start |
 | App lock | Working | Expo Go + full app | `services/biometrics.ts`, `components/AppLockGate.tsx` | Settings > Privacy; needs a phone screen lock |
 | Vault | Working | Expo Go + full app | `db/documents.ts` (`setLocked`), `screens/library/VaultScreen.tsx` | Hidden from lists/search; opens after biometric or screen-lock check |

@@ -15,6 +15,7 @@ import { EmptyState } from '../../components/EmptyState';
 import type { RootStackScreenProps } from '../../navigation/types';
 import { applyDraftCrop, detectPageInImage, originalOf } from '../../services/autoCrop';
 import { successFeedback } from '../../services/haptics';
+import { redoLook } from '../../services/scanModes';
 import { fitContain, fullQuad, isFullQuad, isValidQuad } from '../../services/imageFilters';
 import { useScanDraftStore } from '../../store/scanDraftStore';
 import { showToast } from '../../store/toastStore';
@@ -81,7 +82,7 @@ export function DraftCropScreen({ navigation, route }: RootStackScreenProps<'Dra
     setBusy(t('scan.working'));
     try {
       const whole = isFullQuad(quad, original.width, original.height);
-      const next = await applyDraftCrop(page, whole ? null : quad, source, source === 'auto' ? confidence : 0);
+      const next = await redoLook(await applyDraftCrop(page, whole ? null : quad, source, source === 'auto' ? confidence : 0));
       useScanDraftStore.getState().update(page.id, next);
       successFeedback();
       navigation.goBack();

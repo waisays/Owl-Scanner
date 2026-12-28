@@ -1,5 +1,6 @@
 // types.ts - Typed route params for every navigator. Screens use these types so that
 // navigate() calls and route params are checked at compile time.
+import type { SpecialMode } from '../config/captureModes';
 import type { ScanMode } from '../types/models';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps, NavigatorScreenParams } from '@react-navigation/native';
@@ -16,13 +17,17 @@ export type TabParamList = {
 export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
   /** Optional target: scan straight into a folder or append to a document. */
-  Scan: { folderId?: string | null; documentId?: string | null; mode?: 'idCard' | 'book' } | undefined;
+  Scan: { folderId?: string | null; documentId?: string | null; mode?: SpecialMode } | undefined;
   ScanReview: undefined;
-  /** expo-camera multi-shot capture (fallback when the ML Kit scanner is missing). */
-  CameraCapture: { folderId?: string | null; documentId?: string | null; mode?: ScanMode } | undefined;
+  /**
+   * expo-camera multi-shot capture (fallback when the ML Kit scanner is missing).
+   * append: add to the scan being reviewed instead of starting a new one.
+   */
+  CameraCapture: { folderId?: string | null; documentId?: string | null; mode?: ScanMode; append?: boolean } | undefined;
   /** Manual corner adjust for one scan-draft page (fallback for automatic page detection). */
   DraftCrop: { pageId: string };
-  Document: { documentId: string };
+  /** offerContact: a business card was just saved, ask whether to make a contact from it. */
+  Document: { documentId: string; offerContact?: boolean };
   Folder: { folderId: string };
   PageViewer: { documentId: string; initialIndex: number };
   PageEditor: { pageId: string };
@@ -37,6 +42,8 @@ export type RootStackParamList = {
   Paywall: { reason?: 'limit' } | undefined;
   /** Document-level PDF tools (src/services/pdfTools). */
   PdfTool: { tool: PdfToolKind };
+  /** Contact details read from the pages of a business card scan. */
+  Contact: { documentId: string };
   /** Put a hand-drawn signature on a document. */
   Sign: { documentId: string };
   /** How every feature works (src/config/guide.ts). */

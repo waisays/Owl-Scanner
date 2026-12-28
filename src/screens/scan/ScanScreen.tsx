@@ -1,8 +1,8 @@
 // ScanScreen.tsx - Opened by the owl-eye button (or "scan into this folder/document").
 // A large hero card starts the smart document scan (ML Kit scanner, or our own camera
 // screen where ML Kit is missing); below it, cards for gallery photos, files, and the
-// special modes: ID card (both sides on one sheet) and book (a spread becomes two pages),
-// which first ask whether to use the camera or existing photos. When the scan goes into a
+// special modes (ID card, passport, book, receipt ..., see config/captureModes), which first
+// ask whether to use the camera or existing photos. When the scan goes into a
 // folder or an existing document, a chip at the top names the destination.
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
@@ -17,6 +17,7 @@ import { PressableScale } from '../../components/PressableScale';
 import { Screen } from '../../components/Screen';
 import { Grid } from '../../components/ui/Grid';
 import { ToolCard, type ToolTint } from '../../components/ui/ToolCard';
+import { CAPTURE_MODES, SPECIAL_MODES, type SpecialMode } from '../../config/captureModes';
 import * as documentsRepo from '../../db/documents';
 import { useCaptureFlow, type CaptureTarget } from '../../hooks/useCaptureFlow';
 import type { RootStackScreenProps } from '../../navigation/types';
@@ -25,22 +26,19 @@ import { useLibraryStore } from '../../store/libraryStore';
 import { colors, makeStyles, radii, shadows, spacing } from '../../theme';
 import { logError } from '../../utils/errors';
 
-type ModeKey = 'gallery' | 'files' | 'code' | 'idCard' | 'book';
-
-type Mode = {
-  key: ModeKey;
-  title: 'scan.modeImport' | 'scan.modeFile' | 'scan.modeCode' | 'scan.modeIdCard' | 'scan.modeBook';
-  hint: 'scan.modeImportHint' | 'scan.modeFileHint' | 'scan.modeCodeHint' | 'scan.modeIdCardHint' | 'scan.modeBookHint';
+/** Ways in without a special mode. */
+type Source = {
+  key: 'gallery' | 'files' | 'code';
+  title: 'scan.modeImport' | 'scan.modeFile' | 'scan.modeCode';
+  hint: 'scan.modeImportHint' | 'scan.modeFileHint' | 'scan.modeCodeHint';
   icon: IconName;
   tint: ToolTint;
 };
 
-const MODES: Mode[] = [
+const SOURCES: Source[] = [
   { key: 'gallery', title: 'scan.modeImport', hint: 'scan.modeImportHint', icon: 'image', tint: 'teal' },
   { key: 'files', title: 'scan.modeFile', hint: 'scan.modeFileHint', icon: 'file', tint: 'blue' },
   { key: 'code', title: 'scan.modeCode', hint: 'scan.modeCodeHint', icon: 'qr', tint: 'violet' },
-  { key: 'idCard', title: 'scan.modeIdCard', hint: 'scan.modeIdCardHint', icon: 'profile', tint: 'amber' },
-  { key: 'book', title: 'scan.modeBook', hint: 'scan.modeBookHint', icon: 'split', tint: 'teal' },
 ];
 
 export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) {
@@ -53,7 +51,7 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
     documentId: route.params?.documentId ?? null,
   };
   /** Special mode waiting for "camera or gallery?". */
-  const [asking, setAsking] = useState<'idCard' | 'book' | null>(route.params?.mode ?? null);
+  const [asking, setAsking] = useState<SpecialMode | null>(route.params?.mode ?? null);
   const [documentTitle, setDocumentTitle] = useState<string | null>(null);
 
   // Name of the document we append to (for the destination chip).
@@ -81,11 +79,10 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
   // false in Expo Go / web: the document mode then opens the simple camera instead.
   const scannerReady = isScannerAvailable();
 
-  const onMode = (mode: Mode) => {
-    if (mode.key === 'gallery') return void gallery(target);
-    if (mode.key === 'files') return void files(target);
-    if (mode.key === 'code') return navigation.replace('CodeScanner');
-    setAsking(mode.key);
+  const onSource = (key: Source['key']) => {
+    if (key === 'gallery') return void gallery(target);
+    if (key === 'files') return void files(target);
+    navigation.replace('CodeScanner');
   };
 
   return (
@@ -144,14 +141,24 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
 
       <Animated.View entering={FadeInDown.delay(80).duration(350)}>
         <Grid gap={spacing.md}>
-          {MODES.map((mode) => (
+          {SOURCES.map((source) => (
             <ToolCard
-              key={mode.key}
-              icon={mode.icon}
-              tint={mode.tint}
-              title={t(mode.title)}
-              description={t(mode.hint)}
-              onPress={() => onMode(mode)}
+              key={source.key}
+              icon={source.icon}
+              tint={source.tint}
+              title={t(source.title)}
+              description={t(source.hint)}
+              onPress={() => onSource(source.key)}
+            />
+          ))}
+          {SPECIAL_MODES.map((mode) => (
+            <ToolCard
+              key={mode}
+              icon={CAPTURE_MODES[mode].icon}
+              tint={CAPTURE_MODES[mode].tint}
+              title={t(`toolbox.tool.${mode}.title`)}
+              description={t(`toolbox.tool.${mode}.desc`)}
+              onPress={() => setAsking(mode)}
             />
           ))}
         </Grid>
@@ -159,12 +166,12 @@ export function ScanScreen({ navigation, route }: RootStackScreenProps<'Scan'>) 
 
       <ChoiceSheet
         visible={asking !== null}
-        title={asking ? t(asking === 'idCard' ? 'scan.modeIdCard' : 'scan.modeBook') : ''}
+        title={asking ? t(`toolbox.tool.${asking}.title`) : ''}
         choices={[
           {
             key: 'camera',
             label: t('scan.start'),
-            subtitle: t(asking === 'book' ? 'scan.bookSteps' : 'scan.idCardSteps'),
+            subtitle: asking ? t(CAPTURE_MODES[asking].steps) : undefined,
             icon: 'scanFrame',
           },
           { key: 'gallery', label: t('scan.modeImport'), icon: 'image' },

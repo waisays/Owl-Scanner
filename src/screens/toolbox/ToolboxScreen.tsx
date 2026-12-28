@@ -17,6 +17,7 @@ import { SectionHeader } from '../../components/SectionHeader';
 import { Grid } from '../../components/ui/Grid';
 import { SearchPill } from '../../components/ui/SearchPill';
 import { ToolCard, type ToolTint } from '../../components/ui/ToolCard';
+import { CAPTURE_MODES, isSpecialMode, SPECIAL_MODES, type SpecialMode } from '../../config/captureModes';
 import { useCaptureFlow } from '../../hooks/useCaptureFlow';
 import type { PdfToolKind } from '../../navigation/types';
 import { successFeedback } from '../../services/haptics';
@@ -33,14 +34,14 @@ import { useTaskGate } from '../../hooks/useTaskGate';
 /** Tools that need a document chosen first. */
 type DocTool = 'sharePdf' | 'editPages' | 'readText' | 'translate' | 'images' | 'longImage' | 'sign' | 'print' | OfficeFormat;
 /** Tools that run straight away. */
-type DirectTool = 'scan' | 'idCard' | 'book' | 'photos' | 'files' | 'codes';
+type DirectTool = 'scan' | SpecialMode | 'photos' | 'files' | 'codes';
 /** Tools with their own screen (PdfToolScreen). */
 type ScreenTool = PdfToolKind;
 type ToolId = DocTool | DirectTool | ScreenTool;
 
 /** i18n base of each tool: toolbox.tool.<key>.title / .desc */
 type ToolKey =
-  | 'scan' | 'idCard' | 'book' | 'photos' | 'files'
+  | 'scan' | SpecialMode | 'photos' | 'files'
   | 'sharePdf' | 'images' | 'longImage' | 'word' | 'excel' | 'slides' | 'textFile' | 'print'
   | 'sign' | 'editPages' | 'arrange' | 'stamp' | 'merge' | 'split' | 'numbers' | 'protect' | 'compress'
   | 'readText' | 'translate' | 'codes';
@@ -59,8 +60,7 @@ const SECTIONS: Section[] = [
     tint: 'amber',
     tools: [
       { id: 'scan', key: 'scan', icon: 'scanFrame' },
-      { id: 'idCard', key: 'idCard', icon: 'profile' },
-      { id: 'book', key: 'book', icon: 'split' },
+      ...SPECIAL_MODES.map((mode) => ({ id: mode, key: mode, icon: CAPTURE_MODES[mode].icon })),
       { id: 'photos', key: 'photos', icon: 'image' },
       { id: 'files', key: 'files', icon: 'file' },
     ],
@@ -221,7 +221,7 @@ export function ToolboxScreen() {
 
   const onTool = (tool: Tool) => {
     if (tool.id === 'scan') return void capture.scan();
-    if (tool.id === 'idCard' || tool.id === 'book') return navigation.navigate('Scan', { mode: tool.id });
+    if (isSpecialMode(tool.id)) return navigation.navigate('Scan', { mode: tool.id });
     if (tool.id === 'photos') return void capture.gallery();
     if (tool.id === 'files') return void capture.files();
     if (tool.id === 'codes') return navigation.navigate('CodeScanner');

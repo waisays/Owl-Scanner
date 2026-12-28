@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AppText } from '../../components/AppText';
 import { BusyOverlay } from '../../components/BusyOverlay';
 import { Button } from '../../components/Button';
+import { CAPTURE_MODES } from '../../config/captureModes';
 import { EmptyState } from '../../components/EmptyState';
 import { Icon } from '../../components/Icon';
 import { PressableScale } from '../../components/PressableScale';
@@ -32,6 +33,7 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
   const styles = useStyles();
   const { t } = useTranslation();
   const mode = route.params?.mode ?? 'document';
+  const append = route.params?.append ?? false;
   const camera = useRef<CameraView>(null);
   const [permission, setPermission] = useState<PermissionState>('checking');
   const [ready, setReady] = useState(false);
@@ -59,8 +61,11 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
     ]);
   });
   useEffect(() => {
-    if (finished) navigation.replace('ScanReview');
-  }, [finished, navigation]);
+    if (!finished) return;
+    // Adding to a scan: the review screen is already open below this one.
+    if (append) navigation.goBack();
+    else navigation.replace('ScanReview');
+  }, [append, finished, navigation]);
 
   const shoot = async () => {
     if (!camera.current || !ready || shooting) return;
@@ -80,8 +85,11 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
   const finish = async () => {
     if (shots.length === 0) return;
     try {
-      const draft = useScanDraftStore.getState();
-      draft.begin({ folderId: route.params?.folderId ?? null, documentId: route.params?.documentId ?? null });
+      if (!append) {
+        useScanDraftStore
+          .getState()
+          .begin({ folderId: route.params?.folderId ?? null, documentId: route.params?.documentId ?? null, mode });
+      }
       setBusyMessage(t('scan.working'));
       const autoCrop = useSettingsStore.getState().autoCrop;
       const pages = await prepareModePages(shots, mode, isRtlLanguage(i18n.language), autoCrop, (done, total) =>
@@ -118,7 +126,7 @@ export function CameraCaptureScreen({ navigation, route }: RootStackScreenProps<
 
       <SafeAreaView edges={['bottom']} style={styles.controls}>
         <AppText variant="caption" color="white" align="center">
-          {t(mode === 'idCard' ? 'scan.idCardSteps' : mode === 'book' ? 'scan.bookSteps' : 'camera.hint')}
+          {t(mode === 'document' ? 'camera.hint' : CAPTURE_MODES[mode].steps)}
         </AppText>
         {shots.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.strip}>

@@ -28,6 +28,7 @@ import { ScanScreen } from '../screens/scan/ScanScreen';
 import { PaywallScreen } from '../screens/paywall/PaywallScreen';
 import { CodeScannerScreen } from '../screens/tools/CodeScannerScreen';
 import { PdfToolScreen } from '../screens/tools/PdfToolScreen';
+import { ContactScreen } from '../screens/tools/ContactScreen';
 import { SignScreen } from '../screens/tools/SignScreen';
 import { GuideScreen } from '../screens/profile/GuideScreen';
 import { SettingsScreen } from '../screens/settings/SettingsScreen';
@@ -129,6 +130,7 @@ export function RootStack() {
         />
         <Stack.Screen name="PdfTool" component={PdfToolScreen} options={{ title: '' }} />
         <Stack.Screen name="Sign" component={SignScreen} options={{ title: '' }} />
+        <Stack.Screen name="Contact" component={ContactScreen} options={{ title: t('contact.title') }} />
         <Stack.Screen name="Guide" component={GuideScreen} options={{ title: t('guide.title') }} />
         <Stack.Screen name="Trash" component={TrashScreen} options={{ title: t('trash.title') }} />
         <Stack.Screen name="About" component={AboutScreen} options={{ title: t('about.title') }} />

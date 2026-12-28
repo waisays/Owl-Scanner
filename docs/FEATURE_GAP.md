@@ -1,8 +1,11 @@
-# Feature comparison with CamScanner
+# Feature comparison with a leading scanner app
+
+Overview and build order. The full list, one row per feature with file and note, is
+[FEATURE_PARITY.md](FEATURE_PARITY.md); if the two ever differ, that one counts.
 
 What users of the best-known scanner app expect, and where Owl Scanner stands. As of 2026-12-26.
 
-**Method:** only public information: its Google Play and App Store pages and published comparisons.
+**Method:** only public information: its website, store pages and published comparisons.
 Its app was not decompiled, and its code, design, texts and names are not used (`.claude/agents/dev.md`,
 "Product"). We build the same *kinds* of tools with our own code and look. Its store pages do not list
 every tool, so this list can miss some; add a row when you find one.
@@ -31,7 +34,7 @@ every tool, so this list can miss some; add a row when you find one.
 | Organise | Tags | Missing |
 | Share | Share files | Done |
 | Share | Print | Done (2026-12-26) |
-| Share | Download link with password, shared folders | Missing (needs paid storage) |
+| Share | Download link with password, shared folders | Missing: link planned on our own server; large storage costs money |
 | Share | Fax | Not planned (needs a paid service) |
 | Cloud | Sync of pages between devices, web app | Partly: only titles and text are copied |
 | Help | How to use every feature, inside the app | Done (Profile > How it works), 11 languages |
